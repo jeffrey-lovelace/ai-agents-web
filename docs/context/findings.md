@@ -8,4 +8,5 @@ row. At two, run the `retrospective` skill.
 | Inline scripts in prerendered pages blocked by the CSP | web | 1 | 2026-12-16 | Resolved: `npm run check:csp` |
 | Malformed JSON answered 500 in Development | api | 1 | 2026-12-16 | Resolved: endpoint test |
 | Push hook missed uncommitted changes and let the push through on its own errors | agents | 1 | 2026-12-16 | Resolved: hook fails closed |
+| Contact alert could stay silent on the first request after a quiet day | infra | 1 | 2026-12-16 | Resolved: five minute window |
 | Agent instructions contradicted each other between lead and approver | agents | 1 | 2026-12-16 | Resolved in both files |

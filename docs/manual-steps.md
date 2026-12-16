@@ -20,6 +20,7 @@ TENANT_ID=$(az account show --query tenantId -o tsv)
 
 az provider register --namespace Microsoft.Web --wait
 az provider register --namespace Microsoft.Storage --wait
+az provider register --namespace Microsoft.Insights --wait
 
 for ENV in dev prod; do
   az group create --name "rg-aiagents-$ENV" --location "$LOCATION"
@@ -79,6 +80,15 @@ gh variable set AZURE_RESOURCE_GROUP --env prod --body rg-aiagents-prod
 gh variable set AZURE_RESOURCE_GROUP --env preview --body rg-aiagents-dev
 ```
 
+Then set the address that hears about new contact requests. The command asks for it, so it stays out of your
+shell history. Without it the notice is off, and the deployment shows a warning.
+
+```bash
+gh secret set CONTACT_NOTICE_EMAIL --env prod
+```
+
+Set it in `dev` too if you want notices of test requests.
+
 ### 1.4 First deployment
 
 ```bash
@@ -112,11 +122,16 @@ The Free plan allows three previews at a time.
 
 ## 2. Read the contact requests
 
-There is no email notice yet. In the Azure portal open the storage account of the environment, then Storage
-browser, Tables, `ContactSubmissions`. Give yourself the role "Storage Table Data Reader" on that account and
-choose Microsoft Entra authentication, because account keys are turned off.
+An email arrives a few minutes after a request, with no customer data. One request can send more than one email,
+and one email can cover several requests, so look at the table each time. Look once a week without an email too.
 
-Check it often, or add an email notice before sharing the site.
+Azure asks you to verify the address with a one-time code, within 30 minutes of the first deployment. If it
+expired, open Monitor, Alerts, Action groups, the group of the environment, and choose Resend. Then send a test
+request from the site and check that the email arrives.
+
+To read them, open the storage account of the environment in the Azure portal, then Storage browser, Tables,
+`ContactSubmissions`. Give yourself the role "Storage Table Data Reader" on that account and
+choose Microsoft Entra authentication, because account keys are turned off.
 
 ## 3. Sign commits
 
