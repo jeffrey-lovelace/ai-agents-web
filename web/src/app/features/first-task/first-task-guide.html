@@ -27,7 +27,7 @@
       id="hours"
       type="number"
       inputmode="decimal"
-      min="0.5"
+      min="0.1"
       max="168"
       step="any"
       formControlName="hoursPerWeek"
@@ -36,7 +36,7 @@
     />
     <p class="field__error" id="hours-error">
       @if (isInvalid('hoursPerWeek')) {
-        Escribe las horas con un número, entre 0,5 y 168.
+        Escribe las horas con un número, entre 0,1 y 168.
       }
     </p>
   </div>

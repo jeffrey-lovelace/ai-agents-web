@@ -1,5 +1,6 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { afterNextRender, Component, ElementRef, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { SITE_CONTENT } from '../../content/site-content';
 import { ContactDraftStore } from '../../core/contact-draft/contact-draft-store';
@@ -60,6 +61,9 @@ export class ContactForm {
   });
 
   constructor() {
+    this.form.controls.message.valueChanges.pipe(takeUntilDestroyed()).subscribe((message) => {
+      this.draftStore.edit(message);
+    });
     afterNextRender(() => {
       const now = new Date();
       // A visitor with a draft started to write before, and may need only a moment here.

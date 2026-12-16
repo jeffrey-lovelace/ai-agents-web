@@ -16,6 +16,13 @@ export class ContactDraftStore {
     this.draft = draft;
   }
 
+  /** Keeps what the visitor changed. Without a draft there is nothing to keep. */
+  edit(message: string): void {
+    if (this.draft) {
+      this.draft = { ...this.draft, message };
+    }
+  }
+
   read(): ContactDraft | null {
     return this.draft;
   }

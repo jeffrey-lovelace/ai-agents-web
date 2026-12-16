@@ -101,6 +101,19 @@ describe('ContactForm', () => {
     expect(store.read()).toBeNull();
   });
 
+  it('keeps the changes to the draft when the visitor leaves and comes back', async () => {
+    TestBed.inject(ContactDraftStore).save({ message: 'Agendar citas', startedAt: Date.now() });
+    element.remove();
+    await showForm();
+    fill('message', 'Agendar citas y recordatorios');
+    element.remove();
+    await showForm();
+
+    expect(element.querySelector<HTMLTextAreaElement>('#message')?.value).toBe(
+      'Agendar citas y recordatorios',
+    );
+  });
+
   it.each([
     [400, 'no es válido'],
     [429, 'Espera unos minutos'],

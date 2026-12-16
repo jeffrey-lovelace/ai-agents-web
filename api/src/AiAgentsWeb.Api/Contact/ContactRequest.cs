@@ -28,7 +28,7 @@ public sealed record ContactRequest : IValidatableObject
     /// <summary>Honeypot: hidden in the form, so only bots fill it in.</summary>
     public string? Website { get; init; }
 
-    /// <summary>Milliseconds between showing the form and submitting it.</summary>
+    /// <summary>Milliseconds from when the visitor started, in the form or in the guide that fills it, to the submission.</summary>
     public long ElapsedMilliseconds { get; init; }
 
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)

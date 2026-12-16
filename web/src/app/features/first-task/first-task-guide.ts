@@ -31,7 +31,7 @@ export class FirstTaskGuide {
     task: ['', Validators.required],
     hoursPerWeek: [
       null as number | null,
-      [Validators.required, Validators.min(0.5), Validators.max(168)],
+      [Validators.required, Validators.min(0.1), Validators.max(168)],
     ],
     steps: ['' as StepStability | '', Validators.required],
     information: ['' as DigitalState | '', Validators.required],
@@ -63,12 +63,7 @@ export class FirstTaskGuide {
 
     this.assessment.set(new FirstTaskAssessment({ hoursPerWeek, steps, information }));
     // Focus moves to the result, so screen readers announce it and the page scrolls to it.
-    afterNextRender(
-      () => {
-        this.focus('.result h2');
-      },
-      { injector: this.injector },
-    );
+    this.focusAfterRender('.result h2');
   }
 
   protected prepareMessage(assessment: FirstTaskAssessment): void {
@@ -94,11 +89,17 @@ export class FirstTaskGuide {
     // Ask the form and not the CSS classes, which are late when Enter follows the last key.
     const invalid = Object.entries(this.form.controls).find(([, control]) => control.invalid);
     if (invalid) {
-      this.focus(`[formcontrolname="${invalid[0]}"]`);
+      this.focusAfterRender(`[formcontrolname="${invalid[0]}"]`);
     }
   }
 
-  private focus(selector: string): void {
-    this.host.nativeElement.querySelector<HTMLElement>(selector)?.focus();
+  /** Waits for the render, so the error or the result is there when a screen reader arrives. */
+  private focusAfterRender(selector: string): void {
+    afterNextRender(
+      () => {
+        this.host.nativeElement.querySelector<HTMLElement>(selector)?.focus();
+      },
+      { injector: this.injector },
+    );
   }
 }
