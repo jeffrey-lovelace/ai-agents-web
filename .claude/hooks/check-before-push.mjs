@@ -2,7 +2,6 @@
 import { execSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { isPush } from './is-push.mjs';
 
 const input = JSON.parse(readFileSync(0, 'utf8'));
 const root = process.env.CLAUDE_PROJECT_DIR ?? input.cwd;
@@ -39,11 +38,18 @@ function block(reason) {
   process.exit(2);
 }
 
-if (!isPush(input.tool_input?.command ?? '')) {
+const command = input.tool_input?.command ?? '';
+if (!command.includes('push')) {
   process.exit(0);
 }
 
 try {
+  // Loaded here because a failed static import would exit with code 1, which does not block.
+  const { isPush } = await import('./is-push.mjs');
+  if (!isPush(command)) {
+    process.exit(0);
+  }
+
   const changed = listChangedFiles();
   const touches = (folder) => changed.some((file) => file.startsWith(folder));
 
@@ -51,6 +57,9 @@ try {
     ['.', 'node scripts/check-no-emoji.mjs'],
     ['.', 'node scripts/check-context-size.mjs'],
   ];
+  if (touches('.claude/hooks/') || touches('scripts/') || touches('.github/')) {
+    checks.push(['.', 'node --test scripts/tests/*.test.mjs']);
+  }
   if (touches('web/')) {
     checks.push(['web', 'npm run lint'], ['web', 'npm run format:check'], ['web', 'npm test']);
   }

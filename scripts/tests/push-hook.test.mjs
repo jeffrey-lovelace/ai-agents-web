@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
+import { copyFileSync, mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 import { isPush } from '../../.claude/hooks/is-push.mjs';
@@ -42,4 +45,19 @@ test('blocks the push when the checks cannot run', () => {
   });
   assert.equal(status, 2);
   assert.match(stderr, /Push blocked/);
+});
+
+test('blocks the push when push detection cannot load', () => {
+  const folder = mkdtempSync(join(tmpdir(), 'push-hook-'));
+  try {
+    const lonelyHook = join(folder, 'check-before-push.mjs');
+    copyFileSync(hook, lonelyHook);
+    const { status } = spawnSync(process.execPath, [lonelyHook], {
+      input: JSON.stringify({ tool_input: { command: 'git push' } }),
+      encoding: 'utf8',
+    });
+    assert.equal(status, 2);
+  } finally {
+    rmSync(folder, { recursive: true });
+  }
 });

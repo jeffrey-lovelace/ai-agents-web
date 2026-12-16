@@ -47,7 +47,7 @@ jobs:
           reason=''
           if grep -qx 'needs-owner' <<< "$labels"; then
             reason='the approver asked for your review'
-          elif grep -qE '^(\.claude/|\.github/|infra/|scripts/|web/scripts/|web/[^/]+$|web/public/staticwebapp\.config\.json$|api/[^/]+$|api/.*\.csproj$|api/src/.*/Contact/|AGENTS\.md$|CLAUDE\.md$|LICENSE$|SECURITY\.md$)' <<< "$files"; then
+          elif grep -qE '^(\.claude/|\.github/|infra/|scripts/|web/scripts/|web/[^/]+$|web/public/staticwebapp\.config\.json$|api/[^/]+$|api/.*\.csproj$|api/src/.*/(Contact|Configuration)/|api/src/.*/appsettings[^/]*\.json$|web/src/app/features/contact/|AGENTS\.md$|CLAUDE\.md$|LICENSE$|SECURITY\.md$)' <<< "$files"; then
             reason='it changes agents, pipelines, infrastructure, dependencies, checks, security headers, personal data or legal files'
           elif grep -qiE '^[+-].*(price|privacy)' <<< "$texts"; then
             reason='it changes prices or the privacy text'
