@@ -40,6 +40,56 @@ export interface PricingPlan {
   readonly includes: readonly string[];
 }
 
+export interface GuideOption<Value extends string = string> {
+  readonly value: Value;
+  readonly label: string;
+}
+
+/** The guide "first-task". The keys are the results and reasons that its rules return. */
+export interface FirstTaskContent {
+  readonly invitation: { readonly text: string; readonly label: string };
+  readonly questions: {
+    readonly task: { readonly label: string; readonly options: readonly GuideOption[] };
+    readonly hoursPerWeek: { readonly label: string };
+    readonly steps: {
+      readonly label: string;
+      readonly options: readonly GuideOption<'same' | 'mostly' | 'varies'>[];
+    };
+    readonly information: {
+      readonly label: string;
+      readonly options: readonly GuideOption<'digital' | 'partly' | 'paper'>[];
+    };
+  };
+  readonly results: Readonly<
+    Record<
+      'goodFirst' | 'needsPreparation' | 'notYet',
+      { readonly heading: string; readonly text: string }
+    >
+  >;
+  readonly reasons: Readonly<
+    Record<
+      'ready' | 'littleTime' | 'someStepsChange' | 'stepsChange' | 'partlyOnPaper' | 'onPaper',
+      string
+    >
+  >;
+  readonly hoursPerYear: { readonly label: string; readonly note: string };
+  readonly nextSteps: {
+    readonly pricing: string;
+    readonly anotherTask: string;
+    readonly writtenQuestion: string;
+  };
+  readonly contactNote: string;
+  readonly rules: { readonly heading: string; readonly items: readonly string[] };
+  /** Labels of the message that the contact form receives. */
+  readonly message: {
+    readonly task: string;
+    readonly hoursPerWeek: string;
+    readonly steps: string;
+    readonly information: string;
+    readonly result: string;
+  };
+}
+
 export interface SiteContent {
   readonly brandName: string;
   readonly navigation: readonly NavigationLink[];
@@ -55,6 +105,7 @@ export interface SiteContent {
     readonly demos: PageContent;
     readonly pricing: PageContent;
     readonly contact: PageContent;
+    readonly firstTask: PageContent;
     readonly notFound: PageContent;
   };
   readonly fitDiagram: {
@@ -71,6 +122,7 @@ export interface SiteContent {
     readonly intro: string;
     readonly steps: readonly ProcessStep[];
   };
+  readonly firstTask: FirstTaskContent;
   readonly demos: readonly DemoContent[];
   readonly pricing: {
     readonly priceFallback: string;

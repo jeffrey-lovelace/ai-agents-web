@@ -1,6 +1,7 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ContactDraftStore } from '../../core/contact-draft/contact-draft-store';
 import { ContactForm } from './contact-form';
 
 const API_URL = 'https://api.example';
@@ -15,16 +16,20 @@ describe('ContactForm', () => {
       providers: [provideHttpClient(), provideHttpClientTesting()],
     });
     http = TestBed.inject(HttpTestingController);
-    fixture = TestBed.createComponent(ContactForm);
-    element = fixture.nativeElement as HTMLElement;
-    document.body.append(element);
-    await fixture.whenStable();
+    await showForm();
   });
 
   afterEach(() => {
     http.verify();
     element.remove();
   });
+
+  async function showForm(): Promise<void> {
+    fixture = TestBed.createComponent(ContactForm);
+    element = fixture.nativeElement as HTMLElement;
+    document.body.append(element);
+    await fixture.whenStable();
+  }
 
   function fill(id: string, value: string): void {
     const control = element.querySelector<HTMLInputElement>(`#${id}`);
@@ -73,6 +78,40 @@ describe('ContactForm', () => {
     await fixture.whenStable();
     expect(element.querySelector('[role=status]')?.textContent).toContain('Recibimos tu solicitud');
     expect(element.querySelector('form')).toBeNull();
+  });
+
+  it('starts empty without a draft', () => {
+    expect(element.querySelector<HTMLTextAreaElement>('#message')?.value).toBe('');
+  });
+
+  it('offers the draft to edit, counts the time spent on it and forgets it once sent', async () => {
+    const store = TestBed.inject(ContactDraftStore);
+    store.save({ message: 'Quiero automatizar: Agendar citas', startedAt: Date.now() - 60_000 });
+    element.remove();
+    await showForm();
+    expect(element.querySelector<HTMLTextAreaElement>('#message')?.value).toContain('Agendar');
+
+    await submitValidForm();
+    const call = http.expectOne(`${API_URL}/api/contact`);
+    const { elapsedMilliseconds } = call.request.body as { elapsedMilliseconds: number };
+    expect(elapsedMilliseconds).toBeGreaterThanOrEqual(60_000);
+    expect(store.read()).not.toBeNull();
+
+    call.flush(null, { status: 202, statusText: 'Accepted' });
+    expect(store.read()).toBeNull();
+  });
+
+  it('keeps the changes to the draft when the visitor leaves and comes back', async () => {
+    TestBed.inject(ContactDraftStore).save({ message: 'Agendar citas', startedAt: Date.now() });
+    element.remove();
+    await showForm();
+    fill('message', 'Agendar citas y recordatorios');
+    element.remove();
+    await showForm();
+
+    expect(element.querySelector<HTMLTextAreaElement>('#message')?.value).toBe(
+      'Agendar citas y recordatorios',
+    );
   });
 
   it.each([

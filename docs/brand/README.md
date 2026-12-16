@@ -111,7 +111,8 @@ In `web/src/app/shared/ui/`. Field and button styles are in `web/src/styles/comp
 | Page header | `<app-page-header [heading]="..." [intro]="..." />` | Top of every inner page |
 | Section heading | `<app-section-heading [heading]="..." />` | Title and optional introduction |
 | Price card | `<app-price-card [plan]="..." [priceFallback]="..." />` | Rows align across cards |
-| Call to action | `<app-call-to-action />` | End of every page except contact |
+| Call to action | `<app-call-to-action />` | End of every page except contact and the guide |
+| Guide invitation | `<app-guide-invitation />` | Leads undecided visitors to the guide |
 | Field | `.field`, `.field__label`, `.field__control`, `.field__error` | Label above, error below, linked with `aria-describedby` |
 
 ## Voice

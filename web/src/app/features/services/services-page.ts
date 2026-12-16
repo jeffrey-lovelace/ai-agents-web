@@ -1,12 +1,13 @@
 import { Component } from '@angular/core';
 import { SITE_CONTENT } from '../../content/site-content';
 import { CallToAction } from '../../shared/ui/call-to-action/call-to-action';
+import { GuideInvitation } from '../../shared/ui/guide-invitation/guide-invitation';
 import { Icon } from '../../shared/ui/icon/icon';
 import { PageHeader } from '../../shared/ui/page-header/page-header';
 
 @Component({
   selector: 'app-services-page',
-  imports: [CallToAction, Icon, PageHeader],
+  imports: [CallToAction, GuideInvitation, Icon, PageHeader],
   template: `
     <app-page-header [heading]="page.heading" [intro]="page.intro" />
     <ul class="section container">
@@ -24,6 +25,7 @@ import { PageHeader } from '../../shared/ui/page-header/page-header';
         </li>
       }
     </ul>
+    <app-guide-invitation class="container invitation" />
     <app-call-to-action />
   `,
   styles: `
@@ -32,6 +34,10 @@ import { PageHeader } from '../../shared/ui/page-header/page-header';
       gap: var(--space-4) var(--space-12);
       padding-block: var(--space-8);
       border-top: 1px solid var(--color-line);
+    }
+
+    .invitation {
+      padding-bottom: var(--space-section);
     }
 
     h2 {

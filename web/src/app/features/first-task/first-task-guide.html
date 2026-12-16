@@ -1,0 +1,122 @@
+<form [formGroup]="form" (ngSubmit)="showResult()">
+  <div class="field">
+    <label class="field__label" for="task">{{ content.questions.task.label }}</label>
+    <select
+      class="field__control"
+      id="task"
+      formControlName="task"
+      aria-describedby="task-error"
+      [attr.aria-invalid]="isInvalid('task')"
+    >
+      <option value="" disabled>Elige una tarea</option>
+      @for (option of content.questions.task.options; track option.value) {
+        <option [value]="option.value">{{ option.label }}</option>
+      }
+    </select>
+    <p class="field__error" id="task-error">
+      @if (isInvalid('task')) {
+        Elige una tarea de la lista.
+      }
+    </p>
+  </div>
+
+  <div class="field">
+    <label class="field__label" for="hours">{{ content.questions.hoursPerWeek.label }}</label>
+    <input
+      class="field__control hours"
+      id="hours"
+      type="number"
+      inputmode="decimal"
+      min="0.1"
+      max="168"
+      step="any"
+      formControlName="hoursPerWeek"
+      aria-describedby="hours-error"
+      [attr.aria-invalid]="isInvalid('hoursPerWeek')"
+    />
+    <p class="field__error" id="hours-error">
+      @if (isInvalid('hoursPerWeek')) {
+        Escribe las horas con un número, entre 0,1 y 168.
+      }
+    </p>
+  </div>
+
+  <fieldset class="field" aria-describedby="steps-error">
+    <legend class="field__label">{{ content.questions.steps.label }}</legend>
+    @for (option of content.questions.steps.options; track option.value) {
+      <label class="choice">
+        <input type="radio" name="steps" formControlName="steps" [value]="option.value" />
+        {{ option.label }}
+      </label>
+    }
+    <p class="field__error" id="steps-error">
+      @if (isInvalid('steps')) {
+        Elige una de las opciones.
+      }
+    </p>
+  </fieldset>
+
+  <fieldset class="field" aria-describedby="information-error">
+    <legend class="field__label">{{ content.questions.information.label }}</legend>
+    @for (option of content.questions.information.options; track option.value) {
+      <label class="choice">
+        <input
+          type="radio"
+          name="information"
+          formControlName="information"
+          [value]="option.value"
+        />
+        {{ option.label }}
+      </label>
+    }
+    <p class="field__error" id="information-error">
+      @if (isInvalid('information')) {
+        Elige una de las opciones.
+      }
+    </p>
+  </fieldset>
+
+  <button appButton type="submit" [disabled]="!ready()">Ver el resultado</button>
+</form>
+
+@if (assessment(); as assessment) {
+  <section class="result" aria-labelledby="result-heading">
+    <h2 id="result-heading" tabindex="-1">{{ content.results[assessment.result].heading }}</h2>
+    <p>{{ content.results[assessment.result].text }}</p>
+    <ul>
+      @for (reason of assessment.reasons; track reason) {
+        <li>{{ content.reasons[reason] }}</li>
+      }
+    </ul>
+    <p>
+      <strong>{{ content.hoursPerYear.label }}: {{ assessment.hoursPerYear }} horas.</strong>
+      {{ content.hoursPerYear.note }}
+    </p>
+    <div class="next-steps">
+      @if (assessment.result === 'notYet') {
+        <button appButton type="button" (click)="startAgain()">
+          {{ content.nextSteps.anotherTask }}
+        </button>
+      } @else {
+        <a appButton routerLink="/precios">{{ content.nextSteps.pricing }}</a>
+      }
+      <a
+        appButton
+        variant="secondary"
+        routerLink="/contacto"
+        (click)="prepareMessage(assessment)"
+        >{{ content.nextSteps.writtenQuestion }}</a
+      >
+    </div>
+    <p class="muted">{{ content.contactNote }}</p>
+  </section>
+}
+
+<section class="rules">
+  <h2>{{ content.rules.heading }}</h2>
+  <ul>
+    @for (rule of content.rules.items; track rule) {
+      <li>{{ rule }}</li>
+    }
+  </ul>
+</section>

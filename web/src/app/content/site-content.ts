@@ -55,6 +55,14 @@ export const SITE_CONTENT: SiteContent = {
       heading: 'Agenda una llamada',
       intro: 'Cuéntanos qué quieres automatizar y cuándo te queda bien hablar.',
     },
+    firstTask: {
+      title: 'Qué automatizar primero',
+      description:
+        'Una guía corta para saber si una tarea de tu empresa es buena para automatizar primero.',
+      heading: '¿Qué automatizo primero?',
+      intro:
+        'Piensa en una tarea que se repite y responde cuatro preguntas. Ves el resultado al momento y no guardamos tus respuestas.',
+    },
     notFound: {
       title: 'Página no encontrada',
       description: 'La página que buscas no existe o cambió de dirección.',
@@ -111,6 +119,90 @@ export const SITE_CONTENT: SiteContent = {
       },
       { name: 'Puesta en marcha', detail: 'El agente entra a trabajar y acompañamos el arranque.' },
     ],
+  },
+  firstTask: {
+    invitation: {
+      text: '¿No sabes por dónde empezar?',
+      label: 'Descubre qué automatizar primero',
+    },
+    questions: {
+      task: {
+        label: '¿Qué tarea tienes en mente?',
+        options: [
+          { value: 'enquiries', label: 'Responder consultas' },
+          { value: 'appointments', label: 'Agendar citas' },
+          { value: 'invoices', label: 'Registrar facturas' },
+          { value: 'spreadsheets', label: 'Pasar datos entre planillas' },
+          { value: 'other', label: 'Otra tarea' },
+        ],
+      },
+      hoursPerWeek: { label: '¿Cuántas horas a la semana les toma, entre todos?' },
+      steps: {
+        label: '¿Los pasos son siempre los mismos?',
+        options: [
+          { value: 'same', label: 'Casi siempre los mismos' },
+          { value: 'mostly', label: 'Cambian a veces' },
+          { value: 'varies', label: 'Cambian cada vez' },
+        ],
+      },
+      information: {
+        label: '¿La información que usan ya es digital?',
+        options: [
+          { value: 'digital', label: 'Sí, toda' },
+          { value: 'partly', label: 'Solo una parte' },
+          { value: 'paper', label: 'No, está en papel' },
+        ],
+      },
+    },
+    results: {
+      goodFirst: {
+        heading: 'Buena primera candidata',
+        text: 'Esta tarea reúne lo que buscamos para empezar.',
+      },
+      needsPreparation: {
+        heading: 'Necesita algo de preparación',
+        text: 'Se puede automatizar, pero antes conviene resolver esto:',
+      },
+      notYet: {
+        heading: 'Todavía no conviene automatizarla',
+        text: 'Con lo que nos cuentas, te recomendamos empezar por otra tarea:',
+      },
+    },
+    reasons: {
+      ready:
+        'Se repite con los mismos pasos, la información ya es digital y toma tiempo cada semana.',
+      littleTime: 'Toma menos de una hora a la semana, así que hay poco que ganar.',
+      someStepsChange: 'Algunos pasos cambian: hay que acordar qué hacer en cada caso.',
+      stepsChange: 'Los pasos cambian cada vez: primero hay que ordenar cómo se hace.',
+      partlyOnPaper: 'Parte de la información está en papel: hay que pasarla a digital.',
+      onPaper: 'La información está en papel: hay que escanearla o registrarla en digital.',
+    },
+    hoursPerYear: {
+      label: 'Hoy les toma al año',
+      note: 'Es una estimación del tiempo actual, con 52 semanas, y no de un ahorro.',
+    },
+    nextSteps: {
+      pricing: 'Ver precios',
+      anotherTask: 'Probar con otra tarea',
+      writtenQuestion: 'Preguntar por escrito',
+    },
+    contactNote:
+      'Si preguntas por escrito, llevamos tus respuestas al formulario. Puedes cambiarlas antes de enviar.',
+    rules: {
+      heading: 'Cómo decidimos',
+      items: [
+        'Buena candidata: al menos una hora a la semana, casi siempre los mismos pasos y toda la información digital.',
+        'Todavía no: menos de una hora a la semana, o pasos que cambian cada vez con la información en papel.',
+        'Necesita preparación: todos los demás casos.',
+      ],
+    },
+    message: {
+      task: 'Quiero automatizar',
+      hoursPerWeek: 'Horas a la semana',
+      steps: 'Pasos',
+      information: 'Información digital',
+      result: 'Resultado de la guía',
+    },
   },
   demos: [
     {
