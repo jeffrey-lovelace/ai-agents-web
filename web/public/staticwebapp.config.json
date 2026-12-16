@@ -1,0 +1,21 @@
+{
+  "trailingSlash": "never",
+  "routes": [
+    {
+      "route": "/app-config.json",
+      "headers": { "Cache-Control": "no-cache" }
+    }
+  ],
+  "responseOverrides": {
+    "404": { "rewrite": "/no-encontrada/index.html", "statusCode": 404 }
+  },
+  "globalHeaders": {
+    "Content-Security-Policy": "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'self' https://api.invalid; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
+    "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Permissions-Policy": "camera=(), geolocation=(), microphone=(), payment=()",
+    "Cross-Origin-Opener-Policy": "same-origin"
+  }
+}

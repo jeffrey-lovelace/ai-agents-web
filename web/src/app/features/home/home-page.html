@@ -1,0 +1,43 @@
+<section class="hero container">
+  <h1>{{ content.pages.home.heading }}</h1>
+  <div class="hero-text">
+    <p>{{ content.pages.home.intro }}</p>
+    <div class="actions">
+      <a appButton routerLink="/contacto">{{ content.callToAction.label }}</a>
+      <a appButton variant="secondary" routerLink="/servicios">Ver servicios</a>
+    </div>
+  </div>
+</section>
+
+<div class="diagram">
+  <app-fit-diagram class="container" />
+</div>
+
+<section class="section container">
+  <app-section-heading [heading]="content.servicesHeading" />
+  <ul class="services">
+    @for (service of content.services; track service.name) {
+      <li>
+        <app-icon [name]="service.icon" />
+        <h3>{{ service.name }}</h3>
+        <p>{{ service.summary }}</p>
+      </li>
+    }
+  </ul>
+</section>
+
+<section class="section section--muted">
+  <div class="container">
+    <app-section-heading [heading]="content.process.heading" [intro]="content.process.intro" />
+    <ol class="steps">
+      @for (step of content.process.steps; track step.name) {
+        <li>
+          <h3>{{ step.name }}</h3>
+          <p>{{ step.detail }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
+
+<app-call-to-action />

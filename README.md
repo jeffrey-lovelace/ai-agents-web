@@ -1,42 +1,32 @@
-# Agentes de IA para pymes · web
+<img src="web/public/brand/logo.svg" width="300" alt="Agentes a medida">
 
-Web del negocio de agentes de IA y automatización a medida para pymes: presenta el
-servicio, muestra demos, publica precios y tiene un formulario para agendar una llamada.
+Website of a business that builds custom AI agents and automation for small and medium companies.
 
-| Carpeta  | Contenido                                                                   |
-| -------- | --------------------------------------------------------------------------- |
-| `web/`   | Angular 22 con prerender (SSG) para Azure Static Web Apps                   |
-| `api/`   | ASP.NET Core (.NET 10): `POST /api/contact`, validación, anti-spam, xUnit   |
-| `infra/` | Bicep por entorno (`dev`, `prod`): Static Web Apps, App Service, Storage, Key Vault, Application Insights |
-| `docs/`  | Especificación, decisiones de arquitectura, contenido, contribución y pasos manuales |
+| Folder | Contents |
+| --- | --- |
+| [`web/`](web) | Angular site, prerendered |
+| [`api/`](api) | ASP.NET Core API on .NET 10, for the contact form |
+| [`infra/`](infra) | Bicep templates for Azure, dev and prod |
+| [`docs/`](docs) | Specification, decisions, visual identity and guides |
+| [`.claude/`](.claude) | Claude Code agents, rules and skills |
 
-## Inicio rápido
+## Run it
 
-Requisitos: Node.js 22+, .NET SDK 10.
+You need Node.js 24 and the .NET 10 SDK. Use one terminal for each part:
 
 ```bash
-# API en http://localhost:5080
-cd api && dotnet run --project src/AgentesIa.Api
-
-# Web en http://localhost:4200
 cd web && npm ci && npm start
+cd api && dotnet run --project src/AiAgentsWeb.Api
 ```
 
-Pruebas:
+Open http://localhost:4200.
 
-```bash
-cd web && npm run lint && npm test -- --watch=false
-cd api && dotnet test
-```
+## Find your way
 
-## Documentación
+- [Change something](docs/contributing.md), including the site text and prices
+- [Finish the Azure setup](docs/manual-steps.md)
+- [Visual identity](docs/brand/README.md)
+- [How the system works](docs/context/system-map.md) and [why](docs/adr)
+- [Report a vulnerability](SECURITY.md)
 
-- [Especificación](docs/especificacion.md)
-- [Decisiones de arquitectura](docs/arquitectura.md)
-- [Cómo editar el contenido](docs/contenido.md)
-- [Guía para contribuir](docs/contribuir.md)
-- [Política de seguridad](SECURITY.md)
-
-## Licencia
-
-[MIT](LICENSE)
+All rights reserved. See [LICENSE](LICENSE).

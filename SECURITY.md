@@ -1,29 +1,18 @@
-# Política de seguridad
+# Security policy
 
-## Reportar una vulnerabilidad
+## Report a vulnerability
 
-Si encuentras una vulnerabilidad en este proyecto, **no abras un issue público**.
+Please report it privately through
+[GitHub private vulnerability reporting](https://github.com/jeffrey-lovelace/ai-agents-web/security/advisories/new).
+Do not open a public issue. Include the steps to reproduce it and the impact you see.
 
-Repórtala de forma privada desde la pestaña **Security → Report a vulnerability**
-del repositorio (GitHub Private Vulnerability Reporting). Incluye:
+Only the latest version, deployed from `main`, gets security fixes.
 
-- Descripción del problema y su impacto.
-- Pasos para reproducirlo o una prueba de concepto.
-- Versión, commit o URL afectada.
+## How this repository is protected
 
-Responderemos dentro de los 5 días hábiles y te mantendremos al tanto de la corrección.
-
-## Versiones con soporte
-
-Solo la versión desplegada desde la rama `main` recibe correcciones de seguridad.
-
-## Prácticas del proyecto
-
-- `main` protegida: pull request obligatorio, una revisión aprobada y checks en verde.
-- Dependabot para npm, NuGet y GitHub Actions; CodeQL para C#, TypeScript y Actions.
-- Escaneo de secretos con push protection activado.
-- Sin secretos en el código: solo en GitHub Environments o Azure Key Vault.
-- Despliegue a Azure con OIDC (credenciales federadas), sin claves guardadas.
-- La API usa identidad administrada para acceder a Azure Storage y Key Vault.
-- Cabeceras de seguridad (CSP, HSTS, X-Content-Type-Options, X-Frame-Options) en la web y la API.
-- Formulario de contacto con validación, honeypot, tiempo mínimo de llenado y límite de envíos por IP.
+- `main` only changes through pull requests with passing checks.
+- CodeQL, dependency review, Dependabot and secret scanning with push protection are on.
+- Deployments sign in to Azure with OIDC. There are no Azure passwords or keys in GitHub.
+- The API reaches its storage with a managed identity, and the storage account has keys turned off.
+- Secrets, if one is ever needed, go in GitHub Environments or Azure Key Vault. Never in code.
+- Logs hold identifiers only, never names, emails or messages.

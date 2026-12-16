@@ -1,0 +1,47 @@
+:host {
+  display: block;
+  max-width: 48rem;
+}
+
+form {
+  display: grid;
+  gap: var(--space-6);
+}
+
+textarea {
+  resize: vertical;
+}
+
+.website {
+  position: absolute;
+  left: -100vw;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.submit {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+}
+
+.privacy {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+h2 {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-lg);
+}
+
+@media (min-width: 40rem) {
+  form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .wide {
+    grid-column: 1 / -1;
+  }
+}

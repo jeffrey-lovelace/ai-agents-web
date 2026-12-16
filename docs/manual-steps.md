@@ -1,0 +1,143 @@
+# Manual steps
+
+What is left to do by hand, because it needs an Azure account or a business decision. Until section 1 is
+done, the deployment jobs are skipped and everything else works.
+
+## 1. Connect Azure
+
+Use [Azure Cloud Shell](https://shell.azure.com) in Bash mode: it already has the Azure CLI. You need to be
+Owner of the subscription. The free App Service plan is used in dev. Prod uses a paid B1 plan: check its
+[current price](https://azure.microsoft.com/pricing/details/app-service/linux/) before section 1.4.
+
+### 1.1 Resource groups
+
+Change `LOCATION` if you prefer another region.
+
+```bash
+LOCATION=eastus2
+SUBSCRIPTION_ID=$(az account show --query id -o tsv)
+TENANT_ID=$(az account show --query tenantId -o tsv)
+
+az provider register --namespace Microsoft.Web --wait
+az provider register --namespace Microsoft.Storage --wait
+
+for ENV in dev prod; do
+  az group create --name "rg-aiagents-$ENV" --location "$LOCATION"
+done
+```
+
+### 1.2 Identities for the deployments
+
+One identity per environment, without a password. Each can change only its own resource group, and can assign
+only the role the API needs to write in its table.
+
+This repository has immutable OIDC subjects, so the numeric IDs in `REPO` are required.
+
+```bash
+REPO='repo:jeffrey-lovelace@346672103/ai-agents-web@1499567420'
+TABLE_ROLE=0a9a7e1f-b9d0-4cc4-a60d-0319b160aaa3
+CONDITION="((!(ActionMatches{'Microsoft.Authorization/roleAssignments/write'})) OR (@Request[Microsoft.Authorization/roleAssignments:RoleDefinitionId] ForAnyOfAnyValues:GuidEquals {$TABLE_ROLE})) AND ((!(ActionMatches{'Microsoft.Authorization/roleAssignments/delete'})) OR (@Resource[Microsoft.Authorization/roleAssignments:RoleDefinitionId] ForAnyOfAnyValues:GuidEquals {$TABLE_ROLE}))"
+
+create_identity() { # $1: GitHub environment
+  local app_id
+  app_id=$(az ad app create --display-name "github-ai-agents-web-$1" --query appId -o tsv)
+  az ad sp create --id "$app_id" --output none
+  az ad app federated-credential create --id "$app_id" --output none --parameters "{
+    \"name\": \"github-$1\",
+    \"issuer\": \"https://token.actions.githubusercontent.com\",
+    \"subject\": \"$REPO:environment:$1\",
+    \"audiences\": [\"api://AzureADTokenExchange\"]
+  }"
+  echo "$app_id"
+}
+
+for ENV in dev prod; do
+  APP_ID=$(create_identity "$ENV")
+  SP_ID=$(az ad sp show --id "$APP_ID" --query id -o tsv)
+  SCOPE="/subscriptions/$SUBSCRIPTION_ID/resourceGroups/rg-aiagents-$ENV"
+  az role assignment create --assignee-object-id "$SP_ID" --assignee-principal-type ServicePrincipal \
+    --role Contributor --scope "$SCOPE"
+  az role assignment create --assignee-object-id "$SP_ID" --assignee-principal-type ServicePrincipal \
+    --role 'Role Based Access Control Administrator' --scope "$SCOPE" \
+    --condition "$CONDITION" --condition-version 2.0
+  echo "$ENV: AZURE_CLIENT_ID=$APP_ID"
+done
+echo "AZURE_TENANT_ID=$TENANT_ID AZURE_SUBSCRIPTION_ID=$SUBSCRIPTION_ID"
+```
+
+### 1.3 Variables in GitHub
+
+Run this on your computer, with the values printed above. They are identifiers, not secrets.
+
+```bash
+gh variable set AZURE_TENANT_ID --body '<tenant id>'
+gh variable set AZURE_SUBSCRIPTION_ID --body '<subscription id>'
+gh variable set AZURE_CLIENT_ID --env dev --body '<dev client id>'
+gh variable set AZURE_CLIENT_ID --env prod --body '<prod client id>'
+gh variable set AZURE_RESOURCE_GROUP --env dev --body rg-aiagents-dev
+gh variable set AZURE_RESOURCE_GROUP --env prod --body rg-aiagents-prod
+gh variable set AZURE_RESOURCE_GROUP --env preview --body rg-aiagents-dev
+```
+
+### 1.4 First deployment
+
+```bash
+gh variable set AZURE_DEPLOY_ENABLED --body true
+gh workflow run deploy.yml
+```
+
+Dev deploys by itself. Prod waits for your approval on the page of that run in GitHub Actions.
+
+### 1.5 Previews of pull requests
+
+They need their own identity, because they run before the review. It can read the dev group and publish to the
+dev site, and nothing else. Do this after the first deployment, when the site exists, and in the same Cloud
+Shell session, or run the first blocks of 1.1 and 1.2 again for the variables and the function.
+
+```bash
+APP_ID=$(create_identity preview)
+SP_ID=$(az ad sp show --id "$APP_ID" --query id -o tsv)
+SITE_ID=$(az staticwebapp list --resource-group rg-aiagents-dev --query '[0].id' -o tsv)
+az role assignment create --assignee-object-id "$SP_ID" --assignee-principal-type ServicePrincipal \
+  --role Reader --scope "/subscriptions/$SUBSCRIPTION_ID/resourceGroups/rg-aiagents-dev"
+az role assignment create --assignee-object-id "$SP_ID" --assignee-principal-type ServicePrincipal \
+  --role 'Website Contributor' --scope "$SITE_ID"
+echo "preview: AZURE_CLIENT_ID=$APP_ID"
+```
+
+Then, on your computer: `gh variable set AZURE_CLIENT_ID --env preview --body '<preview client id>'`. Until
+then, the "Publish preview" job fails. It is not a required check, so it does not block merges.
+
+The Free plan allows three previews at a time.
+
+## 2. Read the contact requests
+
+There is no email notice yet. In the Azure portal open the storage account of the environment, then Storage
+browser, Tables, `ContactSubmissions`. Give yourself the role "Storage Table Data Reader" on that account and
+choose Microsoft Entra authentication, because account keys are turned off.
+
+Check it often, or add an email notice before sharing the site.
+
+## 3. Sign commits
+
+Merges made on github.com are already signed by GitHub. To sign your local commits with an SSH key:
+
+```bash
+ssh-keygen -t ed25519 -f ~/.ssh/id_signing
+git config --global gpg.format ssh
+git config --global user.signingkey ~/.ssh/id_signing.pub
+git config --global commit.gpgsign true
+```
+
+Add `id_signing.pub` at https://github.com/settings/ssh/new with the type "Signing Key". Once your commits
+show as "Verified", you can add the "Require signed commits" rule to the `main: checks and history` ruleset.
+
+## 4. Business decisions
+
+- Name: "Agentes a medida" is provisional. `docs/brand/README.md` explains how to change it.
+- Prices: the three plans show "Precio según alcance" until you set them.
+- Texts: the services, the work process and the plans are a draft. Check that they describe what you will offer.
+- Niche of the first package.
+- Domain: add it to the Static Web App, and to `customWebOrigins` in `infra/prod.bicepparam`.
+- How long to keep contact requests, and a privacy policy that says so.
+- License: "all rights reserved" for now.

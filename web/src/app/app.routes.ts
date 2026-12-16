@@ -1,33 +1,51 @@
 import { Routes } from '@angular/router';
-import { SITE } from './content/site-content';
+import { SITE_CONTENT } from './content/site-content';
 
-const title = (page: string) => `${page} | ${SITE.brand}`;
+const { pages } = SITE_CONTENT;
 
 export const routes: Routes = [
   {
     path: '',
-    title: `${SITE.brand} | ${SITE.tagline}`,
-    loadComponent: () => import('./pages/home/home').then((m) => m.Home),
+    pathMatch: 'full',
+    title: pages.home.title,
+    data: { description: pages.home.description },
+    loadComponent: () => import('./features/home/home-page').then((m) => m.HomePage),
   },
   {
     path: 'servicios',
-    title: title('Servicios'),
-    loadComponent: () => import('./pages/services/services').then((m) => m.Services),
+    title: pages.services.title,
+    data: { description: pages.services.description },
+    loadComponent: () => import('./features/services/services-page').then((m) => m.ServicesPage),
   },
   {
     path: 'demos',
-    title: title('Demos'),
-    loadComponent: () => import('./pages/demos/demos').then((m) => m.Demos),
+    title: pages.demos.title,
+    data: { description: pages.demos.description },
+    loadComponent: () => import('./features/demos/demos-page').then((m) => m.DemosPage),
   },
   {
     path: 'precios',
-    title: title('Precios'),
-    loadComponent: () => import('./pages/pricing/pricing').then((m) => m.Pricing),
+    title: pages.pricing.title,
+    data: { description: pages.pricing.description },
+    loadComponent: () => import('./features/pricing/pricing-page').then((m) => m.PricingPage),
   },
   {
     path: 'contacto',
-    title: title('Contacto'),
-    loadComponent: () => import('./pages/contact/contact').then((m) => m.Contact),
+    title: pages.contact.title,
+    data: { description: pages.contact.description },
+    loadComponent: () => import('./features/contact/contact-page').then((m) => m.ContactPage),
   },
-  { path: '**', redirectTo: '' },
+  {
+    // Prerendered, then served by Static Web Apps for every unknown address.
+    path: 'no-encontrada',
+    title: pages.notFound.title,
+    data: { description: pages.notFound.description },
+    loadComponent: () => import('./features/not-found/not-found-page').then((m) => m.NotFoundPage),
+  },
+  {
+    path: '**',
+    title: pages.notFound.title,
+    data: { description: pages.notFound.description },
+    loadComponent: () => import('./features/not-found/not-found-page').then((m) => m.NotFoundPage),
+  },
 ];

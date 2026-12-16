@@ -1,169 +1,167 @@
+import { SiteContent } from './site-content.model';
+
 /**
- * Contenido editable del sitio.
- *
- * Todos los textos visibles viven aquí para poder ajustarlos sin tocar los
- * componentes. El nicho del primer paquete todavía no está elegido, así que los
- * textos son genéricos para pymes. Ver docs/contenido.md.
+ * Every text of the site. Edit it here, without touching the components.
+ * The target niche is still open, so keep the examples valid for any small business.
  */
-
-export interface Feature {
-  title: string;
-  description: string;
-}
-
-export interface PricingPlan {
-  name: string;
-  price: string;
-  period: string;
-  description: string;
-  features: string[];
-  highlighted?: boolean;
-}
-
-export interface DemoItem {
-  title: string;
-  description: string;
-  status: string;
-}
-
-export const SITE = {
-  brand: 'Agentes IA',
-  tagline: 'Agentes de IA y automatización a medida para pymes',
-  contactEmail: 'hola@example.com',
-  year: new Date().getFullYear(),
-};
-
-export const NAV_LINKS = [
-  { path: '/', label: 'Inicio', exact: true },
-  { path: '/servicios', label: 'Servicios', exact: false },
-  { path: '/demos', label: 'Demos', exact: false },
-  { path: '/precios', label: 'Precios', exact: false },
-  { path: '/contacto', label: 'Contacto', exact: false },
-];
-
-export const HOME = {
-  title: 'Automatiza las tareas repetitivas de tu negocio con agentes de IA',
-  subtitle:
-    'Diseñamos, construimos y mantenemos agentes de IA que atienden clientes, ordenan documentos y conectan tus sistemas, para que tu equipo se dedique a lo importante.',
-  primaryCta: 'Agenda una llamada',
-  secondaryCta: 'Ver servicios',
-  benefits: [
-    {
-      title: 'Respuestas en minutos, no en horas',
+export const SITE_CONTENT: SiteContent = {
+  brandName: 'Agentes a medida',
+  navigation: [
+    { label: 'Servicios', path: '/servicios' },
+    { label: 'Demos', path: '/demos' },
+    { label: 'Precios', path: '/precios' },
+  ],
+  callToAction: {
+    label: 'Agendar una llamada',
+    heading: 'Cuéntanos qué tarea te quita más tiempo',
+    text: 'En una llamada vemos si conviene automatizarla y por dónde empezar.',
+  },
+  footer: {
+    tagline: 'Agentes de IA y automatización a medida para pequeñas y medianas empresas.',
+  },
+  pages: {
+    home: {
+      title: 'Agentes de IA para pymes',
       description:
-        'Un agente atiende consultas frecuentes las 24 horas y deriva a una persona cuando hace falta.',
+        'Agentes de IA y automatización a medida para pymes: atención de consultas, citas y documentos, conectados a las herramientas que ya usas.',
+      heading: 'Agentes de\u00a0IA a la\u00a0medida de\u00a0tu empresa',
+      intro:
+        'Automatizamos el trabajo repetitivo, como responder consultas, agendar citas o leer documentos, con las herramientas que ya usas.',
     },
-    {
-      title: 'Menos trabajo manual',
+    services: {
+      title: 'Servicios',
       description:
-        'Automatizamos la carga de datos, el seguimiento y los recordatorios entre tus herramientas.',
+        'Agentes conversacionales, automatización de procesos, lectura de documentos e integraciones para pymes.',
+      heading: 'Qué podemos automatizar',
+      intro: 'Empezamos por una sola tarea, la que más tiempo te quita, y crecemos desde ahí.',
     },
-    {
-      title: 'Hecho a tu medida',
+    demos: {
+      title: 'Demos',
       description:
-        'Partimos de tus procesos reales, empezamos por lo que más tiempo te quita y medimos el resultado.',
+        'Demos de agentes de IA para pymes: agenda por WhatsApp y lectura de documentos.',
+      heading: 'Demos para probar antes de decidir',
+      intro:
+        'Estamos preparando las primeras. Si quieres ver una con un caso como el tuyo, agenda una llamada.',
     },
-  ] satisfies Feature[],
-  steps: [
-    {
-      title: '1. Diagnóstico',
-      description: 'Una llamada para entender tu proceso y detectar qué conviene automatizar.',
+    pricing: {
+      title: 'Precios',
+      description: 'Cómo se contrata un agente de IA a medida y qué incluye cada etapa.',
+      heading: 'Pagas por lo que tu empresa necesita',
+      intro: 'Cada etapa se contrata por separado y tiene un alcance acordado por escrito.',
     },
-    {
-      title: '2. Prototipo',
-      description: 'Un primer agente funcionando con tus datos en pocas semanas.',
+    contact: {
+      title: 'Contacto',
+      description: 'Agenda una llamada para ver qué tareas de tu empresa se pueden automatizar.',
+      heading: 'Agenda una llamada',
+      intro: 'Cuéntanos qué quieres automatizar y cuándo te queda bien hablar.',
     },
-    {
-      title: '3. Puesta en marcha',
-      description: 'Integración con tus sistemas, capacitación y acompañamiento.',
+    notFound: {
+      title: 'Página no encontrada',
+      description: 'La página que buscas no existe o cambió de dirección.',
+      heading: 'No encontramos esta página',
+      intro: 'Puede que la dirección haya cambiado. Desde el inicio llegas a todo el sitio.',
     },
-  ] satisfies Feature[],
-};
-
-export const SERVICES = {
-  title: 'Servicios',
-  intro: 'Soluciones prácticas que se adaptan a cómo trabaja tu negocio hoy.',
-  items: [
+  },
+  fitDiagram: {
+    incomingLabel: 'Lo que llega',
+    incoming: ['Un mensaje de un cliente', 'Un pedido de cita', 'Una factura en PDF'],
+    agentLabel: 'Tu agente',
+    outcomeLabel: 'Lo que queda hecho',
+    outcomes: ['Consulta respondida', 'Cita en tu agenda', 'Datos en tu sistema'],
+  },
+  servicesHeading: 'Lo que construimos',
+  services: [
     {
-      title: 'Agentes de atención al cliente',
-      description:
-        'Responden preguntas frecuentes, toman datos y agendan citas por chat o mensajería.',
-    },
-    {
-      title: 'Procesamiento de documentos',
-      description:
-        'Leen facturas, formularios o contratos, extraen la información y la cargan donde la necesitas.',
-    },
-    {
-      title: 'Automatización de procesos',
-      description:
-        'Conectamos tus herramientas (planillas, CRM, correo) para eliminar pasos manuales.',
-    },
-    {
-      title: 'Acompañamiento y mejora continua',
-      description: 'Monitoreamos los agentes, medimos resultados y los ajustamos con el tiempo.',
-    },
-  ] satisfies Feature[],
-};
-
-export const DEMOS = {
-  title: 'Demos',
-  intro:
-    'Muy pronto podrás probar nuestros agentes en vivo. Mientras tanto, agenda una llamada y te mostramos un ejemplo aplicado a tu caso.',
-  items: [
-    {
-      title: 'Agente de agenda por mensajería',
-      description: 'Atiende consultas y reserva turnos automáticamente.',
-      status: 'Próximamente',
+      icon: 'messages-square',
+      name: 'Agentes conversacionales',
+      summary:
+        'Responden consultas con la información de tu empresa y pasan a una persona cuando hace falta.',
+      examples: ['Preguntas frecuentes', 'Citas y recordatorios', 'Seguimiento de consultas'],
     },
     {
-      title: 'Lectura de documentos',
-      description: 'Sube un documento y obtén los datos clave ordenados.',
-      status: 'Próximamente',
-    },
-  ] satisfies DemoItem[],
-};
-
-export const PRICING = {
-  title: 'Precios',
-  intro: 'Precios orientativos. Cada proyecto se cotiza después del diagnóstico inicial.',
-  note: 'Los precios no incluyen impuestos ni el consumo de servicios de terceros (modelos de IA, mensajería).',
-  plans: [
-    {
-      name: 'Diagnóstico',
-      price: 'Gratis',
-      period: '',
-      description: 'Una llamada para entender tu necesidad.',
-      features: ['Llamada de 30 minutos', 'Recomendaciones iniciales', 'Propuesta sin compromiso'],
+      icon: 'workflow',
+      name: 'Automatización de procesos',
+      summary: 'Encadenan las tareas que hoy alguien repite a mano entre varias aplicaciones.',
+      examples: ['Registro de pedidos', 'Avisos internos', 'Reportes periódicos'],
     },
     {
-      name: 'Agente inicial',
-      price: 'Desde USD 000',
-      period: 'pago único',
-      description: 'Un agente enfocado en un proceso concreto.',
-      features: [
-        'Un caso de uso',
-        'Integración con una herramienta',
-        'Capacitación del equipo',
-        '30 días de soporte',
-      ],
-      highlighted: true,
+      icon: 'file-text',
+      name: 'Lectura de documentos',
+      summary:
+        'Extraen los datos de facturas, formularios o contratos y los dejan listos para revisar.',
+      examples: ['Facturas de proveedores', 'Formularios escaneados', 'Contratos'],
     },
     {
-      name: 'Mantenimiento',
-      price: 'Desde USD 000',
-      period: 'por mes',
-      description: 'Operación, monitoreo y mejoras continuas.',
-      features: ['Monitoreo y ajustes', 'Informe mensual', 'Soporte prioritario'],
+      icon: 'plug',
+      name: 'Integraciones',
+      summary:
+        'Conectan el agente con tu agenda, tu correo, tus planillas o tu sistema de gestión.',
+      examples: ['Agenda y correo', 'Planillas', 'Sistemas con API'],
     },
-  ] satisfies PricingPlan[],
-};
-
-export const CONTACT = {
-  title: 'Agenda una llamada',
-  intro: 'Cuéntanos sobre tu negocio y te contactaremos para coordinar una llamada sin compromiso.',
-  successMessage: '¡Gracias! Recibimos tu mensaje y te escribiremos pronto.',
-  errorMessage:
-    'No pudimos enviar tu mensaje. Inténtalo de nuevo en unos minutos o escríbenos por correo.',
-  privacyNote: 'Usaremos tus datos solo para responder a tu consulta.',
+  ],
+  process: {
+    heading: 'Cómo trabajamos',
+    intro: 'Cuatro pasos, y puedes parar después de cualquiera.',
+    steps: [
+      { name: 'Llamada', detail: 'Entendemos la tarea, quién la hace hoy y qué herramientas usa.' },
+      { name: 'Propuesta', detail: 'Recibes el alcance, el plazo y el precio por escrito.' },
+      {
+        name: 'Prueba',
+        detail: 'Tu equipo usa el agente con casos reales y ajustamos lo necesario.',
+      },
+      { name: 'Puesta en marcha', detail: 'El agente entra a trabajar y acompañamos el arranque.' },
+    ],
+  },
+  demos: [
+    {
+      icon: 'calendar-check',
+      name: 'Agenda por WhatsApp',
+      summary: 'Un agente que responde consultas, propone horarios libres y confirma la cita.',
+      status: 'En preparación',
+    },
+    {
+      icon: 'file-text',
+      name: 'Lectura de documentos',
+      summary: 'Subes una factura o un formulario y el agente devuelve los datos ordenados.',
+      status: 'En preparación',
+    },
+  ],
+  pricing: {
+    priceFallback: 'Precio según alcance',
+    note: 'En la llamada te decimos qué etapa te conviene y recibes un precio cerrado antes de empezar.',
+    plans: [
+      {
+        name: 'Diagnóstico',
+        summary: 'Para saber qué conviene automatizar y qué no.',
+        price: null,
+        includes: [
+          'Revisión de tus tareas',
+          'Prioridades recomendadas',
+          'Propuesta con alcance y plazo',
+        ],
+      },
+      {
+        name: 'Agente a medida',
+        summary: 'Para resolver una tarea concreta de principio a fin.',
+        price: null,
+        includes: [
+          'Diseño y desarrollo',
+          'Conexión con tus herramientas',
+          'Prueba con casos reales',
+        ],
+      },
+      {
+        name: 'Acompañamiento',
+        summary: 'Para que el agente siga funcionando bien con el tiempo.',
+        price: null,
+        includes: ['Seguimiento del uso', 'Ajustes y mejoras', 'Soporte a tu equipo'],
+      },
+    ],
+  },
+  contact: {
+    privacyNote: 'Usamos estos datos solo para responder tu consulta.',
+    successHeading: 'Recibimos tu solicitud',
+    successText:
+      'Te escribiremos al correo que nos dejaste para confirmar el horario de la llamada.',
+  },
 };

@@ -1,0 +1,33 @@
+<header class="container">
+  <a routerLink="/" (click)="closeMenu()">
+    <img src="/brand/logo.svg" width="209" height="32" [alt]="content.brandName + ', inicio'" />
+  </a>
+
+  <button
+    class="menu-button"
+    type="button"
+    aria-controls="site-menu"
+    [attr.aria-expanded]="menuOpen()"
+    (click)="toggleMenu()"
+  >
+    <app-icon [name]="menuOpen() ? 'x' : 'menu'" />
+    Menú
+  </button>
+
+  <nav id="site-menu" aria-label="Principal" [class.open]="menuOpen()">
+    <ul>
+      @for (link of content.navigation; track link.path) {
+        <li>
+          <a
+            [routerLink]="link.path"
+            routerLinkActive="active"
+            ariaCurrentWhenActive="page"
+            (click)="closeMenu()"
+            >{{ link.label }}</a
+          >
+        </li>
+      }
+    </ul>
+    <a appButton routerLink="/contacto" (click)="closeMenu()">{{ content.callToAction.label }}</a>
+  </nav>
+</header>

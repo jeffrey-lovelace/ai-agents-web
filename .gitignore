@@ -1,13 +1,19 @@
-# Sistema operativo y editores
-.DS_Store
-Thumbs.db
-.idea/
-*.swp
-*.user
-*.suo
-.vs/
+# Dependencies and build output
+node_modules/
+dist/
+bin/
+obj/
+publish/
+artifacts/
+TestResults/
+coverage/
+.angular/
 
-# Secretos y configuración local (nunca se suben)
+# Compiled Bicep
+infra/**/*.json
+!infra/bicepconfig.json
+
+# Secrets and local settings
 .env
 .env.*
 !.env.example
@@ -15,23 +21,16 @@ Thumbs.db
 *.pem
 *.key
 appsettings.*.local.json
-secrets.json
+.claude/settings.local.json
+.claude/agent-memory-local/
+CLAUDE.local.md
 
-# .NET
-bin/
-obj/
-TestResults/
-*.trx
-coverage/
-*.coverage
-*.cobertura.xml
-
-# Node / Angular (ver también web/.gitignore)
-node_modules/
-dist/
-.angular/
-
-# Bicep / Azure
-infra/**/*.json
-!infra/bicepconfig.json
-.azure/
+# Editors and system files
+.idea/
+.vs/
+.vscode/
+*.user
+*.suo
+*.log
+.DS_Store
+Thumbs.db

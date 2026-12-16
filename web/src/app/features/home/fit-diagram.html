@@ -1,0 +1,21 @@
+<div class="side">
+  <h2>{{ content.incomingLabel }}</h2>
+  <ul>
+    @for (item of content.incoming; track item) {
+      <li>{{ item }}</li>
+    }
+  </ul>
+</div>
+
+<div class="measure">
+  <p class="agent">{{ content.agentLabel }}</p>
+</div>
+
+<div class="side">
+  <h2>{{ content.outcomeLabel }}</h2>
+  <ul>
+    @for (item of content.outcomes; track item) {
+      <li>{{ item }}</li>
+    }
+  </ul>
+</div>
