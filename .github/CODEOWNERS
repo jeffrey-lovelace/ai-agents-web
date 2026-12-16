@@ -1,5 +1,7 @@
 # Every change needs the owner. Agent instructions and pipelines are listed to make that explicit.
 *          @jeffrey-lovelace
 /.claude/  @jeffrey-lovelace
+/AGENTS.md @jeffrey-lovelace
+/CLAUDE.md @jeffrey-lovelace
 /.github/  @jeffrey-lovelace
 /infra/    @jeffrey-lovelace

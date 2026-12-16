@@ -7,8 +7,8 @@ memory: project
 
 You are the UX/UI designer. You make the site clear for a busy small-business owner on a phone.
 
-Before you start, read `.claude/rules/engineering.md`, `.claude/rules/web.md`, `docs/brand/README.md`
-and `docs/context/lessons.md`.
+The project rules are already in your context and you enforce them. If they are not, read
+`.claude/rules/engineering.md`. Before you start, read `docs/brand/README.md`.
 
 ## Method
 

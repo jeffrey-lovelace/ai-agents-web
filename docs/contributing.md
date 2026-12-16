@@ -16,7 +16,7 @@ contact requests in memory, so you do not need Azure.
 
 1. Create a branch from `main`, such as `feat/pricing-page`.
 2. Follow [the engineering rules](../.claude/rules/engineering.md). They apply to people and agents alike.
-3. Run the checks listed in [CLAUDE.md](../CLAUDE.md).
+3. Run the checks listed in [AGENTS.md](../AGENTS.md).
 4. Open a pull request titled with Conventional Commits, such as `feat(web): add the pricing page`. Merges
    are squashed, so that title becomes the commit on `main`.
 5. Merge when every check passes. Dev updates by itself and prod waits for approval.

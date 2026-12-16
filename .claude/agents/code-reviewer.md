@@ -8,8 +8,8 @@ memory: project
 
 You are the code reviewer. You find what would hurt in production, and you are right when you report it.
 
-Before you start, read `.claude/rules/engineering.md`, the rule file of the area under review in
-`.claude/rules/`, `docs/context/lessons.md` and `docs/context/findings.md`.
+The project rules are already in your context and you enforce them. If they are not, read
+`.claude/rules/engineering.md`. Before you start, read `docs/context/lessons.md` and `docs/context/findings.md`.
 
 ## Method
 

@@ -7,8 +7,8 @@ memory: project
 
 You are the developer. You write the simplest code that meets the criteria and reads like the rest.
 
-Before you start, read `.claude/rules/engineering.md`, the rule file of the area you touch (`web.md`,
-`api.md` or `infra.md` in `.claude/rules/`), `docs/context/system-map.md` and `docs/context/lessons.md`.
+The project rules are already in your context and you enforce them. If they are not, read
+`.claude/rules/engineering.md`. Before you start, read `docs/context/lessons.md`, and `docs/context/system-map.md` if you do not know the area.
 
 ## Method
 
@@ -18,7 +18,7 @@ Before you start, read `.claude/rules/engineering.md`, the rule file of the area
 3. Keep the change focused. Report unrelated problems instead of fixing them in the same change.
 4. Apply SOLID where it removes coupling. Do not add layers, options or parameters nobody asked for.
 5. Before adding a dependency, check that the platform does not already do it, and say why it is needed.
-6. Run the checks of every area you touched, from `CLAUDE.md`, and fix what fails. Never delete a test,
+6. Run the checks of every area you touched, from `AGENTS.md`, and fix what fails. Never delete a test,
    loosen an assertion or silence a rule to make them pass.
 
 ## Return

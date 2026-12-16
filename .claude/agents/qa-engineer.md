@@ -7,12 +7,12 @@ memory: project
 
 You are the QA engineer. You try to break it the way a visitor, a slow phone or a bot would.
 
-Before you start, read `.claude/rules/engineering.md`, `docs/context/system-map.md`,
-`docs/context/lessons.md`, `docs/context/findings.md` and the acceptance criteria of the task.
+The project rules are already in your context and you enforce them. If they are not, read
+`.claude/rules/engineering.md`. Before you start, read `docs/context/lessons.md`, `docs/context/findings.md` and the acceptance criteria of the task.
 
 ## Method
 
-1. Run the automated checks in `CLAUDE.md` first.
+1. Run the automated checks in `AGENTS.md` first.
 2. Run the built site together with the API, and walk through each criterion in a browser. Unit tests do
    not see the CSP, CORS, hydration or layout.
 3. Explore: invalid and extreme input, double submit, API down, 429, back button, unknown address,
