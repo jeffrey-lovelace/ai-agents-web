@@ -19,14 +19,16 @@ settings must allow it.
 | Path | Holds |
 | --- | --- |
 | `src/app/content/` | Every text of the site, typed |
-| `src/app/core/` | Header, footer, page metadata, runtime configuration |
-| `src/app/shared/ui/` | Button, icon, alert, page header, section heading, price card, call to action |
-| `src/app/features/` | One folder per page: home, services, demos, pricing, contact, not-found |
+| `src/app/core/` | Header, footer, page metadata, runtime configuration, contact draft |
+| `src/app/shared/ui/` | Button, icon, alert, page header, section heading, price card, call to action, guide invitation |
+| `src/app/features/` | One folder per page: home, services, demos, pricing, contact, first-task, not-found |
 | `src/styles/` | Tokens, base and global component styles |
 | `public/` | Logos, icon sprite, `app-config.json`, `staticwebapp.config.json` (headers and 404) |
 | `scripts/` | Icon sprite, CSP check, deployment configuration |
 
-- Six static routes: `/`, `/servicios`, `/demos`, `/precios`, `/contacto`, `/no-encontrada`.
+- Seven static routes: `/`, `/servicios`, `/demos`, `/precios`, `/contacto`, `/que-automatizar`, `/no-encontrada`.
+- `/que-automatizar` judges a task with fixed rules in the browser, and leaves a message for the contact form in
+  `ContactDraftStore`, in memory only.
 - One build serves every environment. `configure-deployment.mjs` writes the API origin in
   `app-config.json` and in the CSP at deploy time.
 - `price: null` in the content shows "Precio según alcance".

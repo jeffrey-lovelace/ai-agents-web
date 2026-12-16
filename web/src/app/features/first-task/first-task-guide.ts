@@ -1,0 +1,104 @@
+import { afterNextRender, Component, ElementRef, inject, Injector, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { RouterLink } from '@angular/router';
+import { SITE_CONTENT } from '../../content/site-content';
+import { ContactDraftStore } from '../../core/contact-draft/contact-draft-store';
+import { Button } from '../../shared/ui/button/button';
+import { DigitalState, FirstTaskAssessment, StepStability } from './first-task-assessment';
+
+@Component({
+  selector: 'app-first-task-guide',
+  imports: [Button, ReactiveFormsModule, RouterLink],
+  templateUrl: './first-task-guide.html',
+  styleUrl: './first-task-guide.css',
+})
+export class FirstTaskGuide {
+  private readonly draftStore = inject(ContactDraftStore);
+  private readonly formBuilder = inject(NonNullableFormBuilder);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly injector = inject(Injector);
+  private shownAt = 0;
+
+  protected readonly content = SITE_CONTENT.firstTask;
+  protected readonly contactLabel = SITE_CONTENT.callToAction.label;
+  protected readonly assessment = signal<FirstTaskAssessment | null>(null);
+
+  /** False in the prerendered page: the guide needs JavaScript. */
+  protected readonly ready = signal(false);
+
+  protected readonly form = this.formBuilder.group({
+    task: ['', Validators.required],
+    hoursPerWeek: [
+      null as number | null,
+      [Validators.required, Validators.min(0.5), Validators.max(168)],
+    ],
+    steps: ['' as StepStability | '', Validators.required],
+    information: ['' as DigitalState | '', Validators.required],
+  });
+
+  constructor() {
+    afterNextRender(() => {
+      this.shownAt = Date.now();
+      this.ready.set(true);
+    });
+    // A result only describes the answers it came from.
+    this.form.valueChanges.pipe(takeUntilDestroyed()).subscribe(() => {
+      this.assessment.set(null);
+    });
+  }
+
+  protected isInvalid(field: keyof typeof this.form.controls): boolean {
+    const control = this.form.controls[field];
+    return control.invalid && control.touched;
+  }
+
+  protected showResult(): void {
+    this.form.markAllAsTouched();
+    const { hoursPerWeek, steps, information } = this.form.getRawValue();
+    if (this.form.invalid || hoursPerWeek === null || steps === '' || information === '') {
+      this.focusFirstInvalidField();
+      return;
+    }
+
+    this.assessment.set(new FirstTaskAssessment({ hoursPerWeek, steps, information }));
+    // Focus moves to the result, so screen readers announce it and the page scrolls to it.
+    afterNextRender(
+      () => {
+        this.focus('.result h2');
+      },
+      { injector: this.injector },
+    );
+  }
+
+  protected prepareMessage(assessment: FirstTaskAssessment): void {
+    this.draftStore.save({ message: this.writeMessage(assessment), startedAt: this.shownAt });
+  }
+
+  private writeMessage(assessment: FirstTaskAssessment): string {
+    const { task, hoursPerWeek, steps, information } = this.form.getRawValue();
+    const { message, questions, results } = this.content;
+    const labelOf = (options: readonly { value: string; label: string }[], value: string) =>
+      options.find((option) => option.value === value)?.label ?? '';
+
+    return [
+      `${message.task}: ${labelOf(questions.task.options, task)}`,
+      `${message.hoursPerWeek}: ${hoursPerWeek}`,
+      `${message.steps}: ${labelOf(questions.steps.options, steps)}`,
+      `${message.information}: ${labelOf(questions.information.options, information)}`,
+      `${message.result}: ${results[assessment.result].heading}`,
+    ].join('\n');
+  }
+
+  private focusFirstInvalidField(): void {
+    // Ask the form and not the CSS classes, which are late when Enter follows the last key.
+    const invalid = Object.entries(this.form.controls).find(([, control]) => control.invalid);
+    if (invalid) {
+      this.focus(`[formcontrolname="${invalid[0]}"]`);
+    }
+  }
+
+  private focus(selector: string): void {
+    this.host.nativeElement.querySelector<HTMLElement>(selector)?.focus();
+  }
+}

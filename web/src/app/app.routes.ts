@@ -36,6 +36,13 @@ export const routes: Routes = [
     loadComponent: () => import('./features/contact/contact-page').then((m) => m.ContactPage),
   },
   {
+    path: 'que-automatizar',
+    title: pages.firstTask.title,
+    data: { description: pages.firstTask.description },
+    loadComponent: () =>
+      import('./features/first-task/first-task-page').then((m) => m.FirstTaskPage),
+  },
+  {
     // Prerendered, then served by Static Web Apps for every unknown address.
     path: 'no-encontrada',
     title: pages.notFound.title,

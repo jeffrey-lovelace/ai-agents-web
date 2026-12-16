@@ -2,6 +2,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { afterNextRender, Component, ElementRef, inject, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { SITE_CONTENT } from '../../content/site-content';
+import { ContactDraftStore } from '../../core/contact-draft/contact-draft-store';
 import { Alert } from '../../shared/ui/alert/alert';
 import { Button } from '../../shared/ui/button/button';
 import { ContactApi } from './contact-api';
@@ -17,9 +18,10 @@ type SubmissionState = 'editing' | 'sending' | 'sent';
 })
 export class ContactForm {
   private readonly contactApi = inject(ContactApi);
+  private readonly draftStore = inject(ContactDraftStore);
   private readonly formBuilder = inject(NonNullableFormBuilder);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
-  private shownAt = 0;
+  private startedAt = 0;
 
   protected readonly content = SITE_CONTENT.contact;
   protected readonly state = signal<SubmissionState>('editing');
@@ -44,7 +46,7 @@ export class ContactForm {
     company: ['', Validators.maxLength(120)],
     phone: ['', Validators.pattern(/^[0-9+()\s.-]{6,30}$/)],
     message: [
-      '',
+      this.draftStore.read()?.message ?? '',
       [
         Validators.required,
         Validators.pattern(/\S/),
@@ -60,7 +62,8 @@ export class ContactForm {
   constructor() {
     afterNextRender(() => {
       const now = new Date();
-      this.shownAt = now.getTime();
+      // A visitor with a draft started to write before, and may need only a moment here.
+      this.startedAt = this.draftStore.read()?.startedAt ?? now.getTime();
       this.earliestDate.set(this.toLocalIsoDate(now));
       this.ready.set(true);
     });
@@ -86,6 +89,7 @@ export class ContactForm {
     this.state.set('sending');
     this.contactApi.submit(this.buildRequest()).subscribe({
       next: () => {
+        this.draftStore.clear();
         this.state.set('sent');
       },
       error: (error: unknown) => {
@@ -102,7 +106,7 @@ export class ContactForm {
       company: value.company || null,
       phone: value.phone || null,
       preferredDate: value.preferredDate || null,
-      elapsedMilliseconds: Date.now() - this.shownAt,
+      elapsedMilliseconds: Date.now() - this.startedAt,
     };
   }
 
