@@ -11,13 +11,34 @@ const expandingHeredoc = /(?<!<)<<(?!<)-?\s*(\w+)([^\n]*)\n(?:[\s\S]*?\n)??\s*\1
 const expandingHereString = /@"\r?\n[\s\S]*?\n"@/g;
 const substitution = /(?<!\\)\$\(/g;
 
-/** Splits a shell line into the commands it runs, each with its pipeline. Includes the ones inside "$(...)". */
+/** Text of heredocs and here-strings. It is not a command, but it can be the data of an API call. */
+class HiddenText {
+  #texts = [];
+
+  hide(text) {
+    return `<text:${this.#texts.push(text) - 1}>`;
+  }
+
+  /** Puts the text back, without the characters that would split the command again. */
+  restore(part) {
+    return part.replace(/<text:(\d+)>/g, (mark, index) => {
+      const text = this.#texts[index];
+      return text === undefined ? mark : this.restore(text).replace(/["'|]/g, ' ');
+    });
+  }
+}
+
+/**
+ * Splits a shell line into the commands it runs, each with its pipeline. Includes the ones inside "$(...)".
+ * Only API calls keep the text of their heredocs and here-strings.
+ */
 export function splitCommands(command) {
-  const text = withoutLiteralText(command);
+  const hidden = new HiddenText();
+  const text = hideLiteralText(command, hidden);
   // Lines are joined last: a heredoc can end in a backtick, as Markdown does.
-  return [text, ...findSubstitutions(text)].flatMap(
-    (source) => joinLines(withoutExpandingText(source)).match(commandParts) ?? [],
-  );
+  return [text, ...findSubstitutions(text)]
+    .flatMap((source) => joinLines(hideExpandingText(source, hidden)).match(commandParts) ?? [])
+    .map((part) => (callsGitHubApi(part) ? hidden.restore(part) : part));
 }
 
 /** Splits a pipeline, so that the flags of one program are not taken for those of another. */
@@ -42,12 +63,16 @@ function joinLines(text) {
   return text.replace(/[\\`]\r?\n/g, ' ');
 }
 
-function withoutLiteralText(text) {
-  return text.replace(literalHeredoc, '$3').replace(literalHereString, 'quoted');
+function hideLiteralText(text, hidden) {
+  return text
+    .replace(literalHeredoc, (match, quote, word, rest) => hidden.hide(match) + rest)
+    .replace(literalHereString, (match) => hidden.hide(match));
 }
 
-function withoutExpandingText(text) {
-  return text.replace(expandingHeredoc, '$2').replace(expandingHereString, 'quoted');
+function hideExpandingText(text, hidden) {
+  return text
+    .replace(expandingHeredoc, (match, word, rest) => hidden.hide(match) + rest)
+    .replace(expandingHereString, (match) => hidden.hide(match));
 }
 
 function findSubstitutions(text) {

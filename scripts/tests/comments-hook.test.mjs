@@ -10,6 +10,11 @@ const hook = fileURLToPath(
 );
 
 const reads = [
+  "gh api graphql -f query=@'\n{ repository { issue(number: 9) { comments(first: 5) { nodes { body } } } } }\n'@",
+  'gh api graphql -f query=@"\n{ repository { issue(number: 9) { comments(first: 5) { nodes { body } } } } }\n"@',
+  'gh api graphql -f query="$(cat <<\'EOF\'\n{ repository { issue(number: 9) { comments(first: 5) { nodes { body } } } } }\nEOF\n)"',
+  'gh api graphql -f query="$(cat <<EOF\n{ repository { issue(number: 9) { comments(first: 5) { nodes { body } } } } }\nEOF\n)"',
+  'cat <<\'EOF\' | gh api graphql --input -\n{"query":"{ repository { issue(number: 9) { comments(first: 5) { nodes { body } } } } }"}\nEOF',
   "cat > a.md <<'EOF'\n```\nnpm test\n```\nEOF\ngh issue view 9 --comments\ncat > b.md <<'EOF'\nfoo\nEOF",
   'cat > a.md <<EOF\nuse `x`\nEOF\ngh issue view 9 --comments\ncat > b.md <<EOF\nfoo\nEOF',
   'cat <<< "foo"\ngh issue view 9 --comments\nfoo',
@@ -49,6 +54,7 @@ const reads = [
   'gh issue view 9 `\n  --comments',
 ];
 const others = [
+  'gh api repos/o/r/issues/9/comments -f body="$(cat <<\'EOF\'\nSee the "comments" | and gh issue view 9 --comments\nEOF\n)"',
   "cat > a.md <<'EOF'\n```\ngh issue view 9 --comments\n```\nEOF",
   'gh issue view 9 --json title,body,labels',
   'gh pr view 12',

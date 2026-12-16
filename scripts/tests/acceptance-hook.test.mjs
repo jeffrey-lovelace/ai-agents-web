@@ -7,6 +7,14 @@ import { isAcceptance } from '../../.claude/hooks/is-acceptance.mjs';
 const hook = fileURLToPath(new URL('../../.claude/hooks/block-acceptance.mjs', import.meta.url));
 
 const acceptances = [
+  "gh api graphql -f query=@'\nmutation { addLabelsToLabelable(input: {}) { clientMutationId } }\n'@",
+  'gh api graphql -f query=@"\nmutation { addLabelsToLabelable(input: {}) { clientMutationId } }\n"@',
+  'gh api graphql -f query="$(cat <<\'EOF\'\nmutation { addLabelsToLabelable(input: {}) { clientMutationId } }\nEOF\n)"',
+  'gh api graphql -f query="$(cat <<EOF\nmutation { addLabelsToLabelable(input: {}) { clientMutationId } }\nEOF\n)"',
+  'cat <<\'EOF\' | gh api graphql --input -\n{"query":"mutation { addLabelsToLabelable(input: {}) { clientMutationId } }"}\nEOF',
+  '@\'\n{"labels":["accepted"]}\n\'@ | gh api -X POST repos/o/r/issues/8/labels --input -',
+  'gh api repos/o/r/issues/8/labels --input - <<\'EOF\'\n{"labels":["accepted"]}\nEOF',
+  'curl https://api.github.com/repos/o/r/issues/8/labels -d "$(cat <<\'EOF\'\n{"labels":["accepted"]}\nEOF\n)"',
   "cat > a.md <<'EOF'\n```\nnpm test\n```\nEOF\ngh issue edit 8 --add-label accepted\ncat > b.md <<'EOF'\nfoo\nEOF",
   'cat > a.md <<EOF\nuse `x`\nEOF\ngh issue edit 8 --add-label accepted\ncat > b.md <<EOF\nfoo\nEOF',
   'cat <<< "foo"\ngh issue edit 8 --add-label accepted\nfoo',
