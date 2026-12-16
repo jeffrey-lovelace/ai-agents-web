@@ -1,0 +1,25 @@
+# Lessons
+
+What surprised us here and how to avoid it. Newest first. Rules in `.claude/rules/learning.md`.
+
+## 2026-12: Angular 22 adds inline scripts to prerendered pages
+
+Incremental hydration is on by default and brings event replay, whose inline scripts our CSP blocks. The
+page still works, so only the browser console shows it. We use `withNoIncrementalHydration()`, and
+`npm run check:csp` fails if inline scripts come back. Do not add `'unsafe-inline'` to `script-src`.
+
+## 2026-12: Malformed JSON answered 500 in Development
+
+Minimal APIs throw on a bad body in Development only, and the exception handler turned that into a 500.
+`RouteHandlerOptions.ThrowOnBadRequest = false` gives 400 everywhere.
+
+## 2026-12: This repository has immutable OIDC subjects
+
+GitHub includes numeric IDs in the subject: `repo:jeffrey-lovelace@346672103/ai-agents-web@1499567420:...`.
+Azure credentials in the usual `repo:owner/name:...` format are rejected. Check the prefix with
+`gh api repos/jeffrey-lovelace/ai-agents-web/actions/oidc/customization/sub`.
+
+## 2026-12: `dotnet test` on .NET 10 with xUnit v3
+
+It needs `"test": { "runner": "Microsoft.Testing.Platform" }` in `api/global.json`. The old packages
+`Microsoft.NET.Test.Sdk` and `xunit.runner.visualstudio` are not used.

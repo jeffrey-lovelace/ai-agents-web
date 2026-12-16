@@ -1,0 +1,68 @@
+import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { SITE_CONTENT } from '../../content/site-content';
+
+@Component({
+  selector: 'app-site-footer',
+  imports: [RouterLink],
+  template: `
+    <footer class="container">
+      <div>
+        <img src="/brand/logo-reversed.svg" width="209" height="32" [alt]="content.brandName" />
+        <p>{{ content.footer.tagline }}</p>
+      </div>
+      <nav aria-label="Pie de página">
+        <ul>
+          @for (link of content.navigation; track link.path) {
+            <li>
+              <a [routerLink]="link.path">{{ link.label }}</a>
+            </li>
+          }
+          <li>
+            <a routerLink="/contacto">{{ content.pages.contact.title }}</a>
+          </li>
+        </ul>
+      </nav>
+    </footer>
+  `,
+  styles: `
+    :host {
+      display: block;
+      padding-block: var(--space-12);
+      background: var(--color-pine-900);
+      color: var(--color-white);
+    }
+
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-8);
+      justify-content: space-between;
+    }
+
+    p {
+      max-width: 40ch;
+      margin-top: var(--space-4);
+      color: var(--color-pine-100);
+    }
+
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2) var(--space-6);
+    }
+
+    a {
+      display: inline-block;
+      padding-block: var(--space-2);
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline-color: var(--color-tape-400);
+    }
+  `,
+})
+export class SiteFooter {
+  protected readonly content = SITE_CONTENT;
+}

@@ -1,0 +1,49 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /web
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: build
+      include: scope
+    groups:
+      angular:
+        patterns: ['@angular/*', 'angular-eslint', 'typescript']
+      other:
+        patterns: ['*']
+        exclude-patterns: ['@angular/*', 'angular-eslint', 'typescript']
+        update-types: [minor, patch]
+    ignore:
+      # Angular decides which TypeScript version it supports; Node types follow the Node version.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
+
+  - package-ecosystem: nuget
+    directory: /api
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: build
+      include: scope
+    groups:
+      nuget:
+        patterns: ['*']
+        update-types: [minor, patch]
+    ignore:
+      # Major versions of ASP.NET Core packages belong to another .NET version.
+      - dependency-name: 'Microsoft.AspNetCore.*'
+        update-types: ['version-update:semver-major']
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci
+      include: scope
+    groups:
+      actions:
+        patterns: ['*']

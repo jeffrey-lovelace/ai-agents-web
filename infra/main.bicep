@@ -1,58 +1,35 @@
-// Infraestructura de un entorno (dev o prod) de la web de agentes de IA.
-// Se despliega a nivel de grupo de recursos: un grupo por entorno.
 targetScope = 'resourceGroup'
 
-@description('Nombre corto del entorno.')
+@description('Environment this resource group holds.')
 @allowed(['dev', 'prod'])
 param environmentName string
 
-@description('Prefijo de los nombres de recursos (minúsculas, sin guiones).')
-@minLength(3)
-@maxLength(10)
-param appName string = 'agentesia'
-
-@description('Región de la API, el almacenamiento y la observabilidad.')
+@description('Region of the API and its storage.')
 param location string = resourceGroup().location
 
-@description('Región de Static Web Apps (solo algunas regiones están disponibles).')
-@allowed(['centralus', 'eastus2', 'westus2', 'westeurope', 'eastasia'])
-param staticWebAppLocation string = 'eastus2'
+@description('Static Web Apps exists in a few regions only. Its content is served globally.')
+@allowed(['centralus', 'eastasia', 'eastus2', 'westeurope', 'westus2'])
+param webLocation string = 'eastus2'
 
-@description('SKU del plan de App Service de la API.')
-param appServiceSku string = 'B1'
+@description('App Service plan size. F1 is free and sleeps when idle; B1 is paid and stays on.')
+@allowed(['F1', 'B1', 'P0v3'])
+param apiSku string
 
-@description('SKU de Static Web Apps. Free admite entornos de vista previa.')
-@allowed(['Free', 'Standard'])
-param staticWebAppSku string = 'Free'
+@description('Extra origins that may call the API, such as https://www.example.com.')
+param customWebOrigins string[] = []
 
-@description('Dominios propios de la web (por ejemplo https://www.midominio.com) que pueden llamar a la API.')
-param extraAllowedOrigins string[] = []
-
-@description('Permite llamar a la API desde los entornos de vista previa de los pull requests.')
-param allowPreviewOrigins bool = false
-
+var workload = 'aiagents'
 var suffix = uniqueString(resourceGroup().id)
 var tags = {
-  app: appName
+  workload: workload
   environment: environmentName
-  managedBy: 'bicep'
 }
 
-module monitoring 'modules/monitoring.bicep' = {
-  name: 'monitoring'
+module web 'modules/web.bicep' = {
+  name: 'web'
   params: {
-    name: '${appName}-${environmentName}'
-    location: location
-    tags: tags
-  }
-}
-
-module web 'modules/static-web-app.bicep' = {
-  name: 'static-web-app'
-  params: {
-    name: 'swa-${appName}-${environmentName}-${suffix}'
-    location: staticWebAppLocation
-    sku: staticWebAppSku
+    name: 'swa-${workload}-${environmentName}-${suffix}'
+    location: webLocation
     tags: tags
   }
 }
@@ -60,56 +37,28 @@ module web 'modules/static-web-app.bicep' = {
 module storage 'modules/storage.bicep' = {
   name: 'storage'
   params: {
-    name: take('st${appName}${environmentName}${suffix}', 24)
+    name: 'st${workload}${environmentName}${take(suffix, 10)}'
     location: location
     tags: tags
   }
 }
-
-module keyVault 'modules/key-vault.bicep' = {
-  name: 'key-vault'
-  params: {
-    name: take('kv-${appName}-${environmentName}-${suffix}', 24)
-    location: location
-    tags: tags
-  }
-}
-
-// Orígenes de la web que la API acepta (CORS).
-var webOrigin = 'https://${web.outputs.defaultHostname}'
-var hostnameParts = split(web.outputs.defaultHostname, '.')
-// Los entornos de vista previa usan <nombre>-<entorno>.<región>.<resto del dominio>.
-var previewOriginPattern = 'https://${hostnameParts[0]}-*.${staticWebAppLocation}.${join(skip(hostnameParts, 1), '.')}'
 
 module api 'modules/api.bicep' = {
   name: 'api'
   params: {
-    name: 'app-${appName}-${environmentName}-${suffix}'
-    planName: 'plan-${appName}-${environmentName}'
+    name: 'app-${workload}-${environmentName}-${suffix}'
+    planName: 'asp-${workload}-${environmentName}'
     location: location
-    sku: appServiceSku
     tags: tags
-    allowedOrigins: concat([webOrigin], extraAllowedOrigins)
-    allowedOriginPatterns: allowPreviewOrigins ? [previewOriginPattern] : []
-    tableEndpoint: storage.outputs.tableEndpoint
-    keyVaultUri: keyVault.outputs.uri
-    appInsightsConnectionString: monitoring.outputs.appInsightsConnectionString
-    logAnalyticsWorkspaceId: monitoring.outputs.workspaceId
-  }
-}
-
-// Permisos de la identidad administrada de la API (sin claves).
-module apiRoles 'modules/api-roles.bicep' = {
-  name: 'api-roles'
-  params: {
-    principalId: api.outputs.principalId
+    sku: apiSku
     storageAccountName: storage.outputs.name
-    keyVaultName: keyVault.outputs.name
+    tableServiceUri: storage.outputs.tableServiceUri
+    tableName: storage.outputs.tableName
+    allowedOrigins: concat([web.outputs.origin], customWebOrigins)
   }
 }
 
+output webName string = web.outputs.name
+output webOrigin string = web.outputs.origin
 output apiName string = api.outputs.name
-output apiUrl string = 'https://${api.outputs.defaultHostname}'
-output staticWebAppName string = web.outputs.name
-output webUrl string = webOrigin
-output keyVaultName string = keyVault.outputs.name
+output apiOrigin string = api.outputs.origin

@@ -2,32 +2,33 @@ param name string
 param location string
 param tags object
 
-resource account 'Microsoft.Storage/storageAccounts@2025-06-01' = {
+var contactTableName = 'ContactSubmissions'
+
+resource account 'Microsoft.Storage/storageAccounts@2024-01-01' = {
   name: name
   location: location
   tags: tags
   kind: 'StorageV2'
-  sku: { name: 'Standard_LRS' }
+  sku: {
+    name: 'Standard_LRS'
+  }
   properties: {
+    allowBlobPublicAccess: false
+    // Only Entra identities get in, so there is no account key to leak.
+    allowSharedKeyAccess: false
     minimumTlsVersion: 'TLS1_2'
     supportsHttpsTrafficOnly: true
-    allowBlobPublicAccess: false
-    // Solo Entra ID (identidad administrada): sin claves de acceso compartidas.
-    allowSharedKeyAccess: false
-    defaultToOAuthAuthentication: true
-    publicNetworkAccess: 'Enabled'
+  }
+
+  resource tableService 'tableServices' = {
+    name: 'default'
+
+    resource contactTable 'tables' = {
+      name: contactTableName
+    }
   }
 }
 
-resource tableService 'Microsoft.Storage/storageAccounts/tableServices@2025-06-01' = {
-  parent: account
-  name: 'default'
-}
-
-resource contactsTable 'Microsoft.Storage/storageAccounts/tableServices/tables@2025-06-01' = {
-  parent: tableService
-  name: 'contacts'
-}
-
 output name string = account.name
-output tableEndpoint string = account.properties.primaryEndpoints.table
+output tableServiceUri string = account.properties.primaryEndpoints.table
+output tableName string = contactTableName

@@ -1,40 +1,44 @@
 param name string
 param planName string
 param location string
-param sku string
 param tags object
+param sku string
+param storageAccountName string
+param tableServiceUri string
+param tableName string
 param allowedOrigins string[]
-param allowedOriginPatterns string[]
-param tableEndpoint string
-param keyVaultUri string
-@secure()
-param appInsightsConnectionString string
-param logAnalyticsWorkspaceId string
 
-resource plan 'Microsoft.Web/serverfarms@2025-03-01' = {
+// Built-in role: Storage Table Data Contributor.
+var tableDataContributorRoleId = '0a9a7e1f-b9d0-4cc4-a60d-0319b160aaa3'
+
+var corsSettings = [
+  for (origin, index) in allowedOrigins: {
+    name: 'Cors__AllowedOrigins__${index}'
+    value: origin
+  }
+]
+
+resource plan 'Microsoft.Web/serverfarms@2024-04-01' = {
   name: planName
   location: location
   tags: tags
   kind: 'linux'
-  sku: { name: sku }
+  sku: {
+    name: sku
+  }
   properties: {
     reserved: true
   }
 }
 
-var corsSettings = [
-  for (origin, i) in allowedOrigins: { name: 'Cors__AllowedOrigins__${i}', value: origin }
-]
-var corsPatternSettings = [
-  for (pattern, i) in allowedOriginPatterns: { name: 'Cors__AllowedOriginPatterns__${i}', value: pattern }
-]
-
-resource app 'Microsoft.Web/sites@2025-03-01' = {
+resource app 'Microsoft.Web/sites@2024-04-01' = {
   name: name
   location: location
   tags: tags
   kind: 'app,linux'
-  identity: { type: 'SystemAssigned' }
+  identity: {
+    type: 'SystemAssigned'
+  }
   properties: {
     serverFarmId: plan.id
     httpsOnly: true
@@ -43,51 +47,66 @@ resource app 'Microsoft.Web/sites@2025-03-01' = {
       linuxFxVersion: 'DOTNETCORE|10.0'
       alwaysOn: sku != 'F1'
       ftpsState: 'Disabled'
-      minTlsVersion: '1.2'
-      scmMinTlsVersion: '1.2'
       http20Enabled: true
+      minTlsVersion: '1.2'
       healthCheckPath: '/health'
       appSettings: concat(
         [
-          { name: 'ASPNETCORE_ENVIRONMENT', value: 'Production' }
-          { name: 'ContactStorage__TableEndpoint', value: tableEndpoint }
-          { name: 'KeyVault__Uri', value: keyVaultUri }
-          { name: 'APPLICATIONINSIGHTS_CONNECTION_STRING', value: appInsightsConnectionString }
+          {
+            name: 'ASPNETCORE_ENVIRONMENT'
+            value: 'Production'
+          }
+          {
+            // App Service ends TLS, so the visitor's address arrives in X-Forwarded-For.
+            name: 'ASPNETCORE_FORWARDEDHEADERS_ENABLED'
+            value: 'true'
+          }
+          {
+            name: 'ContactStorage__TableServiceUri'
+            value: tableServiceUri
+          }
+          {
+            name: 'ContactStorage__TableName'
+            value: tableName
+          }
         ],
-        corsSettings,
-        corsPatternSettings
+        corsSettings
       )
+    }
+  }
+
+  // Deployments use OIDC, so publishing passwords stay off.
+  resource ftpCredentials 'basicPublishingCredentialsPolicies' = {
+    name: 'ftp'
+    properties: {
+      allow: false
+    }
+  }
+
+  resource scmCredentials 'basicPublishingCredentialsPolicies' = {
+    name: 'scm'
+    properties: {
+      allow: false
     }
   }
 }
 
-// Sin credenciales básicas (FTP / SCM): el despliegue usa Entra ID (OIDC).
-resource ftp 'Microsoft.Web/sites/basicPublishingCredentialsPolicies@2025-03-01' = {
-  parent: app
-  name: 'ftp'
-  properties: { allow: false }
+resource storageAccount 'Microsoft.Storage/storageAccounts@2024-01-01' existing = {
+  name: storageAccountName
 }
 
-resource scm 'Microsoft.Web/sites/basicPublishingCredentialsPolicies@2025-03-01' = {
-  parent: app
-  name: 'scm'
-  properties: { allow: false }
-}
-
-#disable-next-line use-recent-api-versions // la versión estable más reciente de diagnosticSettings es de 2021 (preview).
-resource diagnostics 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview' = {
-  name: 'logs'
-  scope: app
+resource tableAccess 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
+  name: guid(storageAccount.id, app.id, tableDataContributorRoleId)
+  scope: storageAccount
   properties: {
-    workspaceId: logAnalyticsWorkspaceId
-    logs: [
-      { category: 'AppServiceHTTPLogs', enabled: true }
-      { category: 'AppServiceConsoleLogs', enabled: true }
-      { category: 'AppServiceAppLogs', enabled: true }
-    ]
+    principalId: app.identity.principalId
+    principalType: 'ServicePrincipal'
+    roleDefinitionId: subscriptionResourceId(
+      'Microsoft.Authorization/roleDefinitions',
+      tableDataContributorRoleId
+    )
   }
 }
 
 output name string = app.name
-output defaultHostname string = app.properties.defaultHostName
-output principalId string = app.identity.principalId
+output origin string = 'https://${app.properties.defaultHostName}'

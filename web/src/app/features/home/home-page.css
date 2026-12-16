@@ -1,0 +1,105 @@
+.hero {
+  display: grid;
+  gap: var(--space-8);
+  padding-block: var(--space-section) var(--space-12);
+}
+
+.hero h1 {
+  max-width: 14ch;
+}
+
+.hero-text {
+  display: grid;
+  gap: var(--space-6);
+  align-content: end;
+  color: var(--text-muted);
+  font-size: var(--text-lg);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  font-size: var(--text-base);
+}
+
+.diagram {
+  padding-block: var(--space-12);
+  background: var(--surface-muted);
+}
+
+.services {
+  display: grid;
+  gap: var(--space-8) var(--space-12);
+}
+
+.services li {
+  --icon-size: 1.75rem;
+
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-2) var(--space-4);
+}
+
+.services app-icon {
+  color: var(--color-pine-500);
+}
+
+.services h3 {
+  align-self: center;
+}
+
+.services p {
+  grid-column: 2;
+  color: var(--text-muted);
+}
+
+/* Steps sit on a ruler: each tick starts one. */
+.steps {
+  display: grid;
+}
+
+.steps li {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+  padding: 0 var(--space-6) var(--space-8) var(--space-6);
+  border-left: 3px solid var(--color-pine-700);
+  background: linear-gradient(var(--color-pine-700) 0 0) 0 0 / 1rem 3px no-repeat;
+}
+
+.steps li h3 {
+  margin-top: -0.4rem;
+}
+
+.steps p {
+  color: var(--text-muted);
+}
+
+@media (min-width: 48rem) {
+  .services {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 60rem) {
+  .hero {
+    grid-template-columns: 1.4fr 1fr;
+    gap: var(--space-12);
+  }
+
+  .steps {
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 3px solid var(--color-pine-700);
+  }
+
+  .steps li {
+    padding: var(--space-8) var(--space-6) 0 0;
+    border-left: 0;
+    background-size: 3px 1rem;
+  }
+
+  .steps li h3 {
+    margin-top: 0;
+  }
+}

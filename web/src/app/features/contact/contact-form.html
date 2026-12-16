@@ -1,0 +1,137 @@
+@if (state() === 'sent') {
+  <app-alert tone="success">
+    <h2>{{ content.successHeading }}</h2>
+    <p>{{ content.successText }}</p>
+  </app-alert>
+} @else {
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <div class="field">
+      <label class="field__label" for="name">Nombre</label>
+      <input
+        class="field__control"
+        id="name"
+        formControlName="name"
+        autocomplete="name"
+        aria-describedby="name-error"
+        [attr.aria-invalid]="isInvalid('name')"
+      />
+      <p class="field__error" id="name-error">
+        @if (isInvalid('name')) {
+          Escribe tu nombre, entre 2 y 100 caracteres.
+        }
+      </p>
+    </div>
+
+    <div class="field">
+      <label class="field__label" for="email">Correo electrónico</label>
+      <input
+        class="field__control"
+        id="email"
+        type="email"
+        formControlName="email"
+        autocomplete="email"
+        aria-describedby="email-error"
+        [attr.aria-invalid]="isInvalid('email')"
+      />
+      <p class="field__error" id="email-error">
+        @if (isInvalid('email')) {
+          Escribe un correo válido, por ejemplo nombre&#64;empresa.com.
+        }
+      </p>
+    </div>
+
+    <div class="field">
+      <label class="field__label" for="company"
+        >Empresa <span class="field__optional">(opcional)</span></label
+      >
+      <input
+        class="field__control"
+        id="company"
+        formControlName="company"
+        autocomplete="organization"
+        aria-describedby="company-error"
+        [attr.aria-invalid]="isInvalid('company')"
+      />
+      <p class="field__error" id="company-error">
+        @if (isInvalid('company')) {
+          Usa 120 caracteres como máximo.
+        }
+      </p>
+    </div>
+
+    <div class="field">
+      <label class="field__label" for="phone"
+        >Teléfono <span class="field__optional">(opcional)</span></label
+      >
+      <input
+        class="field__control"
+        id="phone"
+        type="tel"
+        formControlName="phone"
+        autocomplete="tel"
+        aria-describedby="phone-error"
+        [attr.aria-invalid]="isInvalid('phone')"
+      />
+      <p class="field__error" id="phone-error">
+        @if (isInvalid('phone')) {
+          Usa solo números, espacios y los signos + ( ) . -
+        }
+      </p>
+    </div>
+
+    <div class="field">
+      <label class="field__label" for="preferred-date"
+        >Día que prefieres <span class="field__optional">(opcional)</span></label
+      >
+      <input
+        class="field__control"
+        id="preferred-date"
+        type="date"
+        formControlName="preferredDate"
+        [attr.min]="earliestDate()"
+      />
+    </div>
+
+    <div class="field">
+      <label class="field__label" for="preferred-time">Horario que prefieres</label>
+      <select class="field__control" id="preferred-time" formControlName="preferredTime">
+        <option value="Any">Cualquier horario</option>
+        <option value="Morning">Por la mañana</option>
+        <option value="Afternoon">Por la tarde</option>
+      </select>
+    </div>
+
+    <div class="field wide">
+      <label class="field__label" for="message">Qué quieres automatizar</label>
+      <textarea
+        class="field__control"
+        id="message"
+        rows="5"
+        formControlName="message"
+        aria-describedby="message-error"
+        [attr.aria-invalid]="isInvalid('message')"
+      ></textarea>
+      <p class="field__error" id="message-error">
+        @if (isInvalid('message')) {
+          Cuéntanos un poco más, entre 10 y 2000 caracteres.
+        }
+      </p>
+    </div>
+
+    <!-- Honeypot: people never see it, bots fill it in. -->
+    <div class="website" aria-hidden="true">
+      <label for="website">Sitio web</label>
+      <input id="website" formControlName="website" tabindex="-1" autocomplete="off" />
+    </div>
+
+    <div class="submit wide">
+      @if (errorMessage(); as message) {
+        <app-alert tone="error">{{ message }}</app-alert>
+      }
+      <button appButton type="submit" [disabled]="!ready() || state() === 'sending'">
+        {{ state() === 'sending' ? 'Enviando' : 'Agendar una llamada' }}
+      </button>
+      <p class="privacy">{{ content.privacyNote }}</p>
+    </div>
+  </form>
+}
