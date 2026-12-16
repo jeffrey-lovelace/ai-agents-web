@@ -24,6 +24,8 @@ jobs:
     uses: ./.github/workflows/deploy-environment.yml
     with:
       environment: dev
+    # Without this, the called workflow does not see the secrets of the environment.
+    secrets: inherit
 
   # The "prod" environment in GitHub holds this job until a reviewer approves it.
   prod:
@@ -35,3 +37,5 @@ jobs:
     uses: ./.github/workflows/deploy-environment.yml
     with:
       environment: prod
+    # Without this, the called workflow does not see the secrets of the environment.
+    secrets: inherit
