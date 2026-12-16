@@ -2,6 +2,7 @@
 name: approver
 description: Independent second lead that decides whether a finished pull request is ready, on behalf of the owner. Use after the lead opens or updates a pull request. Approves or sends it back. Never edits code.
 tools: Read, Grep, Glob, Bash
+model: sonnet
 color: red
 ---
 

@@ -37,3 +37,13 @@ everything passes, and opens a pull request. Then `approver` checks it independe
 and a bot merges it. Sensitive changes, such as prices, infrastructure or the agents themselves, are assigned to
 you with the label `approved-by-ai`, and you merge them. To use one directly, name it: "use the
 code-reviewer agent on this branch". To improve their instructions from past findings, run `/retrospective`.
+
+## Requirements
+
+Ask Claude Code for `/discover` to research the market and get up to three proposals as issues labeled
+`requirement`. The owner decides: add the label `accepted` to build one, or close it to reject it. `/build-next`
+takes the oldest accepted requirement to a pull request. If you edit an accepted issue, remove the label and add
+it again. Neither runs on a schedule.
+
+Each issue also has a label with the AI model that works on it: `model:haiku`, `model:sonnet` or `model:opus`.
+The agent proposes it with a reason. Swap the label to change it, at any time before the work starts.

@@ -29,5 +29,6 @@ The bot enforces what it can see in the files, and the approver marks the rest.
 - GitHub Actions is allowed to approve pull requests, so a change to a workflow always goes to the owner.
 - Merged changes reach dev by themselves. Prod waits for the owner in the `prod` environment.
 - The approver is a model reading text. The required checks are the real barrier, and nobody can skip them.
-- The agents use the owner's account. Not merging is an instruction for them, not a lock.
+- The agents use the owner's account. Not merging and not accepting requirements are instructions for
+  them, not locks. A hook blocks the usual ways to add `accepted`. A separate account for the agents would be a lock.
 - A new commit removes the approval, so the approver has to look again.
