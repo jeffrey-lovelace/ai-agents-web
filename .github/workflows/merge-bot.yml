@@ -1,6 +1,6 @@
 name: Merge bot
 
-# pull_request_target runs the version of this file that is on main, so a pull request cannot change the rules
+# pull_request_target runs the version of this file that is on the default branch, so a pull request cannot change the rules
 # that judge it. Keep it safe: never check out or run code from the pull request here.
 on:
   pull_request_target:
@@ -26,7 +26,7 @@ jobs:
       github.event.action == 'labeled' &&
       github.event.label.name == 'approved-by-ai' &&
       github.event.sender.login == github.repository_owner &&
-      github.event.pull_request.base.ref == 'main' &&
+      github.event.pull_request.base.ref == 'develop' &&
       github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -74,8 +74,8 @@ jobs:
         if: steps.merge.outcome == 'success'
         run: |
           # GitHub does not start push workflows for merges made with this token.
-          gh workflow run deploy.yml --ref main
-          gh workflow run codeql.yml --ref main
+          gh workflow run deploy.yml --ref develop
+          gh workflow run codeql.yml --ref develop
 
       - name: Tell the owner what was merged
         if: steps.merge.outcome == 'success'
@@ -83,7 +83,7 @@ jobs:
           BODY: ${{ github.event.pull_request.body }}
         run: |
           summary=$(tr -d '\r' <<< "$BODY" | awk '/^## /{show = ($0 == "## What changes"); next} show' | head -c 1500)
-          printf '@%s Merged by the bot at %s. Prod still waits for your approval.\n\n%s\n' "$OWNER" "$COMMIT" "$summary" > notice.md
+          printf '@%s Merged by the bot at %s. It goes to prod with the next release.\n\n%s\n' "$OWNER" "$COMMIT" "$summary" > notice.md
           gh pr comment "$NUMBER" --body-file notice.md
 
       - name: Report a problem

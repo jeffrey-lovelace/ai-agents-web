@@ -20,7 +20,7 @@ content that fits any of them.
 
 ## Secure development
 
-- Protected `main`: pull request, one review and passing checks.
+- Protected `develop` and `main`: pull request, one review and passing checks.
 - Signed commits and Conventional Commits.
 - Dependabot for npm, NuGet and GitHub Actions. CodeQL for C# and TypeScript.
 - Secret scanning with push protection. Secrets only in GitHub Environments or Key Vault.
@@ -29,7 +29,8 @@ content that fits any of them.
 ## Delivery
 
 - Pull request: build, lint, tests, CodeQL, Bicep validation and web preview.
-- Merge to `main`: deploy to dev, then to prod with manual approval, applying the Bicep templates.
+- Merge to `develop`: deploy to dev. Release from `develop` to `main`: deploy to prod with manual approval. Both apply
+  the Bicep templates.
 
 ## Agents and identity
 

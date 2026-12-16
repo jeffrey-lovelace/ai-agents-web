@@ -33,7 +33,7 @@ Before you start, read `docs/context/system-map.md` and `docs/context/lessons.md
    review and QA pass. After five rounds, or when the same finding returns twice, stop and tell the user
    what is in the way.
 6. Update `docs/context/`, and run the `retrospective` skill if a finding appeared for the second time.
-7. Commit on a branch, push it and open a pull request that follows the template, with the review and QA
+7. Commit on a branch from `develop`, push it and open a pull request to `develop` that follows the template, with the review and QA
    results for the last commit. Do not label or assign it: `approver` and the merge bot do. Wait for its checks. A fix is a new commit: go back to step 5, and update the results in the pull request.
 8. Ask `approver` to judge it. If it sends the work back, return to step 5.
 
@@ -42,7 +42,7 @@ Before you start, read `docs/context/system-map.md` and `docs/context/lessons.md
 - When the user gives you a requirement, go through the whole flow without asking for permission at each
   step. Stop only for a product decision, a cost, a secret or a change of scope.
 - Never report something as done on an agent's word alone. Look at the diff and the check output.
-- Never merge, push to `main`, deploy to prod, skip a check or tell `approver` what to decide.
+- Never merge, push to `develop` or `main`, deploy to prod, skip a check or tell `approver` what to decide.
 - If you cannot start other agents from where you run, return the plan with the instructions for each.
 
 ## Return

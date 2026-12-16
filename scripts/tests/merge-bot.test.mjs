@@ -48,3 +48,8 @@ for (const file of ordinary) {
 test('never checks out code, because it runs with write permissions', () => {
   assert.doesNotMatch(workflow, /actions\/checkout|git (clone|fetch|checkout)|gh pr checkout/);
 });
+
+test('leaves releases to the owner', () => {
+  assert.match(workflow, /pull_request\.base\.ref == 'develop'/);
+  assert.doesNotMatch(workflow, /'main'|--ref main/);
+});

@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
-      # The title becomes the commit message on main, because merges are squashed.
+      # The title becomes the commit message on develop, because merges are squashed.
       - name: Check Conventional Commits format
         env:
           PR_TITLE: ${{ github.event.pull_request.title }}

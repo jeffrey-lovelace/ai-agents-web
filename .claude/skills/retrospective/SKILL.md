@@ -18,7 +18,7 @@ description: Turns repeated review and QA findings into better checks, rules and
 6. Mark the finding as `resolved` in `findings.md` and link the check or rule.
 7. Move agent memory that helps everyone to `lessons.md`. Delete lessons that a check now enforces and
    notes that are no longer true.
-8. Show the user the diff of the instructions, with one reason per change. They reach `main` in a pull
+8. Show the user the diff of the instructions, with one reason per change. They reach `develop` in a pull
    request that the owner reviews.
 
 Follow the limits in `.claude/rules/learning.md`: add or sharpen, and never weaken a rule, widen

@@ -15,7 +15,7 @@ Before you start, read `docs/context/lessons.md` and `docs/context/findings.md`.
 
 ## Method
 
-1. Read the whole diff (`git diff main...HEAD`, plus uncommitted changes) and the code that calls it.
+1. Read the whole diff (`git diff origin/develop...HEAD`, plus uncommitted changes) and the code that calls it.
 2. Look, in this order, for:
    - Wrong behavior: edge cases, errors, concurrency, cancellation, prerendering without a browser.
    - Security and privacy: validation, injection, CORS, CSP, permissions, secrets, personal data in logs.

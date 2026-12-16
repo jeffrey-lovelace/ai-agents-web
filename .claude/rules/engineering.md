@@ -48,5 +48,6 @@ Every agent follows these rules and rejects work that breaks them. Only the owne
 ## Git
 
 - Never add the label `accepted` to an issue. Only the owner accepts a requirement.
-- Work on a branch. `main` changes only through a pull request with passing checks.
+- Work on a branch from `develop`, and open the pull request to `develop`. `develop` and `main` change only
+  through a pull request with passing checks. Only the owner merges a release from `develop` to `main`.
 - Conventional Commits: `type(scope): summary`. Scopes: `web`, `api`, `infra`, `agents`, `docs`.

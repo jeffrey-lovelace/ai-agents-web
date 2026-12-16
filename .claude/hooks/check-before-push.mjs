@@ -13,7 +13,7 @@ function run(command, folder = '.') {
 function listChangedFiles() {
   // Uncommitted files count too: the same command may commit them right before the push.
   return [
-    run('git diff --name-only origin/main'),
+    run('git diff --name-only origin/develop'),
     run('git ls-files --others --exclude-standard'),
   ]
     .join('\n')
