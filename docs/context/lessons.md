@@ -2,6 +2,12 @@
 
 What surprised us here and how to avoid it. Newest first. Rules in `.claude/rules/learning.md`.
 
+## 2026-12: A hook that blocks commands also blocks innocent ones
+
+It happened twice: text or flags of one command were taken for those of another. Use `splitCommands`,
+`splitPipeline` and `withoutQuotes` from `.claude/hooks/shell-command.mjs`, and test a new pattern with
+commands that agents really run: pipelines, chains, commit messages and `gh api` writes.
+
 ## 2026-12: Angular 22 adds inline scripts to prerendered pages
 
 Incremental hydration is on by default and brings event replay, whose inline scripts our CSP blocks. The

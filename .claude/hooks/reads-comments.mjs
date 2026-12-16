@@ -1,23 +1,57 @@
-import { callsGitHubApi, splitCommands, withoutQuotes } from './shell-command.mjs';
+import { callsGitHubApi, splitCommands, splitPipeline, withoutQuotes } from './shell-command.mjs';
 
-const commentsFlag = /\s(?:--comments\b|-c\b)/;
+const showsIssues = /\bgh\b.*\b(?:issue|pr)\s+(?:view|list|status)\b/;
+const commentsFlag = /\bview\b.*\s(?:--comments\b|-c\b)/;
 const commentsField = /\s--json[\s=]*["']?[\w,\s]*\b(?:comments|reviews|latestReviews)\b/;
 // The timeline holds the text of the comments too. "/events" does not.
 const commentsPath = /\/(?:comments|reviews|timeline)\b/;
 const commentsQuery = /\bgraphql\b[\s\S]*\b(?:comments|reviews|reviewThreads|timelineItems)\b/;
-const sendsData = /\s(?:(?:-X|--method|--request)[\s=]*(?:POST|PATCH|PUT|DELETE)\b|--input\b)/i;
+const readMethod = /\s(?:-X|--?method|--request)[\s=]*GET\b/i;
+const writeMethod = /\s(?:-X|--?method|--request)[\s=]*(?:POST|PATCH|PUT|DELETE)\b/i;
+// Data turns the request into a POST. In curl, "-f" means something else.
+const ghData = /\s(?:-f|-F|--field|--raw-field|--input)/;
+const curlData = /\s(?:-d|-F|--data|--json|--form)/;
+// The shell also runs these inside double quotes.
+const substitution = /\$\(\s*(?=(?:gh|curl)\b)/g;
 
 /** Tells whether a shell command would show GitHub comments without checking who wrote them. */
 export function readsComments(command) {
-  return splitCommands(command).some(showsComments);
+  return [command, ...findSubstitutions(command)]
+    .flatMap(splitCommands)
+    .flatMap(splitPipeline)
+    .some(showsComments);
 }
 
-function showsComments(part) {
-  if (/\bgh\b.*\b(?:issue|pr)\s+view\b/.test(withoutQuotes(part))) {
-    return commentsFlag.test(withoutQuotes(part)) || commentsField.test(part);
+function findSubstitutions(command) {
+  return [...command.matchAll(substitution)].map(({ 0: opening, index }) =>
+    untilClosed(command.slice(index + opening.length)),
+  );
+}
+
+function untilClosed(text) {
+  let depth = 1;
+  for (let position = 0; position < text.length; position++) {
+    if (text[position] === '(') depth++;
+    if (text[position] === ')' && --depth === 0) return text.slice(0, position);
   }
-  if (!callsGitHubApi(part)) {
+  return text;
+}
+
+function showsComments(step) {
+  const bare = withoutQuotes(step);
+  if (showsIssues.test(bare)) {
+    return commentsFlag.test(bare) || commentsField.test(step);
+  }
+  if (!callsGitHubApi(step)) {
     return false;
   }
-  return commentsQuery.test(part) || (commentsPath.test(part) && !sendsData.test(part));
+  return commentsQuery.test(step) || (commentsPath.test(step) && !sendsData(bare));
+}
+
+function sendsData(bare) {
+  if (readMethod.test(bare)) {
+    return false;
+  }
+  const data = /\bgh(?:\.exe)?\s+api\b/.test(bare) ? ghData : curlData;
+  return writeMethod.test(bare) || data.test(bare);
 }

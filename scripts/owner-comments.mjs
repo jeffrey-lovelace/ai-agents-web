@@ -1,16 +1,24 @@
 // Prints the comments and reviews that the owner wrote on an issue or pull request, and nobody else's.
 // Usage: node scripts/owner-comments.mjs <number>
 import { execFileSync } from 'node:child_process';
+import { realpathSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
 const OWNER = 'jeffrey-lovelace';
+const DECISIONS = ['APPROVED', 'CHANGES_REQUESTED'];
 
-/** Keeps what the owner wrote, oldest first. */
+/** Keeps what the owner wrote or decided, oldest first. */
 export function keepOwnerComments(comments) {
   return comments
-    .filter(({ user, body }) => user?.login === OWNER && body)
-    .map(({ body, created_at, submitted_at }) => ({ body, date: created_at ?? submitted_at }))
+    .filter(({ user, body, state }) => user?.login === OWNER && (body || DECISIONS.includes(state)))
+    .map((comment) => ({ ...comment, date: comment.created_at ?? comment.submitted_at }))
     .sort((a, b) => a.date.localeCompare(b.date));
+}
+
+/** Writes a comment with its date, the decision of a review, and the line and id of an inline comment. */
+export function formatComment({ date, body, state, path, line, original_line, id }) {
+  const place = path && `${path}:${line ?? original_line ?? 'file'} (id ${id})`;
+  return [`--- ${[date, state, place].filter(Boolean).join(' ')}`, body].filter(Boolean).join('\n');
 }
 
 function fetchAll(path) {
@@ -33,15 +41,13 @@ function readComments(number) {
     : comments;
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
+// The real path, because the script may be started through a link.
+if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) {
   const number = process.argv[2] ?? '';
   if (!/^\d+$/.test(number)) {
     console.error('Usage: node scripts/owner-comments.mjs <number>');
     process.exit(1);
   }
   const kept = keepOwnerComments(readComments(number));
-  console.log(
-    kept.map(({ date, body }) => `--- ${date}\n${body}`).join('\n') ||
-      'No comments from the owner.',
-  );
+  console.log(kept.map(formatComment).join('\n') || 'No comments from the owner.');
 }
