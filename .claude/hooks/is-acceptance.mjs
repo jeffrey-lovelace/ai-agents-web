@@ -2,7 +2,8 @@ import { callsGitHubApi, splitCommands, withoutQuotes } from './shell-command.mj
 
 const labelFlag =
   /\s(?:--add-label|--label|-l)[\s=]*(?:"[^"]*\baccepted\b|'[^']*\baccepted\b|[^\s"']*\baccepted\b)/i;
-const writeFlag = /\s(?:-X|--method|--request|-f|-F|-d|--field|--raw-field|--data\S*|--input)/;
+const writeFlag =
+  /\s(?:-X|--method|--request|-Method|-Body|-f|-F|-d|--field|--raw-field|--data\S*|--input)/;
 // GraphQL only carries the id of a label, so every mutation that can set one counts.
 const labelMutation = /\b(?:addLabelsToLabelable|updateIssue|createIssue)\b/;
 

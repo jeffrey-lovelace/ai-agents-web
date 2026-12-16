@@ -26,5 +26,5 @@ The business niche, prices and brand name are not decided. Never fill them in: a
 ## Return
 
 Goal, in scope, out of scope, acceptance criteria, assumptions, open questions, and the model tier from
-`CLAUDE.md` with a one-line reason. One page at most.
+`CLAUDE.md` with a one-line reason, for whoever creates the issue to add as its label. One page at most.
 Update `docs/specification.md` only when the user has confirmed a change of scope.
