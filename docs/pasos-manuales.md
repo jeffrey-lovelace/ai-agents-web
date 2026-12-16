@@ -3,17 +3,33 @@
 Lo que no se puede (o no conviene) automatizar desde el repositorio. Marca cada casilla
 al completarla.
 
-## Ya configurado en GitHub
+## 0. Seguridad del repositorio en GitHub
 
-- [x] Rama `main` protegida: PR obligatorio, 1 aprobación (incluida la de CODEOWNERS),
-      aprobaciones viejas se descartan con nuevos commits, checks obligatorios, historial
-      lineal, conversaciones resueltas, commits firmados, sin force-push ni borrado.
-- [x] Solo squash merge (título del PR como mensaje) y borrado automático de ramas unidas.
-- [x] Secret scanning y push protection activados.
-- [x] Alertas y actualizaciones de seguridad de Dependabot activadas.
-- [x] Reporte privado de vulnerabilidades activado (ver `SECURITY.md`).
-- [x] GitHub Environments `preview`, `dev` y `prod` creados; `prod` requiere aprobación
-      manual y `dev`/`prod` solo aceptan despliegues desde `main`.
+Ya activo (verificado el 16/12/2026): **secret scanning** y **push protection**.
+
+El resto no se pudo aplicar desde la sesión que creó el proyecto (su acceso a GitHub no
+permite cambiar ajustes del repositorio). Ejecútalo una vez desde tu PC, con
+[GitHub CLI](https://cli.github.com/) y sesión de administrador:
+
+```bash
+gh auth login
+./scripts/configure-github.sh
+```
+
+El script es idempotente y configura:
+
+- [ ] Rama `main` protegida: PR obligatorio, 1 aprobación (incluida la de CODEOWNERS),
+      se descartan aprobaciones viejas con nuevos commits, checks obligatorios y al día con
+      `main`, historial lineal, conversaciones resueltas, commits firmados, sin force-push
+      ni borrado.
+- [ ] Solo squash merge (título del PR como mensaje) y borrado automático de ramas unidas.
+- [ ] Alertas y actualizaciones de seguridad de Dependabot.
+- [ ] Reporte privado de vulnerabilidades (ver `SECURITY.md`).
+- [ ] GitHub Environments `preview`, `dev` y `prod`; `prod` requiere tu aprobación y
+      `dev`/`prod` solo aceptan despliegues desde `main`.
+
+Los checks obligatorios usan los nombres de los jobs de `ci.yml`, `codeql.yml` y
+`pr-title.yml`. Si cambias el nombre de un job, actualiza también la protección de `main`.
 
 > **Si trabajas solo:** GitHub no permite aprobar tu propio PR. Como administrador puedes
 > unirlo marcando "Merge without waiting for requirements to be met" (la protección no se

@@ -1,0 +1,4 @@
+# Finales de línea LF en el repositorio (evita diferencias entre Windows y Linux).
+* text=auto eol=lf
+*.{cmd,bat,ps1} text eol=crlf
+*.{png,jpg,jpeg,gif,ico,webp,woff,woff2} binary

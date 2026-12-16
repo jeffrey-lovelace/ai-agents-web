@@ -8,6 +8,7 @@ servicio, muestra demos, publica precios y tiene un formulario para agendar una 
 | `web/`   | Angular 22 con prerender (SSG) para Azure Static Web Apps                   |
 | `api/`   | ASP.NET Core (.NET 10): `POST /api/contact`, validación, anti-spam, xUnit   |
 | `infra/` | Bicep por entorno (`dev`, `prod`): Static Web Apps, App Service, Storage, Key Vault, Application Insights |
+| `scripts/` | `configure-github.sh`: seguridad del repositorio en GitHub |
 | `docs/`  | Especificación, decisiones de arquitectura, contenido, contribución y pasos manuales |
 
 ## Inicio rápido
@@ -21,6 +22,9 @@ cd api && dotnet run --project src/AgentesIa.Api
 # Web en http://localhost:4200
 cd web && npm ci && npm start
 ```
+
+Configurar la seguridad del repositorio en GitHub (una vez): `./scripts/configure-github.sh`
+(ver [pasos manuales](docs/pasos-manuales.md)).
 
 Pruebas:
 
