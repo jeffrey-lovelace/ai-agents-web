@@ -26,3 +26,4 @@ Before you start, read `docs/context/lessons.md`, `docs/context/findings.md` and
 
 Each criterion with pass or fail and the evidence, then the bugs: steps, expected, actual, severity. Say
 what you could not test. Add confirmed bugs to `docs/context/findings.md`.
+If the lead asked you only to return them, do not write that file.

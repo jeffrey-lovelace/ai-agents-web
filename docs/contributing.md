@@ -33,6 +33,7 @@ claude --agent lead
 ```
 
 Describe the goal. The lead goes through requirements, architecture, design, development, review and QA until
-everything passes, and opens a pull request. Then `approver` checks it independently, and when it is ready
-you get it assigned, with the label `approved-by-ai` and a notice. To use one directly, name it: "use the
+everything passes, and opens a pull request. Then `approver` checks it independently
+and a bot merges it. Sensitive changes, such as prices, infrastructure or the agents themselves, are assigned to
+you with the label `approved-by-ai`, and you merge them. To use one directly, name it: "use the
 code-reviewer agent on this branch". To improve their instructions from past findings, run `/retrospective`.
