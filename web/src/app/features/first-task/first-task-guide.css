@@ -51,7 +51,8 @@ legend {
   justify-items: start;
   padding: var(--space-6);
   border-radius: var(--radius);
-  background: var(--color-pine-100);
+  border: 1px solid var(--color-line);
+  background: var(--surface-muted);
 }
 
 .next-steps {
