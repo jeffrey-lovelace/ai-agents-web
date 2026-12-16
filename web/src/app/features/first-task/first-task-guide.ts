@@ -21,7 +21,6 @@ export class FirstTaskGuide {
   private shownAt = 0;
 
   protected readonly content = SITE_CONTENT.firstTask;
-  protected readonly contactLabel = SITE_CONTENT.callToAction.label;
   protected readonly assessment = signal<FirstTaskAssessment | null>(null);
 
   /** False in the prerendered page: the guide needs JavaScript. */
@@ -64,6 +63,11 @@ export class FirstTaskGuide {
     this.assessment.set(new FirstTaskAssessment({ hoursPerWeek, steps, information }));
     // Focus moves to the result, so screen readers announce it and the page scrolls to it.
     this.focusAfterRender('.result h2');
+  }
+
+  protected startAgain(): void {
+    this.form.reset();
+    this.focusAfterRender('#task');
   }
 
   protected prepareMessage(assessment: FirstTaskAssessment): void {

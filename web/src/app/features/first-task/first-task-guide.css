@@ -54,6 +54,12 @@ legend {
   background: var(--color-pine-100);
 }
 
+.next-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
 h2 {
   font-size: var(--text-xl);
 }

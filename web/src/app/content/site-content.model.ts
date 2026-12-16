@@ -73,6 +73,11 @@ export interface FirstTaskContent {
     >
   >;
   readonly hoursPerYear: { readonly label: string; readonly note: string };
+  readonly nextSteps: {
+    readonly pricing: string;
+    readonly anotherTask: string;
+    readonly writtenQuestion: string;
+  };
   readonly contactNote: string;
   readonly rules: { readonly heading: string; readonly items: readonly string[] };
   /** Labels of the message that the contact form receives. */

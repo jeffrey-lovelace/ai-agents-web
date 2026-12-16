@@ -92,7 +92,22 @@
       <strong>{{ content.hoursPerYear.label }}: {{ assessment.hoursPerYear }} horas.</strong>
       {{ content.hoursPerYear.note }}
     </p>
-    <a appButton routerLink="/contacto" (click)="prepareMessage(assessment)">{{ contactLabel }}</a>
+    <div class="next-steps">
+      @if (assessment.result === 'notYet') {
+        <button appButton type="button" (click)="startAgain()">
+          {{ content.nextSteps.anotherTask }}
+        </button>
+      } @else {
+        <a appButton routerLink="/precios">{{ content.nextSteps.pricing }}</a>
+      }
+      <a
+        appButton
+        variant="secondary"
+        routerLink="/contacto"
+        (click)="prepareMessage(assessment)"
+        >{{ content.nextSteps.writtenQuestion }}</a
+      >
+    </div>
     <p class="muted">{{ content.contactNote }}</p>
   </section>
 }

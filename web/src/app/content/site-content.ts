@@ -181,7 +181,13 @@ export const SITE_CONTENT: SiteContent = {
       label: 'Hoy les toma al año',
       note: 'Es una estimación del tiempo actual, con 52 semanas, y no de un ahorro.',
     },
-    contactNote: 'Llevamos tus respuestas al formulario. Puedes cambiarlas antes de enviar.',
+    nextSteps: {
+      pricing: 'Ver precios',
+      anotherTask: 'Probar con otra tarea',
+      writtenQuestion: 'Preguntar por escrito',
+    },
+    contactNote:
+      'Si preguntas por escrito, llevamos tus respuestas al formulario. Puedes cambiarlas antes de enviar.',
     rules: {
       heading: 'Cómo decidimos',
       items: [

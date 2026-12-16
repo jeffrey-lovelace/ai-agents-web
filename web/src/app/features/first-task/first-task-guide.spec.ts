@@ -99,7 +99,39 @@ describe('FirstTaskGuide', () => {
     expect(element.querySelector('.result')).toBeNull();
   });
 
-  it('leaves a message for the contact form only when the visitor asks for a call', async () => {
+  it.each([
+    ['a good first task', 0, 0],
+    ['a task that needs preparation', 1, 1],
+  ])('leads from %s to the prices, without offering a call', async (_, steps, information) => {
+    fill('#task', 'appointments');
+    fill('#hours', '6');
+    await choose(steps, information);
+    await submit();
+
+    expect(find('.next-steps .button--primary').getAttribute('href')).toBe('/precios');
+    expect(element.textContent).not.toMatch(/llamada/i);
+  });
+
+  it('starts again empty from a task that is not worth automating yet', async () => {
+    fill('#task', 'appointments');
+    fill('#hours', '0.5');
+    await choose(0, 0);
+    await submit();
+    expect(element.querySelector('.result a[href="/precios"]')).toBeNull();
+    expect(element.textContent).not.toMatch(/llamada/i);
+
+    find<HTMLButtonElement>('.next-steps button').click();
+    await fixture.whenStable();
+
+    expect(element.querySelector('.result')).toBeNull();
+    expect(find<HTMLSelectElement>('#task').value).toBe('');
+    expect(find<HTMLInputElement>('#hours').value).toBe('');
+    expect(element.querySelector('input[type=radio]:checked')).toBeNull();
+    expect(element.querySelector('#task-error')?.textContent.trim()).toBe('');
+    expect(document.activeElement?.id).toBe('task');
+  });
+
+  it('leaves a message for the contact form only when the visitor asks in writing', async () => {
     const store = TestBed.inject(ContactDraftStore);
     fill('#task', 'appointments');
     fill('#hours', '6');
@@ -107,7 +139,7 @@ describe('FirstTaskGuide', () => {
     await submit();
     expect(store.read()).toBeNull();
 
-    find<HTMLAnchorElement>('.result a').click();
+    find<HTMLAnchorElement>('.result a[href="/contacto"]').click();
 
     expect(store.read()?.message).toBe(
       [
