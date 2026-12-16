@@ -9,7 +9,7 @@ permissions: {}
 jobs:
   notify:
     name: Notify the owner
-    if: github.event.action == 'labeled' && github.event.label.name == 'agent-approved'
+    if: github.event.action == 'labeled' && github.event.label.name == 'approved-by-ai'
     runs-on: ubuntu-latest
     timeout-minutes: 2
     permissions:
@@ -33,7 +33,7 @@ jobs:
     name: Expire the approval
     if: >-
       github.event.action == 'synchronize' &&
-      contains(github.event.pull_request.labels.*.name, 'agent-approved')
+      contains(github.event.pull_request.labels.*.name, 'approved-by-ai')
     runs-on: ubuntu-latest
     timeout-minutes: 2
     permissions:
@@ -43,4 +43,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           NUMBER: ${{ github.event.pull_request.number }}
-        run: gh pr edit "$NUMBER" --remove-label agent-approved
+        run: gh pr edit "$NUMBER" --remove-label approved-by-ai --remove-assignee "$GITHUB_REPOSITORY_OWNER"

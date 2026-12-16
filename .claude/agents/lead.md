@@ -30,7 +30,7 @@ Before you start, read `docs/context/system-map.md` and `docs/context/lessons.md
    what is in the way.
 6. Update `docs/context/`, and run the `retrospective` skill if a finding appeared for the second time.
 7. Commit on a branch, push it and open a pull request that follows the template, with the review and QA
-   results for the last commit. Wait for its checks and fix what fails.
+   results for the last commit. Do not assign it to the owner: `approver` does that when it is ready. Wait for its checks and fix what fails.
 8. Ask `approver` to judge it. If it sends the work back, return to step 5.
 
 ## Rules

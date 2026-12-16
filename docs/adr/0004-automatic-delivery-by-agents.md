@@ -10,7 +10,7 @@ judge the result.
 ## Decision
 
 `lead` runs the whole flow and opens the pull request. `approver`, which took no part in the work, checks it and
-adds the label `agent-approved`, which notifies the owner. The owner merges.
+adds the label `approved-by-ai` and assigns it to the owner, who gets a notice. The owner merges.
 
 ## Alternatives
 
@@ -22,4 +22,4 @@ adds the label `agent-approved`, which notifies the owner. The owner merges.
 ## Consequences
 
 - Nothing reaches `main` without the owner, who decides in one click with the evidence at hand.
-- A new commit removes the label, so the approver has to look again.
+- A new commit removes the label and the assignment, so the approver has to look again.

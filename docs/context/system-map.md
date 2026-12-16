@@ -42,7 +42,8 @@ settings must allow it.
 ## Delivery
 
 - Pull request: `ci.yml`, `codeql.yml`, `pr-title.yml`, and `preview.yml` for the web.
-- The label `agent-approved` makes `approval-notice.yml` notify the owner. A new commit removes it.
+- A pull request ready for the owner is assigned to them and has the label `approved-by-ai`, which makes
+  `approval-notice.yml` notify them. A new commit removes both.
 - Merge to `main`: `deploy.yml` runs CI, then dev, then prod after approval.
 - Deployments are skipped until the variable `AZURE_DEPLOY_ENABLED` is `true`.
 - Previews cannot send the form, because the API does not allow their origin.
