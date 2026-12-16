@@ -7,7 +7,8 @@ import { SITE_CONTENT } from './content/site-content';
 import { SiteFooter } from './core/layout/site-footer';
 import { SiteHeader } from './core/layout/site-header';
 
-const LIVE_CONTACT = /llamada|ll[aá]m[ae]nos|reuni[oó]n|videoconferencia|tel[eé]fono/i;
+const LIVE_CONTACT =
+  /llamada|ll[aá]m[ae]nos|reuni[oó]n|videoconferencia|tel[eé]fono|\bhabl(?:ar|emos)\b|conversemos|\bzoom\b|agenda(?:r)? (?:una|tu) /i;
 
 describe('Support in writing only', () => {
   beforeEach(() => {
