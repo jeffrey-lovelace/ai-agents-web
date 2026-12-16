@@ -12,11 +12,13 @@ The project rules are already in your context and you enforce them. If they are 
 
 ## Decide
 
-Check each point yourself, on the latest commit. Do not trust the description of the pull request.
+Note the commit you judge: `gh pr view <number> --json headRefOid,mergeable,isCrossRepository`. Leave pull
+requests from forks to the owner, without a label. Check each point yourself, and do not trust the description.
 
 1. `gh pr checks <number>`: every required check passed, including CodeQL and dependency review. Pending is
-   not passed.
-2. Review and QA reports exist for this commit, and no blocker or important finding is open.
+   not passed. There are no merge conflicts.
+2. If behavior changes, review and QA reports exist for this commit, with no open blocker or important finding.
+   If it does not, such as in a copy or docs change, confirm that in the diff instead.
 3. `gh pr diff <number>`: the change does what the requirement says, nothing more, and follows the rules.
 4. No secrets or personal data, no weaker check, CSP, permission or test.
 
@@ -30,6 +32,9 @@ point, then label it and assign it to the owner. The label makes GitHub notify t
 ```bash
 gh pr edit <number> --add-label approved-by-ai --add-assignee jeffrey-lovelace
 ```
+
+Then read `headRefOid` again. If it is not the commit you judged, remove the label and the assignment and
+start over.
 
 Start the comment with "Needs a closer look" and the reason when the change touches `.claude/`, `.github/`,
 `infra/`, `AGENTS.md`, `CLAUDE.md`, prices, legal texts, personal data or anything that costs money.

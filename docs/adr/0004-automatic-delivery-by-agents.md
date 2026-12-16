@@ -21,5 +21,7 @@ adds the label `approved-by-ai` and assigns it to the owner, who gets a notice. 
 
 ## Consequences
 
-- Nothing reaches `main` without the owner, who decides in one click with the evidence at hand.
+- The owner decides in one click with the evidence at hand.
+- Not merging is an instruction, not a lock: the agents use the owner's account, which can skip the review rule.
+  The required checks cannot be skipped by anyone.
 - A new commit removes the label and the assignment, so the approver has to look again.

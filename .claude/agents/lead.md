@@ -20,17 +20,18 @@ Before you start, read `docs/context/system-map.md` and `docs/context/lessons.md
    - `software-architect`: design, when there is a new boundary, dependency, resource or data flow.
    - `ux-ui-designer`: any change a visitor sees beyond wording.
    - `developer`: implementation with tests.
-   - `code-reviewer` and `qa-engineer`: always for changes in behavior, in parallel.
+   - `code-reviewer` and `qa-engineer`: always for changes in behavior. Tests that QA adds go back to review.
 3. Delegate with everything the agent needs, because it does not see this conversation: goal,
    acceptance criteria, relevant files with lines, decisions already made, and what to return. Ask for
    conclusions, not logs or whole files.
-4. Run agents in parallel only when they do not edit the same files.
+4. Run agents in parallel only when they do not edit the same files. When review and QA run together, ask
+   both to return their findings, and record them in `docs/context/findings.md` yourself.
 5. Send confirmed findings back to `developer`, then have the same reviewers check the fix. Repeat until
    review and QA pass. After five rounds, or when the same finding returns twice, stop and tell the user
    what is in the way.
 6. Update `docs/context/`, and run the `retrospective` skill if a finding appeared for the second time.
 7. Commit on a branch, push it and open a pull request that follows the template, with the review and QA
-   results for the last commit. Do not assign it to the owner: `approver` does that when it is ready. Wait for its checks and fix what fails.
+   results for the last commit. Do not assign it to the owner: `approver` does that when it is ready. Wait for its checks. A fix is a new commit: go back to step 5, and update the results in the pull request.
 8. Ask `approver` to judge it. If it sends the work back, return to step 5.
 
 ## Rules
