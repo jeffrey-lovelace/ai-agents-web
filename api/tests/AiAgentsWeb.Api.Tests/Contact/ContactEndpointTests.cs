@@ -29,7 +29,9 @@ public sealed class ContactEndpointTests : IDisposable
         using var response = await PostAsync(ContactRequests.Valid());
 
         Assert.Equal(HttpStatusCode.Accepted, response.StatusCode);
-        Assert.Equal("ana@example.com", Assert.Single(Store.Submissions).Email);
+        var submission = Assert.Single(Store.Submissions);
+        Assert.Equal("ana@example.com", submission.Email);
+        Assert.Equal(ContactReason.BeforeBuying, submission.Reason);
     }
 
     public static TheoryData<string, ContactRequest> InvalidRequests()
@@ -40,10 +42,9 @@ public sealed class ContactEndpointTests : IDisposable
             { "Name", valid with { Name = "   " } },
             { "Name", valid with { Name = new string('a', 101) } },
             { "Email", valid with { Email = "not-an-email" } },
-            { "Phone", valid with { Phone = "call me" } },
+            { "Reason", valid with { Reason = null } },
+            { "Reason", valid with { Reason = (ContactReason)99 } },
             { "Message", valid with { Message = "short" } },
-            { "PreferredTime", valid with { PreferredTime = (PreferredContactTime)99 } },
-            { "PreferredDate", valid with { PreferredDate = new DateOnly(2020, 1, 1) } },
         };
     }
 
@@ -57,6 +58,29 @@ public sealed class ContactEndpointTests : IDisposable
         var problem = await response.Content.ReadFromJsonAsync<JsonElement>(CancellationToken);
         var fields = problem.GetProperty("errors").EnumerateObject().Select(error => error.Name);
         Assert.Contains(field, fields, StringComparer.OrdinalIgnoreCase);
+        Assert.Empty(Store.Submissions);
+    }
+
+    [Theory]
+    [InlineData("\"reason\":\"Other\",")]
+    [InlineData("\"preferredTime\":\"Any\",\"phone\":null,")]
+    public async Task Json_without_a_known_reason_is_rejected_and_not_saved(string reason)
+    {
+        using var client = _factory.CreateClient();
+        var json = $$"""
+            {
+              {{reason}}
+              "name": "Ana Rojas",
+              "email": "ana@example.com",
+              "message": "I would like to automate our appointments.",
+              "elapsedMilliseconds": 15000
+            }
+            """;
+        using var content = new StringContent(json, System.Text.Encoding.UTF8, "application/json");
+
+        using var response = await client.PostAsync(new Uri(Endpoint, UriKind.Relative), content, CancellationToken);
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
         Assert.Empty(Store.Submissions);
     }
 

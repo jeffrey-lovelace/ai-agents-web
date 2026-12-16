@@ -1,5 +1,8 @@
 import { SiteContent } from './site-content.model';
 
+/** The longest a customer waits for an answer. Every promise on the site uses it. */
+const ANSWER_TIME = 'un día hábil';
+
 /**
  * Every text of the site. Edit it here, without touching the components.
  * The target niche is still open, so keep the examples valid for any small business.
@@ -12,9 +15,9 @@ export const SITE_CONTENT: SiteContent = {
     { label: 'Precios', path: '/precios' },
   ],
   callToAction: {
-    label: 'Agendar una llamada',
+    label: 'Escríbenos',
     heading: 'Cuéntanos qué tarea te quita más tiempo',
-    text: 'En una llamada vemos si conviene automatizarla y por dónde empezar.',
+    text: `Te decimos por correo si conviene automatizarla y por dónde empezar, en ${ANSWER_TIME} como máximo.`,
   },
   footer: {
     tagline: 'Agentes de IA y automatización a medida para pequeñas y medianas empresas.',
@@ -41,7 +44,7 @@ export const SITE_CONTENT: SiteContent = {
         'Demos de agentes de IA para pymes: agenda por WhatsApp y lectura de documentos.',
       heading: 'Demos para probar antes de decidir',
       intro:
-        'Estamos preparando las primeras. Si quieres ver una con un caso como el tuyo, agenda una llamada.',
+        'Estamos preparando las primeras. Si quieres contarnos un caso como el tuyo, escríbenos.',
     },
     pricing: {
       title: 'Precios',
@@ -51,9 +54,10 @@ export const SITE_CONTENT: SiteContent = {
     },
     contact: {
       title: 'Contacto',
-      description: 'Agenda una llamada para ver qué tareas de tu empresa se pueden automatizar.',
-      heading: 'Agenda una llamada',
-      intro: 'Cuéntanos qué quieres automatizar y cuándo te queda bien hablar.',
+      description:
+        'Escríbenos tus preguntas sobre agentes de IA, tu agente o tu facturación. Respondemos por correo.',
+      heading: 'Escríbenos',
+      intro: `Respondemos por correo en ${ANSWER_TIME} como máximo.`,
     },
     firstTask: {
       title: 'Qué automatizar primero',
@@ -111,7 +115,10 @@ export const SITE_CONTENT: SiteContent = {
     heading: 'Cómo trabajamos',
     intro: 'Cuatro pasos, y puedes parar después de cualquiera.',
     steps: [
-      { name: 'Llamada', detail: 'Entendemos la tarea, quién la hace hoy y qué herramientas usa.' },
+      {
+        name: 'Mensaje',
+        detail: 'Nos escribes qué tarea es, quién la hace hoy y qué herramientas usa.',
+      },
       { name: 'Propuesta', detail: 'Recibes el alcance, el plazo y el precio por escrito.' },
       {
         name: 'Prueba',
@@ -220,7 +227,7 @@ export const SITE_CONTENT: SiteContent = {
   ],
   pricing: {
     priceFallback: 'Precio según alcance',
-    note: 'En la llamada te decimos qué etapa te conviene y recibes un precio cerrado antes de empezar.',
+    note: 'Escríbenos tu caso: te decimos qué etapa te conviene y recibes un precio cerrado antes de empezar.',
     plans: [
       {
         name: 'Diagnóstico',
@@ -252,8 +259,43 @@ export const SITE_CONTENT: SiteContent = {
   },
   contact: {
     privacyNote: 'Usamos estos datos solo para responder tu consulta.',
-    successHeading: 'Recibimos tu solicitud',
-    successText:
-      'Te escribiremos al correo que nos dejaste para confirmar el horario de la llamada.',
+    successHeading: 'Recibimos tu mensaje',
+    successText: `Te respondemos al correo que nos dejaste, en ${ANSWER_TIME} como máximo.`,
+    submitLabel: 'Enviar mensaje',
+    reason: {
+      label: 'Motivo',
+      placeholder: 'Elige un motivo',
+      error: 'Elige un motivo de la lista.',
+      options: [
+        { value: 'BeforeBuying', label: 'Pregunta antes de comprar' },
+        { value: 'AgentHelp', label: 'Ayuda con mi agente' },
+        { value: 'Billing', label: 'Facturación' },
+      ],
+    },
+    formHeading: 'Envíanos un mensaje',
+    questions: {
+      heading: 'Preguntas frecuentes',
+      items: [
+        {
+          question: '¿Cuánto cuesta un agente?',
+          answer:
+            'Depende de la tarea. Cuéntanos tu caso y recibes por escrito el alcance, el plazo y un precio cerrado antes de empezar.',
+        },
+        {
+          question: '¿Funciona con las herramientas que ya uso?',
+          answer:
+            'Podemos conectar agendas, correo, planillas y sistemas con API. Dinos cuáles usas y te confirmamos si se puede.',
+        },
+        {
+          question: '¿Qué pongo en el mensaje si quiero automatizar una tarea?',
+          answer:
+            'Qué tarea es, quién la hace hoy, cuánto tiempo toma y qué herramientas usa. No incluyas contraseñas ni datos de tus clientes.',
+        },
+        {
+          question: '¿Cómo pido ayuda con mi agente?',
+          answer: `Con este mismo formulario: elige el motivo «Ayuda con mi agente» y cuéntanos qué pasó y cuándo. Respondemos por correo en ${ANSWER_TIME} como máximo.`,
+        },
+      ],
+    },
   },
 };

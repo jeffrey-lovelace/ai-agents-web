@@ -31,12 +31,15 @@ settings must allow it.
   `ContactDraftStore`, in memory only.
 - One build serves every environment. `configure-deployment.mjs` writes the API origin in
   `app-config.json` and in the CSP at deploy time.
+- `/contacto` is the only support channel, always in writing. `ANSWER_TIME` in the content is the answer time the site
+  promises. `written-only.spec.ts` fails if a page offers a call.
 - `price: null` in the content shows "Precio según alcance".
 
 ## API (`api/`)
 
 - `POST /api/contact`: 202 accepted, 400 invalid, 429 too many. `GET /health`.
 - Order: CORS, rate limit per IP (5 every 10 minutes), validation, `ISpamRule` checks, store.
+- A message needs a `ContactReason`. Rows stored before it existed have `Phone`, `PreferredDate` and `PreferredTime` instead.
 - Spam gets 202 and is dropped, so bots learn nothing.
 - `IContactSubmissionStore`: in memory in Development, Table Storage elsewhere. Outside Development the
   API does not start without `ContactStorage:TableServiceUri`.

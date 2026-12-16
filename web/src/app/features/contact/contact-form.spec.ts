@@ -32,12 +32,12 @@ describe('ContactForm', () => {
   }
 
   function fill(id: string, value: string): void {
-    const control = element.querySelector<HTMLInputElement>(`#${id}`);
+    const control = element.querySelector<HTMLInputElement | HTMLSelectElement>(`#${id}`);
     if (!control) {
       throw new Error(`Missing field: ${id}`);
     }
     control.value = value;
-    control.dispatchEvent(new Event('input'));
+    control.dispatchEvent(new Event(control instanceof HTMLSelectElement ? 'change' : 'input'));
   }
 
   async function submit(): Promise<void> {
@@ -48,6 +48,7 @@ describe('ContactForm', () => {
   async function submitValidForm(): Promise<void> {
     fill('name', 'Ana Rojas');
     fill('email', 'ana@example.com');
+    fill('reason', 'AgentHelp');
     fill('message', 'Quiero automatizar las citas.');
     await submit();
     http.expectOne('/app-config.json').flush({ apiBaseUrl: API_URL });
@@ -69,18 +70,34 @@ describe('ContactForm', () => {
     expect(call.request.body).toMatchObject({
       name: 'Ana Rojas',
       company: null,
-      preferredDate: null,
-      preferredTime: 'Any',
+      reason: 'AgentHelp',
       website: '',
     });
 
     call.flush(null, { status: 202, statusText: 'Accepted' });
     await fixture.whenStable();
-    expect(element.querySelector('[role=status]')?.textContent).toContain('Recibimos tu solicitud');
+    expect(element.querySelector('[role=status]')?.textContent).toContain('Recibimos tu mensaje');
+    expect(element.querySelector('[role=status]')?.textContent).toContain('un día hábil');
     expect(element.querySelector('form')).toBeNull();
   });
 
+  it('does not ask for a phone, a date or a time', () => {
+    expect(element.querySelector('[type=tel], [type=date], [type=time]')).toBeNull();
+  });
+
+  it('asks for a reason before it sends the message', async () => {
+    fill('name', 'Ana Rojas');
+    fill('email', 'ana@example.com');
+    fill('message', 'Quiero automatizar las citas.');
+    await fixture.whenStable();
+    await submit();
+
+    expect(element.querySelector('#reason-error')?.textContent).toContain('Elige un motivo');
+    expect(document.activeElement?.id).toBe('reason');
+  });
+
   it('starts empty without a draft', () => {
+    expect(element.querySelector<HTMLSelectElement>('#reason')?.value).toBe('');
     expect(element.querySelector<HTMLTextAreaElement>('#message')?.value).toBe('');
   });
 
@@ -90,6 +107,7 @@ describe('ContactForm', () => {
     element.remove();
     await showForm();
     expect(element.querySelector<HTMLTextAreaElement>('#message')?.value).toContain('Agendar');
+    expect(element.querySelector<HTMLSelectElement>('#reason')?.value).toBe('BeforeBuying');
 
     await submitValidForm();
     const call = http.expectOne(`${API_URL}/api/contact`);

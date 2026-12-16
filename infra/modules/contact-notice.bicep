@@ -41,7 +41,7 @@ resource newRequest 'Microsoft.Insights/metricAlerts@2018-03-01' = {
   location: 'global'
   tags: tags
   properties: {
-    description: 'Someone asked for a call. Read the request in the Azure portal: storage account ${storageAccountName}, Storage browser, Tables, ${tableName}.'
+    description: 'Someone sent a message from the site. Read it in the Azure portal: storage account ${storageAccountName}, Storage browser, Tables, ${tableName}.'
     severity: 3
     enabled: isOn
     scopes: [storageAccount::tableService.id]
