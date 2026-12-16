@@ -35,6 +35,8 @@ cd api && dotnet test
 - [Decisiones de arquitectura](docs/arquitectura.md)
 - [Cómo editar el contenido](docs/contenido.md)
 - [Guía para contribuir](docs/contribuir.md)
+- [CI/CD](docs/ci-cd.md)
+- [Pasos manuales pendientes (Azure, OIDC)](docs/pasos-manuales.md)
 - [Política de seguridad](SECURITY.md)
 
 ## Licencia

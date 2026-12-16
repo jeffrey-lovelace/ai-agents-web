@@ -1,0 +1,66 @@
+# Al unir a main: infraestructura + API + web a dev, y luego a prod con
+# aprobación manual (reglas de protección del environment "prod").
+# Se omite hasta que Azure esté configurado (AZURE_DEPLOY_ENABLED = true).
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+  DOTNET_NOLOGO: "1"
+
+jobs:
+  build-api:
+    name: Publicar API
+    if: vars.AZURE_DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: api/global.json
+      - name: dotnet publish
+        working-directory: api
+        run: |
+          dotnet restore --locked-mode
+          dotnet test --no-restore --configuration Release
+          dotnet publish src/AgentesIa.Api --no-restore --configuration Release --output ../publish/api
+          cd ../publish/api && zip -qr ../api.zip .
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: api
+          path: publish/api.zip
+          retention-days: 30
+
+  dev:
+    name: Dev
+    needs: build-api
+    uses: ./.github/workflows/deploy-environment.yml
+    with:
+      environment: dev
+    permissions:
+      contents: read
+      id-token: write
+
+  prod:
+    name: Prod
+    needs: dev
+    uses: ./.github/workflows/deploy-environment.yml
+    with:
+      environment: prod
+    permissions:
+      contents: read
+      id-token: write

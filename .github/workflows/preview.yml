@@ -1,0 +1,130 @@
+# Vista previa de la web en Static Web Apps (entorno dev) para cada pull request,
+# y "what-if" de la infraestructura de dev. Se omite hasta que Azure esté
+# configurado (variable de repositorio AZURE_DEPLOY_ENABLED = true) y en PRs
+# que vienen de forks (no reciben credenciales OIDC).
+name: Preview
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+env:
+  NG_CLI_ANALYTICS: "false"
+
+jobs:
+  deploy:
+    name: Desplegar vista previa
+    if: >-
+      vars.AZURE_DEPLOY_ENABLED == 'true' &&
+      github.event.action != 'closed' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: preview
+      url: ${{ steps.swa.outputs.static_web_app_url }}
+    permissions:
+      contents: read
+      id-token: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: What-if de la infraestructura (dev)
+        run: |
+          az deployment group what-if \
+            --resource-group "${{ vars.AZURE_RESOURCE_GROUP }}" \
+            --template-file infra/main.bicep \
+            --parameters infra/env/dev.bicepparam \
+            --result-format ResourceIdOnly | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Leer salidas del último despliegue de dev
+        id: infra
+        run: |
+          outputs=$(az deployment group show \
+            --resource-group "${{ vars.AZURE_RESOURCE_GROUP }}" \
+            --name main --query properties.outputs --output json)
+          echo "api-url=$(jq -r .apiUrl.value <<<"$outputs")" >> "$GITHUB_OUTPUT"
+          swa=$(jq -r .staticWebAppName.value <<<"$outputs")
+          token=$(az staticwebapp secrets list --name "$swa" \
+            --resource-group "${{ vars.AZURE_RESOURCE_GROUP }}" \
+            --query properties.apiKey --output tsv)
+          echo "::add-mask::$token"
+          echo "swa-token=$token" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Build de la web
+        working-directory: web
+        env:
+          API_BASE_URL: ${{ steps.infra.outputs.api-url }}
+        run: |
+          npm ci
+          npm run build -- --define "API_BASE_URL=\"${API_BASE_URL}\""
+
+      - name: Publicar en Static Web Apps (entorno del PR)
+        id: swa
+        uses: Azure/static-web-apps-deploy@1a947af9992250f3bc2e68ad0754c0b0c11566c9 # v1
+        with:
+          azure_static_web_apps_api_token: ${{ steps.infra.outputs.swa-token }}
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          action: upload
+          app_location: web/dist/web/browser
+          skip_app_build: true
+          skip_api_build: true
+
+  close:
+    name: Cerrar vista previa
+    if: >-
+      vars.AZURE_DEPLOY_ENABLED == 'true' &&
+      github.event.action == 'closed' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: preview
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Obtener token de Static Web Apps
+        id: infra
+        run: |
+          swa=$(az deployment group show \
+            --resource-group "${{ vars.AZURE_RESOURCE_GROUP }}" \
+            --name main --query properties.outputs.staticWebAppName.value --output tsv)
+          token=$(az staticwebapp secrets list --name "$swa" \
+            --resource-group "${{ vars.AZURE_RESOURCE_GROUP }}" \
+            --query properties.apiKey --output tsv)
+          echo "::add-mask::$token"
+          echo "swa-token=$token" >> "$GITHUB_OUTPUT"
+
+      - uses: Azure/static-web-apps-deploy@1a947af9992250f3bc2e68ad0754c0b0c11566c9 # v1
+        with:
+          azure_static_web_apps_api_token: ${{ steps.infra.outputs.swa-token }}
+          action: close
+          app_location: web
