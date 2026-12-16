@@ -41,6 +41,8 @@ settings must allow it.
 
 ## Delivery
 
+- Requirements are GitHub issues labeled `requirement`. `product-strategist` proposes them (skill `discover`),
+  the owner adds `accepted`, and the skill `build-next` takes one to a pull request.
 - Pull request: `ci.yml`, `codeql.yml`, `pr-title.yml`, and `preview.yml` for the web.
 - The label `approved-by-ai` starts `merge-bot.yml`: it merges ordinary changes and assigns sensitive ones to the
   owner ([ADR 4](../adr/0004-automatic-delivery-by-agents.md)). A new commit removes the label.
