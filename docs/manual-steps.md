@@ -81,7 +81,7 @@ gh variable set AZURE_RESOURCE_GROUP --env preview --body rg-aiagents-dev
 ```
 
 Then set the address that hears about new contact requests. The command asks for it, so it stays out of your
-shell history. Without it there is no notice, and the deployment shows a warning.
+shell history. Without it the notice is off, and the deployment shows a warning.
 
 ```bash
 gh secret set CONTACT_NOTICE_EMAIL --env prod
@@ -122,8 +122,11 @@ The Free plan allows three previews at a time.
 
 ## 2. Read the contact requests
 
-An email arrives a few minutes after each request, with no customer data. Azure asks you to verify the address
-with a one-time code: do it after the first deployment, in Monitor, Alerts, Action groups. Then send a test
+An email arrives a few minutes after a request, with no customer data. One request can send more than one email,
+and one email can cover several requests, so look at the table each time. Look once a week without an email too.
+
+Azure asks you to verify the address with a one-time code, within 30 minutes of the first deployment. If it
+expired, open Monitor, Alerts, Action groups, the group of the environment, and choose Resend. Then send a test
 request from the site and check that the email arrives.
 
 To read them, open the storage account of the environment in the Azure portal, then Storage browser, Tables,

@@ -9,8 +9,8 @@ The notice must arrive within minutes, carry no customer data, and never slow do
 
 ## Decision
 
-An Azure Monitor alert watches the table and sends an email for each minute in which a request was stored. The API
-does not change: it does not know that the notice exists. The address is a secret of each GitHub environment.
+An Azure Monitor alert counts the inserts of the last five minutes, every minute, and sends an email when there are
+any. The API does not change: it does not know that the notice exists. The address is a secret of each GitHub environment.
 
 ## Alternatives
 
@@ -23,7 +23,10 @@ does not change: it does not know that the notice exists. The address is a secre
 
 - No key, no new dependency. Azure includes 10 metric series and 1,000 emails a month for free, and this uses one
   series for each environment with an address.
-- Requests stored in the same minute share one email. All of them are in the table.
+- An email means "look at the table", not "one request". One request can send a few emails, and requests that arrive
+  close together can share them.
+- The window is wider than the frequency because Azure can miss the first value after a quiet day. That makes a
+  missed notice unlikely, not impossible, so the table is still worth a look from time to time.
 - The email has the format of an Azure alert, in English. Its description says where to read the request.
-- Azure keeps the history of the alerts, so a failed notice shows there and not in the log of the API.
+- Azure keeps the history of the alerts that fired. The log of the API says nothing about notices.
 - Any other insert in that storage account would also send an email. Keep other data in another account.

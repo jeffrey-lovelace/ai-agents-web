@@ -18,7 +18,7 @@ param apiSku string
 @description('Extra origins that may call the API, such as https://www.example.com.')
 param customWebOrigins string[] = []
 
-@description('Address that hears about new contact requests. Empty means no notice.')
+@description('Address that hears about new contact requests. Empty turns the notice off.')
 @secure()
 param contactNoticeEmail string = ''
 
@@ -62,7 +62,7 @@ module api 'modules/api.bicep' = {
   }
 }
 
-module contactNotice 'modules/contact-notice.bicep' = if (!empty(contactNoticeEmail)) {
+module contactNotice 'modules/contact-notice.bicep' = {
   name: 'contact-notice'
   params: {
     name: '${workload}-${environmentName}'
