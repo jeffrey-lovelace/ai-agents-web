@@ -49,7 +49,11 @@ jobs:
         env:
           ENVIRONMENT: ${{ inputs.environment }}
           RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+          CONTACT_NOTICE_EMAIL: ${{ secrets.CONTACT_NOTICE_EMAIL }}
         run: |
+          if [ -z "$CONTACT_NOTICE_EMAIL" ]; then
+            echo "::warning::CONTACT_NOTICE_EMAIL is not set in $ENVIRONMENT, so nobody hears about new contact requests."
+          fi
           outputs=$(az deployment group create \
             --resource-group "$RESOURCE_GROUP" \
             --name "deploy-${GITHUB_RUN_ID}" \

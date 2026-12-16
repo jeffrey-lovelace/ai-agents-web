@@ -18,6 +18,10 @@ param apiSku string
 @description('Extra origins that may call the API, such as https://www.example.com.')
 param customWebOrigins string[] = []
 
+@description('Address that hears about new contact requests. Empty turns the notice off.')
+@secure()
+param contactNoticeEmail string = ''
+
 var workload = 'aiagents'
 var suffix = uniqueString(resourceGroup().id)
 var tags = {
@@ -55,6 +59,17 @@ module api 'modules/api.bicep' = {
     tableServiceUri: storage.outputs.tableServiceUri
     tableName: storage.outputs.tableName
     allowedOrigins: concat([web.outputs.origin], customWebOrigins)
+  }
+}
+
+module contactNotice 'modules/contact-notice.bicep' = {
+  name: 'contact-notice'
+  params: {
+    name: '${workload}-${environmentName}'
+    tags: tags
+    storageAccountName: storage.outputs.name
+    tableName: storage.outputs.tableName
+    email: contactNoticeEmail
   }
 }
 

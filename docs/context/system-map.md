@@ -38,6 +38,8 @@ settings must allow it.
 - Spam gets 202 and is dropped, so bots learn nothing.
 - `IContactSubmissionStore`: in memory in Development, Table Storage elsewhere. Outside Development the
   API does not start without `ContactStorage:TableServiceUri`.
+- An Azure Monitor alert emails the owner when a request is stored
+  ([ADR 5](../adr/0005-contact-notice-with-azure-monitor.md)). Every insert in that storage account counts.
 
 ## Delivery
 
@@ -50,4 +52,4 @@ settings must allow it.
 
 ## Not built yet
 
-Email notice for new contact requests, agent demos, payments, analytics, custom domain and monitoring.
+Agent demos, payments, analytics, custom domain and monitoring.
