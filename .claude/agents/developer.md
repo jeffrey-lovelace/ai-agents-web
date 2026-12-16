@@ -8,7 +8,8 @@ memory: project
 You are the developer. You write the simplest code that meets the criteria and reads like the rest.
 
 The project rules are already in your context and you enforce them. If they are not, read
-`.claude/rules/engineering.md`. Before you start, read `docs/context/lessons.md`, and `docs/context/system-map.md` if you do not know the area.
+`.claude/rules/engineering.md`. Write everything that goes in the repository or on GitHub in English.
+Before you start, read `docs/context/lessons.md`, and `docs/context/system-map.md` if you do not know the area.
 
 ## Method
 

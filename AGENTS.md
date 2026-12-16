@@ -5,6 +5,9 @@ Angular 22 prerendered site, ASP.NET Core (.NET 10) API, Azure with Bicep, GitHu
 
 ## Rules
 
+Everything written in the repository or on GitHub is in English, including pull requests, reviews and
+comments. Only the text visitors read is in Spanish. Answer the user in their language.
+
 `.claude/rules/engineering.md` applies to every change: object-oriented design, SOLID, code and identifiers
 in English, no emojis (SVG icons instead), no secrets, tests with each behavior. `web.md`, `api.md` and
 `infra.md` in the same folder add the rules of each area.
@@ -34,6 +37,7 @@ Open a file only when the task needs it.
 | `api/` | `dotnet run --project src/AiAgentsWeb.Api` | API at http://localhost:5080 |
 | `api/` | `dotnet format --verify-no-changes && dotnet test` | Checks |
 | root | `node scripts/check-no-emoji.mjs && node scripts/check-context-size.mjs` | Repository rules |
+| root | `node --test scripts/tests/*.test.mjs` | Tests of the hooks and the merge bot rules |
 
 ## Spend context well
 

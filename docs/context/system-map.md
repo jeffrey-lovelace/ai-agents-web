@@ -42,6 +42,8 @@ settings must allow it.
 ## Delivery
 
 - Pull request: `ci.yml`, `codeql.yml`, `pr-title.yml`, and `preview.yml` for the web.
+- The label `approved-by-ai` starts `merge-bot.yml`: it merges ordinary changes and assigns sensitive ones to the
+  owner ([ADR 4](../adr/0004-automatic-delivery-by-agents.md)). A new commit removes the label.
 - Merge to `main`: `deploy.yml` runs CI, then dev, then prod after approval.
 - Deployments are skipped until the variable `AZURE_DEPLOY_ENABLED` is `true`.
 - Previews cannot send the form, because the API does not allow their origin.

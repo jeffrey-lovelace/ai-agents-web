@@ -1,6 +1,6 @@
 // Project rule: no emojis in the repository. Use the SVG icon set instead.
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 
 const binaryFile = /\.(png|jpe?g|webp|ico|woff2?|pdf)$/i;
 const emoji = /\p{Extended_Pictographic}|\p{Regional_Indicator}|\u{FE0F}|\u{20E3}/gu;
@@ -10,7 +10,8 @@ const files = execFileSync('git', ['ls-files', '--cached', '--others', '--exclud
   encoding: 'utf8',
 })
   .split('\0')
-  .filter((file) => file && !binaryFile.test(file));
+  // Git still lists a file that was deleted and not committed.
+  .filter((file) => file && !binaryFile.test(file) && existsSync(file));
 
 let found = 0;
 for (const file of new Set(files)) {

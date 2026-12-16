@@ -1,0 +1,112 @@
+name: Merge bot
+
+# pull_request_target runs the version of this file that is on main, so a pull request cannot change the rules
+# that judge it. Keep it safe: never check out or run code from the pull request here.
+on:
+  pull_request_target:
+    types: [labeled, synchronize]
+
+permissions: {}
+
+concurrency:
+  group: merge-bot-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
+  NUMBER: ${{ github.event.pull_request.number }}
+  COMMIT: ${{ github.event.pull_request.head.sha }}
+  OWNER: ${{ github.repository_owner }}
+
+jobs:
+  approved:
+    name: Merge or ask the owner
+    if: >-
+      github.event.action == 'labeled' &&
+      github.event.label.name == 'approved-by-ai' &&
+      github.event.sender.login == github.repository_owner &&
+      github.event.pull_request.base.ref == 'main' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+      contents: write
+      issues: write
+      pull-requests: write
+    steps:
+      - name: Decide who merges
+        id: decision
+        run: |
+          labels=$(gh pr view "$NUMBER" --json labels --jq '.labels[].name')
+          files=$(gh api --paginate "repos/$GH_REPO/pulls/$NUMBER/files" --jq '.[] | .filename, (.previous_filename // empty)')
+          texts=$(gh api --paginate "repos/$GH_REPO/pulls/$NUMBER/files" \
+            --jq '.[] | select([.filename, .previous_filename // ""] | any(startswith("web/src/app/content/"))) | .patch // "+price"')
+
+          reason=''
+          if grep -qx 'needs-owner' <<< "$labels"; then
+            reason='the approver asked for your review'
+          elif grep -qE '^(\.claude/|\.github/|infra/|scripts/|web/scripts/|web/[^/]+$|web/public/staticwebapp\.config\.json$|api/[^/]+$|api/.*\.csproj$|api/src/.*/(Contact|Configuration)/|api/src/.*/appsettings[^/]*\.json$|web/src/app/features/contact/|AGENTS\.md$|CLAUDE\.md$|LICENSE$|SECURITY\.md$)' <<< "$files"; then
+            reason='it changes agents, pipelines, infrastructure, dependencies, checks, security headers, personal data or legal files'
+          elif grep -qiE '^[+-].*(price|privacy)' <<< "$texts"; then
+            reason='it changes prices or the privacy text'
+          fi
+          echo "reason=$reason" >> "$GITHUB_OUTPUT"
+
+      - name: Ask the owner
+        if: steps.decision.outputs.reason != ''
+        env:
+          REASON: ${{ steps.decision.outputs.reason }}
+        run: |
+          gh pr edit "$NUMBER" --add-assignee "$OWNER"
+          gh pr comment "$NUMBER" --body "@$OWNER This pull request passed the AI review at $COMMIT and waits for you, because $REASON. Merge it when you agree."
+
+      - name: Approve and merge
+        id: merge
+        if: steps.decision.outputs.reason == ''
+        run: |
+          gh api "repos/$GH_REPO/pulls/$NUMBER/reviews" --silent \
+            -f commit_id="$COMMIT" -f event=APPROVE -f body='Approved by the approver agent. See its comment for the evidence.'
+          gh pr merge "$NUMBER" --squash --match-head-commit "$COMMIT"
+
+      - name: Start the deployment
+        if: steps.merge.outcome == 'success'
+        run: |
+          # GitHub does not start push workflows for merges made with this token.
+          gh workflow run deploy.yml --ref main
+          gh workflow run codeql.yml --ref main
+
+      - name: Tell the owner what was merged
+        if: steps.merge.outcome == 'success'
+        env:
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          summary=$(tr -d '\r' <<< "$BODY" | awk '/^## /{show = ($0 == "## What changes"); next} show' | head -c 1500)
+          printf '@%s Merged by the bot at %s. Prod still waits for your approval.\n\n%s\n' "$OWNER" "$COMMIT" "$summary" > notice.md
+          gh pr comment "$NUMBER" --body-file notice.md
+
+      - name: Report a problem
+        if: failure()
+        env:
+          MERGED: ${{ steps.merge.outcome == 'success' }}
+        run: |
+          # Adding a label that is already there starts nothing, so remove it to allow another try.
+          if [ "$MERGED" != 'true' ]; then
+            gh pr edit "$NUMBER" --remove-label approved-by-ai
+          fi
+          gh pr comment "$NUMBER" --body "@$OWNER The bot could not finish with this pull request. Details: $GITHUB_SERVER_URL/$GH_REPO/actions/runs/$GITHUB_RUN_ID"
+
+  # An approval is only valid for the commit that was judged.
+  expire:
+    name: Expire the approval
+    if: >-
+      github.event.action == 'synchronize' &&
+      contains(github.event.pull_request.labels.*.name, 'approved-by-ai')
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      issues: write
+      pull-requests: write
+    steps:
+      - run: gh pr edit "$NUMBER" --remove-label approved-by-ai --remove-assignee "$OWNER"

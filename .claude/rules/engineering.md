@@ -17,7 +17,8 @@ Every agent follows these rules and rejects work that breaks them. Only the owne
 
 ## Code
 
-- Code, identifiers, comments, file names, commits and documentation are in English. Only the text
+- Code, identifiers, comments, file names, commits, branches, pull requests, review comments, issues and
+  documentation are in English. Only the text
   visitors read is in Spanish, and it lives in `web/src/app/content/` or in the template that shows it.
   Public URLs are Spanish too.
 - No emojis anywhere: code, interface, docs, commits, pull requests or logs. Use the SVG icons in
