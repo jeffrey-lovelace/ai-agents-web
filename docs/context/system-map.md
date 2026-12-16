@@ -1,0 +1,51 @@
+# System map
+
+How the system works today. Correct it in the same change that alters it.
+
+## Flow
+
+```mermaid
+flowchart LR
+  visitor[Visitor] --> web[Static Web Apps: prerendered Angular]
+  visitor -- POST /api/contact --> api[App Service: ASP.NET Core]
+  api -- managed identity --> table[(Table Storage: ContactSubmissions)]
+```
+
+The browser calls the API directly, on another origin. Both the site CSP (`connect-src`) and the API CORS
+settings must allow it.
+
+## Web (`web/`)
+
+| Path | Holds |
+| --- | --- |
+| `src/app/content/` | Every text of the site, typed |
+| `src/app/core/` | Header, footer, page metadata, runtime configuration |
+| `src/app/shared/ui/` | Button, icon, alert, page header, section heading, price card, call to action |
+| `src/app/features/` | One folder per page: home, services, demos, pricing, contact, not-found |
+| `src/styles/` | Tokens, base and global component styles |
+| `public/` | Logos, icon sprite, `app-config.json`, `staticwebapp.config.json` (headers and 404) |
+| `scripts/` | Icon sprite, CSP check, deployment configuration |
+
+- Six static routes: `/`, `/servicios`, `/demos`, `/precios`, `/contacto`, `/no-encontrada`.
+- One build serves every environment. `configure-deployment.mjs` writes the API origin in
+  `app-config.json` and in the CSP at deploy time.
+- `price: null` in the content shows "Precio según alcance".
+
+## API (`api/`)
+
+- `POST /api/contact`: 202 accepted, 400 invalid, 429 too many. `GET /health`.
+- Order: CORS, rate limit per IP (5 every 10 minutes), validation, `ISpamRule` checks, store.
+- Spam gets 202 and is dropped, so bots learn nothing.
+- `IContactSubmissionStore`: in memory in Development, Table Storage elsewhere. Outside Development the
+  API does not start without `ContactStorage:TableServiceUri`.
+
+## Delivery
+
+- Pull request: `ci.yml`, `codeql.yml`, `pr-title.yml`, and `preview.yml` for the web.
+- Merge to `main`: `deploy.yml` runs CI, then dev, then prod after approval.
+- Deployments are skipped until the variable `AZURE_DEPLOY_ENABLED` is `true`.
+- Previews cannot send the form, because the API does not allow their origin.
+
+## Not built yet
+
+Email notice for new contact requests, agent demos, payments, analytics, custom domain and monitoring.
