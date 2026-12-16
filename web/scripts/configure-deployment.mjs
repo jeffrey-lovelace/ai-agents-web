@@ -21,7 +21,8 @@ await writeFile(
 const hostingConfigPath = join(siteFolder, 'staticwebapp.config.json');
 const hostingConfig = await readFile(hostingConfigPath, 'utf8');
 const placeholder = 'https://api.invalid';
-if (!hostingConfig.includes(placeholder)) {
+const configured = hostingConfig.replaceAll(placeholder, origin);
+if (configured === hostingConfig) {
   throw new Error(`${placeholder} was not found in ${hostingConfigPath}`);
 }
-await writeFile(hostingConfigPath, hostingConfig.replaceAll(placeholder, origin));
+await writeFile(hostingConfigPath, configured);
