@@ -19,6 +19,5 @@ turned off.
 ## Consequences
 
 - There is no password to keep or rotate.
-- Nobody gets a notice yet: requests must be read in the Azure portal. An email notice can be added later
-  without changing the endpoint.
+- Requests are read in the Azure portal. [ADR 5](0005-contact-notice-with-azure-monitor.md) adds an email notice.
 - The table holds personal data. A retention period still has to be decided.

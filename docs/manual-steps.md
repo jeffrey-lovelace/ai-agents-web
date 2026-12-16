@@ -20,6 +20,7 @@ TENANT_ID=$(az account show --query tenantId -o tsv)
 
 az provider register --namespace Microsoft.Web --wait
 az provider register --namespace Microsoft.Storage --wait
+az provider register --namespace Microsoft.Insights --wait
 
 for ENV in dev prod; do
   az group create --name "rg-aiagents-$ENV" --location "$LOCATION"
@@ -79,6 +80,15 @@ gh variable set AZURE_RESOURCE_GROUP --env prod --body rg-aiagents-prod
 gh variable set AZURE_RESOURCE_GROUP --env preview --body rg-aiagents-dev
 ```
 
+Then set the address that hears about new contact requests. The command asks for it, so it stays out of your
+shell history. Without it there is no notice, and the deployment shows a warning.
+
+```bash
+gh secret set CONTACT_NOTICE_EMAIL --env prod
+```
+
+Set it in `dev` too if you want notices of test requests.
+
 ### 1.4 First deployment
 
 ```bash
@@ -112,11 +122,13 @@ The Free plan allows three previews at a time.
 
 ## 2. Read the contact requests
 
-There is no email notice yet. In the Azure portal open the storage account of the environment, then Storage
-browser, Tables, `ContactSubmissions`. Give yourself the role "Storage Table Data Reader" on that account and
-choose Microsoft Entra authentication, because account keys are turned off.
+An email arrives a few minutes after each request, with no customer data. Azure asks you to verify the address
+with a one-time code: do it after the first deployment, in Monitor, Alerts, Action groups. Then send a test
+request from the site and check that the email arrives.
 
-Check it often, or add an email notice before sharing the site.
+To read them, open the storage account of the environment in the Azure portal, then Storage browser, Tables,
+`ContactSubmissions`. Give yourself the role "Storage Table Data Reader" on that account and
+choose Microsoft Entra authentication, because account keys are turned off.
 
 ## 3. Sign commits
 
