@@ -42,4 +42,5 @@ code-reviewer agent on this branch". To improve their instructions from past fin
 
 Ask Claude Code for `/discover` to research the market and get up to three proposals as issues labeled
 `requirement`. The owner decides: add the label `accepted` to build one, or close it to reject it. `/build-next`
-takes the oldest accepted requirement to a pull request. Neither runs on a schedule.
+takes the oldest accepted requirement to a pull request. If you edit an accepted issue, remove the label and add
+it again. Neither runs on a schedule.
