@@ -7,6 +7,8 @@ import { isAcceptance } from '../../.claude/hooks/is-acceptance.mjs';
 const hook = fileURLToPath(new URL('../../.claude/hooks/block-acceptance.mjs', import.meta.url));
 
 const acceptances = [
+  'x="$(gh issue edit 8 --add-label accepted)"',
+  'echo "$(gh api repos/o/r/issues/8/labels -f "labels[]=accepted")"',
   'gh issue edit 8 --add-label accepted',
   'gh issue edit 8 --add-label "requirement,accepted"',
   'gh issue edit 8 \\\n  --add-label=accepted',
@@ -22,6 +24,8 @@ const acceptances = [
   "gh api graphql -f query='mutation { addLabelsToLabelable(input: {}) { clientMutationId } }'",
 ];
 const others = [
+  "cat > note.md <<'EOF'\nUse gh issue edit 8 --add-label accepted\nEOF",
+  "git commit -F - <<'EOF'\nUse gh issue edit 8 --add-label accepted\nEOF",
   'gh issue list --label requirement --label accepted --state open',
   'gh issue edit 8 --add-label in-progress',
   'gh issue edit 8 --remove-label accepted',

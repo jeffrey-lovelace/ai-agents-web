@@ -4,9 +4,19 @@ const commandParts = /(?:"(?:\\.|[^"\\])*"|'[^']*'|&(?!&)|\|(?!\|)|[^;&|\n"'])+/
 const pipelineSteps = /(?:"(?:\\.|[^"\\])*"|'[^']*'|[^|"'])+/g;
 const webClient = /\b(?:curl|wget|irm|iwr|Invoke-RestMethod|Invoke-WebRequest)\b/i;
 
-/** Splits a shell line into the commands it runs, each with its pipeline. */
+// Heredocs and PowerShell here-strings hold text. The shell runs "$(...)" in them unless the quotes are literal.
+const literalHeredoc = /<<-?\s*(['"])(\w+)\1([^\n]*)\n(?:[\s\S]*?\n)??\s*\2(?!\w)/g;
+const literalHereString = /@'\r?\n[\s\S]*?\n'@/g;
+const expandingHeredoc = /<<-?\s*(\w+)([^\n]*)\n(?:[\s\S]*?\n)??\s*\1(?!\w)/g;
+const expandingHereString = /@"\r?\n[\s\S]*?\n"@/g;
+const substitution = /(?<!\\)\$\(/g;
+
+/** Splits a shell line into the commands it runs, each with its pipeline. Includes the ones inside "$(...)". */
 export function splitCommands(command) {
-  return command.replace(/[\\`]\r?\n/g, ' ').match(commandParts) ?? [];
+  const text = withoutLiteralText(command.replace(/[\\`]\r?\n/g, ' '));
+  return [text, ...findSubstitutions(text)].flatMap(
+    (source) => withoutExpandingText(source).match(commandParts) ?? [],
+  );
 }
 
 /** Splits a pipeline, so that the flags of one program are not taken for those of another. */
@@ -25,4 +35,28 @@ export function callsGitHubApi(part) {
   return (
     /\bgh(?:\.exe)?\s+api\b/.test(bare) || (webClient.test(bare) && part.includes('api.github.com'))
   );
+}
+
+function withoutLiteralText(text) {
+  return text.replace(literalHeredoc, '$3').replace(literalHereString, 'quoted');
+}
+
+function withoutExpandingText(text) {
+  return text.replace(expandingHeredoc, '$2').replace(expandingHereString, 'quoted');
+}
+
+function findSubstitutions(text) {
+  const expanded = text.replace(quoted, (match) => (match.startsWith("'") ? 'quoted' : match));
+  return [...expanded.matchAll(substitution)].map(({ 0: opening, index }) =>
+    untilClosed(expanded.slice(index + opening.length)),
+  );
+}
+
+function untilClosed(text) {
+  let depth = 1;
+  for (let position = 0; position < text.length; position++) {
+    if (text[position] === '(') depth++;
+    if (text[position] === ')' && --depth === 0) return text.slice(0, position);
+  }
+  return text;
 }
