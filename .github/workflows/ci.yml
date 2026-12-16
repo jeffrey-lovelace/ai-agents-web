@@ -96,6 +96,7 @@ jobs:
           node-version: 24
       - run: node scripts/check-no-emoji.mjs
       - run: node scripts/check-context-size.mjs
+      - run: node --test scripts/tests/*.test.mjs
 
   dependency-review:
     name: Dependency review

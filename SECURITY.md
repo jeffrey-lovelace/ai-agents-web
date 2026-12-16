@@ -10,7 +10,7 @@ Only the latest version, deployed from `main`, gets security fixes.
 
 ## How this repository is protected
 
-- `main` only changes through pull requests with passing checks.
+- `main` only changes through pull requests with passing checks. Sensitive changes wait for the owner.
 - CodeQL, dependency review, Dependabot and secret scanning with push protection are on.
 - Deployments sign in to Azure with OIDC. There are no Azure passwords or keys in GitHub.
 - The API reaches its storage with a managed identity, and the storage account has keys turned off.

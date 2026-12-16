@@ -37,6 +37,7 @@ Open a file only when the task needs it.
 | `api/` | `dotnet run --project src/AiAgentsWeb.Api` | API at http://localhost:5080 |
 | `api/` | `dotnet format --verify-no-changes && dotnet test` | Checks |
 | root | `node scripts/check-no-emoji.mjs && node scripts/check-context-size.mjs` | Repository rules |
+| root | `node --test scripts/tests/*.test.mjs` | Tests of the hooks and the merge bot rules |
 
 ## Spend context well
 

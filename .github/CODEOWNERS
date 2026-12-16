@@ -1,4 +1,4 @@
-# Every change needs the owner. Agent instructions and pipelines are listed to make that explicit.
+# GitHub asks the owner to review every pull request. It is not required to merge: see docs/adr/0004.
 *          @jeffrey-lovelace
 /.claude/  @jeffrey-lovelace
 /AGENTS.md @jeffrey-lovelace
