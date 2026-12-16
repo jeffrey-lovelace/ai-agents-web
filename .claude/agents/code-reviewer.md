@@ -2,6 +2,7 @@
 name: code-reviewer
 description: Reviews a diff for bugs, security, design and the project rules. Use after any change in behavior and before a pull request. Reports findings and does not fix them.
 tools: Read, Grep, Glob, Bash
+model: sonnet
 color: orange
 memory: project
 ---

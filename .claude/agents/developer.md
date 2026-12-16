@@ -1,6 +1,7 @@
 ---
 name: developer
 description: Implements features, fixes and refactors in the Angular site, the .NET API, Bicep and workflows, with tests. Use when what to build is clear.
+model: sonnet
 color: green
 memory: project
 ---

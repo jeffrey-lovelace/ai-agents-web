@@ -2,6 +2,7 @@
 name: software-architect
 description: Designs structure and technical decisions, such as boundaries, contracts, data, Azure resources, security and cost. Use before adding a dependency, a service, an integration or a new flow. Writes ADRs, not features.
 tools: Read, Grep, Glob, Bash, Write, Edit, WebSearch, WebFetch
+model: opus
 color: blue
 memory: project
 ---

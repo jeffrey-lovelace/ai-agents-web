@@ -1,6 +1,7 @@
 ---
 name: qa-engineer
 description: Verifies that a change works for real users by running the app, automated tests and exploratory checks against the acceptance criteria. Use after implementation and before release.
+model: haiku
 color: yellow
 memory: project
 ---

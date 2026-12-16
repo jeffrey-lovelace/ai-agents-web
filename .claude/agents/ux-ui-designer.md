@@ -1,6 +1,7 @@
 ---
 name: ux-ui-designer
 description: Designs and refines pages, flows, components and interface copy within the visual identity. Use for new screens, layout or style changes, usability problems and accessibility.
+model: sonnet
 color: pink
 memory: project
 ---

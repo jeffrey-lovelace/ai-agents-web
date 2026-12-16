@@ -44,3 +44,6 @@ Ask Claude Code for `/discover` to research the market and get up to three propo
 `requirement`. The owner decides: add the label `accepted` to build one, or close it to reject it. `/build-next`
 takes the oldest accepted requirement to a pull request. If you edit an accepted issue, remove the label and add
 it again. Neither runs on a schedule.
+
+Each issue also has a label with the AI model that works on it: `model:haiku`, `model:sonnet` or `model:opus`.
+The agent proposes it with a reason. Swap the label to change it, at any time before the work starts.
