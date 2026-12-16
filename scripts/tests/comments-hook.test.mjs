@@ -10,6 +10,9 @@ const hook = fileURLToPath(
 );
 
 const reads = [
+  "cat > a.md <<'EOF'\n```\nnpm test\n```\nEOF\ngh issue view 9 --comments\ncat > b.md <<'EOF'\nfoo\nEOF",
+  'cat > a.md <<EOF\nuse `x`\nEOF\ngh issue view 9 --comments\ncat > b.md <<EOF\nfoo\nEOF',
+  'cat <<< "foo"\ngh issue view 9 --comments\nfoo',
   'gh issue view 9 --comments',
   'gh issue view 9 -c',
   'gh -R owner/repo pr view 12 --comments',
@@ -46,6 +49,7 @@ const reads = [
   'gh issue view 9 `\n  --comments',
 ];
 const others = [
+  "cat > a.md <<'EOF'\n```\ngh issue view 9 --comments\n```\nEOF",
   'gh issue view 9 --json title,body,labels',
   'gh pr view 12',
   'gh issue comment 9 --body "I read the comments"',

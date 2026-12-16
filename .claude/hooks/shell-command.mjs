@@ -5,17 +5,18 @@ const pipelineSteps = /(?:"(?:\\.|[^"\\])*"|'[^']*'|[^|"'])+/g;
 const webClient = /\b(?:curl|wget|irm|iwr|Invoke-RestMethod|Invoke-WebRequest)\b/i;
 
 // Heredocs and PowerShell here-strings hold text. The shell runs "$(...)" in them unless the quotes are literal.
-const literalHeredoc = /<<-?\s*(['"])(\w+)\1([^\n]*)\n(?:[\s\S]*?\n)??\s*\2(?!\w)/g;
+const literalHeredoc = /(?<!<)<<(?!<)-?\s*(['"])(\w+)\1([^\n]*)\n(?:[\s\S]*?\n)??\s*\2(?!\w)/g;
 const literalHereString = /@'\r?\n[\s\S]*?\n'@/g;
-const expandingHeredoc = /<<-?\s*(\w+)([^\n]*)\n(?:[\s\S]*?\n)??\s*\1(?!\w)/g;
+const expandingHeredoc = /(?<!<)<<(?!<)-?\s*(\w+)([^\n]*)\n(?:[\s\S]*?\n)??\s*\1(?!\w)/g;
 const expandingHereString = /@"\r?\n[\s\S]*?\n"@/g;
 const substitution = /(?<!\\)\$\(/g;
 
 /** Splits a shell line into the commands it runs, each with its pipeline. Includes the ones inside "$(...)". */
 export function splitCommands(command) {
-  const text = withoutLiteralText(command.replace(/[\\`]\r?\n/g, ' '));
+  const text = withoutLiteralText(command);
+  // Lines are joined last: a heredoc can end in a backtick, as Markdown does.
   return [text, ...findSubstitutions(text)].flatMap(
-    (source) => withoutExpandingText(source).match(commandParts) ?? [],
+    (source) => joinLines(withoutExpandingText(source)).match(commandParts) ?? [],
   );
 }
 
@@ -35,6 +36,10 @@ export function callsGitHubApi(part) {
   return (
     /\bgh(?:\.exe)?\s+api\b/.test(bare) || (webClient.test(bare) && part.includes('api.github.com'))
   );
+}
+
+function joinLines(text) {
+  return text.replace(/[\\`]\r?\n/g, ' ');
 }
 
 function withoutLiteralText(text) {
