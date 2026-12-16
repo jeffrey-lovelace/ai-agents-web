@@ -32,6 +32,11 @@ const reads = [
   'curl -f https://api.github.com/repos/o/r/issues/9/comments',
   'BODY="$(gh api repos/o/r/issues/9/comments --jq \'.[] | select(.id)\')"',
   'echo "$(gh issue view 9 --comments)"',
+  'curl -G -d per_page=100 https://api.github.com/repos/o/r/issues/9/comments',
+  'curl -sG https://api.github.com/repos/o/r/issues/9/comments --data-urlencode per_page=100',
+  'BODY="$(irm https://api.github.com/repos/o/r/issues/9/comments)"',
+  'echo "$(cd web && gh issue view 9 --comments)"',
+  'echo "$(GH_PAGER= gh issue view 9 --comments)"',
   'irm https://api.github.com/repos/o/r/issues/9/comments',
   'Invoke-RestMethod "https://api.github.com/repos/o/r/issues/9/comments"',
   'wget -qO- https://api.github.com/repos/o/r/issues/9/comments',
@@ -53,6 +58,7 @@ const others = [
   'gh api repos/o/r/issues/9/comments -f body=Done',
   'gh api repos/{owner}/{repo}/pulls/7/comments/55/replies -f body="Fixed"',
   'curl https://api.github.com/repos/o/r/issues/9/comments -d @body.json',
+  'git commit -m "$(cat <<\'EOF\'\nBlock gh issue view 9 --comments\nEOF\n)"',
   'gh issue list --label accepted --json number,title',
   'echo "$(gh pr view 7 --json title)" && git commit -m "explain gh issue view 9 --comments"',
 ];
@@ -97,6 +103,7 @@ test('keeps a decision without text', () => {
   const reviews = [
     { user, body: '', state: 'CHANGES_REQUESTED', submitted_at: '2026-01-01' },
     { user, body: '', state: 'COMMENTED', submitted_at: '2026-01-02' },
+    { user, body: 'draft', state: 'PENDING' },
   ];
   assert.deepEqual(keepOwnerComments(reviews).map(formatComment), [
     '--- 2026-01-01 CHANGES_REQUESTED',

@@ -7,9 +7,10 @@ import { pathToFileURL } from 'node:url';
 const OWNER = 'jeffrey-lovelace';
 const DECISIONS = ['APPROVED', 'CHANGES_REQUESTED'];
 
-/** Keeps what the owner wrote or decided, oldest first. */
+/** Keeps what the owner wrote or decided, oldest first. A pending review is a draft that was not sent. */
 export function keepOwnerComments(comments) {
   return comments
+    .filter(({ state }) => state !== 'PENDING')
     .filter(({ user, body, state }) => user?.login === OWNER && (body || DECISIONS.includes(state)))
     .map((comment) => ({ ...comment, date: comment.created_at ?? comment.submitted_at }))
     .sort((a, b) => a.date.localeCompare(b.date));

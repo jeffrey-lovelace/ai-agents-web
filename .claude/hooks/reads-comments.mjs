@@ -8,11 +8,12 @@ const commentsPath = /\/(?:comments|reviews|timeline)\b/;
 const commentsQuery = /\bgraphql\b[\s\S]*\b(?:comments|reviews|reviewThreads|timelineItems)\b/;
 const readMethod = /\s(?:-X|--?method|--request)[\s=]*GET\b/i;
 const writeMethod = /\s(?:-X|--?method|--request)[\s=]*(?:POST|PATCH|PUT|DELETE)\b/i;
+const curlGet = /\s(?:-[a-zA-Z]*G|--get)\b/;
 // Data turns the request into a POST. In curl, "-f" means something else.
 const ghData = /\s(?:-f|-F|--field|--raw-field|--input)/;
 const curlData = /\s(?:-d|-F|--data|--json|--form)/;
-// The shell also runs these inside double quotes.
-const substitution = /\$\(\s*(?=(?:gh|curl)\b)/g;
+// The shell also runs these inside double quotes. A heredoc there is text, such as a commit message.
+const substitution = /\$\(\s*(?!cat\s*<<)/g;
 
 /** Tells whether a shell command would show GitHub comments without checking who wrote them. */
 export function readsComments(command) {
@@ -52,6 +53,10 @@ function sendsData(bare) {
   if (readMethod.test(bare)) {
     return false;
   }
-  const data = /\bgh(?:\.exe)?\s+api\b/.test(bare) ? ghData : curlData;
-  return writeMethod.test(bare) || data.test(bare);
+  if (writeMethod.test(bare)) {
+    return true;
+  }
+  return /\bgh(?:\.exe)?\s+api\b/.test(bare)
+    ? ghData.test(bare)
+    : curlData.test(bare) && !curlGet.test(bare);
 }
