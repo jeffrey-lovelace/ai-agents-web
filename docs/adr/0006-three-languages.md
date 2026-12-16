@@ -1,6 +1,6 @@
 # 6. Three languages
 
-Status: proposed, 2026-12-16
+Status: accepted, 2026-12-16
 
 ## Context
 
@@ -14,6 +14,10 @@ CSP allows no inline scripts, and one build serves every environment. The Spanis
 **Texts.** Angular i18n, with Spanish as the source. The content file marks its texts with `$localize` and the
 templates with `i18n`. Translations live in `web/src/locale/messages.<language>.xlf`. Messages have no custom
 identifiers: then a changed Spanish text gets a new one, and its old translation stops being valid.
+
+Portuguese is the one of Brazil, under the code `pt`. The brand name is not translated. `ng-extract-i18n-merge` adds new
+texts to the translation files, without copying the Spanish one as if it were a translation. Someone fluent reads the
+translations before launch, above all prices and legal texts.
 
 **Nothing untranslated.** Three checks, because each one misses something:
 
