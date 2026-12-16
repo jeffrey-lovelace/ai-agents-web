@@ -9,10 +9,8 @@ internal static class ContactRequests
         Name = "Ana Rojas",
         Email = "ana@example.com",
         Company = "Example Ltd",
-        Phone = "+591 700 00000",
+        Reason = ContactReason.BeforeBuying,
         Message = "I would like to automate our appointments.",
-        PreferredDate = DateOnly.FromDateTime(DateTime.UtcNow).AddDays(3),
-        PreferredTime = PreferredContactTime.Morning,
         ElapsedMilliseconds = 15_000,
     };
 }

@@ -3,11 +3,11 @@ import { afterNextRender, Component, ElementRef, inject, signal } from '@angular
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { SITE_CONTENT } from '../../content/site-content';
+import { ContactReason } from '../../content/site-content.model';
 import { ContactDraftStore } from '../../core/contact-draft/contact-draft-store';
 import { Alert } from '../../shared/ui/alert/alert';
 import { Button } from '../../shared/ui/button/button';
 import { ContactApi } from './contact-api';
-import { ContactRequest, PreferredContactTime } from './contact-request';
 
 type SubmissionState = 'editing' | 'sending' | 'sent';
 
@@ -30,7 +30,6 @@ export class ContactForm {
 
   /** False in the prerendered page: without JavaScript the form could not be sent. */
   protected readonly ready = signal(false);
-  protected readonly earliestDate = signal<string | null>(null);
 
   // Keep these limits in step with ContactRequest in the API.
   protected readonly form = this.formBuilder.group({
@@ -45,7 +44,11 @@ export class ContactForm {
     ],
     email: ['', [Validators.required, Validators.email, Validators.maxLength(254)]],
     company: ['', Validators.maxLength(120)],
-    phone: ['', Validators.pattern(/^[0-9+()\s.-]{6,30}$/)],
+    // Only the guide writes drafts, and its visitors have not bought yet.
+    reason: [
+      (this.draftStore.read() ? 'BeforeBuying' : '') as ContactReason | '',
+      Validators.required,
+    ],
     message: [
       this.draftStore.read()?.message ?? '',
       [
@@ -55,8 +58,6 @@ export class ContactForm {
         Validators.maxLength(2000),
       ],
     ],
-    preferredDate: [''],
-    preferredTime: ['Any' as PreferredContactTime],
     website: [''],
   });
 
@@ -65,10 +66,8 @@ export class ContactForm {
       this.draftStore.edit(message);
     });
     afterNextRender(() => {
-      const now = new Date();
       // A visitor with a draft started to write before, and may need only a moment here.
-      this.startedAt = this.draftStore.read()?.startedAt ?? now.getTime();
-      this.earliestDate.set(this.toLocalIsoDate(now));
+      this.startedAt = this.draftStore.read()?.startedAt ?? Date.now();
       this.ready.set(true);
     });
   }
@@ -85,33 +84,30 @@ export class ContactForm {
 
     this.errorMessage.set(null);
     this.form.markAllAsTouched();
-    if (this.form.invalid) {
+    const { reason, ...fields } = this.form.getRawValue();
+    if (this.form.invalid || !reason) {
       this.host.nativeElement.querySelector<HTMLElement>('.field__control.ng-invalid')?.focus();
       return;
     }
 
     this.state.set('sending');
-    this.contactApi.submit(this.buildRequest()).subscribe({
-      next: () => {
-        this.draftStore.clear();
-        this.state.set('sent');
-      },
-      error: (error: unknown) => {
-        this.state.set('editing');
-        this.errorMessage.set(this.describeError(error));
-      },
-    });
-  }
-
-  private buildRequest(): ContactRequest {
-    const value = this.form.getRawValue();
-    return {
-      ...value,
-      company: value.company || null,
-      phone: value.phone || null,
-      preferredDate: value.preferredDate || null,
-      elapsedMilliseconds: Date.now() - this.startedAt,
-    };
+    this.contactApi
+      .submit({
+        ...fields,
+        reason,
+        company: fields.company || null,
+        elapsedMilliseconds: Date.now() - this.startedAt,
+      })
+      .subscribe({
+        next: () => {
+          this.draftStore.clear();
+          this.state.set('sent');
+        },
+        error: (error: unknown) => {
+          this.state.set('editing');
+          this.errorMessage.set(this.describeError(error));
+        },
+      });
   }
 
   private describeError(error: unknown): string {
@@ -122,13 +118,7 @@ export class ContactForm {
       case 429:
         return 'Recibimos varios envíos seguidos. Espera unos minutos y vuelve a intentar.';
       default:
-        return 'No pudimos enviar tu solicitud. Tus datos siguen aquí: intenta otra vez en un momento.';
+        return 'No pudimos enviar tu mensaje. Tus datos siguen aquí: intenta otra vez en un momento.';
     }
-  }
-
-  private toLocalIsoDate(date: Date): string {
-    const month = String(date.getMonth() + 1).padStart(2, '0');
-    const day = String(date.getDate()).padStart(2, '0');
-    return `${date.getFullYear()}-${month}-${day}`;
   }
 }

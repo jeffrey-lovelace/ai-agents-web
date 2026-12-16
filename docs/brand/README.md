@@ -118,5 +118,5 @@ In `web/src/app/shared/ui/`. Field and button styles are in `web/src/styles/comp
 ## Voice
 
 Plain Spanish, with "tú", as one business owner talks to another. Say what the agent does before how it works.
-Buttons name the action: "Agendar una llamada". Errors say what happened and what to do. No invented figures,
+Buttons name the action: "Enviar mensaje". Errors say what happened and what to do. No invented figures,
 customers or guarantees.

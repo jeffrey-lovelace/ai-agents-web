@@ -1,6 +1,6 @@
 @if (state() === 'sent') {
   <app-alert tone="success">
-    <h2>{{ content.successHeading }}</h2>
+    <h3>{{ content.successHeading }}</h3>
     <p>{{ content.successText }}</p>
   </app-alert>
 } @else {
@@ -60,49 +60,28 @@
     </div>
 
     <div class="field">
-      <label class="field__label" for="phone"
-        >Teléfono <span class="field__optional">(opcional)</span></label
-      >
-      <input
+      <label class="field__label" for="reason">{{ content.reason.label }}</label>
+      <select
         class="field__control"
-        id="phone"
-        type="tel"
-        formControlName="phone"
-        autocomplete="tel"
-        aria-describedby="phone-error"
-        [attr.aria-invalid]="isInvalid('phone')"
-      />
-      <p class="field__error" id="phone-error">
-        @if (isInvalid('phone')) {
-          Usa solo números, espacios y los signos + ( ) . -
+        id="reason"
+        formControlName="reason"
+        aria-describedby="reason-error"
+        [attr.aria-invalid]="isInvalid('reason')"
+      >
+        <option value="" disabled>{{ content.reason.placeholder }}</option>
+        @for (option of content.reason.options; track option.value) {
+          <option [value]="option.value">{{ option.label }}</option>
+        }
+      </select>
+      <p class="field__error" id="reason-error">
+        @if (isInvalid('reason')) {
+          {{ content.reason.error }}
         }
       </p>
     </div>
 
-    <div class="field">
-      <label class="field__label" for="preferred-date"
-        >Día que prefieres <span class="field__optional">(opcional)</span></label
-      >
-      <input
-        class="field__control"
-        id="preferred-date"
-        type="date"
-        formControlName="preferredDate"
-        [attr.min]="earliestDate()"
-      />
-    </div>
-
-    <div class="field">
-      <label class="field__label" for="preferred-time">Horario que prefieres</label>
-      <select class="field__control" id="preferred-time" formControlName="preferredTime">
-        <option value="Any">Cualquier horario</option>
-        <option value="Morning">Por la mañana</option>
-        <option value="Afternoon">Por la tarde</option>
-      </select>
-    </div>
-
     <div class="field wide">
-      <label class="field__label" for="message">Qué quieres automatizar</label>
+      <label class="field__label" for="message">Mensaje</label>
       <textarea
         class="field__control"
         id="message"
@@ -129,7 +108,7 @@
         <app-alert tone="error">{{ message }}</app-alert>
       }
       <button appButton type="submit" [disabled]="!ready() || state() === 'sending'">
-        {{ state() === 'sending' ? 'Enviando' : 'Agendar una llamada' }}
+        {{ state() === 'sending' ? 'Enviando' : content.submitLabel }}
       </button>
       <p class="privacy">{{ content.privacyNote }}</p>
     </div>

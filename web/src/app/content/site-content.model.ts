@@ -40,7 +40,7 @@ export interface PricingPlan {
   readonly includes: readonly string[];
 }
 
-export interface GuideOption<Value extends string = string> {
+export interface ChoiceOption<Value extends string = string> {
   readonly value: Value;
   readonly label: string;
 }
@@ -49,15 +49,15 @@ export interface GuideOption<Value extends string = string> {
 export interface FirstTaskContent {
   readonly invitation: { readonly text: string; readonly label: string };
   readonly questions: {
-    readonly task: { readonly label: string; readonly options: readonly GuideOption[] };
+    readonly task: { readonly label: string; readonly options: readonly ChoiceOption[] };
     readonly hoursPerWeek: { readonly label: string };
     readonly steps: {
       readonly label: string;
-      readonly options: readonly GuideOption<'same' | 'mostly' | 'varies'>[];
+      readonly options: readonly ChoiceOption<'same' | 'mostly' | 'varies'>[];
     };
     readonly information: {
       readonly label: string;
-      readonly options: readonly GuideOption<'digital' | 'partly' | 'paper'>[];
+      readonly options: readonly ChoiceOption<'digital' | 'partly' | 'paper'>[];
     };
   };
   readonly results: Readonly<
@@ -88,6 +88,14 @@ export interface FirstTaskContent {
     readonly information: string;
     readonly result: string;
   };
+}
+
+/** Why someone writes. The values are the ones that the API accepts. */
+export type ContactReason = 'BeforeBuying' | 'AgentHelp' | 'Billing';
+
+export interface FrequentQuestion {
+  readonly question: string;
+  readonly answer: string;
 }
 
 export interface SiteContent {
@@ -133,5 +141,14 @@ export interface SiteContent {
     readonly privacyNote: string;
     readonly successHeading: string;
     readonly successText: string;
+    readonly submitLabel: string;
+    readonly reason: {
+      readonly label: string;
+      readonly placeholder: string;
+      readonly error: string;
+      readonly options: readonly ChoiceOption<ContactReason>[];
+    };
+    readonly formHeading: string;
+    readonly questions: { readonly heading: string; readonly items: readonly FrequentQuestion[] };
   };
 }

@@ -7,14 +7,13 @@ public sealed record ContactSubmission(
     string Name,
     string Email,
     string? Company,
-    string? Phone,
-    string Message,
-    DateOnly? PreferredDate,
-    PreferredContactTime PreferredTime)
+    ContactReason Reason,
+    string Message)
 {
     public static ContactSubmission Create(ContactRequest request, DateTimeOffset receivedAt)
     {
         ArgumentNullException.ThrowIfNull(request);
+        var reason = request.Reason ?? throw new ArgumentException("The request has no reason.", nameof(request));
 
         return new ContactSubmission(
             Guid.NewGuid(),
@@ -22,10 +21,8 @@ public sealed record ContactSubmission(
             request.Name.Trim(),
             request.Email.Trim(),
             NormalizeOptional(request.Company),
-            NormalizeOptional(request.Phone),
-            request.Message.Trim(),
-            request.PreferredDate,
-            request.PreferredTime);
+            reason,
+            request.Message.Trim());
     }
 
     private static string? NormalizeOptional(string? value) =>
