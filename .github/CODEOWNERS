@@ -1,0 +1,9 @@
+# Responsables de revisión. GitHub los asigna automáticamente en cada pull request.
+# https://docs.github.com/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+*                @jeffrey-lovelace
+
+# Áreas sensibles: infraestructura, flujos de CI/CD y políticas de seguridad.
+/infra/          @jeffrey-lovelace
+/.github/        @jeffrey-lovelace
+/SECURITY.md     @jeffrey-lovelace

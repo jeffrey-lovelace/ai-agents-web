@@ -1,0 +1,37 @@
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+.idea/
+*.swp
+*.user
+*.suo
+.vs/
+
+# Secretos y configuración local (nunca se suben)
+.env
+.env.*
+!.env.example
+*.pfx
+*.pem
+*.key
+appsettings.*.local.json
+secrets.json
+
+# .NET
+bin/
+obj/
+TestResults/
+*.trx
+coverage/
+*.coverage
+*.cobertura.xml
+
+# Node / Angular (ver también web/.gitignore)
+node_modules/
+dist/
+.angular/
+
+# Bicep / Azure
+infra/**/*.json
+!infra/bicepconfig.json
+.azure/
