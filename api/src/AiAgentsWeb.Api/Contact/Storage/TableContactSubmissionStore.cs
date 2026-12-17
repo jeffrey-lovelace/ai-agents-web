@@ -23,11 +23,8 @@ public sealed class TableContactSubmissionStore(TableClient tableClient) : ICont
             [nameof(ContactSubmission.Name)] = submission.Name,
             [nameof(ContactSubmission.Email)] = submission.Email,
             [nameof(ContactSubmission.Company)] = submission.Company,
-            [nameof(ContactSubmission.Phone)] = submission.Phone,
+            [nameof(ContactSubmission.Reason)] = submission.Reason.ToString(),
             [nameof(ContactSubmission.Message)] = submission.Message,
-            [nameof(ContactSubmission.PreferredDate)] =
-                submission.PreferredDate?.ToString("O", CultureInfo.InvariantCulture),
-            [nameof(ContactSubmission.PreferredTime)] = submission.PreferredTime.ToString(),
         };
     }
 }

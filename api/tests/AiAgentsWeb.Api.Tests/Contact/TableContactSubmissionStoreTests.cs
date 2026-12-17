@@ -13,7 +13,7 @@ public sealed class TableContactSubmissionStoreTests
         {
             Name = "  Ana Rojas ",
             Company = " ",
-            PreferredDate = new DateOnly(2027, 1, 5),
+            Reason = ContactReason.AgentHelp,
         };
         var submission = ContactSubmission.Create(request, receivedAt);
 
@@ -23,7 +23,6 @@ public sealed class TableContactSubmissionStoreTests
         Assert.Equal($"20270101023000000-{submission.Id:N}", entity.RowKey);
         Assert.Equal("Ana Rojas", entity.GetString("Name"));
         Assert.Null(entity.GetString("Company"));
-        Assert.Equal("2027-01-05", entity.GetString("PreferredDate"));
-        Assert.Equal("Morning", entity.GetString("PreferredTime"));
+        Assert.Equal("AgentHelp", entity.GetString("Reason"));
     }
 }
