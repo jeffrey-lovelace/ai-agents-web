@@ -18,9 +18,9 @@ Every agent follows these rules and rejects work that breaks them. Only the owne
 ## Code
 
 - Code, identifiers, comments, file names, commits, branches, pull requests, review comments, issues and
-  documentation are in English. Only the text
-  visitors read is in Spanish, and it lives in `web/src/app/content/` or in the template that shows it.
-  Public URLs are Spanish too.
+  documentation are in English. The text visitors read is written in Spanish first, in
+  `web/src/app/content/` or in the template that shows it, then translated to English and Portuguese in
+  the same pull request. Public URLs are translated too: see the table in ADR 6.
 - No emojis anywhere: code, interface, docs, commits, pull requests or logs. Use the SVG icons in
   `web/public/icons.svg`. `scripts/check-no-emoji.mjs` enforces this in CI.
 - Names say what things are. Comments explain why, never what.
