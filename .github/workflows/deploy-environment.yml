@@ -88,7 +88,8 @@ jobs:
           app_location: artifacts/web
           skip_app_build: true
           skip_api_build: true
-          production_branch: main
+          # Each environment is a site of its own, and any other branch would go to a preview of it.
+          production_branch: ${{ github.ref_name }}
 
       - name: Smoke test
         env:

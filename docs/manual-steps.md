@@ -91,12 +91,16 @@ Set it in `dev` too if you want notices of test requests.
 
 ### 1.4 First deployment
 
+In the settings of the repository, under Environments, check the branches that can deploy: only `develop` in `dev`, and
+only `main` in `prod`. Then:
+
 ```bash
 gh variable set AZURE_DEPLOY_ENABLED --body true
-gh workflow run deploy.yml
+gh workflow run deploy.yml --ref develop
 ```
 
-Dev deploys by itself. Prod waits for your approval on the page of that run in GitHub Actions.
+That deploys dev. For prod, [release to `main`](contributing.md#release-to-production) and approve the deployment on the
+page of that run in GitHub Actions.
 
 ### 1.5 Previews of pull requests
 
@@ -145,7 +149,8 @@ git config --global commit.gpgsign true
 ```
 
 Add `id_signing.pub` at https://github.com/settings/ssh/new with the type "Signing Key". Once your commits
-show as "Verified", you can add the "Require signed commits" rule to the `main: checks and history` ruleset.
+show as "Verified", you can add the "Require signed commits" rule to the rulesets `develop: checks and history`
+and `main: checks and history`.
 
 ## 4. Business decisions
 

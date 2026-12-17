@@ -14,12 +14,20 @@ contact requests in memory, so you do not need Azure.
 
 ## Make a change
 
-1. Create a branch from `main`, such as `feat/pricing-page`.
+1. Create a branch from `develop`, such as `feat/pricing-page`.
 2. Follow [the engineering rules](../.claude/rules/engineering.md). They apply to people and agents alike.
 3. Run the checks listed in [AGENTS.md](../AGENTS.md).
 4. Open a pull request titled with Conventional Commits, such as `feat(web): add the pricing page`. Merges
-   are squashed, so that title becomes the commit on `main`.
-5. Merge when every check passes. Dev updates by itself and prod waits for approval.
+   are squashed, so that title becomes the commit on `develop`.
+5. Merge when every check passes. Dev updates by itself.
+
+## Release to production
+
+Only the owner does this. Open a pull request from `develop` to `main` titled `chore: release <date>`, and merge it
+with **Create a merge commit**, never squash. Then approve the deployment to prod. `develop` stays: do not delete it.
+
+For an urgent fix, branch from `main`, open the pull request to `main` and squash it. Then bring the same commit to
+`develop` with another pull request, or the next release may undo it.
 
 ## Edit the site text
 

@@ -2,7 +2,7 @@ name: Deploy
 
 on:
   push:
-    branches: [main]
+    branches: [develop, main]
   workflow_dispatch:
 
 permissions:
@@ -13,11 +13,11 @@ jobs:
     name: CI
     uses: ./.github/workflows/ci.yml
 
-  # Both deployments stay skipped until the steps in docs/manual-steps.md are done.
+  # develop goes to dev, and main to prod. Both stay skipped until the steps in docs/manual-steps.md are done.
   dev:
     name: dev
     needs: ci
-    if: vars.AZURE_DEPLOY_ENABLED == 'true' && github.ref == 'refs/heads/main'
+    if: vars.AZURE_DEPLOY_ENABLED == 'true' && github.ref == 'refs/heads/develop'
     permissions:
       contents: read
       id-token: write
@@ -30,7 +30,8 @@ jobs:
   # The "prod" environment in GitHub holds this job until a reviewer approves it.
   prod:
     name: prod
-    needs: dev
+    needs: ci
+    if: vars.AZURE_DEPLOY_ENABLED == 'true' && github.ref == 'refs/heads/main'
     permissions:
       contents: read
       id-token: write
