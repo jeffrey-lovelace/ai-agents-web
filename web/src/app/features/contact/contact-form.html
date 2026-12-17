@@ -107,7 +107,15 @@
       @if (errorMessage(); as message) {
         <app-alert tone="error">{{ message }}</app-alert>
       }
-      <button appButton type="submit" [disabled]="!ready() || state() === 'sending'">
+      @if (!ready()) {
+        <p class="privacy" id="form-loading" role="status">{{ loadingText }}</p>
+      }
+      <button
+        appButton
+        type="submit"
+        [disabled]="!ready() || state() === 'sending'"
+        [attr.aria-describedby]="ready() ? null : 'form-loading'"
+      >
         {{ state() === 'sending' ? 'Enviando' : content.submitLabel }}
       </button>
       <p class="privacy">{{ content.privacyNote }}</p>

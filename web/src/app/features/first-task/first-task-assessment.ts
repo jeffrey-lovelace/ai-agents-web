@@ -17,9 +17,11 @@ const MINIMUM_HOURS_PER_WEEK = 1;
 export class FirstTaskAssessment {
   readonly result: AssessmentResult;
   readonly reasons: readonly AssessmentReason[];
+  readonly hoursPerWeek: number;
   readonly hoursPerYear: number;
 
   constructor(private readonly answers: TaskAnswers) {
+    this.hoursPerWeek = answers.hoursPerWeek;
     this.hoursPerYear = Math.round(answers.hoursPerWeek * WEEKS_PER_YEAR);
     this.reasons = this.findReasons();
     this.result = this.decide();

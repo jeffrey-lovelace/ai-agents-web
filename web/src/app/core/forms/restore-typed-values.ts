@@ -1,3 +1,4 @@
+import { Injectable } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 
 /**
@@ -26,4 +27,12 @@ function typedValue(host: HTMLElement, controlName: string): string {
 
 function isRadio(field: HTMLInputElement): boolean {
   return field.type === 'radio';
+}
+
+/** Lets a component ask for the restore through injection, so a test can give it prerendered markup. */
+@Injectable({ providedIn: 'root' })
+export class TypedValuesRestorer {
+  restore(form: FormGroup, host: HTMLElement): void {
+    restoreTypedValues(form, host);
+  }
 }

@@ -2,9 +2,10 @@ import { afterNextRender, Component, ElementRef, inject, Injector, signal } from
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { FORM_LOADING_TEXT } from '../../content/form-loading';
 import { SITE_CONTENT } from '../../content/site-content';
 import { ContactDraftStore } from '../../core/contact-draft/contact-draft-store';
-import { restoreTypedValues } from '../../core/forms/restore-typed-values';
+import { TypedValuesRestorer } from '../../core/forms/restore-typed-values';
 import { Button } from '../../shared/ui/button/button';
 import { DigitalState, FirstTaskAssessment, StepStability } from './first-task-assessment';
 import { hoursPerWeekValidator, parseHoursPerWeek } from './hours-per-week';
@@ -19,10 +20,12 @@ export class FirstTaskGuide {
   private readonly draftStore = inject(ContactDraftStore);
   private readonly formBuilder = inject(NonNullableFormBuilder);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly typedValuesRestorer = inject(TypedValuesRestorer);
   private readonly injector = inject(Injector);
   private shownAt = 0;
 
   protected readonly content = SITE_CONTENT.firstTask;
+  protected readonly loadingText = FORM_LOADING_TEXT;
   protected readonly assessment = signal<FirstTaskAssessment | null>(null);
 
   /** False in the prerendered page: the guide needs JavaScript. */
@@ -36,7 +39,7 @@ export class FirstTaskGuide {
   });
 
   constructor() {
-    restoreTypedValues(this.form, this.host.nativeElement);
+    this.typedValuesRestorer.restore(this.form, this.host.nativeElement);
     afterNextRender(() => {
       this.shownAt = Date.now();
       this.ready.set(true);
@@ -77,7 +80,7 @@ export class FirstTaskGuide {
 
   private writeMessage(assessment: FirstTaskAssessment): string {
     const { task, steps, information } = this.form.getRawValue();
-    const hoursPerWeek = parseHoursPerWeek(this.form.controls.hoursPerWeek.value);
+    const { hoursPerWeek } = assessment;
     const { message, questions, results } = this.content;
     const labelOf = (options: readonly { value: string; label: string }[], value: string) =>
       options.find((option) => option.value === value)?.label ?? '';

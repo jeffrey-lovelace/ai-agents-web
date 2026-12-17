@@ -81,7 +81,17 @@
     </p>
   </fieldset>
 
-  <button appButton type="submit" [disabled]="!ready()">Ver el resultado</button>
+  @if (!ready()) {
+    <p class="muted" id="guide-loading" role="status">{{ loadingText }}</p>
+  }
+  <button
+    appButton
+    type="submit"
+    [disabled]="!ready()"
+    [attr.aria-describedby]="ready() ? null : 'guide-loading'"
+  >
+    Ver el resultado
+  </button>
 </form>
 
 @if (assessment(); as assessment) {

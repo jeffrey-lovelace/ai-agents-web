@@ -1,7 +1,17 @@
+import { WritableSignal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { FormGroup } from '@angular/forms';
 import { provideRouter } from '@angular/router';
 import { ContactDraftStore } from '../../core/contact-draft/contact-draft-store';
+import { restoreTypedValues, TypedValuesRestorer } from '../../core/forms/restore-typed-values';
 import { FirstTaskGuide } from './first-task-guide';
+
+const PRERENDERED_MARKUP = `
+  <select formcontrolname="task"><option value="" disabled></option>
+    <option value="appointments" selected></option></select>
+  <input formcontrolname="hoursPerWeek" value="1,5" />
+  <input type="radio" formcontrolname="steps" value="same" />
+  <input type="radio" formcontrolname="steps" value="mostly" checked />`;
 
 describe('FirstTaskGuide', () => {
   let fixture: ComponentFixture<FirstTaskGuide>;
@@ -195,5 +205,59 @@ describe('FirstTaskGuide', () => {
         'Resultado de la guía: Todavía no conviene automatizarla',
       ].join('\n'),
     );
+  });
+
+  it('keeps what was typed in the prerendered markup, read from the host before the form binds', async () => {
+    let restoredHost: HTMLElement | undefined;
+    const prerendered = document.createElement('div');
+    prerendered.innerHTML = PRERENDERED_MARKUP;
+    element.remove();
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter([{ path: '**', children: [] }]),
+        {
+          provide: TypedValuesRestorer,
+          useValue: {
+            restore: (form: FormGroup, host: HTMLElement) => {
+              restoredHost = host;
+              restoreTypedValues(form, prerendered);
+            },
+          },
+        },
+      ],
+    });
+
+    fixture = TestBed.createComponent(FirstTaskGuide);
+    element = fixture.nativeElement as HTMLElement;
+    document.body.append(element);
+    await fixture.whenStable();
+
+    expect(restoredHost).toBe(element);
+    expect(find<HTMLSelectElement>('#task').value).toBe('appointments');
+    expect(find<HTMLInputElement>('#hours').value).toBe('1,5');
+    expect(find<HTMLInputElement>('input[type=radio]:checked').value).toBe('mostly');
+  });
+
+  it('says why the button waits until the page is interactive, and stops saying it after', async () => {
+    // The prerendered page is the one where the page is not ready yet.
+    const ready = (fixture.componentInstance as unknown as { ready: WritableSignal<boolean> })
+      .ready;
+    ready.set(false);
+    fixture.detectChanges();
+
+    const submitButton = find<HTMLButtonElement>('button[type=submit]');
+    const status = find('#guide-loading');
+    expect(submitButton.disabled).toBe(true);
+    expect(status.getAttribute('role')).toBe('status');
+    expect(status.textContent).toContain('Cargando el formulario');
+    expect(submitButton.getAttribute('aria-describedby')).toBe('guide-loading');
+
+    ready.set(true);
+    fixture.detectChanges();
+
+    expect(element.querySelector('#guide-loading')).toBeNull();
+    expect(submitButton.disabled).toBe(false);
+    expect(submitButton.hasAttribute('aria-describedby')).toBe(false);
   });
 });
