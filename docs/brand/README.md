@@ -117,6 +117,8 @@ In `web/src/app/shared/ui/`. Field and button styles are in `web/src/styles/comp
 
 ## Voice
 
-Plain Spanish, with "tú", as one business owner talks to another. Say what the agent does before how it works.
+Plain Spanish, with "tú", as one business owner talks to another. Write it in Spanish first, then translate it
+in the same change: plain English with an informal "you", and Brazilian Portuguese with "você". The brand name
+is not translated. Say what the agent does before how it works.
 Buttons name the action: "Enviar mensaje". Errors say what happened and what to do. No invented figures,
 customers or guarantees.
