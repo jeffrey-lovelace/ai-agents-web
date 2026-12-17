@@ -19,7 +19,7 @@ settings must allow it.
 | Path | Holds |
 | --- | --- |
 | `src/app/content/` | Every text of the site, typed |
-| `src/app/core/` | Header, footer, page metadata, runtime configuration, contact draft |
+| `src/app/core/` | Header, footer, page metadata, runtime configuration, contact draft, restoring what was typed before hydration |
 | `src/app/shared/ui/` | Button, icon, alert, page header, section heading, price card, call to action, guide invitation |
 | `src/app/features/` | One folder per page: home, services, demos, pricing, contact, first-task, not-found |
 | `src/styles/` | Tokens, base and global component styles |

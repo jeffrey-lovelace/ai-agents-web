@@ -56,6 +56,14 @@ describe('FirstTaskGuide', () => {
     ]);
   });
 
+  it('writes the value of each option in the markup, so the prerendered page can be read back', () => {
+    const values = [...element.querySelectorAll<HTMLInputElement>('input[type=radio]')].map(
+      (radio) => radio.getAttribute('value'),
+    );
+
+    expect(values).toEqual(['same', 'mostly', 'varies', 'digital', 'partly', 'paper']);
+  });
+
   it('marks the missing answers and focuses the first one', async () => {
     fill('#task', 'appointments');
     await submit();
@@ -87,6 +95,43 @@ describe('FirstTaskGuide', () => {
     expect(find('.result').textContent).toContain('312 horas');
     expect(find('.result').textContent).toContain('no de un ahorro');
   });
+
+  it.each([
+    ['0,5', 'Todavía no conviene automatizarla', '26 horas'],
+    ['0.5', 'Todavía no conviene automatizarla', '26 horas'],
+    ['1,5', 'Buena primera candidata', '78 horas'],
+    ['1.5', 'Buena primera candidata', '78 horas'],
+  ])('reads %s hours with a comma or a point', async (hours, heading, perYear) => {
+    fill('#task', 'appointments');
+    fill('#hours', hours);
+    await choose(0, 0);
+    await submit();
+
+    expect(find('.result').textContent).toContain(heading);
+    expect(find('.result').textContent).toContain(perYear);
+  });
+
+  it('offers a decimal keyboard on a text field, so the browser language does not matter', () => {
+    const hours = find<HTMLInputElement>('#hours');
+
+    expect(hours.type).toBe('text');
+    expect(hours.inputMode).toBe('decimal');
+  });
+
+  it.each(['mucho', '0', '169', '1,5,5'])(
+    'shows the error of the hours and focuses them for %j',
+    async (hours) => {
+      fill('#task', 'appointments');
+      fill('#hours', hours);
+      await choose(0, 0);
+      await submit();
+
+      expect(find('#hours-error').textContent).toContain('Escribe las horas');
+      expect(find('#hours').getAttribute('aria-invalid')).toBe('true');
+      expect(document.activeElement?.id).toBe('hours');
+      expect(element.querySelector('.result')).toBeNull();
+    },
+  );
 
   it('hides the result when an answer changes', async () => {
     fill('#task', 'appointments');

@@ -2,6 +2,14 @@
 
 What surprised us here and how to avoid it. Newest first. Rules in `.claude/rules/learning.md`.
 
+## 2026-12: Hydration empties what a visitor typed before it
+
+The prerendered form is usable before scripts run, and hydration then writes the empty initial values over the
+DOM. `restoreTypedValues(form, host)` in the component constructor reads them first. It relies on
+`formControlName` showing in the markup, and on a `value` attribute for radios (`[attr.value]` next to
+`[value]`, which the server does not write). A type="number" field also gives a wrong value for `0,5` in an
+English browser: parse text with `parseHoursPerWeek`.
+
 ## 2026-12: A hook that blocks commands also blocks innocent ones
 
 It happened three times: text or flags of one command were taken for those of another. Use `splitCommands`,

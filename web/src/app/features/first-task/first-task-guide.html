@@ -25,11 +25,9 @@
     <input
       class="field__control hours"
       id="hours"
-      type="number"
+      type="text"
       inputmode="decimal"
-      min="0.1"
-      max="168"
-      step="any"
+      autocomplete="off"
       formControlName="hoursPerWeek"
       aria-describedby="hours-error"
       [attr.aria-invalid]="isInvalid('hoursPerWeek')"
@@ -45,7 +43,13 @@
     <legend class="field__label">{{ content.questions.steps.label }}</legend>
     @for (option of content.questions.steps.options; track option.value) {
       <label class="choice">
-        <input type="radio" name="steps" formControlName="steps" [value]="option.value" />
+        <input
+          type="radio"
+          name="steps"
+          formControlName="steps"
+          [value]="option.value"
+          [attr.value]="option.value"
+        />
         {{ option.label }}
       </label>
     }
@@ -65,6 +69,7 @@
           name="information"
           formControlName="information"
           [value]="option.value"
+          [attr.value]="option.value"
         />
         {{ option.label }}
       </label>

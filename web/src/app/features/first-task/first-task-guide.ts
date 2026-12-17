@@ -4,8 +4,10 @@ import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angula
 import { RouterLink } from '@angular/router';
 import { SITE_CONTENT } from '../../content/site-content';
 import { ContactDraftStore } from '../../core/contact-draft/contact-draft-store';
+import { restoreTypedValues } from '../../core/forms/restore-typed-values';
 import { Button } from '../../shared/ui/button/button';
 import { DigitalState, FirstTaskAssessment, StepStability } from './first-task-assessment';
+import { hoursPerWeekValidator, parseHoursPerWeek } from './hours-per-week';
 
 @Component({
   selector: 'app-first-task-guide',
@@ -28,15 +30,13 @@ export class FirstTaskGuide {
 
   protected readonly form = this.formBuilder.group({
     task: ['', Validators.required],
-    hoursPerWeek: [
-      null as number | null,
-      [Validators.required, Validators.min(0.1), Validators.max(168)],
-    ],
+    hoursPerWeek: ['', hoursPerWeekValidator],
     steps: ['' as StepStability | '', Validators.required],
     information: ['' as DigitalState | '', Validators.required],
   });
 
   constructor() {
+    restoreTypedValues(this.form, this.host.nativeElement);
     afterNextRender(() => {
       this.shownAt = Date.now();
       this.ready.set(true);
@@ -54,7 +54,8 @@ export class FirstTaskGuide {
 
   protected showResult(): void {
     this.form.markAllAsTouched();
-    const { hoursPerWeek, steps, information } = this.form.getRawValue();
+    const { hoursPerWeek: typedHours, steps, information } = this.form.getRawValue();
+    const hoursPerWeek = parseHoursPerWeek(typedHours);
     if (this.form.invalid || hoursPerWeek === null || steps === '' || information === '') {
       this.focusFirstInvalidField();
       return;
@@ -75,7 +76,8 @@ export class FirstTaskGuide {
   }
 
   private writeMessage(assessment: FirstTaskAssessment): string {
-    const { task, hoursPerWeek, steps, information } = this.form.getRawValue();
+    const { task, steps, information } = this.form.getRawValue();
+    const hoursPerWeek = parseHoursPerWeek(this.form.controls.hoursPerWeek.value);
     const { message, questions, results } = this.content;
     const labelOf = (options: readonly { value: string; label: string }[], value: string) =>
       options.find((option) => option.value === value)?.label ?? '';

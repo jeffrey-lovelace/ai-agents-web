@@ -5,6 +5,7 @@ import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angula
 import { SITE_CONTENT } from '../../content/site-content';
 import { ContactReason } from '../../content/site-content.model';
 import { ContactDraftStore } from '../../core/contact-draft/contact-draft-store';
+import { restoreTypedValues } from '../../core/forms/restore-typed-values';
 import { Alert } from '../../shared/ui/alert/alert';
 import { Button } from '../../shared/ui/button/button';
 import { ContactApi } from './contact-api';
@@ -62,6 +63,7 @@ export class ContactForm {
   });
 
   constructor() {
+    restoreTypedValues(this.form, this.host.nativeElement);
     this.form.controls.message.valueChanges.pipe(takeUntilDestroyed()).subscribe((message) => {
       this.draftStore.edit(message);
     });
