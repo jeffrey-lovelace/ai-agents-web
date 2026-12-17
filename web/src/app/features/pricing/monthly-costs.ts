@@ -16,6 +16,7 @@ import { SectionHeading } from '../../shared/ui/section-heading/section-heading'
           <dt>{{ costs().labels.changesWith }}</dt>
           <dd>{{ costs().work.changesWith }}</dd>
         </dl>
+        <p>{{ costs().work.setup }}</p>
       </article>
       <article>
         <h3>{{ costs().messages.name }}</h3>
@@ -32,9 +33,7 @@ import { SectionHeading } from '../../shared/ui/section-heading/section-heading'
         </ul>
         <p class="checked">{{ costs().messages.checkedOn }}</p>
         <p>
-          <a [href]="costs().messages.source.url" rel="noopener">{{
-            costs().messages.source.label
-          }}</a>
+          <a [href]="costs().messages.source.url">{{ costs().messages.source.label }}</a>
         </p>
       </article>
       <article>
@@ -46,7 +45,7 @@ import { SectionHeading } from '../../shared/ui/section-heading/section-heading'
           <dd>{{ costs().ai.changesWith }}</dd>
         </dl>
       </article>
-      <article class="without-whatsapp">
+      <article>
         <h3>{{ costs().withoutWhatsApp.question }}</h3>
         <p>{{ costs().withoutWhatsApp.answer }}</p>
       </article>
@@ -88,9 +87,12 @@ import { SectionHeading } from '../../shared/ui/section-heading/section-heading'
     }
 
     ul {
-      display: grid;
-      gap: var(--space-2);
       padding-left: var(--space-5);
+      list-style: disc;
+    }
+
+    li + li {
+      margin-top: var(--space-2);
     }
 
     .checked {

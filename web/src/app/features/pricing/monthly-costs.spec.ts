@@ -35,15 +35,10 @@ describe('MonthlyCosts', () => {
     }
   });
 
-  it('states the WhatsApp rules, the date checked and links to the official rates', () => {
-    const article = articleWithHeading(SITE_CONTENT.pricing.monthlyCosts.messages.name);
-    expect(article.textContent).toContain('Los mensajes que escribe tu cliente son gratis.');
-    expect(article.textContent).toContain('Revisado el 16 de diciembre de 2026.');
-    const link = article.querySelector<HTMLAnchorElement>('a');
-    expect(link?.getAttribute('href')).toBe(
-      'https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing',
-    );
-    expect(link?.getAttribute('rel')).toBe('noopener');
+  it('says our work includes setting up the accounts in the customer name', () => {
+    const costs = SITE_CONTENT.pricing.monthlyCosts;
+    const work = articleWithHeading(costs.work.name);
+    expect(work.textContent).toContain(costs.work.setup);
   });
 
   it('shows no amount for our work', () => {
@@ -51,8 +46,30 @@ describe('MonthlyCosts', () => {
     expect(work.textContent).not.toMatch(/\d|[$€]/);
   });
 
+  it('states the WhatsApp rules, the date checked and links to the official rates', () => {
+    const costs = SITE_CONTENT.pricing.monthlyCosts;
+    const article = articleWithHeading(costs.messages.name);
+    for (const detail of costs.messages.details) {
+      expect(article.textContent).toContain(detail);
+    }
+    expect(article.textContent).toContain(costs.messages.checkedOn);
+    const link = article.querySelector<HTMLAnchorElement>('a');
+    expect(link?.getAttribute('href')).toBe(costs.messages.source.url);
+    expect(link?.hasAttribute('rel')).toBe(false);
+  });
+
+  it('shows the WhatsApp rules as a list with visible markers', () => {
+    const article = articleWithHeading(SITE_CONTENT.pricing.monthlyCosts.messages.name);
+    const list = article.querySelector('ul');
+    const items = Array.from(article.querySelectorAll('li'));
+    expect(items.length).toBe(SITE_CONTENT.pricing.monthlyCosts.messages.details.length);
+    expect(getComputedStyle(list as HTMLElement).listStyleType).toBe('disc');
+    expect(getComputedStyle(items[0]).display).toBe('list-item');
+  });
+
   it('answers what happens without WhatsApp', () => {
-    const answer = articleWithHeading(SITE_CONTENT.pricing.monthlyCosts.withoutWhatsApp.question);
-    expect(answer.textContent).toContain('el costo de WhatsApp no aplica');
+    const costs = SITE_CONTENT.pricing.monthlyCosts;
+    const answer = articleWithHeading(costs.withoutWhatsApp.question);
+    expect(answer.textContent).toContain(costs.withoutWhatsApp.answer);
   });
 });

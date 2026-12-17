@@ -47,6 +47,10 @@ export interface MonthlyCost {
   readonly changesWith: string;
 }
 
+export interface WorkCost extends MonthlyCost {
+  readonly setup: string;
+}
+
 export interface MessagingCost extends MonthlyCost {
   readonly details: readonly string[];
   readonly checkedOn: string;
@@ -57,7 +61,7 @@ export interface MonthlyCostsContent {
   readonly heading: string;
   readonly intro: string;
   readonly labels: { readonly payee: string; readonly changesWith: string };
-  readonly work: MonthlyCost;
+  readonly work: WorkCost;
   readonly messages: MessagingCost;
   readonly ai: MonthlyCost;
   readonly withoutWhatsApp: { readonly question: string; readonly answer: string };

@@ -267,6 +267,8 @@ export const SITE_CONTENT: SiteContent = {
           'Nosotros, según la etapa que elijas. No incluimos ni revendemos los otros dos costos.',
         changesWith:
           'El alcance del agente. El precio se acuerda en la llamada y lo recibes cerrado antes de empezar.',
+        setup:
+          'Nuestro trabajo incluye crear la cuenta de WhatsApp (Meta) y la cuenta de tu proveedor de IA a tu nombre, para que ellos te cobren directamente.',
       },
       messages: {
         name: 'Mensajes de WhatsApp',
@@ -276,9 +278,9 @@ export const SITE_CONTENT: SiteContent = {
           'Los mensajes que escribe tu cliente son gratis.',
           'Cada número de teléfono tiene 1.000 mensajes de servicio gratis al mes. Las respuestas del agente que pasen de ese límite se cobran.',
           'Desde el 1 de octubre de 2026, los mensajes de utilidad dentro de la ventana de 24 horas también se cobran.',
-          'Si la cuenta no tiene método de pago, Meta deja de entregar los mensajes una vez usados los gratuitos.',
+          'Si la cuenta no tiene método de pago, Meta deja de entregar los mensajes de servicio una vez usados los gratuitos.',
         ],
-        checkedOn: 'Revisado el 16 de diciembre de 2026.',
+        checkedOn: 'Revisado el 17 de diciembre de 2026.',
         source: {
           label: 'Tarifas oficiales de Meta para WhatsApp',
           url: 'https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing',
