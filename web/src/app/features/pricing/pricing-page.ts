@@ -3,10 +3,11 @@ import { SITE_CONTENT } from '../../content/site-content';
 import { CallToAction } from '../../shared/ui/call-to-action/call-to-action';
 import { PageHeader } from '../../shared/ui/page-header/page-header';
 import { PriceCard } from '../../shared/ui/price-card/price-card';
+import { MonthlyCosts } from './monthly-costs';
 
 @Component({
   selector: 'app-pricing-page',
-  imports: [CallToAction, PageHeader, PriceCard],
+  imports: [CallToAction, MonthlyCosts, PageHeader, PriceCard],
   template: `
     <app-page-header [heading]="page.heading" [intro]="page.intro" />
     <div class="section container">
@@ -16,6 +17,9 @@ import { PriceCard } from '../../shared/ui/price-card/price-card';
         }
       </div>
       <p class="note">{{ pricing.note }}</p>
+    </div>
+    <div class="section container">
+      <app-monthly-costs [costs]="pricing.monthlyCosts" />
     </div>
     <app-call-to-action />
   `,

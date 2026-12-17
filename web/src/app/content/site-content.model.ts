@@ -40,6 +40,29 @@ export interface PricingPlan {
   readonly includes: readonly string[];
 }
 
+/** A running cost that the visitor pays to someone: who is paid and what changes the amount. */
+export interface MonthlyCost {
+  readonly name: string;
+  readonly payee: string;
+  readonly changesWith: string;
+}
+
+export interface MessagingCost extends MonthlyCost {
+  readonly details: readonly string[];
+  readonly checkedOn: string;
+  readonly source: { readonly label: string; readonly url: string };
+}
+
+export interface MonthlyCostsContent {
+  readonly heading: string;
+  readonly intro: string;
+  readonly labels: { readonly payee: string; readonly changesWith: string };
+  readonly work: MonthlyCost;
+  readonly messages: MessagingCost;
+  readonly ai: MonthlyCost;
+  readonly withoutWhatsApp: { readonly question: string; readonly answer: string };
+}
+
 export interface ChoiceOption<Value extends string = string> {
   readonly value: Value;
   readonly label: string;
@@ -136,6 +159,7 @@ export interface SiteContent {
     readonly priceFallback: string;
     readonly note: string;
     readonly plans: readonly PricingPlan[];
+    readonly monthlyCosts: MonthlyCostsContent;
   };
   readonly contact: {
     readonly privacyNote: string;
