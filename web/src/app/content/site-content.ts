@@ -1,4 +1,5 @@
 import { SiteContent } from './site-content.model';
+import { MONTHLY_COSTS_CONTENT } from './monthly-costs-content';
 
 /** The longest a customer waits for an answer. Every promise on the site uses it. */
 const ANSWER_TIME = 'un día hábil';
@@ -256,6 +257,7 @@ export const SITE_CONTENT: SiteContent = {
         includes: ['Seguimiento del uso', 'Ajustes y mejoras', 'Soporte a tu equipo'],
       },
     ],
+    monthlyCosts: MONTHLY_COSTS_CONTENT,
   },
   contact: {
     privacyNote: 'Usamos estos datos solo para responder tu consulta.',
