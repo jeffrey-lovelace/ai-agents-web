@@ -119,11 +119,11 @@ export class ContactForm {
     const status = error instanceof HttpErrorResponse ? error.status : undefined;
     switch (status) {
       case 400:
-        return 'Algún dato no es válido. Revisa los campos y vuelve a enviar.';
+        return $localize`Algún dato no es válido. Revisa los campos y vuelve a enviar.`;
       case 429:
-        return 'Recibimos varios envíos seguidos. Espera unos minutos y vuelve a intentar.';
+        return $localize`Recibimos varios envíos seguidos. Espera unos minutos y vuelve a intentar.`;
       default:
-        return 'No pudimos enviar tu mensaje. Tus datos siguen aquí: intenta otra vez en un momento.';
+        return $localize`No pudimos enviar tu mensaje. Tus datos siguen aquí: intenta otra vez en un momento.`;
     }
   }
 }

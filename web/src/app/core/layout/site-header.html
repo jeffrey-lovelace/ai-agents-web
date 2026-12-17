@@ -1,6 +1,14 @@
+<app-language-picker class="container" />
+
 <header class="container">
-  <a routerLink="/" (click)="closeMenu()">
-    <img src="/brand/logo.svg" width="209" height="32" [alt]="content.brandName + ', inicio'" />
+  <a [routerLink]="'home' | pageLink" (click)="closeMenu()">
+    <img
+      src="/brand/logo.svg"
+      width="209"
+      height="32"
+      i18n-alt
+      alt="{{ content.brandName }}, inicio"
+    />
   </a>
 
   <button
@@ -11,15 +19,15 @@
     (click)="toggleMenu()"
   >
     <app-icon [name]="menuOpen() ? 'x' : 'menu'" />
-    Menú
+    <ng-container i18n>Menú</ng-container>
   </button>
 
-  <nav id="site-menu" aria-label="Principal" [class.open]="menuOpen()">
+  <nav id="site-menu" i18n-aria-label aria-label="Principal" [class.open]="menuOpen()">
     <ul>
-      @for (link of content.navigation; track link.path) {
+      @for (link of content.navigation; track link.page) {
         <li>
           <a
-            [routerLink]="link.path"
+            [routerLink]="link.page | pageLink"
             routerLinkActive="active"
             ariaCurrentWhenActive="page"
             (click)="closeMenu()"
@@ -28,6 +36,8 @@
         </li>
       }
     </ul>
-    <a appButton routerLink="/contacto" (click)="closeMenu()">{{ content.callToAction.label }}</a>
+    <a appButton [routerLink]="'contact' | pageLink" (click)="closeMenu()">{{
+      content.callToAction.label
+    }}</a>
   </nav>
 </header>

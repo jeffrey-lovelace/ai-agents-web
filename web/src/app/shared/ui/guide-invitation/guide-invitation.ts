@@ -1,14 +1,15 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { SITE_CONTENT } from '../../../content/site-content';
+import { PageLinkPipe } from '../../../core/i18n/page-link';
 import { Icon } from '../icon/icon';
 
 @Component({
   selector: 'app-guide-invitation',
-  imports: [Icon, RouterLink],
+  imports: [Icon, PageLinkPipe, RouterLink],
   template: `
     <p>{{ content.text }}</p>
-    <a routerLink="/que-automatizar">{{ content.label }}<app-icon name="arrow-right" /></a>
+    <a [routerLink]="'firstTask' | pageLink">{{ content.label }}<app-icon name="arrow-right" /></a>
   `,
   styles: `
     :host {

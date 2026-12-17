@@ -8,14 +8,14 @@
       aria-describedby="task-error"
       [attr.aria-invalid]="isInvalid('task')"
     >
-      <option value="" disabled>Elige una tarea</option>
+      <option value="" disabled i18n>Elige una tarea</option>
       @for (option of content.questions.task.options; track option.value) {
         <option [value]="option.value">{{ option.label }}</option>
       }
     </select>
     <p class="field__error" id="task-error">
       @if (isInvalid('task')) {
-        Elige una tarea de la lista.
+        <ng-container i18n>Elige una tarea de la lista.</ng-container>
       }
     </p>
   </div>
@@ -34,7 +34,7 @@
     />
     <p class="field__error" id="hours-error">
       @if (isInvalid('hoursPerWeek')) {
-        Escribe las horas con un número, entre 0,1 y 168.
+        <ng-container i18n>Escribe las horas con un número, entre 0,1 y 168.</ng-container>
       }
     </p>
   </div>
@@ -55,7 +55,7 @@
     }
     <p class="field__error" id="steps-error">
       @if (isInvalid('steps')) {
-        Elige una de las opciones.
+        <ng-container i18n>Elige una de las opciones.</ng-container>
       }
     </p>
   </fieldset>
@@ -76,7 +76,7 @@
     }
     <p class="field__error" id="information-error">
       @if (isInvalid('information')) {
-        Elige una de las opciones.
+        <ng-container i18n>Elige una de las opciones.</ng-container>
       }
     </p>
   </fieldset>
@@ -90,7 +90,7 @@
     [disabled]="!ready()"
     [attr.aria-describedby]="ready() ? null : 'guide-loading'"
   >
-    Ver el resultado
+    <ng-container i18n>Ver el resultado</ng-container>
   </button>
 </form>
 
@@ -104,7 +104,7 @@
       }
     </ul>
     <p>
-      <strong>{{ content.hoursPerYear.label }}: {{ assessment.hoursPerYear }} horas.</strong>
+      <strong i18n>{{ content.hoursPerYear.label }}: {{ assessment.hoursPerYear }} horas.</strong>
       {{ content.hoursPerYear.note }}
     </p>
     <div class="next-steps">
@@ -113,12 +113,12 @@
           {{ content.nextSteps.anotherTask }}
         </button>
       } @else {
-        <a appButton routerLink="/precios">{{ content.nextSteps.pricing }}</a>
+        <a appButton [routerLink]="'pricing' | pageLink">{{ content.nextSteps.pricing }}</a>
       }
       <a
         appButton
         variant="secondary"
-        routerLink="/contacto"
+        [routerLink]="'contact' | pageLink"
         (click)="prepareMessage(assessment)"
         >{{ content.nextSteps.writtenQuestion }}</a
       >

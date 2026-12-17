@@ -1,8 +1,9 @@
+import { Language, PageKey } from '../core/i18n/site-addresses';
 import { IconName } from '../shared/ui/icon/icon-name';
 
 export interface NavigationLink {
   readonly label: string;
-  readonly path: string;
+  readonly page: PageKey;
 }
 
 /** Title and description are for search engines; heading and intro are shown on the page. */
@@ -125,6 +126,35 @@ export interface FrequentQuestion {
   readonly answer: string;
 }
 
+export interface ContactContent {
+  readonly privacyNote: string;
+  readonly successHeading: string;
+  readonly successText: string;
+  readonly submitLabel: string;
+  readonly sendingLabel: string;
+  readonly reason: {
+    readonly label: string;
+    readonly placeholder: string;
+    readonly error: string;
+    readonly options: readonly ChoiceOption<ContactReason>[];
+  };
+  readonly formHeading: string;
+  readonly questions: { readonly heading: string; readonly items: readonly FrequentQuestion[] };
+}
+
+/** The not-found page in one language. */
+export interface NotFoundText {
+  readonly heading: string;
+  readonly intro: string;
+  readonly homeLabel: string;
+}
+
+export interface NotFoundContent {
+  readonly title: string;
+  readonly description: string;
+  readonly texts: Readonly<Record<Language, NotFoundText>>;
+}
+
 export interface SiteContent {
   readonly brandName: string;
   readonly navigation: readonly NavigationLink[];
@@ -134,15 +164,8 @@ export interface SiteContent {
     readonly text: string;
   };
   readonly footer: { readonly tagline: string };
-  readonly pages: {
-    readonly home: PageContent;
-    readonly services: PageContent;
-    readonly demos: PageContent;
-    readonly pricing: PageContent;
-    readonly contact: PageContent;
-    readonly firstTask: PageContent;
-    readonly notFound: PageContent;
-  };
+  readonly pages: Readonly<Record<PageKey, PageContent>>;
+  readonly languagePicker: { readonly label: string; readonly note: string };
   readonly fitDiagram: {
     readonly incomingLabel: string;
     readonly incoming: readonly string[];
@@ -165,18 +188,5 @@ export interface SiteContent {
     readonly plans: readonly PricingPlan[];
     readonly monthlyCosts: MonthlyCostsContent;
   };
-  readonly contact: {
-    readonly privacyNote: string;
-    readonly successHeading: string;
-    readonly successText: string;
-    readonly submitLabel: string;
-    readonly reason: {
-      readonly label: string;
-      readonly placeholder: string;
-      readonly error: string;
-      readonly options: readonly ChoiceOption<ContactReason>[];
-    };
-    readonly formHeading: string;
-    readonly questions: { readonly heading: string; readonly items: readonly FrequentQuestion[] };
-  };
+  readonly contact: ContactContent;
 }

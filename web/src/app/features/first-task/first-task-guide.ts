@@ -4,6 +4,7 @@ import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angula
 import { RouterLink } from '@angular/router';
 import { FORM_LOADING_TEXT } from '../../content/form-loading';
 import { SITE_CONTENT } from '../../content/site-content';
+import { PageLinkPipe } from '../../core/i18n/page-link';
 import { ContactDraftStore } from '../../core/contact-draft/contact-draft-store';
 import { TypedValuesRestorer } from '../../core/forms/restore-typed-values';
 import { Button } from '../../shared/ui/button/button';
@@ -12,7 +13,7 @@ import { hoursPerWeekValidator, parseHoursPerWeek } from './hours-per-week';
 
 @Component({
   selector: 'app-first-task-guide',
-  imports: [Button, ReactiveFormsModule, RouterLink],
+  imports: [Button, PageLinkPipe, ReactiveFormsModule, RouterLink],
   templateUrl: './first-task-guide.html',
   styleUrl: './first-task-guide.css',
 })

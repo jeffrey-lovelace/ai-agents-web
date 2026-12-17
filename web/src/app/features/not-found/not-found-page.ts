@@ -1,19 +1,62 @@
 import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
-import { SITE_CONTENT } from '../../content/site-content';
+import { NOT_FOUND_CONTENT } from '../../content/multilingual-content';
+import { addressOf, LANGUAGES } from '../../core/i18n/site-addresses';
 import { Button } from '../../shared/ui/button/button';
-import { PageHeader } from '../../shared/ui/page-header/page-header';
 
+/** One page for every unknown address of the three sites, so it speaks the three languages. */
 @Component({
   selector: 'app-not-found-page',
-  imports: [Button, PageHeader, RouterLink],
+  imports: [Button],
   template: `
-    <app-page-header [heading]="page.heading" [intro]="page.intro" />
-    <div class="container section">
-      <a appButton routerLink="/">Ir al inicio</a>
-    </div>
+    @for (version of versions; track version.language; let first = $first) {
+      <section [lang]="version.language" [class.first]="first">
+        <div class="container">
+          @if (first) {
+            <h1>{{ version.heading }}</h1>
+          } @else {
+            <h2>{{ version.heading }}</h2>
+          }
+          <p>{{ version.intro }}</p>
+          <a appButton [href]="version.home">{{ version.homeLabel }}</a>
+        </div>
+      </section>
+    }
+  `,
+  styles: `
+    section {
+      padding-block: var(--space-12);
+    }
+
+    section.first {
+      background: var(--surface-muted);
+    }
+
+    section + section {
+      border-top: 1px solid var(--color-line);
+    }
+
+    .container {
+      display: grid;
+      gap: var(--space-6);
+      justify-items: start;
+    }
+
+    h1,
+    h2 {
+      max-width: 20ch;
+    }
+
+    p {
+      color: var(--text-muted);
+      font-size: var(--text-lg);
+    }
   `,
 })
 export class NotFoundPage {
-  protected readonly page = SITE_CONTENT.pages.notFound;
+  // Plain links: the home of each language is a site of its own.
+  protected readonly versions = LANGUAGES.map((language) => ({
+    language,
+    home: addressOf('home', language),
+    ...NOT_FOUND_CONTENT.texts[language],
+  }));
 }
