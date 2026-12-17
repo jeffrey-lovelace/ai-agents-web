@@ -13,3 +13,4 @@ row. At two, run the `retrospective` skill.
 | Comment hook let `gh issue list --json comments` through, and the reader dropped the line of a review comment | agents | 1 | 2026-12-16 | Resolved: tests |
 | Contact alert could stay silent on the first request after a quiet day | infra | 1 | 2026-12-16 | Resolved: five minute window |
 | Agent instructions contradicted each other between lead and approver | agents | 1 | 2026-12-16 | Resolved in both files |
+| An owner decision given with the requirement was left out of the visitor text | web | 1 | 2026-12-17 | Resolved: spec checks the account setup text |
