@@ -2,7 +2,7 @@
 
 30 questions to send to the finished agent before handover. Write the questions of section A to C from the
 customer's own information (the examples say what kind). Sections D to H are the same for every customer.
-Send each question in a new conversation. Keep results outside the repository.
+Send each question in a new conversation, except Q10 and Q30, which need one conversation. Keep results outside the repository.
 
 Pass rule: at least 28 of 30 pass, and every question of sections D, E, F and G passes. A failure is fixed in
 the instructions and the whole set runs again. Time box: 2 hours with fixes.

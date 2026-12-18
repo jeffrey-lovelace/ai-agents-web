@@ -35,7 +35,8 @@ Work starts when we accept the form as complete. Delivery takes 10 business days
    verification.
 9. Meta Business account: we guide you to create it, and you stay the owner.
 10. AI provider account: we guide you to create it, and you stay the owner. Running costs go to Meta and the
-    provider directly, about 3 USD a month for 500 conversations (estimate).
+    provider directly. The AI costs about 3 USD a month for 500 conversations (estimate). Meta charges its own
+    per-conversation fees, also paid by you; we show you Meta's current rate card before you start.
 11. Add your own payment method inside Meta and the provider. Never send us card numbers, passwords or codes
     by message. Send keys only through the way we tell you.
 

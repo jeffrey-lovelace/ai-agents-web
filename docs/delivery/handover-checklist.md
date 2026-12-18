@@ -15,7 +15,9 @@ Done with the customer, in writing. Copy to the customer's folder outside the re
 - [ ] A list of what it answers and what it hands off, in plain words.
 - [ ] How to change their information: they send it to us (round of changes or support), we update it.
 - [ ] Their accounts at Meta and the AI provider, in their name, with the owner login theirs.
-- [ ] Monthly running costs they pay directly, and how to see them.
+- [ ] Monthly running costs they pay directly: AI about 3 USD for 500 conversations (estimate), and Meta's own
+      per-conversation fees (check Meta's current rate card). How to see both.
+- [ ] The conversation limit set (default 12 visitor messages of 500 characters), and that it can change.
 - [ ] The first month of support is included. After it, support is 99 USD a month, cancel any time. Without it
       the agent stops at the end of the included month, with 15 days notice.
 
