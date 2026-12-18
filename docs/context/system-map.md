@@ -53,8 +53,11 @@ settings must allow it.
 - `POST /api/contact`: 202 accepted, 400 invalid, 429 too many. `GET /health`.
 - Order: CORS, rate limit per IP (5 every 10 minutes), validation, `ISpamRule` checks, store.
 - A message needs a `ContactReason`. Rows stored before it existed have `Phone`, `PreferredDate` and `PreferredTime` instead.
-- A message needs `language` (`es`, `en` or `pt`, exactly), which `ContactApi` takes from the build. It is stored in
-  `Language`, the language to answer in. Rows stored before it have none.
+- `language` is `es`, `en` or `pt`, exactly, and `ContactApi` takes it from the build. It is stored in `Language`,
+  the language to answer in. It is optional, so a page still open from an older web is not rejected: then the row
+  has no `Language`, like rows stored before it. Require it in a later release.
+- A new required request field takes two releases: accept it as optional first, require it once that web is live,
+  because the API deploys before the web and open tabs keep the old bundle.
 - Spam gets 202 and is dropped, so bots learn nothing.
 - `IContactSubmissionStore`: in memory in Development, Table Storage elsewhere. Outside Development the
   API does not start without `ContactStorage:TableServiceUri`.

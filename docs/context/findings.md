@@ -17,3 +17,4 @@ row. At two, run the `retrospective` skill.
 | A component called new behavior that no test covered, so removing the call kept every test green | web | 1 | 2026-12-17 | Resolved: component tests through an injected service |
 | Machine translations could reach prod visitors with no fluent review | web | 1 | 2026-12-17 | Resolved: `check-languages --release` in the prod deployment |
 | Home links and the router used `/en/` and `/pt/`, which Static Web Apps redirects | web | 1 | 2026-12-17 | Resolved: `SiteLocationStrategy`, checked in `check-languages` |
+| A new required request field would have broken requests from the web still live during the deploy | api | 1 | 2026-12-18 | Resolved: `Language` optional for one release, rule in the system map |
