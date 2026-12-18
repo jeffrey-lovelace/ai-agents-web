@@ -83,6 +83,14 @@ describe('DemoConversation', () => {
     expect(limited.canSend).toBe(false);
   });
 
+  it('is closed after an invalid turn or a limit, not after a failure that can be retried', () => {
+    const asked = DemoConversation.start().send('Hola');
+
+    expect(asked.fail('invalid').closed).toBe(true);
+    expect(asked.fail('visitor_limit').closed).toBe(true);
+    expect(asked.fail('provider_failed').closed).toBe(false);
+  });
+
   it('closes the box when no messages are left', () => {
     const last = DemoConversation.start()
       .send('Hola')
@@ -94,6 +102,7 @@ describe('DemoConversation', () => {
   it('retries provider and network failures only', () => {
     expect(isRetryable('provider_failed')).toBe(true);
     expect(isRetryable('unreachable')).toBe(true);
+    expect(isRetryable('invalid')).toBe(false);
     expect(isRetryable('daily_limit')).toBe(false);
     expect(isRetryable('visitor_limit')).toBe(false);
   });

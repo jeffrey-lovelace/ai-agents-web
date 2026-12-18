@@ -1,18 +1,34 @@
 .demo {
   display: grid;
-  gap: var(--space-12);
+  gap: var(--space-8);
   align-items: start;
+  grid-template-areas:
+    'chat'
+    'calendar'
+    'next';
 }
 
 @media (min-width: 60rem) {
   .demo {
     grid-template-columns: minmax(0, 3fr) minmax(16rem, 2fr);
+    grid-template-areas:
+      'chat calendar'
+      'next calendar';
   }
 }
 
 .chat {
+  grid-area: chat;
   display: grid;
   gap: var(--space-4);
+}
+
+.calendar {
+  grid-area: calendar;
+}
+
+.next-step {
+  grid-area: next;
 }
 
 h2 {

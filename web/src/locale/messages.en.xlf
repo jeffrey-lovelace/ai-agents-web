@@ -444,12 +444,6 @@
         <target>Answers frequent questions with your business information.</target>
       </segment>
     </unit>
-    <unit id="2809996959832919910">
-      <segment state="translated">
-        <source>Llegaste a los 12 mensajes de esta conversación. Puedes empezar otra.</source>
-        <target>You reached the 12 messages of this conversation. You can start another one.</target>
-      </segment>
-    </unit>
     <unit id="2842130197275916050">
       <segment state="translated">
         <source>Nuestro trabajo: el soporte mensual</source>
@@ -798,6 +792,12 @@
         <target>Supplier invoices</target>
       </segment>
     </unit>
+    <unit id="4229462875103270631">
+      <segment state="translated">
+        <source>No pudimos enviar ese mensaje. Empieza otra conversación.</source>
+        <target>We could not send that message. Start another conversation.</target>
+      </segment>
+    </unit>
     <unit id="42634379676454686">
       <segment state="translated">
         <source>Paquetes con precio fijo, desde <ph id="0" equiv="price" disp="price"/>.</source>
@@ -1102,6 +1102,12 @@
       <segment state="translated">
         <source>Motivo</source>
         <target>Reason</target>
+      </segment>
+    </unit>
+    <unit id="5734661701157089735">
+      <segment state="translated">
+        <source>Reservado: <ph id="0" equiv="day" disp="day"/> <ph id="1" equiv="time" disp="time"/></source>
+        <target>Booked: <ph id="0" equiv="day" disp="day"/> <ph id="1" equiv="time" disp="time"/></target>
       </segment>
     </unit>
     <unit id="5778077810920325902">
@@ -1876,6 +1882,12 @@
       <segment state="translated">
         <source>Hasta 5 servicios</source>
         <target>Up to 5 services</target>
+      </segment>
+    </unit>
+    <unit id="938363747573025599">
+      <segment state="translated">
+        <source>Llegaste a los <ph id="0" equiv="max" disp="max"/> mensajes de esta conversación. Puedes empezar otra.</source>
+        <target>You reached the <ph id="0" equiv="max" disp="max"/> messages of this conversation. You can start another one.</target>
       </segment>
     </unit>
     <unit id="978884083847629731">

@@ -24,9 +24,9 @@ export type DemoFailure =
   | 'provider_timeout'
   | 'unreachable';
 
-/** A failure after which the same turn can be sent again. */
+/** A failure after which the same turn can be sent again. An invalid turn would fail the same way. */
 export function isRetryable(failure: DemoFailure): boolean {
-  return ['invalid', 'provider_failed', 'provider_timeout', 'unreachable'].includes(failure);
+  return ['provider_failed', 'provider_timeout', 'unreachable'].includes(failure);
 }
 
 export const MAX_VISITOR_MESSAGES = 12;
@@ -60,6 +60,12 @@ export class DemoConversation {
   /** The visitor may write unless a turn is pending, failed or the conversation reached a limit. */
   get canSend(): boolean {
     return !this.waiting && this.failure === null && this.visitorMessagesLeft > 0;
+  }
+
+  /** The conversation cannot go on: a limit was reached or the API refused the turn for good. */
+  get closed(): boolean {
+    const refused = this.failure !== null && !isRetryable(this.failure);
+    return refused || (this.started && this.visitorMessagesLeft === 0);
   }
 
   get canRetry(): boolean {

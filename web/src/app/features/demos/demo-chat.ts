@@ -12,14 +12,19 @@ import {
 import { RouterLink } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { DEMO_CHAT_CONTENT } from '../../content/demo-chat-content';
-import { demoCalendar } from './demo-week';
+import { DemoDay, demoCalendar } from './demo-week';
 import { FORM_LOADING_TEXT } from '../../content/form-loading';
 import { PageLinkPipe } from '../../core/i18n/page-link';
 import { Alert } from '../../shared/ui/alert/alert';
 import { Button } from '../../shared/ui/button/button';
 import { Icon } from '../../shared/ui/icon/icon';
 import { DemoApi } from './demo-api';
-import { DemoConversation, DemoFailure, MAX_VISITOR_TEXT_LENGTH } from './demo-conversation';
+import {
+  DemoConversation,
+  DemoFailure,
+  MAX_VISITOR_MESSAGES,
+  MAX_VISITOR_TEXT_LENGTH,
+} from './demo-conversation';
 
 /** The live demo agent: a chat with an invented dental clinic and its sample week (issue 15). */
 @Component({
@@ -53,6 +58,16 @@ export class DemoChat {
     );
   });
 
+  /** Names the last booking for screen readers, since the calendar changes away from the chat. */
+  protected readonly bookedStatus = computed(() => {
+    const id = this.conversation().bookedSlots.at(-1);
+    if (id === undefined) {
+      return '';
+    }
+    const [day, time] = id.split('-');
+    return this.content.calendar.bookedStatus(this.content.calendar.days[day as DemoDay], time);
+  });
+
   constructor() {
     afterNextRender(() => this.ready.set(true));
     inject(DestroyRef).onDestroy(() => this.pending?.unsubscribe());
@@ -65,10 +80,12 @@ export class DemoChat {
     }
     this.draft.set('');
     this.ask(next);
+    this.keepFocus();
   }
 
   protected retry(): void {
     this.ask(this.conversation().retry());
+    this.keepFocus();
   }
 
   protected restart(): void {
@@ -96,6 +113,11 @@ export class DemoChat {
     });
   }
 
+  /** The button or suggestion that was pressed goes away or is disabled: the keyboard stays where it was typing. */
+  private keepFocus(): void {
+    afterNextRender(() => this.field()?.nativeElement.focus(), { injector: this.injector });
+  }
+
   private scrollToLatest(): void {
     afterNextRender(
       () => {
@@ -116,7 +138,9 @@ export class DemoChat {
       case 'provider_timeout':
         return failures.timeout;
       case 'conversation_limit':
-        return failures.conversationLimit;
+        return failures.conversationLimit(MAX_VISITOR_MESSAGES);
+      case 'invalid':
+        return failures.invalid;
       case 'visitor_limit':
         return failures.visitorLimit;
       case 'daily_limit':

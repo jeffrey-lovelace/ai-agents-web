@@ -371,11 +371,6 @@
         <source>Responde las preguntas frecuentes con la información de tu negocio.</source>
       </segment>
     </unit>
-    <unit id="2809996959832919910">
-      <segment>
-        <source>Llegaste a los 12 mensajes de esta conversación. Puedes empezar otra.</source>
-      </segment>
-    </unit>
     <unit id="2842130197275916050">
       <segment>
         <source>Nuestro trabajo: el soporte mensual</source>
@@ -666,6 +661,11 @@
         <source>Facturas de proveedores</source>
       </segment>
     </unit>
+    <unit id="4229462875103270631">
+      <segment>
+        <source>No pudimos enviar ese mensaje. Empieza otra conversación.</source>
+      </segment>
+    </unit>
     <unit id="42634379676454686">
       <segment>
         <source>Paquetes con precio fijo, desde <ph id="0" equiv="price" disp="price"/>.</source>
@@ -919,6 +919,11 @@
     <unit id="5715203354540160155">
       <segment>
         <source>Motivo</source>
+      </segment>
+    </unit>
+    <unit id="5734661701157089735">
+      <segment>
+        <source>Reservado: <ph id="0" equiv="day" disp="day"/> <ph id="1" equiv="time" disp="time"/></source>
       </segment>
     </unit>
     <unit id="5778077810920325902">
@@ -1564,6 +1569,11 @@
     <unit id="920120963114120889">
       <segment>
         <source>Hasta 5 servicios</source>
+      </segment>
+    </unit>
+    <unit id="938363747573025599">
+      <segment>
+        <source>Llegaste a los <ph id="0" equiv="max" disp="max"/> mensajes de esta conversación. Puedes empezar otra.</source>
       </segment>
     </unit>
     <unit id="978884083847629731">

@@ -29,6 +29,7 @@ export const DEMO_CHAT_CONTENT = {
     note: $localize`Semana inventada de la clínica.`,
     free: $localize`Libre`,
     booked: $localize`Reservada en esta demo`,
+    bookedStatus: (day: string, time: string) => $localize`Reservado: ${day}:day: ${time}:time:`,
     days: {
       mon: $localize`Lunes`,
       tue: $localize`Martes`,
@@ -42,7 +43,9 @@ export const DEMO_CHAT_CONTENT = {
     retryable: $localize`El agente no pudo responder. Tu conversación sigue aquí: intenta otra vez.`,
     timeout: $localize`El agente tardó demasiado. Tu conversación sigue aquí: intenta otra vez.`,
     retry: $localize`Intentar otra vez`,
-    conversationLimit: $localize`Llegaste a los 12 mensajes de esta conversación. Puedes empezar otra.`,
+    conversationLimit: (max: number) =>
+      $localize`Llegaste a los ${max}:max: mensajes de esta conversación. Puedes empezar otra.`,
+    invalid: $localize`No pudimos enviar ese mensaje. Empieza otra conversación.`,
     visitorLimit: $localize`Ya usaste las conversaciones de prueba de hoy. Vuelve mañana o mira cómo sería tener este agente en tu negocio.`,
     dailyLimit: $localize`La demo en vivo llegó a su límite de hoy. Mientras tanto, esta es una conversación grabada de ejemplo.`,
   },

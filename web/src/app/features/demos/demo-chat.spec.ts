@@ -192,4 +192,79 @@ describe('DemoChat', () => {
     expect(text()).toContain('12 mensajes');
     expect(element.querySelector<HTMLTextAreaElement>('#demo-message')?.disabled).toBe(true);
   });
+
+  it('keeps the keyboard in the field while the agent answers and after the answer', async () => {
+    await write('Hola');
+    const field = element.querySelector<HTMLTextAreaElement>('#demo-message');
+
+    expect(field?.readOnly).toBe(true);
+    expect(document.activeElement).toBe(field);
+
+    await reach({ reply: 'Hola', bookedSlot: null, visitorMessagesLeft: 11 });
+
+    expect(field?.readOnly).toBe(false);
+    expect(document.activeElement).toBe(field);
+  });
+
+  it('moves the keyboard to the field after a suggestion', async () => {
+    element.querySelector<HTMLButtonElement>('.suggestions button')?.click();
+    await fixture.whenStable();
+    await reach({ reply: 'Hola', bookedSlot: null, visitorMessagesLeft: 11 });
+
+    expect(document.activeElement).toBe(element.querySelector('#demo-message'));
+  });
+
+  it('moves the keyboard to the field after Retry removes its button', async () => {
+    await write('Hola');
+    await reach({ code: 'provider_failed' }, 502);
+    element.querySelector<HTMLButtonElement>('app-alert button')?.click();
+    await fixture.whenStable();
+    flushConfig();
+    http.expectOne(MESSAGES_URL).flush({ reply: 'Ya', bookedSlot: null, visitorMessagesLeft: 11 });
+    await fixture.whenStable();
+
+    expect(document.activeElement).toBe(element.querySelector('#demo-message'));
+  });
+
+  it('does not offer a retry for an invalid turn and offers a new conversation', async () => {
+    await write('Hola');
+    await reach({ code: 'invalid' }, 400);
+
+    expect(text()).toContain(DEMO_CHAT_CONTENT.failures.invalid);
+    expect(element.querySelector('app-alert button')).toBeNull();
+    expect(text()).toContain(DEMO_CHAT_CONTENT.form.restart);
+  });
+
+  it('offers no restart at the daily spending limit', async () => {
+    await write('Hola');
+    await reach({ code: 'daily_limit' }, 503);
+
+    expect(element.querySelector('.next-step button')).toBeNull();
+  });
+
+  it('announces a booking politely and puts the calendar before the next step', async () => {
+    await write('El martes a las 10:30');
+    await reach({ reply: 'Listo.', bookedSlot: 'tue-10:30', visitorMessagesLeft: 11 });
+
+    expect(element.querySelector('.calendar [role=status]')?.textContent).toContain(
+      'Reservado: Martes 10:30',
+    );
+    const order = Array.from(element.querySelector('.demo')?.children ?? []).map(
+      (child) => child.className,
+    );
+    expect(order.indexOf('calendar')).toBeLessThan(order.indexOf('next-step'));
+  });
+
+  it('does not claim a slot the API sends that is not free', async () => {
+    await write('uno');
+    await reach({ reply: 'Listo.', bookedSlot: 'tue-10:30', visitorMessagesLeft: 11 });
+    await write('dos');
+    flushConfig();
+    http
+      .expectOne(MESSAGES_URL)
+      .flush({ reply: 'Otra vez.', bookedSlot: 'tue-10:30', visitorMessagesLeft: 10 });
+    await fixture.whenStable();
+
+    expect(element.querySelectorAll('.slot--booked')).toHaveLength(1);
+  });
 });
