@@ -4,7 +4,9 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using AiAgentsWeb.Api.Demo;
 using AiAgentsWeb.Api.Demo.Agent;
+using Azure;
 using Azure.Core;
+using Azure.Identity;
 using Microsoft.Extensions.Options;
 
 namespace AiAgentsWeb.Api.Tests.Demo;
@@ -85,11 +87,35 @@ public sealed class FoundryDemoChatClientTests
         Assert.Equal($"The provider answered {(int)status}.", exception.Message);
     }
 
-    private static FoundryDemoChatClient Client(HttpMessageHandler handler) => new(
+    [Fact]
+    public async Task Body_that_is_not_json_is_a_provider_failure()
+    {
+        using var handler = new RecordingHandler(HttpStatusCode.OK, "<html>gateway</html>");
+
+        await Assert.ThrowsAsync<DemoProviderException>(() => Client(handler).CompleteAsync(Prompt, CancellationToken));
+    }
+
+    [Theory]
+    [InlineData(typeof(AuthenticationFailedException))]
+    [InlineData(typeof(CredentialUnavailableException))]
+    [InlineData(typeof(RequestFailedException))]
+    public async Task Credential_that_fails_is_a_provider_failure_without_its_text(Type failure)
+    {
+        using var handler = new RecordingHandler(HttpStatusCode.OK, "{}");
+        var exception = (Exception)Activator.CreateInstance(failure, "token request for secret-tenant")!;
+
+        var thrown = await Assert.ThrowsAsync<DemoProviderException>(
+            () => Client(handler, new FakeCredential { Failure = exception }).CompleteAsync(Prompt, CancellationToken));
+
+        Assert.DoesNotContain("secret-tenant", thrown.Message, StringComparison.Ordinal);
+        Assert.Null(handler.Request);
+    }
+
+    private static FoundryDemoChatClient Client(HttpMessageHandler handler, TokenCredential? credential = null) => new(
 #pragma warning disable CA2000 // The client owns nothing that outlives the test; the handler is disposed by the test.
         new HttpClient(handler, disposeHandler: false),
 #pragma warning restore CA2000
-        new FakeCredential(),
+        credential ?? new FakeCredential(),
         Options.Create(new DemoOptions { Endpoint = new Uri("https://ai-test.openai.azure.com/"), Deployment = "demo-agent" }));
 
     private static JsonElement Response(string content, string finishReason = "stop") =>
@@ -112,8 +138,10 @@ public sealed class FoundryDemoChatClientTests
 
     private sealed class FakeCredential : TokenCredential
     {
+        public Exception? Failure { get; init; }
+
         public override AccessToken GetToken(TokenRequestContext requestContext, CancellationToken cancellationToken) =>
-            new($"token-for-{string.Join(' ', requestContext.Scopes)}", DateTimeOffset.MaxValue);
+            Failure is not null ? throw Failure : new($"token-for-{string.Join(' ', requestContext.Scopes)}", DateTimeOffset.MaxValue);
 
         public override ValueTask<AccessToken> GetTokenAsync(TokenRequestContext requestContext, CancellationToken cancellationToken) =>
             ValueTask.FromResult(GetToken(requestContext, cancellationToken));

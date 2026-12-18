@@ -2,8 +2,7 @@ using AiAgentsWeb.Api.Configuration;
 using AiAgentsWeb.Api.Contact;
 using AiAgentsWeb.Api.Demo;
 
-// The demo sends its whole conversation each turn: up to 12 visitor and 12 agent messages.
-const long MaxRequestBodyBytes = 64 * 1024;
+const long MaxRequestBodyBytes = 32 * 1024;
 
 var builder = WebApplication.CreateBuilder(args);
 

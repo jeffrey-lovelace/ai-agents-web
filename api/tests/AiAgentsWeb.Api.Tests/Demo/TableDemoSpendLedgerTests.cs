@@ -2,6 +2,7 @@ using AiAgentsWeb.Api.Demo.Agent;
 using AiAgentsWeb.Api.Demo.Spend;
 using Azure;
 using Azure.Data.Tables;
+using Azure.Identity;
 
 namespace AiAgentsWeb.Api.Tests.Demo;
 
@@ -23,7 +24,7 @@ public sealed class TableDemoSpendLedgerTests
     {
         var table = new FakeTableClient();
 
-        await new TableDemoSpendLedger(table).AddAsync(Day, Usage, 3_053, CancellationToken);
+        await new TableDemoSpendLedger(table).SettleAsync(Day, 0, Usage, 3_053, CancellationToken);
 
         var row = Assert.Single(table.Rows.Values);
         Assert.Equal(3_053, row.GetInt64("CostMicroUsd"));
@@ -39,8 +40,8 @@ public sealed class TableDemoSpendLedgerTests
         var table = new FakeTableClient();
         var ledger = new TableDemoSpendLedger(table);
 
-        await ledger.AddAsync(Day, Usage, 3_053, CancellationToken);
-        await ledger.AddAsync(Day, Usage, 1_000, CancellationToken);
+        await ledger.SettleAsync(Day, 0, Usage, 3_053, CancellationToken);
+        await ledger.SettleAsync(Day, 0, Usage, 1_000, CancellationToken);
 
         Assert.Equal(4_053, await ledger.GetSpentMicroUsdAsync(Day, CancellationToken));
         Assert.Equal(0, await ledger.GetSpentMicroUsdAsync(Day.AddDays(1), CancellationToken));
@@ -51,7 +52,7 @@ public sealed class TableDemoSpendLedgerTests
     {
         var table = new FakeTableClient { FailuresLeft = 1, FailureStatus = 409 };
 
-        await new TableDemoSpendLedger(table).AddAsync(Day, Usage, 1_000, CancellationToken);
+        await new TableDemoSpendLedger(table).SettleAsync(Day, 0, Usage, 1_000, CancellationToken);
 
         Assert.Equal(0, table.FailuresLeft);
         Assert.Equal(1_000, Assert.Single(table.Rows.Values).GetInt64("CostMicroUsd"));
@@ -62,11 +63,11 @@ public sealed class TableDemoSpendLedgerTests
     {
         var table = new FakeTableClient();
         var ledger = new TableDemoSpendLedger(table);
-        await ledger.AddAsync(Day, Usage, 500, CancellationToken);
+        await ledger.SettleAsync(Day, 0, Usage, 500, CancellationToken);
         table.FailuresLeft = 1;
         table.FailureStatus = 412;
 
-        await ledger.AddAsync(Day, Usage, 1_000, CancellationToken);
+        await ledger.SettleAsync(Day, 0, Usage, 1_000, CancellationToken);
 
         Assert.Equal(0, table.FailuresLeft);
         Assert.Equal(1_500, await ledger.GetSpentMicroUsdAsync(Day, CancellationToken));
@@ -77,10 +78,11 @@ public sealed class TableDemoSpendLedgerTests
     {
         var table = new FakeTableClient { FailuresLeft = TableDemoSpendLedger.MaxAttempts, FailureStatus = 409 };
 
-        var exception = await Assert.ThrowsAsync<RequestFailedException>(
-            () => new TableDemoSpendLedger(table).AddAsync(Day, Usage, 1_000, CancellationToken));
+        var exception = await Assert.ThrowsAsync<DemoLedgerException>(
+            () => new TableDemoSpendLedger(table).SettleAsync(Day, 0, Usage, 1_000, CancellationToken));
 
-        Assert.Equal(409, exception.Status);
+        Assert.Equal("The spend ledger failed with status 409.", exception.Message);
+        Assert.IsType<RequestFailedException>(exception.InnerException);
     }
 
     [Fact]
@@ -88,9 +90,83 @@ public sealed class TableDemoSpendLedgerTests
     {
         var table = new FakeTableClient { FailuresLeft = 2, FailureStatus = 403 };
 
-        await Assert.ThrowsAsync<RequestFailedException>(
-            () => new TableDemoSpendLedger(table).AddAsync(Day, Usage, 1_000, CancellationToken));
+        await Assert.ThrowsAsync<DemoLedgerException>(
+            () => new TableDemoSpendLedger(table).SettleAsync(Day, 0, Usage, 1_000, CancellationToken));
         Assert.Equal(1, table.FailuresLeft);
+    }
+
+    [Fact]
+    public async Task Failed_sign_in_to_the_store_is_a_ledger_failure()
+    {
+        var table = new FakeTableClient { FailWith = new AuthenticationFailedException("secret detail") };
+
+        var exception = await Assert.ThrowsAsync<DemoLedgerException>(
+            () => new TableDemoSpendLedger(table).TryReserveAsync(Day, 1_000, 10_000, CancellationToken));
+
+        Assert.DoesNotContain("secret detail", exception.Message, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task Reading_failure_is_a_ledger_failure()
+    {
+        var table = new FakeTableClient { FailWith = new RequestFailedException(500, "Simulated.") };
+
+        await Assert.ThrowsAsync<DemoLedgerException>(() => new TableDemoSpendLedger(table).GetSpentMicroUsdAsync(Day, CancellationToken));
+    }
+
+    [Fact]
+    public async Task Reservation_within_the_limit_is_held_and_one_beyond_it_is_refused_without_a_write()
+    {
+        var table = new FakeTableClient();
+        var ledger = new TableDemoSpendLedger(table);
+
+        Assert.True(await ledger.TryReserveAsync(Day, 6_000, 10_000, CancellationToken));
+        Assert.False(await ledger.TryReserveAsync(Day, 4_001, 10_000, CancellationToken));
+        Assert.True(await ledger.TryReserveAsync(Day, 4_000, 10_000, CancellationToken));
+
+        Assert.Equal(10_000, await ledger.GetSpentMicroUsdAsync(Day, CancellationToken));
+    }
+
+    [Fact]
+    public async Task Reservation_that_loses_the_race_is_decided_again_against_the_new_total()
+    {
+        var table = new FakeTableClient();
+        var ledger = new TableDemoSpendLedger(table);
+        await ledger.TryReserveAsync(Day, 6_000, 10_000, CancellationToken);
+        table.OnNextUpdate = () => table.Rows.Values.Single()["CostMicroUsd"] = 9_000L;
+
+        var reserved = await ledger.TryReserveAsync(Day, 2_000, 10_000, CancellationToken);
+
+        Assert.False(reserved);
+        Assert.Equal(9_000, await ledger.GetSpentMicroUsdAsync(Day, CancellationToken));
+    }
+
+    [Fact]
+    public async Task Settling_replaces_the_reservation_with_the_real_cost()
+    {
+        var table = new FakeTableClient();
+        var ledger = new TableDemoSpendLedger(table);
+        await ledger.TryReserveAsync(Day, 26_730, 250_000, CancellationToken);
+
+        await ledger.SettleAsync(Day, 26_730, Usage, 3_053, CancellationToken);
+
+        var row = Assert.Single(table.Rows.Values);
+        Assert.Equal(3_053, row.GetInt64("CostMicroUsd"));
+        Assert.Equal(1, row.GetInt64("Calls"));
+    }
+
+    [Fact]
+    public async Task Releasing_gives_the_reservation_back_without_counting_a_call()
+    {
+        var table = new FakeTableClient();
+        var ledger = new TableDemoSpendLedger(table);
+        await ledger.TryReserveAsync(Day, 26_730, 250_000, CancellationToken);
+
+        await ledger.ReleaseAsync(Day, 26_730, CancellationToken);
+
+        var row = Assert.Single(table.Rows.Values);
+        Assert.Equal(0, row.GetInt64("CostMicroUsd"));
+        Assert.Null(row.GetInt64("Calls"));
     }
 
     /// <summary>Rows in memory, with ETags, and writes that fail on demand as if another call got there first.</summary>
@@ -102,9 +178,20 @@ public sealed class TableDemoSpendLedgerTests
 
         public int FailureStatus { get; set; }
 
+        /// <summary>Thrown by every call, for failures that are not a lost race.</summary>
+        public Exception? FailWith { get; set; }
+
+        /// <summary>Runs once before the next update is checked, as another call writing in between.</summary>
+        public Action? OnNextUpdate { get; set; }
+
         public override Task<NullableResponse<T>> GetEntityIfExistsAsync<T>(
             string partitionKey, string rowKey, IEnumerable<string>? select = null, CancellationToken cancellationToken = default)
         {
+            if (FailWith is not null)
+            {
+                throw FailWith;
+            }
+
             NullableResponse<T> response = Rows.TryGetValue((partitionKey, rowKey), out var row)
                 ? Response.FromValue((T)(object)Copy(row), null!)
                 : new MissingRow<T>();
@@ -128,6 +215,14 @@ public sealed class TableDemoSpendLedgerTests
         {
             var row = (TableEntity)(object)entity;
             FailIfAsked();
+            var interference = OnNextUpdate;
+            OnNextUpdate = null;
+            if (interference is not null)
+            {
+                interference();
+                Rows[(row.PartitionKey, row.RowKey)] = Stamped(Rows[(row.PartitionKey, row.RowKey)]);
+            }
+
             if (Rows[(row.PartitionKey, row.RowKey)].ETag != ifMatch)
             {
                 throw new RequestFailedException(412, "Changed.");

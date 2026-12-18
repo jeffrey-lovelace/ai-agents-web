@@ -1,12 +1,17 @@
+using Microsoft.AspNetCore.Mvc;
+
 namespace AiAgentsWeb.Api.Demo;
 
 public static class DemoEndpoints
 {
     public const string MessagesPath = "/api/demo/messages";
+    public const long MaxRequestBodyBytes = 64 * 1024;
 
     public static IEndpointRouteBuilder MapDemoEndpoints(this IEndpointRouteBuilder endpoints)
     {
-        endpoints.MapPost(MessagesPath, ReplyAsync);
+        // The whole conversation travels each turn: 12 visitor and 12 agent messages. Other endpoints keep the
+        // smaller limit of the server.
+        endpoints.MapPost(MessagesPath, ReplyAsync).WithMetadata(new RequestSizeLimitAttribute(MaxRequestBodyBytes));
         return endpoints;
     }
 
@@ -16,7 +21,10 @@ public static class DemoEndpoints
         HttpContext httpContext,
         CancellationToken cancellationToken)
     {
-        var visitor = httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown";
+        // Behind the Container Apps ingress this is the visitor's address only because the forwarded headers are
+        // trusted (ASPNETCORE_FORWARDEDHEADERS_ENABLED in infra/modules/api.bicep); without them every visitor
+        // would share the ingress address and its allowance.
+        var visitor = DemoVisitorKey.From(httpContext.Connection.RemoteIpAddress);
         var outcome = await agent.ReplyAsync(request, visitor, cancellationToken);
 
         return outcome.Refusal is { } refusal

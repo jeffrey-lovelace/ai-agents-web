@@ -2,6 +2,7 @@ using System.Globalization;
 using AiAgentsWeb.Api.Demo.Agent;
 using Azure;
 using Azure.Data.Tables;
+using Azure.Identity;
 
 namespace AiAgentsWeb.Api.Demo.Spend;
 
@@ -11,7 +12,7 @@ namespace AiAgentsWeb.Api.Demo.Spend;
 /// </summary>
 public sealed class TableDemoSpendLedger(TableClient tableClient) : IDemoSpendLedger
 {
-    public const int MaxAttempts = 5;
+    public const int MaxAttempts = 8;
 
     private const string InputTokens = nameof(DemoTokenUsage.InputTokens);
     private const string CachedInputTokens = nameof(DemoTokenUsage.CachedInputTokens);
@@ -21,45 +22,105 @@ public sealed class TableDemoSpendLedger(TableClient tableClient) : IDemoSpendLe
 
     public async Task<long> GetSpentMicroUsdAsync(DateOnly day, CancellationToken cancellationToken)
     {
-        var row = await ReadAsync(day, cancellationToken);
-        return row?.GetInt64(CostMicroUsd) ?? 0;
+        try
+        {
+            var row = await ReadAsync(day, cancellationToken);
+            return row?.GetInt64(CostMicroUsd) ?? 0;
+        }
+        catch (Exception exception) when (IsStoreFailure(exception))
+        {
+            throw Failure(exception);
+        }
     }
 
-    public async Task AddAsync(DateOnly day, DemoTokenUsage usage, long costMicroUsd, CancellationToken cancellationToken)
+    public Task<bool> TryReserveAsync(DateOnly day, long reserveMicroUsd, long limitMicroUsd, CancellationToken cancellationToken) =>
+        UpdateAsync(day, row =>
+        {
+            var spent = row.GetInt64(CostMicroUsd) ?? 0;
+            if (spent + reserveMicroUsd > limitMicroUsd)
+            {
+                return false;
+            }
+
+            row[CostMicroUsd] = spent + reserveMicroUsd;
+            return true;
+        }, cancellationToken);
+
+    public async Task SettleAsync(
+        DateOnly day, long reservedMicroUsd, DemoTokenUsage usage, long costMicroUsd, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(usage);
-
-        for (var attempt = 1; ; attempt++)
+        await UpdateAsync(day, row =>
         {
-            try
-            {
-                await WriteAsync(day, usage, costMicroUsd, cancellationToken);
-                return;
-            }
-            catch (RequestFailedException exception) when (IsLostRace(exception) && attempt < MaxAttempts)
-            {
-                // Another call wrote the row since we read it: read it again and add on top.
-            }
-        }
+            row[CostMicroUsd] = (row.GetInt64(CostMicroUsd) ?? 0) + costMicroUsd - reservedMicroUsd;
+            row[InputTokens] = (row.GetInt64(InputTokens) ?? 0) + usage.InputTokens;
+            row[CachedInputTokens] = (row.GetInt64(CachedInputTokens) ?? 0) + usage.CachedInputTokens;
+            row[OutputTokens] = (row.GetInt64(OutputTokens) ?? 0) + usage.OutputTokens;
+            row[Calls] = (row.GetInt64(Calls) ?? 0) + 1;
+            return true;
+        }, cancellationToken);
+    }
+
+    public async Task ReleaseAsync(DateOnly day, long reservedMicroUsd, CancellationToken cancellationToken)
+    {
+        await UpdateAsync(day, row =>
+        {
+            row[CostMicroUsd] = (row.GetInt64(CostMicroUsd) ?? 0) - reservedMicroUsd;
+            return true;
+        }, cancellationToken);
     }
 
     public static (string PartitionKey, string RowKey) KeysOf(DateOnly day) =>
         (day.ToString("yyyy-MM", CultureInfo.InvariantCulture), day.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture));
 
-    private async Task WriteAsync(DateOnly day, DemoTokenUsage usage, long costMicroUsd, CancellationToken cancellationToken)
+    /// <summary>Applies the change to the day's row; false from the change means nothing is written.</summary>
+    private async Task<bool> UpdateAsync(DateOnly day, Func<TableEntity, bool> change, CancellationToken cancellationToken)
+    {
+        try
+        {
+            for (var attempt = 1; ; attempt++)
+            {
+                try
+                {
+                    return await WriteAsync(day, change, cancellationToken);
+                }
+                catch (RequestFailedException exception) when (IsLostRace(exception) && attempt < MaxAttempts)
+                {
+                    // Another call wrote the row since we read it: wait a random moment so the callers stop
+                    // colliding, read it again and apply the change on top.
+                    await Task.Delay(TimeSpan.FromMilliseconds(Random.Shared.Next(5, 20 * attempt)), cancellationToken);
+                }
+            }
+        }
+        catch (Exception exception) when (IsStoreFailure(exception))
+        {
+            throw Failure(exception);
+        }
+    }
+
+    private async Task<bool> WriteAsync(DateOnly day, Func<TableEntity, bool> change, CancellationToken cancellationToken)
     {
         var row = await ReadAsync(day, cancellationToken);
         if (row is null)
         {
             var (partitionKey, rowKey) = KeysOf(day);
             row = new TableEntity(partitionKey, rowKey);
-            Add(row, usage, costMicroUsd);
+            if (!change(row))
+            {
+                return false;
+            }
+
             await tableClient.AddEntityAsync(row, cancellationToken);
-            return;
+            return true;
         }
 
-        Add(row, usage, costMicroUsd);
+        if (!change(row))
+        {
+            return false;
+        }
+
         await tableClient.UpdateEntityAsync(row, row.ETag, TableUpdateMode.Replace, cancellationToken);
+        return true;
     }
 
     private async Task<TableEntity?> ReadAsync(DateOnly day, CancellationToken cancellationToken)
@@ -70,14 +131,11 @@ public sealed class TableDemoSpendLedger(TableClient tableClient) : IDemoSpendLe
         return response.HasValue ? response.Value : null;
     }
 
-    private static void Add(TableEntity row, DemoTokenUsage usage, long costMicroUsd)
-    {
-        row[InputTokens] = (row.GetInt64(InputTokens) ?? 0) + usage.InputTokens;
-        row[CachedInputTokens] = (row.GetInt64(CachedInputTokens) ?? 0) + usage.CachedInputTokens;
-        row[OutputTokens] = (row.GetInt64(OutputTokens) ?? 0) + usage.OutputTokens;
-        row[CostMicroUsd] = (row.GetInt64(CostMicroUsd) ?? 0) + costMicroUsd;
-        row[Calls] = (row.GetInt64(Calls) ?? 0) + 1;
-    }
+    private static bool IsStoreFailure(Exception exception) => exception is RequestFailedException or AuthenticationFailedException;
+
+    // Only the status: the exception text of a failed request can quote the row.
+    private static DemoLedgerException Failure(Exception exception) => new(
+        $"The spend ledger failed with status {(exception as RequestFailedException)?.Status ?? 0}.", exception);
 
     // 409: another call added the day's row first. 412: another call updated it since we read it.
     private static bool IsLostRace(RequestFailedException exception) =>

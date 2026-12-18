@@ -15,6 +15,8 @@ internal sealed class DemoApiFactory : WebApplicationFactory<Program>
 
     public InMemoryDemoSpendLedger Ledger { get; } = new();
 
+    public FlakyDemoSpendLedger Flaky => field ??= new FlakyDemoSpendLedger(Ledger);
+
     public CapturingLoggerProvider Logs { get; } = new();
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
@@ -24,7 +26,7 @@ internal sealed class DemoApiFactory : WebApplicationFactory<Program>
         builder.ConfigureTestServices(services =>
         {
             services.AddSingleton<IDemoChatClient>(ChatClient);
-            services.AddSingleton<IDemoSpendLedger>(Ledger);
+            services.AddSingleton<IDemoSpendLedger>(Flaky);
         });
     }
 }

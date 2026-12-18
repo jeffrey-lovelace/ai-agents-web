@@ -24,12 +24,24 @@ public sealed partial record DemoMessageRequest : IValidatableObject
     [Required, Length(0, MaxFreeSlots)]
     public IReadOnlyList<string>? FreeSlots { get; init; }
 
-    public int VisitorMessageCount => Messages?.Count(message => message.IsFromVisitor) ?? 0;
+    public int VisitorMessageCount => Messages?.Count(message => message?.IsFromVisitor == true) ?? 0;
 
+    /// <summary>
+    /// Counted from the history the browser sends, so a visitor can trim it to look like a new conversation and
+    /// dodge the conversations-per-day limit. The messages-per-day limit of the same visitor is the one that binds
+    /// (ADR 8): every call takes one message whatever the history says.
+    /// </summary>
     public bool StartsConversation => VisitorMessageCount == 1;
 
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {
+        // A null element would fail every check below, so it is the only one reported.
+        if (Messages?.Any(message => message is null) == true)
+        {
+            yield return new ValidationResult("Messages cannot be null.", [nameof(Messages)]);
+            yield break;
+        }
+
         if (Messages is { Count: > 0 } messages && !messages[^1].IsFromVisitor)
         {
             yield return new ValidationResult("The last message must be the visitor's.", [nameof(Messages)]);

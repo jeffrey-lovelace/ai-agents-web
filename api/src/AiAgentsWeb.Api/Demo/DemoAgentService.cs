@@ -32,25 +32,67 @@ public sealed partial class DemoAgentService(
         }
 
         var today = DateOnly.FromDateTime(timeProvider.GetUtcNow().UtcDateTime);
-        var spent = await ledger.GetSpentMicroUsdAsync(today, cancellationToken);
-        if (spent + pricing.WorstCaseCallMicroUsd() > pricing.DailyLimitMicroUsd())
+
+        // The worst case is held before the model runs, so calls running at the same time cannot pass the limit
+        // together. What stays held after a timeout or a cancellation is charged as spent: the model may have run.
+        var reserved = pricing.WorstCaseCallMicroUsd();
+        try
         {
-            return Refuse(DemoRefusal.DailyLimit);
+            if (!await ledger.TryReserveAsync(today, reserved, pricing.DailyLimitMicroUsd(), cancellationToken))
+            {
+                return Refuse(DemoRefusal.DailyLimit);
+            }
+        }
+        catch (DemoLedgerException exception)
+        {
+            LogLedgerFailed(exception.Message);
+            return Refuse(DemoRefusal.LedgerUnavailable);
         }
 
         var completion = await CompleteAsync(request, cancellationToken);
         if (completion.Refusal is { } refusal)
         {
+            if (refusal == DemoRefusal.ProviderFailed)
+            {
+                await ReleaseAsync(today, reserved);
+            }
+
             return Refuse(refusal);
         }
 
         var answer = completion.Answer!;
-        await ledger.AddAsync(today, answer.Usage, pricing.CostMicroUsd(answer.Usage), cancellationToken);
+        await SettleAsync(today, reserved, answer.Usage);
 
         // The model may name a slot the visitor never had; only a free one counts as booked.
         var bookedSlot = request.FreeSlots!.Contains(answer.BookedSlot) ? answer.BookedSlot : null;
         return DemoOutcome.Replied(new DemoReply(
             answer.Reply, bookedSlot, DemoMessageRequest.MaxVisitorMessages - visitorMessages));
+    }
+
+    // The model was already paid for, so these never use the request's token: a visitor who leaves must not
+    // leave the ledger behind. If the ledger fails here the reservation stays, which overstates the spend and is safe.
+    private async Task SettleAsync(DateOnly day, long reserved, DemoTokenUsage usage)
+    {
+        try
+        {
+            await ledger.SettleAsync(day, reserved, usage, pricing.CostMicroUsd(usage), CancellationToken.None);
+        }
+        catch (DemoLedgerException exception)
+        {
+            LogLedgerFailed(exception.Message);
+        }
+    }
+
+    private async Task ReleaseAsync(DateOnly day, long reserved)
+    {
+        try
+        {
+            await ledger.ReleaseAsync(day, reserved, CancellationToken.None);
+        }
+        catch (DemoLedgerException exception)
+        {
+            LogLedgerFailed(exception.Message);
+        }
     }
 
     private async Task<(DemoCompletion? Answer, DemoRefusal? Refusal)> CompleteAsync(
@@ -96,6 +138,9 @@ public sealed partial class DemoAgentService(
 
     [LoggerMessage(LogLevel.Information, "Demo agent refused: {Code}.")]
     private partial void LogRefused(string code);
+
+    [LoggerMessage(LogLevel.Error, "Demo spend ledger failed: {Reason}")]
+    private partial void LogLedgerFailed(string reason);
 
     [LoggerMessage(LogLevel.Warning, "Demo agent provider failed: {Reason}")]
     private partial void LogProviderFailed(string reason);

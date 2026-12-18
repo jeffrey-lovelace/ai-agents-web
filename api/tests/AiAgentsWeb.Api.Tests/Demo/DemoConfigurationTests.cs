@@ -1,3 +1,5 @@
+using AiAgentsWeb.Api.Demo;
+using AiAgentsWeb.Api.Demo.Agent;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 
@@ -20,5 +22,17 @@ public sealed class DemoConfigurationTests
         var exception = Assert.Throws<InvalidOperationException>(() => factory.Services);
 
         Assert.Equal($"{missing} is required outside Development.", exception.Message);
+    }
+
+    [Fact]
+    public void Worst_case_input_covers_the_longest_request_the_api_accepts()
+    {
+        // One token per character is more than any tokenizer gives for text; it is the bound the reservation uses.
+        var longest = DemoClinicInstructions.Text.Length
+            + (DemoMessageRequest.MaxVisitorMessages + 1) * DemoMessageRequest.MaxVisitorTextLength
+            + DemoMessageRequest.MaxVisitorMessages * DemoMessageRequest.MaxAgentTextLength
+            + DemoClinicInstructions.Context(new DemoPrompt("es", [], [.. Enumerable.Repeat("wed-09:00", DemoMessageRequest.MaxFreeSlots)], 400)).Length;
+
+        Assert.True(new DemoOptions().WorstCaseInputTokens >= longest, $"{longest} characters need more than the default.");
     }
 }

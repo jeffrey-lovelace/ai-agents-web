@@ -2,7 +2,9 @@ using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using Azure;
 using Azure.Core;
+using Azure.Identity;
 using Microsoft.Extensions.Options;
 
 namespace AiAgentsWeb.Api.Demo.Agent;
@@ -34,7 +36,7 @@ public sealed class FoundryDemoChatClient(
     {
         ArgumentNullException.ThrowIfNull(prompt);
         var settings = options.Value;
-        var token = await credential.GetTokenAsync(new TokenRequestContext(Scopes), cancellationToken);
+        var token = await TokenAsync(cancellationToken);
 
         using var request = new HttpRequestMessage(HttpMethod.Post, new Uri(settings.Endpoint!, "openai/v1/chat/completions"))
         {
@@ -49,9 +51,29 @@ public sealed class FoundryDemoChatClient(
             throw new DemoProviderException($"The provider answered {(int)response.StatusCode}.");
         }
 
-        using var document = await JsonDocument.ParseAsync(
-            await response.Content.ReadAsStreamAsync(cancellationToken), cancellationToken: cancellationToken);
-        return Read(document.RootElement);
+        try
+        {
+            using var document = await JsonDocument.ParseAsync(
+                await response.Content.ReadAsStreamAsync(cancellationToken), cancellationToken: cancellationToken);
+            return Read(document.RootElement);
+        }
+        catch (JsonException exception)
+        {
+            throw new DemoProviderException("The answer was not JSON.", exception);
+        }
+    }
+
+    // The messages of these exceptions can quote the token request, so they stay in the inner exception.
+    private async Task<AccessToken> TokenAsync(CancellationToken cancellationToken)
+    {
+        try
+        {
+            return await credential.GetTokenAsync(new TokenRequestContext(Scopes), cancellationToken);
+        }
+        catch (Exception exception) when (exception is AuthenticationFailedException or RequestFailedException)
+        {
+            throw new DemoProviderException("The credential could not get a token.", exception);
+        }
     }
 
     public static JsonObject Body(DemoPrompt prompt, string deployment)

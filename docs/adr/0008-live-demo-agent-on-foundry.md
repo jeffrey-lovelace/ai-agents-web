@@ -39,7 +39,7 @@ browser holds the history and sends it each turn.
   matched against a strict pattern so they cannot carry instructions).
 - Response 200: `reply`, `bookedSlot` (one of the free slots, or null) and `visitorMessagesLeft`.
 - Failures are ProblemDetails with a `code` and no visitor text (ADR 6): 400 `invalid`, 429
-  `conversation_limit` or `visitor_limit`, 503 `daily_limit`, 502 `provider_failed`, 504 `provider_timeout`
+  `conversation_limit` or `visitor_limit`, 503 `daily_limit` or `ledger_unavailable`, 502 `provider_failed`, 504 `provider_timeout`
   (after 20 seconds). The browser keeps the history, so "try again" resends the same turn.
 
 **Owners.**
@@ -56,15 +56,26 @@ tests), `IDemoSpendLedger` (Table Storage, in memory in Development) and `TimePr
 
 **Limits, in this order.**
 
-1. Per visitor: two ASP.NET Core rate limiter policies partitioned by IP, like the contact form: 3 conversations
-   (a request with one visitor message) and 36 messages a day. They live in memory, so a restart resets them; the
-   spending limit is the hard guard.
+1. Per visitor: two in-memory limits partitioned by IP (an IPv6 address by its /64, since one device holds the whole
+   range): 3 conversations (a request with one visitor message) and 36 messages a day. A restart resets them; the
+   spending limit is the hard guard. The client sends the history, so a visitor can trim it to look like a new
+   conversation and dodge the 3 conversations; the 36 messages a day still count every call, and that is the limit
+   that binds. The IP is the visitor's only when the forwarded headers are trusted
+   (`ASPNETCORE_FORWARDEDHEADERS_ENABLED` in `api.bicep`).
 2. Per conversation: validation rejects a 13th visitor message with `conversation_limit`. A visitor who trims the
-   history only starts a new conversation, which limit 1 counts.
+   history only starts a new conversation, which limit 1 counts as above. The demo endpoint accepts a body of 64 KB;
+   the rest of the API keeps 32 KB.
 3. Per day: the table `DemoSpend` has one row per UTC day with input, cached and output tokens and the cost in
-   micro-USD. Before a call the service refuses when the total plus the worst case of one call (about 0.001) passes
-   the limit. After the call it adds the tokens that the provider reports, with an ETag update and retry. Several
-   calls at once can pass the limit by a few thousandths, which is accepted. Limits: 1 USD in prod, 0.25 in dev.
+   micro-USD. Before the model runs the service reserves the worst case of one call with an ETag update: the
+   reservation succeeds only if the total stays within the limit, so calls at the same time cannot pass it together.
+   The worst case is 30,000 input tokens (one per character of the longest request, instructions included, which a
+   test keeps true) and 400 output tokens, about 0.027 USD. After the call the reservation is replaced by the cost
+   the provider reports. A call that times out or whose visitor leaves keeps the worst case as spent, because the
+   model may have run; a provider failure gives the reservation back. Settling uses no cancellation token, since the
+   model was already paid for. If the table fails before the call, the answer is 503 `ledger_unavailable` and the
+   model is not called; if it fails after, the reply is still sent and the reservation stays, which overstates the
+   spend. The only spend above the limit is the real cost of a call over its reservation, which the token limits
+   rule out. Limits: 1 USD in prod, 0.25 in dev.
 4. Output: at most 300 tokens per answer.
 
 **No text kept.** The ledger holds counts only. Logs hold the outcome, token counts and duration. Request bodies
