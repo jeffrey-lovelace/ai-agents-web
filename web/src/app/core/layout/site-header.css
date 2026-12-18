@@ -8,7 +8,7 @@ header {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  min-height: 4.5rem;
+  min-height: 5rem;
 }
 
 .menu-button {

@@ -3,7 +3,6 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ContactDraftStore } from '../../core/contact-draft/contact-draft-store';
 import { PageLinkPipe } from '../../core/i18n/page-link';
-import { publishedPackages } from '../../core/pricing/package-catalog';
 import { PACKAGE_TERMS, PRODUCTION_BUILD } from '../../core/pricing/package-tokens';
 import { PACKAGE_TEXTS } from '../../content/packages-content';
 import { SITE_CONTENT } from '../../content/site-content';
@@ -11,9 +10,9 @@ import { Button } from '../../shared/ui/button/button';
 import { CallToAction } from '../../shared/ui/call-to-action/call-to-action';
 import { PageHeader } from '../../shared/ui/page-header/page-header';
 import {
-  buildPackageView,
   COSTS_SECTION,
   PackageView,
+  publishedViews,
   REFUND_SECTION,
 } from '../../shared/ui/price-card/package-view';
 import { PriceCard } from '../../shared/ui/price-card/price-card';
@@ -165,8 +164,12 @@ export class PricingPage {
 
   private buildViews(): PackageView[] {
     const locale = inject(LOCALE_ID);
-    return publishedPackages(inject(PACKAGE_TERMS), inject(PRODUCTION_BUILD)).map((terms) =>
-      buildPackageView(terms, PACKAGE_TEXTS[terms.id], this.packages, locale),
+    return publishedViews(
+      inject(PACKAGE_TERMS),
+      inject(PRODUCTION_BUILD),
+      PACKAGE_TEXTS,
+      this.packages,
+      locale,
     );
   }
 }

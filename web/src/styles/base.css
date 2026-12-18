@@ -1,3 +1,28 @@
+/*
+ * While Archivo loads, the page is set in Arial scaled to the same width, so the text does not change its
+ * line breaks when the font arrives. The factors are the measured width of the site's English and Portuguese texts in each font and weight.
+ */
+@font-face {
+  font-family: 'Archivo Fallback';
+  font-weight: 100 599;
+  src: local('Arial'), local('Liberation Sans');
+  size-adjust: 98.5%;
+}
+
+@font-face {
+  font-family: 'Archivo Fallback';
+  font-weight: 600 900;
+  src: local('Arial Bold'), local('Liberation Sans Bold');
+  size-adjust: 95.9%;
+}
+
+@font-face {
+  font-family: 'Archivo Display Fallback';
+  font-weight: 600 900;
+  src: local('Arial Bold'), local('Liberation Sans Bold');
+  size-adjust: 110.7%;
+}
+
 *,
 *::before,
 *::after {
@@ -22,6 +47,7 @@ h1,
 h2,
 h3 {
   margin: 0;
+  font-family: var(--font-family-display);
   font-stretch: var(--width-display);
   font-weight: 680;
   line-height: 1.15;

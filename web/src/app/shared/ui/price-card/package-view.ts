@@ -1,4 +1,9 @@
-import { PackageId, PackageTerms, PRICE_CURRENCY } from '../../../core/pricing/package-catalog';
+import {
+  PackageId,
+  PackageTerms,
+  PRICE_CURRENCY,
+  publishedPackages,
+} from '../../../core/pricing/package-catalog';
 import { PackageText, PackagesContent } from '../../../content/site-content.model';
 
 /** A fact of a package: one line or a list, and optionally a link to the section that explains it. */
@@ -65,4 +70,17 @@ export function buildPackageView(
       { label: labels.provides, values: text.provides },
     ],
   };
+}
+
+/** The cards of the packages that may be shown: every page that lists packages builds them the same way. */
+export function publishedViews(
+  catalog: readonly PackageTerms[],
+  production: boolean,
+  texts: Readonly<Record<PackageId, PackageText>>,
+  content: PackagesContent,
+  locale: string,
+): PackageView[] {
+  return publishedPackages(catalog, production).map((terms) =>
+    buildPackageView(terms, texts[terms.id], content, locale),
+  );
 }

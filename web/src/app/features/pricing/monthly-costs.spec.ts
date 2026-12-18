@@ -75,7 +75,13 @@ describe('MonthlyCosts', () => {
 
   it('answers what happens without WhatsApp', () => {
     const costs = SITE_CONTENT.pricing.monthlyCosts;
-    const answer = articleWithHeading(costs.withoutWhatsApp.question);
-    expect(answer.textContent).toContain(costs.withoutWhatsApp.answer);
+    const note = element.querySelector('aside');
+    expect(note?.textContent).toContain(costs.withoutWhatsApp.question);
+    expect(note?.textContent).toContain(costs.withoutWhatsApp.answer);
+  });
+
+  it('shows that answer as a note under the three costs, not as a fourth one', () => {
+    expect(element.querySelectorAll('.costs > article')).toHaveLength(3);
+    expect(element.querySelector('.costs aside')).toBeNull();
   });
 });

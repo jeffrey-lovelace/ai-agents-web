@@ -8,15 +8,15 @@ are our own reasoning, not market data. Amounts are USD.
 
 ### LATAM
 
-| Offer | One-time setup | Monthly | Source |
-| --- | --- | --- | --- |
-| Basic WhatsApp bot (FAQ, simple qualification) | 300-700 | maintenance 80-200 (one review a month, minor changes) | [FALC Tecnologias, 2026-07-16](https://falctec.com/blog/cuanto-cuesta-agente-ia-whatsapp-2026) |
-| Agent with memory, CRM and calendar | 800-2,500 | standard maintenance 250-500 | same |
-| Advanced agent (payments, multichannel) | 2,500-6,000 | 600-1,500 | same |
-| AI chatbot (Aurora Inbox, as reported) | 200-1,000 | 130-830 by volume | [Axtra Technology, 2026-11-21](https://axtratechnology.com/es/blog/cuanto-cuesta-un-agente-de-ia-para-whatsapp/) |
-| Duotach (Buenos Aires), as reported | 500 | from 200 (up to 3,000 conversations) | same |
-| Mid-size implementation, Argentina | 3,500-5,000 | maintenance 200-400 | [Auto LATAM, 2026-06-10](https://auto-latam.com/blog/chatbot-whatsapp-precio-empresas-latam-2026) |
-| Self-service platforms (Tidio, Crisp, ManyChat) | 0 | 15-50 | same |
+| Offer                                           | One-time setup | Monthly                                                | Source                                                                                                           |
+| ----------------------------------------------- | -------------- | ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
+| Basic WhatsApp bot (FAQ, simple qualification)  | 300-700        | maintenance 80-200 (one review a month, minor changes) | [FALC Tecnologias, 2026-07-16](https://falctec.com/blog/cuanto-cuesta-agente-ia-whatsapp-2026)                   |
+| Agent with memory, CRM and calendar             | 800-2,500      | standard maintenance 250-500                           | same                                                                                                             |
+| Advanced agent (payments, multichannel)         | 2,500-6,000    | 600-1,500                                              | same                                                                                                             |
+| AI chatbot (Aurora Inbox, as reported)          | 200-1,000      | 130-830 by volume                                      | [Axtra Technology, 2026-11-21](https://axtratechnology.com/es/blog/cuanto-cuesta-un-agente-de-ia-para-whatsapp/) |
+| Duotach (Buenos Aires), as reported             | 500            | from 200 (up to 3,000 conversations)                   | same                                                                                                             |
+| Mid-size implementation, Argentina              | 3,500-5,000    | maintenance 200-400                                    | [Auto LATAM, 2026-06-10](https://auto-latam.com/blog/chatbot-whatsapp-precio-empresas-latam-2026)                |
+| Self-service platforms (Tidio, Crisp, ManyChat) | 0              | 15-50                                                  | same                                                                                                             |
 
 No public prices from Bolivian providers were found. Bolivian vendors announce WhatsApp AI products, for
 example [Datec "Lucy", Los Tiempos, 2026-04-30](https://www.lostiempos.com/actualidad/economia/20260430/datec-lanza-lucy-ecosistema-ia-vender-whatsapp-interrupciones),
@@ -24,22 +24,22 @@ without public prices.
 
 ### Freelance marketplaces (global, low end)
 
-| Offer | Price | Delivery | Revisions | Source |
-| --- | --- | --- | --- | --- |
-| WhatsApp AI support chatbot | 195 (+ hosting from 50/month) | 3 days | 2 | [Fiverr gig](https://fiverr.com/sashanclrp/build-your-whatsapp-ai-customer-support-agent) |
-| AI appointment booking bot | 90 | 2 days | 1 | [Fiverr gig](https://fiverr.com/hyperbuild/build-an-ai-appointment-booking-system-for-your-business) |
-| AI booking assistant, add-ons +57 to +128 each (WhatsApp +121) | 330 | 4 days | not stated | [PeoplePerHour](https://www.peopleperhour.com/hourlie/build-an-ai-appointment-booking-assistant-for-your-business/1122758) |
-| Invoice processing, AI to Google Sheets | 195 | 3 days | 1 | [Fiverr gig](https://fiverr.com/cuntsis/automate-your-invoice-processing-using-ai-n8n-and-google-sheets) |
-| PDF to Google Sheets, 10 fields (gig on hold) | 30 | 2 days | 1 | [Fiverr gig](https://fiverr.com/arman_n8n/automate-invoice-data-extraction-from-pdf-to-google-sheets) |
+| Offer                                                          | Price                         | Delivery | Revisions  | Source                                                                                                                     |
+| -------------------------------------------------------------- | ----------------------------- | -------- | ---------- | -------------------------------------------------------------------------------------------------------------------------- |
+| WhatsApp AI support chatbot                                    | 195 (+ hosting from 50/month) | 3 days   | 2          | [Fiverr gig](https://fiverr.com/sashanclrp/build-your-whatsapp-ai-customer-support-agent)                                  |
+| AI appointment booking bot                                     | 90                            | 2 days   | 1          | [Fiverr gig](https://fiverr.com/hyperbuild/build-an-ai-appointment-booking-system-for-your-business)                       |
+| AI booking assistant, add-ons +57 to +128 each (WhatsApp +121) | 330                           | 4 days   | not stated | [PeoplePerHour](https://www.peopleperhour.com/hourlie/build-an-ai-appointment-booking-assistant-for-your-business/1122758) |
+| Invoice processing, AI to Google Sheets                        | 195                           | 3 days   | 1          | [Fiverr gig](https://fiverr.com/cuntsis/automate-your-invoice-processing-using-ai-n8n-and-google-sheets)                   |
+| PDF to Google Sheets, 10 fields (gig on hold)                  | 30                            | 2 days   | 1          | [Fiverr gig](https://fiverr.com/arman_n8n/automate-invoice-data-extraction-from-pdf-to-google-sheets)                      |
 
 ### US/EU agencies and productized offers
 
-| Offer | One-time setup | Monthly | Source |
-| --- | --- | --- | --- |
-| Agency chatbot | 1,500-15,000 | retainer 500-5,000; extra work 75-200/h | [Heeya, 2026-05-08, updated 2026-12-05](https://heeya.fr/en/blog/how-much-does-an-ai-chatbot-cost-2026) |
-| Custom chatbot, market range | 1,000-5,000 | 30-100 API fees | [SuperDupr, 2026-04-06, updated 2026-11-20](https://superdupr.com/blog/ai-automation-pricing) |
-| Document processing, market range | 1,000-8,000 | 200-2,000 | same |
-| SuperDupr's own chatbot or scheduling package | 5,000-10,000 | 200-2,000; support 300-1,500 | same |
+| Offer                                         | One-time setup | Monthly                                 | Source                                                                                                  |
+| --------------------------------------------- | -------------- | --------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Agency chatbot                                | 1,500-15,000   | retainer 500-5,000; extra work 75-200/h | [Heeya, 2026-05-08, updated 2026-12-05](https://heeya.fr/en/blog/how-much-does-an-ai-chatbot-cost-2026) |
+| Custom chatbot, market range                  | 1,000-5,000    | 30-100 API fees                         | [SuperDupr, 2026-04-06, updated 2026-11-20](https://superdupr.com/blog/ai-automation-pricing)           |
+| Document processing, market range             | 1,000-8,000    | 200-2,000                               | same                                                                                                    |
+| SuperDupr's own chatbot or scheduling package | 5,000-10,000   | 200-2,000; support 300-1,500            | same                                                                                                    |
 
 **Reading.** Three bands: marketplaces (30-330, one or two revisions, days), LATAM small providers (300-2,500
 setup, 80-500 a month), US/EU agencies (1,000-15,000, 200-5,000 a month). A senior developer who delivers in
@@ -71,12 +71,12 @@ investment, not charged per package); customer accounts created in the customer'
 about 5%; hosting of one agent about 10 a month on shared infrastructure (not checked against Azure prices).
 Reference rate: senior LATAM contractor 60-75/h ([FullStack, updated 2026-10-14, rates as of 2026-08](https://www.fullstack.com/blog/software-development-price-guide-hourly-rate-comparison)); we use 60.
 
-| Package | Hours (repeat delivery) | Hours (first one) | Delivery after complete onboarding | Cost of time at 60/h | Price | Net after fees | Effective rate |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Enquiry agent (WhatsApp or web) | 10 | 18 | 10 business days | 600 | **690** | 655 | 65/h (36/h first) |
-| Appointment agent | 16 | 26 | 15 business days | 960 | **1,090** | 1,035 | 65/h (40/h first) |
-| Document reading to a spreadsheet | 8 | 14 | 7 business days | 480 | **550** | 522 | 65/h (37/h first) |
-| Monthly support | 1.5 a month | - | - | 90 | **99/month** | 84 (94 minus 10 hosting) | 56/h |
+| Package                           | Hours (repeat delivery) | Hours (first one) | Delivery after complete onboarding | Cost of time at 60/h | Price        | Net after fees           | Effective rate    |
+| --------------------------------- | ----------------------- | ----------------- | ---------------------------------- | -------------------- | ------------ | ------------------------ | ----------------- |
+| Enquiry agent (WhatsApp or web)   | 10                      | 18                | 10 business days                   | 600                  | **690**      | 655                      | 65/h (36/h first) |
+| Appointment agent                 | 16                      | 26                | 15 business days                   | 960                  | **1,090**    | 1,035                    | 65/h (40/h first) |
+| Document reading to a spreadsheet | 8                       | 14                | 7 business days                    | 480                  | **550**      | 522                      | 65/h (37/h first) |
+| Monthly support                   | 1.5 a month             | -                 | -                                  | 90                   | **99/month** | 84 (94 minus 10 hosting) | 56/h              |
 
 Hour breakdown, enquiry agent: accounts and Meta verification 3, information intake and instructions 2,
 configuration 2, test set and tests 2, handover 1. The appointment agent adds calendar connection, availability
@@ -106,12 +106,12 @@ Conversation model (**estimate**): sample information and instructions about 2,5
 messages; each turn resends the history; one or two booking tool calls. About 50,000 input and 2,000 output tokens
 per full conversation.
 
-| Model (pricing page) | Input / output per million | Cost per full conversation |
-| --- | --- | --- |
-| Claude Haiku 5.5 ([Anthropic](https://platform.claude.com/docs/en/about-claude/pricing)) | 0.10 / 0.50 | about 0.006 |
-| gpt-6-luna ([OpenAI](https://developers.openai.com/api/docs/pricing)) | 0.10 / 0.50 | about 0.006 |
-| Gemini 3.1 Flash-Lite ([Google](https://ai.google.dev/gemini-api/docs/pricing)) | 0.25 / 1.50 | about 0.016 |
-| Claude Sonnet 5.5 (same Anthropic page), for comparison | 2 / 10 | about 0.12 |
+| Model (pricing page)                                                                     | Input / output per million | Cost per full conversation |
+| ---------------------------------------------------------------------------------------- | -------------------------- | -------------------------- |
+| Claude Haiku 5.5 ([Anthropic](https://platform.claude.com/docs/en/about-claude/pricing)) | 0.10 / 0.50                | about 0.006                |
+| gpt-6-luna ([OpenAI](https://developers.openai.com/api/docs/pricing))                    | 0.10 / 0.50                | about 0.006                |
+| Gemini 3.1 Flash-Lite ([Google](https://ai.google.dev/gemini-api/docs/pricing))          | 0.25 / 1.50                | about 0.016                |
+| Claude Sonnet 5.5 (same Anthropic page), for comparison                                  | 2 / 10                     | about 0.12                 |
 
 Prompt caching lowers the input part further on all three providers. Google's free tier uses the data to improve
 its products, so a paid tier is required for a demo where visitors may type personal data (same Google page).
@@ -127,11 +127,11 @@ Limits recommended:
 
 ### Niche
 
-| Niche | Demand evidence | Fit with packages | Risk |
-| --- | --- | --- | --- |
-| **Clinics (dental, medical, aesthetic practices)** | No-shows of 19% in Chilean specialist care, reduced with reminders ([CMM U. de Chile](https://dev.eventos.cmm.uchile.cl/fondefnsp/wp-content/uploads/sites/138/2022/07/Resumen-Ejecutivo-FONDEF-NSP_02_v29jun2022.pdf)); 20.3% before reminders ([AgendaPro, 2026-08-11](https://agendapro.com/blog/recordatorios-para-citas-medicas/)) | Enquiries and appointments: both chat packages | Health data is sensitive: the agent books and answers about services, never gives medical advice |
-| Shops | No figures found | Enquiries only; stock and prices change daily, so more maintenance | Lower ticket |
-| Real estate | No figures found | Lead qualification; listings change often | Long sales cycle, value hard to show |
+| Niche                                              | Demand evidence                                                                                                                                                                                                                                                                                                                         | Fit with packages                                                  | Risk                                                                                             |
+| -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| **Clinics (dental, medical, aesthetic practices)** | No-shows of 19% in Chilean specialist care, reduced with reminders ([CMM U. de Chile](https://dev.eventos.cmm.uchile.cl/fondefnsp/wp-content/uploads/sites/138/2022/07/Resumen-Ejecutivo-FONDEF-NSP_02_v29jun2022.pdf)); 20.3% before reminders ([AgendaPro, 2026-08-11](https://agendapro.com/blog/recordatorios-para-citas-medicas/)) | Enquiries and appointments: both chat packages                     | Health data is sensitive: the agent books and answers about services, never gives medical advice |
+| Shops                                              | No figures found                                                                                                                                                                                                                                                                                                                        | Enquiries only; stock and prices change daily, so more maintenance | Lower ticket                                                                                     |
+| Real estate                                        | No figures found                                                                                                                                                                                                                                                                                                                        | Lead qualification; listings change often                          | Long sales cycle, value hard to show                                                             |
 
 Recommendation: **an invented dental clinic** for the demo. Appointments are its core task, the value (fewer
 lost slots) is easy to explain, and the data is fixed (services, prices, hours). No Bolivia-specific data was

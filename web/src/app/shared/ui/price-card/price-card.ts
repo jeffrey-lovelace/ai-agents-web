@@ -66,8 +66,9 @@ import { PackageView } from './package-view';
       /* Ten rows: name, summary, price, five facts, details and the button. */
       grid-row: span 10;
       gap: var(--space-2);
-      padding: var(--space-5);
+      padding: var(--space-6);
       border: 1px solid var(--color-line);
+      border-top: 3px solid var(--color-pine-700);
       border-radius: var(--radius);
       overflow-wrap: anywhere;
     }
@@ -86,9 +87,12 @@ import { PackageView } from './package-view';
       flex-wrap: wrap;
       align-items: baseline;
       gap: var(--space-2);
+      padding-block: var(--space-3);
+      border-block: 1px solid var(--color-line);
     }
 
     .price {
+      color: var(--color-pine-700);
       font-size: var(--text-2xl);
       font-stretch: var(--width-display);
       font-weight: 680;

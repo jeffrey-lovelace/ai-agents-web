@@ -36,6 +36,11 @@
         <source>Agenda por WhatsApp</source>
       </segment>
     </unit>
+    <unit id="1106459723941260003">
+      <segment>
+        <source>Sí, tengo estos horarios libres mañana. ¿Cuál te queda mejor?</source>
+      </segment>
+    </unit>
     <unit id="1143281550296279111">
       <segment>
         <source>Ver qué pagas cada mes</source>
@@ -89,6 +94,11 @@
     <unit id="1500181871307171807">
       <segment>
         <source>Idioma</source>
+      </segment>
+    </unit>
+    <unit id="1508508358123506629">
+      <segment>
+        <source>Ejemplo</source>
       </segment>
     </unit>
     <unit id="1525120929403698658">
@@ -191,6 +201,11 @@
         <source>Quiero pedir el paquete «<ph id="0" equiv="name" disp="packageName"/>».</source>
       </segment>
     </unit>
+    <unit id="2061766161112519422">
+      <segment>
+        <source>16:30</source>
+      </segment>
+    </unit>
     <unit id="2090485092107532642">
       <segment>
         <source>Precio</source>
@@ -241,9 +256,19 @@
         <source>Precios</source>
       </segment>
     </unit>
+    <unit id="2465153570780698301">
+      <segment>
+        <source>Agente</source>
+      </segment>
+    </unit>
     <unit id="2557454442563794981">
       <segment>
         <source>Escribe tu nombre, entre 2 y 100 caracteres.</source>
+      </segment>
+    </unit>
+    <unit id="2568424544507799931">
+      <segment>
+        <source>10:00</source>
       </segment>
     </unit>
     <unit id="2592148000343663744">
@@ -254,6 +279,11 @@
     <unit id="2606466501437466520">
       <segment>
         <source>Valen para los tres paquetes.</source>
+      </segment>
+    </unit>
+    <unit id="2607524883014904413">
+      <segment>
+        <source>Ejemplo de una conversación entre un cliente y un agente de citas</source>
       </segment>
     </unit>
     <unit id="2634922418213092372">
@@ -304,6 +334,11 @@
     <unit id="2885404249774973560">
       <segment>
         <source>Encadenan las tareas que hoy alguien repite a mano entre varias aplicaciones.</source>
+      </segment>
+    </unit>
+    <unit id="2890457252551975968">
+      <segment>
+        <source>Paquetes con precio fijo</source>
       </segment>
     </unit>
     <unit id="2907866240987983421">
@@ -374,6 +409,11 @@
     <unit id="3327568725264106398">
       <segment>
         <source>Reembolso</source>
+      </segment>
+    </unit>
+    <unit id="3376424332148222112">
+      <segment>
+        <source>Listo, tu cita quedó agendada para mañana a las 16:30.</source>
       </segment>
     </unit>
     <unit id="3377628714832620899">
@@ -451,6 +491,11 @@
         <source>El agente entra a trabajar y acompañamos el arranque.</source>
       </segment>
     </unit>
+    <unit id="3964194227078158174">
+      <segment>
+        <source>A las 16:30, gracias.</source>
+      </segment>
+    </unit>
     <unit id="3970182766701829603">
       <segment>
         <source>Cambian a veces</source>
@@ -481,6 +526,11 @@
         <source>Cuéntanos qué tarea te quita más tiempo</source>
       </segment>
     </unit>
+    <unit id="4135022473486695782">
+      <segment>
+        <source>Cada paquete tiene su precio, su alcance y su plazo por escrito, antes de que nos escribas.</source>
+      </segment>
+    </unit>
     <unit id="4153752274313537500">
       <segment>
         <source>Saltar al contenido</source>
@@ -494,6 +544,11 @@
     <unit id="4216978727216167320">
       <segment>
         <source>Facturas de proveedores</source>
+      </segment>
+    </unit>
+    <unit id="42634379676454686">
+      <segment>
+        <source>Paquetes con precio fijo, desde <ph id="0" equiv="price" disp="price"/>.</source>
       </segment>
     </unit>
     <unit id="4278157518419511797">
@@ -619,6 +674,11 @@
     <unit id="5105885659597636654">
       <segment>
         <source>Algún dato no es válido. Revisa los campos y vuelve a enviar.</source>
+      </segment>
+    </unit>
+    <unit id="5150678187672476907">
+      <segment>
+        <source>Logo de Agentes a medida y el título «Agentes de IA a la medida de tu empresa», en blanco sobre un fondo verde oscuro con una línea de medida y un círculo amarillo.</source>
       </segment>
     </unit>
     <unit id="5183358387290063279">
@@ -749,6 +809,11 @@
     <unit id="5981626156746799181">
       <segment>
         <source>Avisos internos</source>
+      </segment>
+    </unit>
+    <unit id="6017590621903682316">
+      <segment>
+        <source>Hola, ¿tienen una cita libre para mañana?</source>
       </segment>
     </unit>
     <unit id="6098886491992321901">
@@ -991,6 +1056,11 @@
         <source>¿Qué automatizo primero?</source>
       </segment>
     </unit>
+    <unit id="7544005586832612256">
+      <segment>
+        <source>Cliente</source>
+      </segment>
+    </unit>
     <unit id="7544158179573569894">
       <segment>
         <source>Hasta 15 campos por documento</source>
@@ -1019,6 +1089,11 @@
     <unit id="7599185852031176072">
       <segment>
         <source>Lectura de documentos</source>
+      </segment>
+    </unit>
+    <unit id="7607208936794683365">
+      <segment>
+        <source>Ver detalle</source>
       </segment>
     </unit>
     <unit id="7666909286662104523">
@@ -1096,11 +1171,6 @@
         <source>Hasta <ph id="0" equiv="hours" disp="hours"/> horas de cambios al mes</source>
       </segment>
     </unit>
-    <unit id="8086993185149244462">
-      <segment>
-        <source>Ver servicios</source>
-      </segment>
-    </unit>
     <unit id="8123908071404477280">
       <segment>
         <source>Un canal: WhatsApp o chat en tu sitio web</source>
@@ -1134,6 +1204,11 @@
     <unit id="8292551170781225586">
       <segment>
         <source>Qué no incluye y qué aportas tú</source>
+      </segment>
+    </unit>
+    <unit id="8395542535891348294">
+      <segment>
+        <source>Tu negocio</source>
       </segment>
     </unit>
     <unit id="8408524888783055670">
