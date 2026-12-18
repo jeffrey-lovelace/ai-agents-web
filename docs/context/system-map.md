@@ -33,7 +33,10 @@ settings must allow it.
   under `/en` and `/pt` and writes `sitemap.xml`.
 - `/language.js` sends a first visit to `/` to `/en` or `/pt` by the picker choice in `localStorage`, else the
   device language. Canonical, `hreflang` and the sitemap use `https://site.invalid` until deploy.
-- `npm run check:languages` fails on untranslated texts; lint fails on unmarked ones.
+- `npm run check:languages` fails on untranslated texts and on links to `/en/` or `/pt/`; lint fails on unmarked
+  ones. The prod deployment adds `--release`, which also fails on translations nobody reviewed.
+- `SiteLocationStrategy` drops the trailing slash the router adds to the home under `<base href="/en/">`, so it
+  is `/en`, not `/en/`.
 - `/que-automatizar` judges a task with fixed rules in the browser, and leaves a message for the contact form in
   `ContactDraftStore`, in memory only.
 - One build serves every environment. `configure-deployment.mjs` writes the API origin in

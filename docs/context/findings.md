@@ -15,3 +15,5 @@ row. At two, run the `retrospective` skill.
 | Agent instructions contradicted each other between lead and approver | agents | 1 | 2026-12-16 | Resolved in both files |
 | An owner decision given with the requirement was left out of the visitor text | web | 1 | 2026-12-17 | Resolved: spec checks the account setup text |
 | A component called new behavior that no test covered, so removing the call kept every test green | web | 1 | 2026-12-17 | Resolved: component tests through an injected service |
+| Machine translations could reach prod visitors with no fluent review | web | 1 | 2026-12-17 | Resolved: `check-languages --release` in the prod deployment |
+| Home links and the router used `/en/` and `/pt/`, which Static Web Apps redirects | web | 1 | 2026-12-17 | Resolved: base without slash, checked in `check-languages` |

@@ -1,3 +1,4 @@
+import { LocationStrategy } from '@angular/common';
 import { provideHttpClient, withFetch } from '@angular/common/http';
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
 import {
@@ -7,12 +8,14 @@ import {
 } from '@angular/platform-browser';
 import { provideRouter, TitleStrategy, withInMemoryScrolling } from '@angular/router';
 import { routes } from './app.routes';
+import { SiteLocationStrategy } from './core/routing/site-location-strategy';
 import { PageMetadataStrategy } from './core/seo/page-metadata-strategy';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes, withInMemoryScrolling({ scrollPositionRestoration: 'enabled' })),
+    { provide: LocationStrategy, useClass: SiteLocationStrategy },
     provideHttpClient(withFetch()),
     // Incremental hydration adds inline scripts, which the CSP blocks. Without i18n support, the
     // components with i18n texts are drawn twice.

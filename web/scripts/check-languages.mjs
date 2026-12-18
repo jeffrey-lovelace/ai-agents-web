@@ -1,6 +1,8 @@
 // Fails when a text is not translated: a missing, empty or unreviewed target in a translation file, which
-// the build accepts, or a Spanish text in a prerendered page of another language. See docs/adr/0006.
-// Usage: node check-languages.mjs [locale folder] [site folder]
+// the build accepts, or a Spanish text in a prerendered page of another language. It also fails on a link to
+// a home with a trailing slash, which Static Web Apps redirects. See docs/adr/0006.
+// Usage: node check-languages.mjs [--release] [locale folder] [site folder]
+// --release, run before a production deployment, also requires every translation to be reviewed.
 import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
@@ -9,9 +11,10 @@ export const TRANSLATED_LANGUAGES = ['en', 'pt'];
 
 /**
  * `initial` is what ng-extract-i18n-merge writes for a new or changed text: nobody has translated it yet.
- * `translated` still needs a fluent reader, who marks it `reviewed` or `final`.
+ * `translated` still needs a fluent reader, who marks it `reviewed` or `final` before a release.
  */
 const ACCEPTED_STATES = new Set(['translated', 'reviewed', 'final']);
+const RELEASE_STATES = new Set(['reviewed', 'final']);
 
 const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
 
@@ -51,8 +54,12 @@ export function parseUnits(xliff) {
   return units;
 }
 
-/** Every text of the source that its translation file lacks, leaves empty or has not translated. */
-export function findTranslationProblems(sourceUnits, targetUnits) {
+/**
+ * Every text of the source that its translation file lacks, leaves empty or has not translated. With
+ * `release`, a translated text that nobody has reviewed is a problem too.
+ */
+export function findTranslationProblems(sourceUnits, targetUnits, { release = false } = {}) {
+  const accepted = release ? RELEASE_STATES : ACCEPTED_STATES;
   const problems = [];
   for (const [id, { source }] of sourceUnits) {
     const unit = targetUnits.get(id);
@@ -61,7 +68,7 @@ export function findTranslationProblems(sourceUnits, targetUnits) {
       problems.push(`missing ${id} "${text}"`);
     } else if (!unit.target?.trim()) {
       problems.push(`empty ${id} "${text}"`);
-    } else if (!ACCEPTED_STATES.has(unit.state)) {
+    } else if (!accepted.has(unit.state)) {
       problems.push(`unreviewed ${id} (state "${unit.state}") "${text}"`);
     }
   }
@@ -101,6 +108,14 @@ export function findSpanishLeaks(text, targetUnits) {
   return [...leaks];
 }
 
+/**
+ * Links to `/en/` or `/pt/`. Static Web Apps (trailingSlash "never") answers them with a redirect, and the
+ * address of each home is `/en` or `/pt`. The `<base href>` of the page keeps its slash and is not a link.
+ */
+export function findTrailingSlashHomeLinks(html) {
+  return [...html.matchAll(/<a\b[^>]*\shref="(\/(?:en|pt)\/)"/gi)].map(([, href]) => href);
+}
+
 async function readPages(folder) {
   const files = (await readdir(folder, { recursive: true })).filter((file) =>
     file.endsWith('index.html'),
@@ -110,13 +125,13 @@ async function readPages(folder) {
   );
 }
 
-export async function checkLanguages(localeFolder, siteFolder) {
+export async function checkLanguages(localeFolder, siteFolder, { release = false } = {}) {
   const problems = [];
   const sourceUnits = parseUnits(await readFile(join(localeFolder, 'messages.xlf'), 'utf8'));
   for (const language of TRANSLATED_LANGUAGES) {
     const file = `messages.${language}.xlf`;
     const targetUnits = parseUnits(await readFile(join(localeFolder, file), 'utf8'));
-    problems.push(...findTranslationProblems(sourceUnits, targetUnits).map((p) => `${file}: ${p}`));
+    problems.push(...findTranslationProblems(sourceUnits, targetUnits, { release }).map((p) => `${file}: ${p}`));
 
     const pages = await readPages(join(siteFolder, language));
     if (pages.length === 0) {
@@ -126,19 +141,27 @@ export async function checkLanguages(localeFolder, siteFolder) {
       for (const leak of findSpanishLeaks(readableText(html), targetUnits)) {
         problems.push(`${language}/${page}: shows the Spanish text "${leak}"`);
       }
+      for (const href of findTrailingSlashHomeLinks(html)) {
+        problems.push(`${language}/${page}: links to "${href}", which redirects. Link to the home without the slash.`);
+      }
     }
   }
   return problems;
 }
 
 if (import.meta.main) {
-  const [localeFolder = 'src/locale', siteFolder = 'dist/web/browser'] = process.argv.slice(2);
-  const problems = await checkLanguages(localeFolder, siteFolder);
+  const args = process.argv.slice(2);
+  const release = args.includes('--release');
+  const [localeFolder = 'src/locale', siteFolder = 'dist/web/browser'] = args.filter(
+    (arg) => arg !== '--release',
+  );
+  const problems = await checkLanguages(localeFolder, siteFolder, { release });
   for (const problem of problems) {
     console.error(problem);
   }
   if (problems.length > 0) {
     process.exit(1);
   }
-  console.log(`Every text is translated into ${TRANSLATED_LANGUAGES.join(' and ')}.`);
+  const reviewed = release ? ' and reviewed' : '';
+  console.log(`Every text is translated${reviewed} into ${TRANSLATED_LANGUAGES.join(' and ')}.`);
 }

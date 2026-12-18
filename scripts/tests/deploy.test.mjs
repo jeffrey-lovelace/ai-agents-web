@@ -23,3 +23,11 @@ for (const [environment, branch] of [
 test('publishes the site itself and not a preview of it', () => {
   assert.match(read('deploy-environment.yml'), /production_branch: \$\{\{ github\.ref_name \}\}/);
 });
+
+test('requires reviewed translations in prod only', () => {
+  const step = read('deploy-environment.yml')
+    .split(/^      - /m)
+    .find((part) => part.includes('check-languages.mjs'));
+  assert.match(step, /if: inputs\.environment == 'prod'\r?\n/);
+  assert.match(step, /check-languages\.mjs --release web\/src\/locale artifacts\/web/);
+});
