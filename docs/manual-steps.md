@@ -35,6 +35,7 @@ only the role the API needs to write in its table.
 This repository has immutable OIDC subjects, so the numeric IDs in `REPO` are required.
 
 ```bash
+set +H # the conditions below contain "!", which an interactive shell would expand
 REPO='repo:jeffrey-lovelace@346672103/ai-agents-web@1499567420'
 TABLE_ROLE=0a9a7e1f-b9d0-4cc4-a60d-0319b160aaa3
 CONDITION="((!(ActionMatches{'Microsoft.Authorization/roleAssignments/write'})) OR (@Request[Microsoft.Authorization/roleAssignments:RoleDefinitionId] ForAnyOfAnyValues:GuidEquals {$TABLE_ROLE})) AND ((!(ActionMatches{'Microsoft.Authorization/roleAssignments/delete'})) OR (@Resource[Microsoft.Authorization/roleAssignments:RoleDefinitionId] ForAnyOfAnyValues:GuidEquals {$TABLE_ROLE}))"
@@ -171,11 +172,25 @@ and `main: checks and history`.
 managed identity, so there is no key to add. Before the first deployment of the demo:
 
 1. Approve the provider in ADR 8, or ask for Claude Haiku 5.5 instead (that one needs a key in Key Vault).
-2. Register the provider: `az provider register --namespace Microsoft.CognitiveServices --wait`.
-3. In the [Foundry portal](https://ai.azure.com), check that your subscription has Global Standard quota for
-   gpt-6-luna in the region of section 1.1 (about 30,000 tokens per minute per environment). Request it if not.
-4. Give the deployment identities of section 1.2 the role "Role Based Access Control Administrator" on their
-   resource group, limited to the role "Cognitive Services OpenAI User", so Bicep can grant it to the API.
+2. Register the provider: `az provider register --namespace Microsoft.CognitiveServices --wait`. Done 2026-12-18.
+3. In the [Foundry portal](https://ai.azure.com), request Global Standard quota for gpt-6-luna in the region of
+   section 1.1: about 30,000 tokens per minute per environment, 60,000 in all, since quota is per subscription
+   and region. Check it with `az cognitiveservices usage list --location <region> --query "[?contains(name.value,
+   'gpt-6-luna')]" -o table`. On 2026-12-18 the limit was 0.
+4. Let the deployment identities of section 1.2 also grant "Cognitive Services OpenAI User", so Bicep can give
+   it to the API. Create the new assignment before you delete the old one (`az role assignment list --scope
+   <group>`), or the identity is left without it:
+
+   ```bash
+   set +H
+   AI_ROLE=$(az role definition list --name 'Cognitive Services OpenAI User' --query '[0].name' -o tsv)
+   CONDITION="${CONDITION//$TABLE_ROLE/$TABLE_ROLE, $AI_ROLE}" # CONDITION and TABLE_ROLE from section 1.2
+   az role assignment create --assignee-object-id "$SP_ID" --assignee-principal-type ServicePrincipal \
+     --role 'Role Based Access Control Administrator' --scope "$SCOPE" \
+     --condition "$CONDITION" --condition-version 2.0
+   ```
+
+   Done for dev and prod on 2026-12-18.
 5. In Cost Management, add a monthly budget of 40 USD on `rg-aiagents-prod` and 10 USD on `rg-aiagents-dev`,
    with email alerts at 50% and 100%. A budget only warns; the API's daily limit is what stops spending.
 6. Read the page text that names Microsoft as the processor of what visitors type.
