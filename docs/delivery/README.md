@@ -1,0 +1,35 @@
+# Delivery base: enquiry agent
+
+How to deliver the enquiry agent (690 USD, 10 business days, `web/src/app/core/pricing/package-catalog.ts`)
+in the hours the price assumes. Follow the steps in order. Each step has a template or checklist and a time
+box in hours. The time boxes are the 10 hours of `docs/business/pricing-study.md` section 3 (18 the first time).
+
+This repository is public. Never write customer data, filled forms, phone numbers, keys or conversations in
+it. Keep each customer's folder outside the repository, named by order number only.
+
+| Step                                   | Time box    | Template or checklist                                            | Done when                                                              |
+| -------------------------------------- | ----------- | ---------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| 1. Onboarding form                     | 0 (waiting) | [onboarding-form.md](onboarding-form.md)                         | The customer sent every required answer. Delivery days count from here |
+| 2. Accounts and Meta verification      | 3 h         | Section "Accounts" of the form                                   | WhatsApp number and AI provider accounts exist in the customer's name  |
+| 3. Information intake and instructions | 2 h         | [agent-instructions-template.md](agent-instructions-template.md) | Every placeholder is filled from the customer's own information        |
+| 4. Configuration                       | 2 h         | Same template, section "Configuration"                           | The agent answers on the customer's channel                            |
+| 5. Test set and fixes                  | 2 h         | [test-set.md](test-set.md)                                       | Pass rule met, results written outside the repository                  |
+| 6. Handover                            | 1 h         | [handover-checklist.md](handover-checklist.md)                   | Every box checked, customer told how to reach us                       |
+
+## Rules for every order
+
+- Scope is the package: one channel (WhatsApp or web chat), information up to 20 pages, one language, handoff
+  to a person. Payments, sales systems, other channels and other languages are not done. Say so in writing and
+  suggest another package if one fits; never quote a custom price (`docs/context/business.md`).
+- Two rounds of changes within the scope, then 7 days to report defects. With no report, the delivery is accepted.
+- The customer pays Meta and the AI provider directly. Accounts are in their name. We never hold their card.
+- The customer has 30 days to send the form. One reminder at day 3. At day 30 with no answer the order is
+  cancelled with a full refund (`ONBOARDING_FORM_DAYS`).
+- Stop and tell the owner when a step passes twice its time box: the price assumes those hours. The first
+  delivery (planned 18 h, not 10) is exempt, but its hours are logged.
+
+## Hours log
+
+After each delivery, add one line to the "Hours log" in `docs/business/pricing-study.md` with planned and real
+hours per step. After the first five lines, review the prices. The first delivery is the test of these
+templates: fix them in the same pull request that records its hours.
