@@ -11,7 +11,8 @@ Owner of the subscription. The free App Service plan is used in dev. Prod uses a
 
 ### 1.1 Resource groups
 
-Change `LOCATION` if you prefer another region.
+Change `LOCATION` if you prefer another region. The groups only hold resources: the API and its storage go to the region in
+`infra/*.bicepparam` (`brazilsouth`), because App Service has no regional quota in `eastus2` for this subscription.
 
 ```bash
 LOCATION=eastus2
