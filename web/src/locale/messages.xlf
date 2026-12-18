@@ -6,6 +6,11 @@
         <source>Quién cobra</source>
       </segment>
     </unit>
+    <unit id="1007610865586249128">
+      <segment>
+        <source>El trabajo empieza cuando aceptamos tu formulario de incorporación completo.</source>
+      </segment>
+    </unit>
     <unit id="1011561295284726777">
       <segment>
         <source>Registro de pedidos</source>
@@ -31,9 +36,19 @@
         <source>Agenda por WhatsApp</source>
       </segment>
     </unit>
+    <unit id="1143281550296279111">
+      <segment>
+        <source>Ver qué pagas cada mes</source>
+      </segment>
+    </unit>
     <unit id="1228507392998879916">
       <segment>
         <source>No, está en papel</source>
+      </segment>
+    </unit>
+    <unit id="1245846285389687515">
+      <segment>
+        <source>Costos mensuales aparte</source>
       </segment>
     </unit>
     <unit id="1283286640947944085">
@@ -101,11 +116,6 @@
         <source>Algunos pasos cambian: hay que acordar qué hacer en cada caso.</source>
       </segment>
     </unit>
-    <unit id="1634964599151148150">
-      <segment>
-        <source><ph id="0" equiv="days" disp="days"/> días hábiles, contados desde que recibimos tu formulario de incorporación completo.</source>
-      </segment>
-    </unit>
     <unit id="1647505245725868471">
       <segment>
         <source>Los pasos cambian cada vez: primero hay que ordenar cómo se hace.</source>
@@ -126,6 +136,11 @@
         <source>Agentes de IA a la medida de tu empresa</source>
       </segment>
     </unit>
+    <unit id="1752795784288461985">
+      <segment>
+        <source><ph id="0" equiv="days" disp="days"/> días hábiles desde el formulario completo</source>
+      </segment>
+    </unit>
     <unit id="1754811314617690150">
       <segment>
         <source>Recibes por escrito el paquete que encaja, con su alcance, plazo y precio.</source>
@@ -139,11 +154,6 @@
     <unit id="179226172910732112">
       <segment>
         <source>Un pedido de cita</source>
-      </segment>
-    </unit>
-    <unit id="1801577892287442129">
-      <segment>
-        <source>Soporte mensual: <ph id="0" equiv="price" disp="SUPPORT_PRICE"/> USD al mes, se paga a nosotros, es opcional y el primer mes ya está incluido.</source>
       </segment>
     </unit>
     <unit id="1805851470634162477">
@@ -166,6 +176,11 @@
         <source>Horas a la semana</source>
       </segment>
     </unit>
+    <unit id="1869786485469210142">
+      <segment>
+        <source>Cada mes</source>
+      </segment>
+    </unit>
     <unit id="1892449914881207646">
       <segment>
         <source>Respondemos por correo en <ph id="0" equiv="answerTime" disp="ANSWER_TIME"/> como máximo.</source>
@@ -174,6 +189,11 @@
     <unit id="2001581185922854771">
       <segment>
         <source>Automatización de procesos</source>
+      </segment>
+    </unit>
+    <unit id="2014804034347076656">
+      <segment>
+        <source>Quiero pedir el paquete «<ph id="0" equiv="name" disp="packageName"/>».</source>
       </segment>
     </unit>
     <unit id="2090485092107532642">
@@ -216,6 +236,16 @@
         <source>Todo lo del agente de consultas</source>
       </segment>
     </unit>
+    <unit id="2424381464835504062">
+      <segment>
+        <source>Cambios</source>
+      </segment>
+    </unit>
+    <unit id="2460085509956986873">
+      <segment>
+        <source>Reembolso completo antes de empezar</source>
+      </segment>
+    </unit>
     <unit id="2461918959752752253">
       <segment>
         <source>Precios</source>
@@ -229,6 +259,11 @@
     <unit id="2592148000343663744">
       <segment>
         <source>Se repite con los mismos pasos, la información ya es digital y toma tiempo cada semana.</source>
+      </segment>
+    </unit>
+    <unit id="2606466501437466520">
+      <segment>
+        <source>Valen para los tres paquetes.</source>
       </segment>
     </unit>
     <unit id="2634922418213092372">
@@ -254,6 +289,11 @@
     <unit id="2724837417524192509">
       <segment>
         <source>Responde las preguntas frecuentes con la información de tu negocio.</source>
+      </segment>
+    </unit>
+    <unit id="2842130197275916050">
+      <segment>
+        <source>Nuestro trabajo: el soporte mensual</source>
       </segment>
     </unit>
     <unit id="2862433400122511480">
@@ -286,9 +326,9 @@
         <source>Tu agente</source>
       </segment>
     </unit>
-    <unit id="2946300647107605966">
+    <unit id="2993694689646506011">
       <segment>
-        <source>Mensajes de WhatsApp: los cobra Meta directamente a tu cuenta.</source>
+        <source>Reembolso y cambios</source>
       </segment>
     </unit>
     <unit id="299559636654539069">
@@ -304,6 +344,11 @@
     <unit id="3008931452087176790">
       <segment>
         <source>Registrar facturas</source>
+      </segment>
+    </unit>
+    <unit id="3012612663162685794">
+      <segment>
+        <source><ph id="0" equiv="rounds" disp="CHANGE_ROUNDS"/> rondas de cambios</source>
       </segment>
     </unit>
     <unit id="3121276732294063548">
@@ -359,6 +404,11 @@
     <unit id="343259861482902097">
       <segment>
         <source>¿No sabes por dónde empezar?</source>
+      </segment>
+    </unit>
+    <unit id="3488243300249783376">
+      <segment>
+        <source>Pedir este paquete</source>
       </segment>
     </unit>
     <unit id="3494331339296386342">
@@ -421,9 +471,14 @@
         <source>Elige un motivo</source>
       </segment>
     </unit>
+    <unit id="4077854960918728364">
+      <segment>
+        <source>Escribir por el formulario</source>
+      </segment>
+    </unit>
     <unit id="4078435031070467782">
       <segment>
-        <source>Hasta <ph id="0" equiv="hours" disp="MONTHLY_SUPPORT.includedChangeHours"/> hora de cambios al mes</source>
+        <source>Hasta <ph id="0" equiv="hours" disp="hours"/> hora de cambios al mes</source>
       </segment>
     </unit>
     <unit id="408282732871020390">
@@ -576,19 +631,24 @@
         <source>Algún dato no es válido. Revisa los campos y vuelve a enviar.</source>
       </segment>
     </unit>
-    <unit id="5108246488381496702">
-      <segment>
-        <source>Nuestro trabajo</source>
-      </segment>
-    </unit>
     <unit id="5183358387290063279">
       <segment>
         <source>Probar con otra tarea</source>
       </segment>
     </unit>
+    <unit id="5259134685819815817">
+      <segment>
+        <source>Ver condiciones</source>
+      </segment>
+    </unit>
     <unit id="5260942757542906812">
       <segment>
         <source>Qué podemos automatizar</source>
+      </segment>
+    </unit>
+    <unit id="5273250343351581408">
+      <segment>
+        <source>El plazo de entrega cuenta desde que recibimos tu formulario de incorporación completo.</source>
       </segment>
     </unit>
     <unit id="5337627890373672536">
@@ -671,6 +731,11 @@
         <source>Quiero automatizar</source>
       </segment>
     </unit>
+    <unit id="5833200508907133541">
+      <segment>
+        <source><ph id="0" equiv="rounds" disp="CHANGE_ROUNDS"/> rondas de cambios dentro del alcance.</source>
+      </segment>
+    </unit>
     <unit id="5838477599074604827">
       <segment>
         <source>Se puede automatizar, pero antes conviene resolver esto:</source>
@@ -714,6 +779,11 @@
     <unit id="6181392829528060012">
       <segment>
         <source>Mensaje</source>
+      </segment>
+    </unit>
+    <unit id="6219599159605538061">
+      <segment>
+        <source>Si no avisas, la entrega se da por aceptada.</source>
       </segment>
     </unit>
     <unit id="6224555862995632214">
@@ -771,11 +841,6 @@
         <source>Paquetes de agentes de IA con precio cerrado en dólares: qué incluyen, qué no, plazo, cambios y reembolso.</source>
       </segment>
     </unit>
-    <unit id="6524337792358658556">
-      <segment>
-        <source>Uso de IA: lo cobra tu proveedor de IA directamente a tu cuenta.</source>
-      </segment>
-    </unit>
     <unit id="6526016840769388209">
       <segment>
         <source>Necesita algo de preparación</source>
@@ -824,11 +889,6 @@
     <unit id="6728313150947160892">
       <segment>
         <source>Te decimos por correo si conviene automatizarla y por dónde empezar, en <ph id="0" equiv="answerTime" disp="ANSWER_TIME"/> como máximo.</source>
-      </segment>
-    </unit>
-    <unit id="6754152822945644824">
-      <segment>
-        <source>Es un plan aparte. El primer mes viene incluido en cada paquete y puedes cancelarlo cuando quieras.</source>
       </segment>
     </unit>
     <unit id="675757690269432118">
@@ -891,16 +951,6 @@
         <source>Alojamiento del agente</source>
       </segment>
     </unit>
-    <unit id="7305044864667717012">
-      <segment>
-        <source>Qué cuesta cada mes</source>
-      </segment>
-    </unit>
-    <unit id="7320216260270998795">
-      <segment>
-        <source><ph id="0" equiv="rounds" disp="CHANGE_ROUNDS"/> rondas de cambios dentro del alcance. Después tienes <ph id="1" equiv="days" disp="DEFECT_REPORT_DAYS"/> días para avisarnos de defectos. Si no avisas, la entrega se da por aceptada.</source>
-      </segment>
-    </unit>
     <unit id="7332750694780531538">
       <segment>
         <source>Qué pagas cada mes y a quién</source>
@@ -919,6 +969,11 @@
     <unit id="7360191471587363741">
       <segment>
         <source>Elige un motivo de la lista.</source>
+      </segment>
+    </unit>
+    <unit id="736135609726314262">
+      <segment>
+        <source>Precio del soporte</source>
       </segment>
     </unit>
     <unit id="7440971573024418708">
@@ -971,11 +1026,6 @@
         <source>Usamos estos datos solo para responder tu consulta.</source>
       </segment>
     </unit>
-    <unit id="7699728199508190899">
-      <segment>
-        <source>Soporte mensual</source>
-      </segment>
-    </unit>
     <unit id="7717599673781965128">
       <segment>
         <source>Escríbenos por el formulario. Te respondemos por escrito con el paquete que encaja o con un «no hacemos esto». No hacemos presupuestos a medida.</source>
@@ -1011,11 +1061,6 @@
         <source>Un solo precio en dólares (USD) para todos los clientes. Si pagas por BNB, pagas el mismo monto en bolivianos al tipo de cambio oficial del BCB del día del pago.</source>
       </segment>
     </unit>
-    <unit id="7864730144369125969">
-      <segment>
-        <source>Nosotros. El paquete se paga una sola vez. Desde el segundo mes, el soporte mensual cuesta <ph id="0" equiv="price" disp="MONTHLY_SUPPORT.priceMonthly"/> USD al mes y puedes cancelarlo cuando quieras. No incluimos ni revendemos los otros dos costos.</source>
-      </segment>
-    </unit>
     <unit id="7864762326462991523">
       <segment>
         <source>Con este mismo formulario: elige el motivo «Ayuda con mi agente» y cuéntanos qué pasó y cuándo. Respondemos por correo en <ph id="0" equiv="answerTime" disp="ANSWER_TIME"/> como máximo.</source>
@@ -1039,6 +1084,11 @@
     <unit id="8017385808671141923">
       <segment>
         <source>Acceso a tu calendario por invitación</source>
+      </segment>
+    </unit>
+    <unit id="8028245636970784825">
+      <segment>
+        <source>Hasta <ph id="0" equiv="hours" disp="hours"/> horas de cambios al mes</source>
       </segment>
     </unit>
     <unit id="8086993185149244462">
@@ -1073,7 +1123,12 @@
     </unit>
     <unit id="8283388356480428932">
       <segment>
-        <source><ph id="0" equiv="price" disp="SUPPORT_PRICE"/> USD al mes</source>
+        <source><ph id="0" equiv="price" disp="MONTHLY_SUPPORT.priceMonthly"/> USD al mes</source>
+      </segment>
+    </unit>
+    <unit id="8292551170781225586">
+      <segment>
+        <source>Qué no incluye y qué aportas tú</source>
       </segment>
     </unit>
     <unit id="8408524888783055670">
@@ -1184,6 +1239,16 @@
     <unit id="8941475285590517962">
       <segment>
         <source>Agentes conversacionales, automatización de procesos, lectura de documentos e integraciones para pymes.</source>
+      </segment>
+    </unit>
+    <unit id="8950209720440419968">
+      <segment>
+        <source>Después tienes <ph id="0" equiv="days" disp="DEFECT_REPORT_DAYS"/> días para avisarnos de defectos.</source>
+      </segment>
+    </unit>
+    <unit id="8954792707480990555">
+      <segment>
+        <source>Nosotros. El paquete se paga una sola vez. El soporte mensual es un plan aparte: el primer mes viene incluido en cada paquete y puedes cancelarlo cuando quieras. No incluimos ni revendemos los otros dos costos.</source>
       </segment>
     </unit>
     <unit id="8988995352274164771">

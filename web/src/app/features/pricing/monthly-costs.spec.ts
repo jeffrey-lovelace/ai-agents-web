@@ -31,7 +31,7 @@ describe('MonthlyCosts', () => {
     for (const cost of [costs.work, costs.messages, costs.ai]) {
       const article = articleWithHeading(cost.name);
       const terms = Array.from(article.querySelectorAll('dt')).map((term) => term.textContent);
-      expect(terms).toEqual([costs.labels.payee, costs.labels.changesWith]);
+      expect(terms.slice(0, 2)).toEqual([costs.labels.payee, costs.labels.changesWith]);
       expect(article.querySelector('dd')?.textContent).toContain(cost.payee);
     }
   });
@@ -44,7 +44,11 @@ describe('MonthlyCosts', () => {
 
   it('shows the support price as the only amount of our work, and the packages as one-time', () => {
     const work = articleWithHeading(SITE_CONTENT.pricing.monthlyCosts.work.name);
-    expect(work.textContent?.match(/\d+/g)).toEqual([`${MONTHLY_SUPPORT.priceMonthly}`]);
+    expect(work.textContent?.match(/\d+/g)).toEqual([
+      `${MONTHLY_SUPPORT.priceMonthly}`,
+      `${MONTHLY_SUPPORT.includedChangeHours}`,
+      `${MONTHLY_SUPPORT.stopNoticeDays}`,
+    ]);
     expect(work.textContent).toContain('una sola vez');
   });
 

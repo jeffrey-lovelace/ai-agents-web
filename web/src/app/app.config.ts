@@ -14,7 +14,10 @@ import { PageMetadataStrategy } from './core/seo/page-metadata-strategy';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideRouter(routes, withInMemoryScrolling({ scrollPositionRestoration: 'enabled' })),
+    provideRouter(
+      routes,
+      withInMemoryScrolling({ scrollPositionRestoration: 'enabled', anchorScrolling: 'enabled' }),
+    ),
     { provide: LocationStrategy, useClass: SiteLocationStrategy },
     provideHttpClient(withFetch()),
     // Incremental hydration adds inline scripts, which the CSP blocks. Without i18n support, the

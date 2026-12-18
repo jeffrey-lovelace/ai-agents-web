@@ -33,45 +33,51 @@ export interface DemoContent {
   readonly status: string;
 }
 
-/** The words of one package. Its price, currency and delivery time are in `package-catalog.ts`. */
+/** The words of one package. Its price, currency and delivery time are in `core/pricing/package-catalog.ts`. */
 export interface PackageText {
   readonly name: string;
   readonly summary: string;
   readonly includes: readonly string[];
   readonly excludes: readonly string[];
   readonly provides: readonly string[];
-  /** Each recurring cost with who is paid, apart from the one-time price. */
-  readonly monthlyCosts: readonly string[];
 }
 
 export interface PackagesContent {
+  /** One label per fact, in the order that every card shows them. */
   readonly labels: {
     readonly price: string;
-    readonly oneTime: string;
     readonly includes: string;
-    readonly excludes: string;
-    readonly provides: string;
     readonly delivery: string;
     readonly rounds: string;
-    readonly monthly: string;
     readonly refund: string;
+    readonly monthly: string;
+    readonly excludes: string;
+    readonly provides: string;
   };
+  readonly oneTime: string;
+  readonly detailsSummary: string;
   readonly deliveryText: (days: number) => string;
-  readonly roundsText: string;
-  readonly refund: readonly string[];
+  readonly roundsShort: string;
+  readonly refundShort: string;
+  readonly refundLink: string;
+  readonly monthlyShort: string;
+  readonly monthlyLink: string;
+  readonly request: { readonly label: string; readonly message: (packageName: string) => string };
   readonly payment: string;
   /** Shown instead of the price in development when the owner has not set it. */
   readonly unavailable: string;
-  readonly outsideScope: { readonly heading: string; readonly text: string };
-  readonly support: {
+  readonly terms: {
     readonly heading: string;
     readonly intro: string;
-    readonly priceLabel: string;
-    readonly priceText: string;
-    readonly coversLabel: string;
-    readonly covers: readonly string[];
-    readonly withoutLabel: string;
-    readonly without: string;
+    readonly changesLabel: string;
+    readonly changes: readonly string[];
+    readonly refundLabel: string;
+    readonly refund: readonly string[];
+  };
+  readonly outsideScope: {
+    readonly heading: string;
+    readonly text: string;
+    readonly label: string;
   };
 }
 
@@ -82,8 +88,17 @@ export interface MonthlyCost {
   readonly changesWith: string;
 }
 
+/** Our work is paid once for the package, and monthly for the support plan, which is a separate plan. */
 export interface WorkCost extends MonthlyCost {
   readonly setup: string;
+  readonly support: {
+    readonly priceLabel: string;
+    readonly price: string;
+    readonly coversLabel: string;
+    readonly covers: readonly string[];
+    readonly withoutLabel: string;
+    readonly without: string;
+  };
 }
 
 export interface MessagingCost extends MonthlyCost {

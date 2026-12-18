@@ -16,6 +16,20 @@ import { SectionHeading } from '../../shared/ui/section-heading/section-heading'
           <dt>{{ costs().labels.changesWith }}</dt>
           <dd>{{ costs().work.changesWith }}</dd>
         </dl>
+        <dl>
+          <dt>{{ costs().work.support.priceLabel }}</dt>
+          <dd>{{ costs().work.support.price }}</dd>
+          <dt>{{ costs().work.support.coversLabel }}</dt>
+          <dd>
+            <ul>
+              @for (item of costs().work.support.covers; track item) {
+                <li>{{ item }}</li>
+              }
+            </ul>
+          </dd>
+          <dt>{{ costs().work.support.withoutLabel }}</dt>
+          <dd>{{ costs().work.support.without }}</dd>
+        </dl>
         <p>{{ costs().work.setup }}</p>
       </article>
       <article>

@@ -1,48 +1,84 @@
-import { Component, LOCALE_ID, inject, isDevMode } from '@angular/core';
-import { PACKAGE_CATALOG, publishedPackages } from '../../core/pricing/package-catalog';
+import { Component, LOCALE_ID, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { ContactDraftStore } from '../../core/contact-draft/contact-draft-store';
+import { PageLinkPipe } from '../../core/i18n/page-link';
+import { publishedPackages } from '../../core/pricing/package-catalog';
+import { PACKAGE_TERMS, PRODUCTION_BUILD } from '../../core/pricing/package-tokens';
 import { PACKAGE_TEXTS } from '../../content/packages-content';
 import { SITE_CONTENT } from '../../content/site-content';
+import { Button } from '../../shared/ui/button/button';
 import { CallToAction } from '../../shared/ui/call-to-action/call-to-action';
 import { PageHeader } from '../../shared/ui/page-header/page-header';
-import { buildPackageView } from '../../shared/ui/price-card/package-view';
+import {
+  buildPackageView,
+  COSTS_SECTION,
+  PackageView,
+  REFUND_SECTION,
+} from '../../shared/ui/price-card/package-view';
 import { PriceCard } from '../../shared/ui/price-card/price-card';
 import { SectionHeading } from '../../shared/ui/section-heading/section-heading';
 import { MonthlyCosts } from './monthly-costs';
 
 @Component({
   selector: 'app-pricing-page',
-  imports: [CallToAction, MonthlyCosts, PageHeader, PriceCard, SectionHeading],
+  imports: [
+    Button,
+    CallToAction,
+    MonthlyCosts,
+    PageHeader,
+    PageLinkPipe,
+    PriceCard,
+    RouterLink,
+    SectionHeading,
+  ],
   template: `
     <app-page-header [heading]="page.heading" [intro]="page.intro" />
     <div class="section container">
       <div class="packages">
         @for (view of views; track view.id) {
-          <app-price-card [view]="view" [priceLabel]="packages.labels.price" />
+          <app-price-card
+            [view]="view"
+            [priceLabel]="packages.labels.price"
+            [detailsSummary]="packages.detailsSummary"
+            [requestLabel]="packages.request.label"
+            (requested)="requestPackage(view)"
+          />
         }
       </div>
       <p class="note">{{ packages.payment }}</p>
-      <h2 class="outside">{{ packages.outsideScope.heading }}</h2>
-      <p class="note">{{ packages.outsideScope.text }}</p>
     </div>
-    <div class="section container">
-      <app-section-heading [heading]="packages.support.heading" [intro]="packages.support.intro" />
-      <dl class="support">
-        <dt>{{ packages.support.priceLabel }}</dt>
-        <dd>{{ packages.support.priceText }}</dd>
-        <dt>{{ packages.support.coversLabel }}</dt>
-        <dd>
+    <div class="section container" [id]="costsSection">
+      <app-monthly-costs [costs]="pricing.monthlyCosts" />
+    </div>
+    <div class="section container" [id]="refundSection">
+      <app-section-heading [heading]="packages.terms.heading" [intro]="packages.terms.intro" />
+      <div class="terms">
+        <section>
+          <h3>{{ packages.terms.changesLabel }}</h3>
           <ul>
-            @for (item of packages.support.covers; track item) {
-              <li>{{ item }}</li>
+            @for (line of packages.terms.changes; track line) {
+              <li>{{ line }}</li>
             }
           </ul>
-        </dd>
-        <dt>{{ packages.support.withoutLabel }}</dt>
-        <dd>{{ packages.support.without }}</dd>
-      </dl>
+        </section>
+        <section>
+          <h3>{{ packages.terms.refundLabel }}</h3>
+          <ul>
+            @for (line of packages.terms.refund; track line) {
+              <li>{{ line }}</li>
+            }
+          </ul>
+        </section>
+      </div>
     </div>
     <div class="section container">
-      <app-monthly-costs [costs]="pricing.monthlyCosts" />
+      <app-section-heading
+        [heading]="packages.outsideScope.heading"
+        [intro]="packages.outsideScope.text"
+      />
+      <a appButton variant="secondary" [routerLink]="'contact' | pageLink">{{
+        packages.outsideScope.label
+      }}</a>
     </div>
     <app-call-to-action />
   `,
@@ -50,7 +86,6 @@ import { MonthlyCosts } from './monthly-costs';
     .packages {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-      align-items: start;
       gap: var(--space-6);
     }
 
@@ -59,41 +94,49 @@ import { MonthlyCosts } from './monthly-costs';
       color: var(--text-muted);
     }
 
-    .outside {
-      margin-top: var(--space-8);
-      font-size: var(--text-xl);
-    }
-
-    .outside + .note {
-      margin-top: var(--space-2);
-    }
-
-    .support {
+    .terms {
       display: grid;
-      gap: var(--space-2);
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+      gap: var(--space-6);
       overflow-wrap: anywhere;
     }
 
-    .support dt {
-      font-weight: 680;
+    h3 {
+      margin-bottom: var(--space-3);
+      font-size: var(--text-xl);
     }
 
-    .support dd {
-      margin: 0 0 var(--space-3);
-      color: var(--text-muted);
-    }
-
-    .support ul {
+    ul {
+      display: grid;
+      gap: var(--space-2);
       padding-left: var(--space-5);
       list-style: disc;
+      color: var(--text-muted);
     }
   `,
 })
 export class PricingPage {
+  private readonly draftStore = inject(ContactDraftStore);
+  private readonly shownAt = Date.now();
   protected readonly page = SITE_CONTENT.pages.pricing;
   protected readonly pricing = SITE_CONTENT.pricing;
   protected readonly packages = SITE_CONTENT.pricing.packages;
-  protected readonly views = publishedPackages(PACKAGE_CATALOG, !isDevMode()).map((terms) =>
-    buildPackageView(terms, PACKAGE_TEXTS[terms.id], this.packages, inject(LOCALE_ID)),
-  );
+  protected readonly costsSection = COSTS_SECTION;
+  protected readonly refundSection = REFUND_SECTION;
+  protected readonly views: readonly PackageView[] = this.buildViews();
+
+  /** Leaves a message for the contact form, which the visitor can edit. */
+  protected requestPackage(view: PackageView): void {
+    this.draftStore.save({
+      message: this.packages.request.message(view.name),
+      startedAt: this.shownAt,
+    });
+  }
+
+  private buildViews(): PackageView[] {
+    const locale = inject(LOCALE_ID);
+    return publishedPackages(inject(PACKAGE_TERMS), inject(PRODUCTION_BUILD)).map((terms) =>
+      buildPackageView(terms, PACKAGE_TEXTS[terms.id], this.packages, locale),
+    );
+  }
 }

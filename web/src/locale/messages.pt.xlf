@@ -6,6 +6,12 @@
         <target>Quem cobra</target>
       </segment>
     </unit>
+    <unit id="1007610865586249128">
+      <segment state="translated">
+        <source>El trabajo empieza cuando aceptamos tu formulario de incorporación completo.</source>
+        <target>O trabalho começa quando aceitamos o seu formulário de integração completo.</target>
+      </segment>
+    </unit>
     <unit id="1011561295284726777">
       <segment state="translated">
         <source>Registro de pedidos</source>
@@ -36,10 +42,22 @@
         <target>Agenda pelo WhatsApp</target>
       </segment>
     </unit>
+    <unit id="1143281550296279111">
+      <segment state="translated">
+        <source>Ver qué pagas cada mes</source>
+        <target>Ver o que você paga por mês</target>
+      </segment>
+    </unit>
     <unit id="1228507392998879916">
       <segment state="translated">
         <source>No, está en papel</source>
         <target>Não, está em papel</target>
+      </segment>
+    </unit>
+    <unit id="1245846285389687515">
+      <segment state="translated">
+        <source>Costos mensuales aparte</source>
+        <target>Custos mensais à parte</target>
       </segment>
     </unit>
     <unit id="1283286640947944085">
@@ -120,12 +138,6 @@
         <target>Alguns passos mudam: é preciso combinar o que fazer em cada caso.</target>
       </segment>
     </unit>
-    <unit id="1634964599151148150">
-      <segment state="translated">
-        <source><ph id="0" equiv="days" disp="days"/> días hábiles, contados desde que recibimos tu formulario de incorporación completo.</source>
-        <target><ph id="0" equiv="days" disp="days"/> dias úteis, contados a partir do recebimento do seu formulário de integração completo.</target>
-      </segment>
-    </unit>
     <unit id="1647505245725868471">
       <segment state="translated">
         <source>Los pasos cambian cada vez: primero hay que ordenar cómo se hace.</source>
@@ -150,6 +162,12 @@
         <target>Agentes de IA sob medida para a sua empresa</target>
       </segment>
     </unit>
+    <unit id="1752795784288461985">
+      <segment state="translated">
+        <source><ph id="0" equiv="days" disp="days"/> días hábiles desde el formulario completo</source>
+        <target><ph id="0" equiv="days" disp="days"/> dias úteis a partir do formulário completo</target>
+      </segment>
+    </unit>
     <unit id="1754811314617690150">
       <segment state="translated">
         <source>Recibes por escrito el paquete que encaja, con su alcance, plazo y precio.</source>
@@ -166,12 +184,6 @@
       <segment state="translated">
         <source>Un pedido de cita</source>
         <target>Um pedido de horário</target>
-      </segment>
-    </unit>
-    <unit id="1801577892287442129">
-      <segment state="translated">
-        <source>Soporte mensual: <ph id="0" equiv="price" disp="SUPPORT_PRICE"/> USD al mes, se paga a nosotros, es opcional y el primer mes ya está incluido.</source>
-        <target>Suporte mensal: <ph id="0" equiv="price" disp="SUPPORT_PRICE"/> USD por mês, pago a nós, opcional, e o primeiro mês já está incluído.</target>
       </segment>
     </unit>
     <unit id="1805851470634162477">
@@ -198,6 +210,12 @@
         <target>Horas por semana</target>
       </segment>
     </unit>
+    <unit id="1869786485469210142">
+      <segment state="translated">
+        <source>Cada mes</source>
+        <target>Todo mês</target>
+      </segment>
+    </unit>
     <unit id="1892449914881207646">
       <segment state="translated">
         <source>Respondemos por correo en <ph id="0" equiv="answerTime" disp="ANSWER_TIME"/> como máximo.</source>
@@ -208,6 +226,12 @@
       <segment state="translated">
         <source>Automatización de procesos</source>
         <target>Automação de processos</target>
+      </segment>
+    </unit>
+    <unit id="2014804034347076656">
+      <segment state="translated">
+        <source>Quiero pedir el paquete «<ph id="0" equiv="name" disp="packageName"/>».</source>
+        <target>Quero pedir o pacote "<ph id="0" equiv="name" disp="packageName"/>".</target>
       </segment>
     </unit>
     <unit id="2090485092107532642">
@@ -258,6 +282,18 @@
         <target>Tudo do agente de consultas</target>
       </segment>
     </unit>
+    <unit id="2424381464835504062">
+      <segment state="translated">
+        <source>Cambios</source>
+        <target>Alterações</target>
+      </segment>
+    </unit>
+    <unit id="2460085509956986873">
+      <segment state="translated">
+        <source>Reembolso completo antes de empezar</source>
+        <target>Reembolso total antes de começar</target>
+      </segment>
+    </unit>
     <unit id="2461918959752752253">
       <segment state="translated">
         <source>Precios</source>
@@ -274,6 +310,12 @@
       <segment state="translated">
         <source>Se repite con los mismos pasos, la información ya es digital y toma tiempo cada semana.</source>
         <target>Ela se repete com os mesmos passos, a informação já é digital e toma tempo toda semana.</target>
+      </segment>
+    </unit>
+    <unit id="2606466501437466520">
+      <segment state="translated">
+        <source>Valen para los tres paquetes.</source>
+        <target>Valem para todos os pacotes.</target>
       </segment>
     </unit>
     <unit id="2634922418213092372">
@@ -304,6 +346,12 @@
       <segment state="translated">
         <source>Responde las preguntas frecuentes con la información de tu negocio.</source>
         <target>Responde às perguntas frequentes com as informações do seu negócio.</target>
+      </segment>
+    </unit>
+    <unit id="2842130197275916050">
+      <segment state="translated">
+        <source>Nuestro trabajo: el soporte mensual</source>
+        <target>Nosso trabalho: o suporte mensal</target>
       </segment>
     </unit>
     <unit id="2862433400122511480">
@@ -342,10 +390,10 @@
         <target>Seu agente</target>
       </segment>
     </unit>
-    <unit id="2946300647107605966">
+    <unit id="2993694689646506011">
       <segment state="translated">
-        <source>Mensajes de WhatsApp: los cobra Meta directamente a tu cuenta.</source>
-        <target>Mensagens do WhatsApp: a Meta cobra diretamente da sua conta.</target>
+        <source>Reembolso y cambios</source>
+        <target>Reembolso e alterações</target>
       </segment>
     </unit>
     <unit id="299559636654539069">
@@ -364,6 +412,12 @@
       <segment state="translated">
         <source>Registrar facturas</source>
         <target>Registrar notas fiscais</target>
+      </segment>
+    </unit>
+    <unit id="3012612663162685794">
+      <segment state="translated">
+        <source><ph id="0" equiv="rounds" disp="CHANGE_ROUNDS"/> rondas de cambios</source>
+        <target><ph id="0" equiv="rounds" disp="CHANGE_ROUNDS"/> rodadas de alterações</target>
       </segment>
     </unit>
     <unit id="3121276732294063548">
@@ -430,6 +484,12 @@
       <segment state="translated">
         <source>¿No sabes por dónde empezar?</source>
         <target>Não sabe por onde começar?</target>
+      </segment>
+    </unit>
+    <unit id="3488243300249783376">
+      <segment state="translated">
+        <source>Pedir este paquete</source>
+        <target>Pedir este pacote</target>
       </segment>
     </unit>
     <unit id="3494331339296386342">
@@ -504,10 +564,16 @@
         <target>Escolha um motivo</target>
       </segment>
     </unit>
+    <unit id="4077854960918728364">
+      <segment state="translated">
+        <source>Escribir por el formulario</source>
+        <target>Escrever pelo formulário</target>
+      </segment>
+    </unit>
     <unit id="4078435031070467782">
       <segment state="translated">
-        <source>Hasta <ph id="0" equiv="hours" disp="MONTHLY_SUPPORT.includedChangeHours"/> hora de cambios al mes</source>
-        <target>Até <ph id="0" equiv="hours" disp="MONTHLY_SUPPORT.includedChangeHours"/> hora de alterações por mês</target>
+        <source>Hasta <ph id="0" equiv="hours" disp="hours"/> hora de cambios al mes</source>
+        <target>Até <ph id="0" equiv="hours" disp="hours"/> hora de alterações por mês</target>
       </segment>
     </unit>
     <unit id="408282732871020390">
@@ -690,22 +756,28 @@
         <target>Algum dado não é válido. Revise os campos e envie de novo.</target>
       </segment>
     </unit>
-    <unit id="5108246488381496702">
-      <segment state="translated">
-        <source>Nuestro trabajo</source>
-        <target>Nosso trabalho</target>
-      </segment>
-    </unit>
     <unit id="5183358387290063279">
       <segment state="translated">
         <source>Probar con otra tarea</source>
         <target>Testar com outra tarefa</target>
       </segment>
     </unit>
+    <unit id="5259134685819815817">
+      <segment state="translated">
+        <source>Ver condiciones</source>
+        <target>Ver as condições</target>
+      </segment>
+    </unit>
     <unit id="5260942757542906812">
       <segment state="translated">
         <source>Qué podemos automatizar</source>
         <target>O que podemos automatizar</target>
+      </segment>
+    </unit>
+    <unit id="5273250343351581408">
+      <segment state="translated">
+        <source>El plazo de entrega cuenta desde que recibimos tu formulario de incorporación completo.</source>
+        <target>O prazo de entrega conta a partir do recebimento do seu formulário de integração completo.</target>
       </segment>
     </unit>
     <unit id="5337627890373672536">
@@ -804,6 +876,12 @@
         <target>Quero automatizar</target>
       </segment>
     </unit>
+    <unit id="5833200508907133541">
+      <segment state="translated">
+        <source><ph id="0" equiv="rounds" disp="CHANGE_ROUNDS"/> rondas de cambios dentro del alcance.</source>
+        <target><ph id="0" equiv="rounds" disp="CHANGE_ROUNDS"/> rodadas de alterações dentro do escopo.</target>
+      </segment>
+    </unit>
     <unit id="5838477599074604827">
       <segment state="translated">
         <source>Se puede automatizar, pero antes conviene resolver esto:</source>
@@ -856,6 +934,12 @@
       <segment state="translated">
         <source>Mensaje</source>
         <target>Mensagem</target>
+      </segment>
+    </unit>
+    <unit id="6219599159605538061">
+      <segment state="translated">
+        <source>Si no avisas, la entrega se da por aceptada.</source>
+        <target>Se você não avisar, a entrega é considerada aceita.</target>
       </segment>
     </unit>
     <unit id="6224555862995632214">
@@ -924,12 +1008,6 @@
         <target>Pacotes de agentes de IA com preço fechado em dólares: o que incluem, o que não incluem, prazo, alterações e reembolso.</target>
       </segment>
     </unit>
-    <unit id="6524337792358658556">
-      <segment state="translated">
-        <source>Uso de IA: lo cobra tu proveedor de IA directamente a tu cuenta.</source>
-        <target>Uso de IA: o seu provedor de IA cobra diretamente da sua conta.</target>
-      </segment>
-    </unit>
     <unit id="6526016840769388209">
       <segment state="translated">
         <source>Necesita algo de preparación</source>
@@ -990,16 +1068,10 @@
         <target>Dizemos por e-mail se vale a pena automatizá-la e por onde começar, em até <ph id="0" equiv="answerTime" disp="ANSWER_TIME"/>.</target>
       </segment>
     </unit>
-    <unit id="6754152822945644824">
-      <segment state="translated">
-        <source>Es un plan aparte. El primer mes viene incluido en cada paquete y puedes cancelarlo cuando quieras.</source>
-        <target>É um plano separado. O primeiro mês está incluído em cada pacote e você pode cancelar quando quiser.</target>
-      </segment>
-    </unit>
     <unit id="675757690269432118">
       <segment state="translated">
         <source>Tenemos tres paquetes con precio cerrado en dólares. Están en la página de precios. Si tu tarea no encaja en ninguno, te respondemos por escrito con el paquete que sí encaja o con un «no hacemos esto».</source>
-        <target>Temos três pacotes com preço fechado em dólares. Eles estão na página de preços. Se a sua tarefa não se encaixa em nenhum, respondemos por escrito com o pacote que se encaixa ou com um "não fazemos isso".</target>
+        <target>Temos três pacotes com preço fechado em dólares. Eles estão na página de preços. Se a sua tarefa não se encaixa em nenhum, respondemos por escrito com o pacote que se encaixa ou com um &quot;não fazemos isso&quot;.</target>
       </segment>
     </unit>
     <unit id="6831174645392417041">
@@ -1068,18 +1140,6 @@
         <target>Hospedagem do agente</target>
       </segment>
     </unit>
-    <unit id="7305044864667717012">
-      <segment state="translated">
-        <source>Qué cuesta cada mes</source>
-        <target>O que continua custando por mês</target>
-      </segment>
-    </unit>
-    <unit id="7320216260270998795">
-      <segment state="translated">
-        <source><ph id="0" equiv="rounds" disp="CHANGE_ROUNDS"/> rondas de cambios dentro del alcance. Después tienes <ph id="1" equiv="days" disp="DEFECT_REPORT_DAYS"/> días para avisarnos de defectos. Si no avisas, la entrega se da por aceptada.</source>
-        <target><ph id="0" equiv="rounds" disp="CHANGE_ROUNDS"/> rodadas de alterações dentro do escopo. Depois você tem <ph id="1" equiv="days" disp="DEFECT_REPORT_DAYS"/> dias para nos avisar de defeitos. Se não avisar, a entrega é considerada aceita.</target>
-      </segment>
-    </unit>
     <unit id="7332750694780531538">
       <segment state="translated">
         <source>Qué pagas cada mes y a quién</source>
@@ -1102,6 +1162,12 @@
       <segment state="translated">
         <source>Elige un motivo de la lista.</source>
         <target>Escolha um motivo da lista.</target>
+      </segment>
+    </unit>
+    <unit id="736135609726314262">
+      <segment state="translated">
+        <source>Precio del soporte</source>
+        <target>Preço do suporte</target>
       </segment>
     </unit>
     <unit id="7440971573024418708">
@@ -1164,16 +1230,10 @@
         <target>Usamos estes dados só para responder à sua mensagem.</target>
       </segment>
     </unit>
-    <unit id="7699728199508190899">
-      <segment state="translated">
-        <source>Soporte mensual</source>
-        <target>Suporte mensal</target>
-      </segment>
-    </unit>
     <unit id="7717599673781965128">
       <segment state="translated">
         <source>Escríbenos por el formulario. Te respondemos por escrito con el paquete que encaja o con un «no hacemos esto». No hacemos presupuestos a medida.</source>
-        <target>Escreva para nós pelo formulário. Respondemos por escrito com o pacote que se encaixa ou com um "não fazemos isso". Não fazemos orçamentos personalizados.</target>
+        <target>Escreva para nós pelo formulário. Respondemos por escrito com o pacote que se encaixa ou com um &quot;não fazemos isso&quot;. Não fazemos orçamentos personalizados.</target>
       </segment>
     </unit>
     <unit id="7726332746228557007">
@@ -1212,12 +1272,6 @@
         <target>Um único preço em dólares (USD) para todos os clientes. Se você pagar pelo BNB, paga o mesmo valor em bolivianos pela taxa de câmbio oficial do BCB do dia do pagamento.</target>
       </segment>
     </unit>
-    <unit id="7864730144369125969">
-      <segment state="translated">
-        <source>Nosotros. El paquete se paga una sola vez. Desde el segundo mes, el soporte mensual cuesta <ph id="0" equiv="price" disp="MONTHLY_SUPPORT.priceMonthly"/> USD al mes y puedes cancelarlo cuando quieras. No incluimos ni revendemos los otros dos costos.</source>
-        <target>Nós. O pacote é pago uma única vez. A partir do segundo mês, o suporte mensal custa <ph id="0" equiv="price" disp="MONTHLY_SUPPORT.priceMonthly"/> USD por mês e você pode cancelar quando quiser. Não incluímos nem revendemos os outros dois custos.</target>
-      </segment>
-    </unit>
     <unit id="7864762326462991523">
       <segment state="translated">
         <source>Con este mismo formulario: elige el motivo «Ayuda con mi agente» y cuéntanos qué pasó y cuándo. Respondemos por correo en <ph id="0" equiv="answerTime" disp="ANSWER_TIME"/> como máximo.</source>
@@ -1246,6 +1300,12 @@
       <segment state="translated">
         <source>Acceso a tu calendario por invitación</source>
         <target>Acesso ao seu calendário por convite</target>
+      </segment>
+    </unit>
+    <unit id="8028245636970784825">
+      <segment state="translated">
+        <source>Hasta <ph id="0" equiv="hours" disp="hours"/> horas de cambios al mes</source>
+        <target>Até <ph id="0" equiv="hours" disp="hours"/> horas de alterações por mês</target>
       </segment>
     </unit>
     <unit id="8086993185149244462">
@@ -1286,8 +1346,14 @@
     </unit>
     <unit id="8283388356480428932">
       <segment state="translated">
-        <source><ph id="0" equiv="price" disp="SUPPORT_PRICE"/> USD al mes</source>
-        <target><ph id="0" equiv="price" disp="SUPPORT_PRICE"/> USD por mês</target>
+        <source><ph id="0" equiv="price" disp="MONTHLY_SUPPORT.priceMonthly"/> USD al mes</source>
+        <target><ph id="0" equiv="price" disp="MONTHLY_SUPPORT.priceMonthly"/> USD por mês</target>
+      </segment>
+    </unit>
+    <unit id="8292551170781225586">
+      <segment state="translated">
+        <source>Qué no incluye y qué aportas tú</source>
+        <target>O que não está incluído e o que você fornece</target>
       </segment>
     </unit>
     <unit id="8408524888783055670">
@@ -1420,6 +1486,18 @@
       <segment state="translated">
         <source>Agentes conversacionales, automatización de procesos, lectura de documentos e integraciones para pymes.</source>
         <target>Agentes conversacionais, automação de processos, leitura de documentos e integrações para pequenas empresas.</target>
+      </segment>
+    </unit>
+    <unit id="8950209720440419968">
+      <segment state="translated">
+        <source>Después tienes <ph id="0" equiv="days" disp="DEFECT_REPORT_DAYS"/> días para avisarnos de defectos.</source>
+        <target>Depois você tem <ph id="0" equiv="days" disp="DEFECT_REPORT_DAYS"/> dias para nos avisar de defeitos.</target>
+      </segment>
+    </unit>
+    <unit id="8954792707480990555">
+      <segment state="translated">
+        <source>Nosotros. El paquete se paga una sola vez. El soporte mensual es un plan aparte: el primer mes viene incluido en cada paquete y puedes cancelarlo cuando quieras. No incluimos ni revendemos los otros dos costos.</source>
+        <target>Nós. O pacote é pago uma única vez. O suporte mensal é um plano separado: o primeiro mês está incluído em cada pacote e você pode cancelar quando quiser. Não incluímos nem revendemos os outros dois custos.</target>
       </segment>
     </unit>
     <unit id="8988995352274164771">

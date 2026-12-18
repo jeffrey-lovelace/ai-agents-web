@@ -46,7 +46,7 @@ settings must allow it.
 - Prices live in one file, `web/src/app/core/pricing/package-catalog.ts`: USD price, delivery days, change rounds,
   support price. It has no text or framework code, so the checkout (#16) and the API can read it. The texts of
   each package are in `content/packages-content.ts`. A package with `price: null` shows only in development:
-  `publishedPackages` drops it when `isDevMode()` is false.
+  `publishedPackages` drops it when the token `PRODUCTION_BUILD` (`!isDevMode()`) is true. "Pedir este paquete" leaves a message in `ContactDraftStore`.
 
 ## API (`api/`)
 

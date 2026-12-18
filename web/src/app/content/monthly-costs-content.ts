@@ -1,15 +1,34 @@
 import { MONTHLY_SUPPORT } from '../core/pricing/package-catalog';
 import { MonthlyCostsContent } from './site-content.model';
 
+function changeHours(hours: number): string {
+  return hours === 1
+    ? $localize`Hasta ${hours}:hours: hora de cambios al mes`
+    : $localize`Hasta ${hours}:hours: horas de cambios al mes`;
+}
+
 // Meta changes its rates often: update the text and checkedOn together, after reading the source again.
 export const MONTHLY_COSTS_CONTENT: MonthlyCostsContent = {
   heading: $localize`Qué pagas cada mes y a quién`,
   intro: $localize`Son tres costos separados. Nosotros cobramos nuestro trabajo. Meta y el proveedor de IA cobran directamente a tu cuenta, sin pasar por nosotros.`,
   labels: { payee: $localize`Quién cobra`, changesWith: $localize`Qué lo cambia` },
   work: {
-    name: $localize`Nuestro trabajo`,
-    payee: $localize`Nosotros. El paquete se paga una sola vez. Desde el segundo mes, el soporte mensual cuesta ${MONTHLY_SUPPORT.priceMonthly}:price: USD al mes y puedes cancelarlo cuando quieras. No incluimos ni revendemos los otros dos costos.`,
+    name: $localize`Nuestro trabajo: el soporte mensual`,
+    payee: $localize`Nosotros. El paquete se paga una sola vez. El soporte mensual es un plan aparte: el primer mes viene incluido en cada paquete y puedes cancelarlo cuando quieras. No incluimos ni revendemos los otros dos costos.`,
     changesWith: $localize`Nada: el precio de cada paquete es cerrado y el soporte mensual tiene un precio fijo.`,
+    support: {
+      priceLabel: $localize`Precio del soporte`,
+      price: $localize`${MONTHLY_SUPPORT.priceMonthly}:price: USD al mes`,
+      coversLabel: $localize`Qué cubre`,
+      covers: [
+        $localize`Alojamiento del agente`,
+        $localize`Monitoreo`,
+        $localize`Actualización de la información de tu negocio`,
+        changeHours(MONTHLY_SUPPORT.includedChangeHours),
+      ],
+      withoutLabel: $localize`Si no lo contratas`,
+      without: $localize`El agente deja de funcionar al terminar el mes incluido. Te avisamos ${MONTHLY_SUPPORT.stopNoticeDays}:days: días antes.`,
+    },
     setup: $localize`Nuestro trabajo incluye crear la cuenta de WhatsApp (Meta) y la cuenta de tu proveedor de IA a tu nombre, para que ellos te cobren directamente.`,
   },
   messages: {
