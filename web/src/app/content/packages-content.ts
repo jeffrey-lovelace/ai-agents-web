@@ -11,6 +11,11 @@ import { PackageText, PackagesContent } from './site-content.model';
 const SUPPORT_PRICE = MONTHLY_SUPPORT.priceMonthly;
 
 /** The words of each package. Its numbers are in `package-catalog.ts`. */
+// Shared by both WhatsApp packages. Sources for each claim are in docs/context/business.md.
+const WHATSAPP_NUMBER = $localize`Un número propio que pueda recibir un código de verificación por SMS o mensaje de voz`;
+const META_BUSINESS_ACCOUNT = $localize`Una cuenta de Meta Business a tu nombre: te guiamos para crearla y Meta puede pedir verificar tu negocio, lo que puede tardar días`;
+const RUNNING_COSTS_PAYMENT = $localize`Un método de pago en Meta y en el proveedor de IA: Meta cobra algunos mensajes según sus tarifas vigentes`;
+
 export const PACKAGE_TEXTS: Readonly<Record<PackageId, PackageText>> = {
   enquiry: {
     name: $localize`Agente de consultas`,
@@ -28,8 +33,9 @@ export const PACKAGE_TEXTS: Readonly<Record<PackageId, PackageText>> = {
     ],
     provides: [
       $localize`La información de tu negocio`,
-      $localize`Un número disponible para WhatsApp`,
-      $localize`Un método de pago en Meta y en el proveedor de IA`,
+      WHATSAPP_NUMBER,
+      META_BUSINESS_ACCOUNT,
+      RUNNING_COSTS_PAYMENT,
     ],
     usesWhatsApp: true,
   },
@@ -48,9 +54,10 @@ export const PACKAGE_TEXTS: Readonly<Record<PackageId, PackageText>> = {
     ],
     provides: [
       $localize`La información de tu negocio`,
-      $localize`Un número disponible para WhatsApp`,
-      $localize`Acceso a tu calendario por invitación`,
-      $localize`Un método de pago en Meta y en el proveedor de IA`,
+      WHATSAPP_NUMBER,
+      META_BUSINESS_ACCOUNT,
+      $localize`El calendario que ya usas (Google u Outlook), con acceso por invitación`,
+      RUNNING_COSTS_PAYMENT,
     ],
     usesWhatsApp: true,
   },
@@ -69,7 +76,7 @@ export const PACKAGE_TEXTS: Readonly<Record<PackageId, PackageText>> = {
       $localize`Sistemas de contabilidad`,
     ],
     provides: [
-      $localize`20 documentos de muestra`,
+      $localize`20 documentos de muestra reales del tipo que quieres leer, sin datos que no puedas compartir`,
       $localize`La planilla de destino`,
       $localize`Un método de pago en el proveedor de IA`,
     ],
@@ -101,7 +108,7 @@ export const PACKAGES_CONTENT: PackagesContent = {
     label: $localize`Pedir este paquete`,
     message: (packageName) => $localize`Quiero pedir el paquete «${packageName}:name:».`,
   },
-  payment: $localize`Un solo precio en dólares (USD) para todos los clientes. Si pagas por BNB, pagas el mismo monto en bolivianos al tipo de cambio oficial del BCB del día del pago.`,
+  payment: $localize`Un solo precio en dólares (USD) para todos los clientes, desde cualquier país. Te decimos cómo pagar al confirmar tu pedido.`,
   unavailable: $localize`Precio por definir`,
   terms: {
     heading: $localize`Reembolso y cambios`,

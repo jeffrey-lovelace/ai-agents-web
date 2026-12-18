@@ -228,6 +228,12 @@
         <target>We reply by email within <ph id="0" equiv="answerTime" disp="ANSWER_TIME"/>.</target>
       </segment>
     </unit>
+    <unit id="1977541917686375857">
+      <segment state="translated">
+        <source>20 documentos de muestra reales del tipo que quieres leer, sin datos que no puedas compartir</source>
+        <target>20 real sample documents of the type you want read, with no data you cannot share</target>
+      </segment>
+    </unit>
     <unit id="2001581185922854771">
       <segment state="translated">
         <source>Automatización de procesos</source>
@@ -684,12 +690,6 @@
         <target>one business day</target>
       </segment>
     </unit>
-    <unit id="4585749483057432995">
-      <segment state="translated">
-        <source>Un método de pago en Meta y en el proveedor de IA</source>
-        <target>A payment method at Meta and at the AI provider</target>
-      </segment>
-    </unit>
     <unit id="4612780073711333550">
       <segment state="translated">
         <source>Esta tarea reúne lo que buscamos para empezar.</source>
@@ -813,7 +813,7 @@
     <unit id="5150678187672476907">
       <segment state="translated">
         <source>Logo de Agentes a medida y el título «Agentes de IA a la medida de tu empresa», en blanco sobre un fondo verde oscuro con una línea de medida y un círculo amarillo.</source>
-        <target>Agentes a medida logo and the title "AI agents made to fit your business", in white on a dark green background with a dimension line and a yellow circle.</target>
+        <target>Agentes a medida logo and the title &quot;AI agents made to fit your business&quot;, in white on a dark green background with a dimension line and a yellow circle.</target>
       </segment>
     </unit>
     <unit id="5183358387290063279">
@@ -874,12 +874,6 @@
       <segment state="translated">
         <source>Si la cuenta no tiene método de pago, Meta deja de entregar los mensajes de servicio una vez usados los gratuitos.</source>
         <target>If the account has no payment method, Meta stops delivering service messages once the free ones are used up.</target>
-      </segment>
-    </unit>
-    <unit id="5465577048036019877">
-      <segment state="translated">
-        <source>Un número disponible para WhatsApp</source>
-        <target>A number available for WhatsApp</target>
       </segment>
     </unit>
     <unit id="5467367289821227995">
@@ -1188,6 +1182,12 @@
         <target>Custom AI agents and automation for small and medium-sized businesses.</target>
       </segment>
     </unit>
+    <unit id="7156746102901236405">
+      <segment state="translated">
+        <source>Un método de pago en Meta y en el proveedor de IA: Meta cobra algunos mensajes según sus tarifas vigentes</source>
+        <target>A payment method at Meta and at the AI provider: Meta charges for some messages at its current rates</target>
+      </segment>
+    </unit>
     <unit id="7159039767307257021">
       <segment state="translated">
         <source>Salida a Google Sheets o Excel en línea</source>
@@ -1264,6 +1264,12 @@
       <segment state="translated">
         <source>¿Qué automatizo primero?</source>
         <target>What should I automate first?</target>
+      </segment>
+    </unit>
+    <unit id="7538489008768747751">
+      <segment state="translated">
+        <source>El calendario que ya usas (Google u Outlook), con acceso por invitación</source>
+        <target>The calendar you already use (Google or Outlook), with access by invitation</target>
       </segment>
     </unit>
     <unit id="7544005586832612256">
@@ -1362,12 +1368,6 @@
         <target>See the result</target>
       </segment>
     </unit>
-    <unit id="785551270148662387">
-      <segment state="translated">
-        <source>Un solo precio en dólares (USD) para todos los clientes. Si pagas por BNB, pagas el mismo monto en bolivianos al tipo de cambio oficial del BCB del día del pago.</source>
-        <target>One price in US dollars (USD) for every customer. If you pay through BNB, you pay the same amount in bolivianos at the official BCB exchange rate of the payment day.</target>
-      </segment>
-    </unit>
     <unit id="7864762326462991523">
       <segment state="translated">
         <source>Con este mismo formulario: elige el motivo «Ayuda con mi agente» y cuéntanos qué pasó y cuándo. Respondemos por correo en <ph id="0" equiv="answerTime" disp="ANSWER_TIME"/> como máximo.</source>
@@ -1390,12 +1390,6 @@
       <segment state="translated">
         <source>¿Cuánto cuesta un agente?</source>
         <target>How much does an agent cost?</target>
-      </segment>
-    </unit>
-    <unit id="8017385808671141923">
-      <segment state="translated">
-        <source>Acceso a tu calendario por invitación</source>
-        <target>Access to your calendar by invitation</target>
       </segment>
     </unit>
     <unit id="8028245636970784825">
@@ -1458,16 +1452,16 @@
         <target>Spreadsheets</target>
       </segment>
     </unit>
-    <unit id="841654195831557751">
-      <segment state="translated">
-        <source>20 documentos de muestra</source>
-        <target>20 sample documents</target>
-      </segment>
-    </unit>
     <unit id="8433768950518578342">
       <segment state="translated">
         <source>Contacto</source>
         <target>Contact</target>
+      </segment>
+    </unit>
+    <unit id="8444357030817068113">
+      <segment state="translated">
+        <source>Una cuenta de Meta Business a tu nombre: te guiamos para crearla y Meta puede pedir verificar tu negocio, lo que puede tardar días</source>
+        <target>A Meta Business account in your name: we guide you to create it, and Meta may ask to verify your business, which can take days</target>
       </segment>
     </unit>
     <unit id="8448234009614856650">
@@ -1504,6 +1498,12 @@
       <segment state="translated">
         <source>Respuesta</source>
         <target>Answer</target>
+      </segment>
+    </unit>
+    <unit id="9020669730499474187">
+      <segment state="translated">
+        <source>Un número propio que pueda recibir un código de verificación por SMS o mensaje de voz</source>
+        <target>A number of your own that can receive a verification code by SMS or voice message</target>
       </segment>
     </unit>
     <unit id="8643680036781781676">
@@ -1594,6 +1594,12 @@
       <segment state="translated">
         <source>Nosotros. El paquete se paga una sola vez. El soporte mensual es un plan aparte: el primer mes viene incluido en cada paquete y puedes cancelarlo cuando quieras. No incluimos ni revendemos los otros dos costos.</source>
         <target>Us. The package is paid once. The monthly support is a separate plan: the first month is included in every package and you can cancel it any time. We do not include or resell the other two costs.</target>
+      </segment>
+    </unit>
+    <unit id="8980597983558299873">
+      <segment state="translated">
+        <source>Un solo precio en dólares (USD) para todos los clientes, desde cualquier país. Te decimos cómo pagar al confirmar tu pedido.</source>
+        <target>One price in US dollars (USD) for every customer, from any country. We tell you how to pay when we confirm your order.</target>
       </segment>
     </unit>
     <unit id="8988995352274164771">
