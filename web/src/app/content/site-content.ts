@@ -4,6 +4,7 @@ import { FIRST_TASK_CONTENT } from './first-task-content';
 import { MONTHLY_COSTS_CONTENT } from './monthly-costs-content';
 import { PACKAGES_CONTENT } from './packages-content';
 import { SiteContent } from './site-content.model';
+import { SUPPORT_REPORT_CONTENT } from './support-report-content';
 
 /**
  * Every text of the site, in Spanish. Edit it here, without touching the components, and update its
@@ -162,6 +163,7 @@ export const SITE_CONTENT: SiteContent = {
   pricing: {
     packages: PACKAGES_CONTENT,
     monthlyCosts: MONTHLY_COSTS_CONTENT,
+    supportReport: SUPPORT_REPORT_CONTENT,
   },
   contact: CONTACT_CONTENT,
 };

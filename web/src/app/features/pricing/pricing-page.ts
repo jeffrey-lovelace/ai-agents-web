@@ -18,6 +18,7 @@ import {
 import { PriceCard } from '../../shared/ui/price-card/price-card';
 import { SectionHeading } from '../../shared/ui/section-heading/section-heading';
 import { MonthlyCosts } from './monthly-costs';
+import { SupportReport } from './support-report';
 
 @Component({
   selector: 'app-pricing-page',
@@ -30,6 +31,7 @@ import { MonthlyCosts } from './monthly-costs';
     PriceCard,
     RouterLink,
     SectionHeading,
+    SupportReport,
   ],
   template: `
     <app-page-header [heading]="page.heading" [intro]="page.intro" />
@@ -49,6 +51,9 @@ import { MonthlyCosts } from './monthly-costs';
     </div>
     <div class="section container" [id]="costsSection">
       <app-monthly-costs [costs]="pricing.monthlyCosts" />
+    </div>
+    <div class="section container">
+      <app-support-report [report]="pricing.supportReport" />
     </div>
     <div class="section container" [id]="refundSection">
       <app-section-heading [heading]="packages.terms.heading" [intro]="packages.terms.intro" />
