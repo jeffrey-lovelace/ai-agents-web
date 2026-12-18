@@ -8,7 +8,8 @@ public sealed record ContactSubmission(
     string Email,
     string? Company,
     ContactReason Reason,
-    string Message)
+    string Message,
+    string? Language)
 {
     public static ContactSubmission Create(ContactRequest request, DateTimeOffset receivedAt)
     {
@@ -22,7 +23,8 @@ public sealed record ContactSubmission(
             request.Email.Trim(),
             NormalizeOptional(request.Company),
             reason,
-            request.Message.Trim());
+            request.Message.Trim(),
+            request.Language);
     }
 
     private static string? NormalizeOptional(string? value) =>

@@ -25,6 +25,7 @@ public sealed class TableContactSubmissionStore(TableClient tableClient) : ICont
             [nameof(ContactSubmission.Company)] = submission.Company,
             [nameof(ContactSubmission.Reason)] = submission.Reason.ToString(),
             [nameof(ContactSubmission.Message)] = submission.Message,
+            [nameof(ContactSubmission.Language)] = submission.Language,
         };
     }
 }

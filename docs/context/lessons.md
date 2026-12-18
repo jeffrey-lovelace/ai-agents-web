@@ -2,6 +2,12 @@
 
 What surprised us here and how to avoid it. Newest first. Rules in `.claude/rules/learning.md`.
 
+## 2026-12: Many local requests to the contact API hit the rate limit
+
+Start it with `ASPNETCORE_ENVIRONMENT=Development ContactRateLimit__PermitLimit=100 dotnet run --project
+src/AiAgentsWeb.Api`. `reason` takes the PascalCase enum names (`BeforeBuying`); any other value fails JSON
+binding and gives a 400 that names no field.
+
 ## 2026-12: The router writes the home of /en as /en/, and a base without the slash does not help
 
 `Location.prepareExternalUrl` turns the empty home path into `/`, so `APP_BASE_HREF = '/en'` still gives `/en/`.
