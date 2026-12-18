@@ -22,6 +22,9 @@ no method until the checkout (#16) exists. Market bands: marketplaces 30-330, LA
 | Hours, estimate   | 10 (18 the first time)                                                                    | 16 (26 the first time)                                                                           | 8 (14 the first time)                                                                                                 |
 
 Delivery time counts from a complete onboarding form, because Meta's business verification can take days.
+WhatsApp needs (Meta docs, 2026-12-18): a number the business owns that gets codes by SMS or voice
+([phone numbers](https://developers.facebook.com/documentation/business-messaging/whatsapp/business-phone-numbers/phone-numbers/));
+a number in the WhatsApp Business app can stay there (coexistence). We help create the Meta Business account.
 The limits in the table (pages, fields, documents, services) are our proposal, not market data.
 
 All packages: **2 rounds of changes** within the scope, then 7 days to report defects; with no report, the

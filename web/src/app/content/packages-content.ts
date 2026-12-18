@@ -11,6 +11,11 @@ import { PackageText, PackagesContent } from './site-content.model';
 const SUPPORT_PRICE = MONTHLY_SUPPORT.priceMonthly;
 
 /** The words of each package. Its numbers are in `package-catalog.ts`. */
+// Shared by both WhatsApp packages. Sources for each claim are in docs/context/business.md.
+const WHATSAPP_NUMBER = $localize`Un número propio que pueda recibir un código de verificación por SMS o mensaje de voz`;
+const META_BUSINESS_ACCOUNT = $localize`Una cuenta de Meta Business a tu nombre: te guiamos para crearla y Meta puede pedir verificar tu negocio, lo que puede tardar días`;
+const RUNNING_COSTS_PAYMENT = $localize`Un método de pago en Meta y en el proveedor de IA: Meta cobra algunos mensajes según sus tarifas vigentes`;
+
 export const PACKAGE_TEXTS: Readonly<Record<PackageId, PackageText>> = {
   enquiry: {
     name: $localize`Agente de consultas`,
@@ -28,9 +33,9 @@ export const PACKAGE_TEXTS: Readonly<Record<PackageId, PackageText>> = {
     ],
     provides: [
       $localize`La información de tu negocio`,
-      $localize`Un número que no esté en uso en la app de WhatsApp y que reciba un código de verificación por SMS`,
-      $localize`Una cuenta de Meta Business a tu nombre: te guiamos para crearla y Meta puede pedir verificar tu negocio, lo que puede tardar días`,
-      $localize`Un método de pago en Meta y en el proveedor de IA: Meta cobra algunos mensajes según sus tarifas vigentes`,
+      WHATSAPP_NUMBER,
+      META_BUSINESS_ACCOUNT,
+      RUNNING_COSTS_PAYMENT,
     ],
     usesWhatsApp: true,
   },
@@ -49,10 +54,10 @@ export const PACKAGE_TEXTS: Readonly<Record<PackageId, PackageText>> = {
     ],
     provides: [
       $localize`La información de tu negocio`,
-      $localize`Un número que no esté en uso en la app de WhatsApp y que reciba un código de verificación por SMS`,
-      $localize`Una cuenta de Meta Business a tu nombre: te guiamos para crearla y Meta puede pedir verificar tu negocio, lo que puede tardar días`,
+      WHATSAPP_NUMBER,
+      META_BUSINESS_ACCOUNT,
       $localize`El calendario que ya usas (Google u Outlook), con acceso por invitación`,
-      $localize`Un método de pago en Meta y en el proveedor de IA: Meta cobra algunos mensajes según sus tarifas vigentes`,
+      RUNNING_COSTS_PAYMENT,
     ],
     usesWhatsApp: true,
   },

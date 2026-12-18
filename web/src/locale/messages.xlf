@@ -826,11 +826,6 @@
         <source>Conexión con sistemas de ventas</source>
       </segment>
     </unit>
-    <unit id="6160629196000617799">
-      <segment>
-        <source>Un número que no esté en uso en la app de WhatsApp y que reciba un código de verificación por SMS</source>
-      </segment>
-    </unit>
     <unit id="6173678464979217295">
       <segment>
         <source>Integraciones</source>
@@ -1254,6 +1249,11 @@
     <unit id="8587719824058864319">
       <segment>
         <source>Respuesta</source>
+      </segment>
+    </unit>
+    <unit id="9020669730499474187">
+      <segment>
+        <source>Un número propio que pueda recibir un código de verificación por SMS o mensaje de voz</source>
       </segment>
     </unit>
     <unit id="8643680036781781676">

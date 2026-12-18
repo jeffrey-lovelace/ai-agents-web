@@ -990,12 +990,6 @@
         <target>Connection to sales systems</target>
       </segment>
     </unit>
-    <unit id="6160629196000617799">
-      <segment state="translated">
-        <source>Un número que no esté en uso en la app de WhatsApp y que reciba un código de verificación por SMS</source>
-        <target>A number that is not in use in the WhatsApp app and can receive a verification code by SMS</target>
-      </segment>
-    </unit>
     <unit id="6173678464979217295">
       <segment state="translated">
         <source>Integraciones</source>
@@ -1504,6 +1498,12 @@
       <segment state="translated">
         <source>Respuesta</source>
         <target>Answer</target>
+      </segment>
+    </unit>
+    <unit id="9020669730499474187">
+      <segment state="translated">
+        <source>Un número propio que pueda recibir un código de verificación por SMS o mensaje de voz</source>
+        <target>A number of your own that can receive a verification code by SMS or voice message</target>
       </segment>
     </unit>
     <unit id="8643680036781781676">
