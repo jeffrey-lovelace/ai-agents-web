@@ -37,6 +37,8 @@ export class DemoChat {
   private readonly api = inject(DemoApi);
   private readonly injector = inject(Injector);
   private readonly log = viewChild<ElementRef<HTMLElement>>('log');
+  private readonly outcome = viewChild<ElementRef<HTMLElement>>('outcome');
+  private readonly restartButton = viewChild<ElementRef<HTMLElement>>('restartButton');
   private readonly field = viewChild<ElementRef<HTMLTextAreaElement>>('field');
   private pending?: Subscription;
 
@@ -106,9 +108,11 @@ export class DemoChat {
       next: (reply) => {
         this.conversation.update((current) => current.answer(reply));
         this.scrollToLatest();
+        this.moveFocusWhenClosed();
       },
       error: (failure: DemoFailure) => {
         this.conversation.update((current) => current.fail(failure));
+        this.moveFocusWhenClosed();
       },
     });
   }
@@ -116,6 +120,16 @@ export class DemoChat {
   /** The button or suggestion that was pressed goes away or is disabled: the keyboard stays where it was typing. */
   private keepFocus(): void {
     afterNextRender(() => this.field()?.nativeElement.focus(), { injector: this.injector });
+  }
+
+  /** The field is disabled once the conversation is closed: the keyboard goes to the way forward or to the reason. */
+  private moveFocusWhenClosed(): void {
+    if (!this.conversation().closed) {
+      return;
+    }
+    afterNextRender(() => (this.restartButton() ?? this.outcome())?.nativeElement.focus(), {
+      injector: this.injector,
+    });
   }
 
   private scrollToLatest(): void {

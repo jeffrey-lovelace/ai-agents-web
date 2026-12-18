@@ -1,6 +1,6 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { catchError, Observable, switchMap, throwError } from 'rxjs';
+import { catchError, Observable, switchMap, throwError, timeout, TimeoutError } from 'rxjs';
 import { AppConfigService } from '../../core/config/app-config-service';
 import { LANGUAGE } from '../../core/i18n/language';
 import { DemoConversation, DemoFailure, DemoReply } from './demo-conversation';
@@ -11,11 +11,18 @@ const API_CODES: readonly DemoFailure[] = [
   'visitor_limit',
   'daily_limit',
   'provider_failed',
+  'ledger_unavailable',
   'provider_timeout',
 ];
 
+/** A little above the 20 seconds after which the API itself answers provider_timeout (ADR 8). */
+export const DEMO_REQUEST_TIMEOUT_MS = 25_000;
+
 /** The failure an error stands for. Anything the API did not name is a failure that can be retried. */
 export function demoFailureOf(error: unknown): DemoFailure {
+  if (error instanceof TimeoutError) {
+    return 'provider_timeout';
+  }
   if (!(error instanceof HttpErrorResponse)) {
     return 'unreachable';
   }
@@ -41,7 +48,9 @@ export class DemoApi {
     };
     return this.config.load().pipe(
       switchMap(({ apiBaseUrl }) =>
-        this.http.post<DemoReply>(`${apiBaseUrl}/api/demo/messages`, request),
+        this.http
+          .post<DemoReply>(`${apiBaseUrl}/api/demo/messages`, request)
+          .pipe(timeout({ first: DEMO_REQUEST_TIMEOUT_MS })),
       ),
       catchError((error: unknown) => throwError(() => demoFailureOf(error))),
     );

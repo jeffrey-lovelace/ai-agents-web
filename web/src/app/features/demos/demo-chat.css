@@ -165,3 +165,12 @@ textarea {
   color: var(--color-pine-700);
   font-weight: 620;
 }
+
+.outcome {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.outcome:not(:has(*)) {
+  display: none;
+}

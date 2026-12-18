@@ -27,33 +27,35 @@
       }
     </div>
 
-    @if (conversation().failure === 'daily_limit') {
-      <app-alert tone="success">{{ failureText() }}</app-alert>
-      <section class="recorded" aria-labelledby="recorded-heading">
-        <h3 id="recorded-heading">{{ content.recordedLabel }}</h3>
-        @for (message of content.recorded; track $index) {
-          <p class="bubble" [class.bubble--visitor]="message.fromVisitor">
-            <span class="bubble__author">{{
-              message.fromVisitor ? content.visitorName : content.agentName
-            }}</span>
-            {{ message.text }}
-          </p>
-        }
-      </section>
-    } @else if (failureText(); as text) {
-      <app-alert
-        [tone]="
-          conversation().canRetry || conversation().failure === 'invalid' ? 'error' : 'success'
-        "
-      >
-        <p>{{ text }}</p>
-        @if (conversation().canRetry) {
-          <button appButton variant="secondary" type="button" (click)="retry()">
-            {{ content.failures.retry }}
-          </button>
-        }
-      </app-alert>
-    }
+    <div #outcome class="outcome" tabindex="-1">
+      @if (conversation().failure === 'daily_limit') {
+        <app-alert tone="success">{{ failureText() }}</app-alert>
+        <section class="recorded" aria-labelledby="recorded-heading">
+          <h3 id="recorded-heading">{{ content.recordedLabel }}</h3>
+          @for (message of content.recorded; track $index) {
+            <p class="bubble" [class.bubble--visitor]="message.fromVisitor">
+              <span class="bubble__author">{{
+                message.fromVisitor ? content.visitorName : content.agentName
+              }}</span>
+              {{ message.text }}
+            </p>
+          }
+        </section>
+      } @else if (failureText(); as text) {
+        <app-alert
+          [tone]="
+            conversation().canRetry || conversation().failure === 'invalid' ? 'error' : 'success'
+          "
+        >
+          <p>{{ text }}</p>
+          @if (conversation().canRetry) {
+            <button appButton variant="secondary" type="button" (click)="retry()">
+              {{ content.failures.retry }}
+            </button>
+          }
+        </app-alert>
+      }
+    </div>
 
     @if (!conversation().started) {
       <div class="suggestions" role="group" [attr.aria-label]="content.suggestionsLabel">
@@ -143,7 +145,7 @@
       conversation().failure !== 'visitor_limit' &&
       conversation().failure !== 'daily_limit'
     ) {
-      <button appButton variant="secondary" type="button" (click)="restart()">
+      <button #restartButton appButton variant="secondary" type="button" (click)="restart()">
         {{ content.form.restart }}
       </button>
     }

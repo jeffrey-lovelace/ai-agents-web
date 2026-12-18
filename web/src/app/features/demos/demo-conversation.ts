@@ -21,6 +21,7 @@ export type DemoFailure =
   | 'visitor_limit'
   | 'daily_limit'
   | 'provider_failed'
+  | 'ledger_unavailable'
   | 'provider_timeout'
   | 'unreachable';
 

@@ -267,4 +267,29 @@ describe('DemoChat', () => {
 
     expect(element.querySelectorAll('.slot--booked')).toHaveLength(1);
   });
+
+  describe('keyboard focus after a failure that closes the conversation', () => {
+    it.each([
+      ['conversation_limit', 429, true],
+      ['invalid', 400, true],
+      ['visitor_limit', 429, false],
+      ['daily_limit', 503, false],
+    ])('%s moves it to the way forward', async (code, status, hasRestart) => {
+      await write('Hola');
+      await reach({ code }, status);
+
+      const target = hasRestart
+        ? element.querySelector('.next-step button')
+        : element.querySelector('.outcome');
+      expect(target).not.toBeNull();
+      expect(document.activeElement).toBe(target);
+    });
+
+    it('moves it to the restart button when the last allowed answer arrives', async () => {
+      await write('Hola');
+      await reach({ reply: 'Fin', bookedSlot: null, visitorMessagesLeft: 0 });
+
+      expect(document.activeElement).toBe(element.querySelector('.next-step button'));
+    });
+  });
 });
