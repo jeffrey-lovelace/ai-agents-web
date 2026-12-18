@@ -137,6 +137,16 @@ Recommendation: **an invented dental clinic** for the demo. Appointments are its
 lost slots) is easy to explain, and the data is fixed (services, prices, hours). No Bolivia-specific data was
 found; the choice is an informed assumption to test.
 
+### Hours log (#34)
+
+One line per finished delivery, from `docs/delivery/`. Hours per step, planned / real: accounts 3, intake and
+instructions 2, configuration 2, test set 2, handover 1. No customer name or data. Review the prices after
+the fifth line.
+
+| Order    | Package | Accounts | Instructions | Configuration | Test set | Handover | Total  | Effective rate (net / h) |
+| -------- | ------- | -------- | ------------ | ------------- | -------- | -------- | ------ | ------------------------ |
+| none yet | enquiry | 3 / -    | 2 / -        | 2 / -         | 2 / -    | 1 / -    | 10 / - | 65 planned               |
+
 ## 5. Main risks
 
 - **Scope creep** on fixed prices: exclusions and the two rounds must be explicit.
