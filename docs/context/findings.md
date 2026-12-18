@@ -17,3 +17,5 @@ row. At two, run the `retrospective` skill.
 | A component called new behavior that no test covered, so removing the call kept every test green              | web    | 1     | 2026-12-17 | Resolved: component tests through an injected service                      |
 | Machine translations could reach prod visitors with no fluent review                                          | web    | 1     | 2026-12-17 | Resolved: `check-languages --release` in the prod deployment               |
 | Home links and the router used `/en/` and `/pt/`, which Static Web Apps redirects                             | web    | 1     | 2026-12-17 | Resolved: `SiteLocationStrategy`, checked in `check-languages`             |
+| A CSS token used in components was never defined, so price cards had no padding and no check failed | web | 1 | 2026-12-18 | Resolved: `--space-5` defined |
+| The font swap changed line breaks on narrow screens, so the Portuguese hero shifted (CLS 0.112) | web | 1 | 2026-12-18 | Resolved: width-matched fallback fonts and stable hero rows |
