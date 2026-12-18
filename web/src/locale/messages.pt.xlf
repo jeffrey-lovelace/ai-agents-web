@@ -462,6 +462,12 @@
         <target>Conte qual tarefa toma mais o seu tempo</target>
       </segment>
     </unit>
+    <unit id="4153752274313537500">
+      <segment state="translated">
+        <source>Saltar al contenido</source>
+        <target>Pular para o conteúdo</target>
+      </segment>
+    </unit>
     <unit id="4180463510171286580">
       <segment state="translated">
         <source>Recibimos tu mensaje</source>
