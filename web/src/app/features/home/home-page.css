@@ -1,18 +1,28 @@
 .hero {
+  padding-block: var(--space-section);
+  background-color: var(--color-pine-900);
+  --grid-line: var(--grid-line-on-dark);
+  color: var(--color-white);
+}
+
+.hero-grid {
   display: grid;
-  gap: var(--space-8);
-  padding-block: var(--space-section) var(--space-12);
+  gap: var(--space-12);
+  align-items: center;
+}
+
+.hero-copy {
+  display: grid;
+  gap: var(--space-6);
 }
 
 .hero h1 {
-  max-width: 14ch;
+  max-width: 13ch;
+  font-size: var(--text-4xl);
 }
 
-.hero-text {
-  display: grid;
-  gap: var(--space-6);
-  align-content: end;
-  color: var(--text-muted);
+.hero p {
+  color: var(--color-pine-100);
   font-size: var(--text-lg);
 }
 
@@ -23,34 +33,70 @@
   font-size: var(--text-base);
 }
 
+.hero :focus-visible {
+  outline-color: var(--color-white);
+}
+
+.hero .button--secondary {
+  border-color: var(--color-pine-100);
+  color: var(--color-white);
+}
+
+.hero .button--secondary:hover {
+  background: rgb(220 235 230 / 14%);
+}
+
+/* The dimension line again, now with a ruler under it: the agent is the thing being fitted. */
+.hero-art {
+  display: none;
+  width: 100%;
+  max-width: 28rem;
+  justify-self: center;
+  fill: none;
+  stroke: var(--color-pine-100);
+  stroke-width: 6;
+}
+
+/* Ticks are dashes of a thick line: a short one every 20 units, a long one every 80. */
+.art-ticks {
+  opacity: 0.6;
+}
+
+.art-ticks--minor {
+  stroke-width: 10;
+  stroke-dasharray: 2 18;
+}
+
+.art-ticks--major {
+  stroke-width: 20;
+  stroke-dasharray: 2 78;
+}
+
+.art-agent {
+  fill: var(--color-tape-400);
+  stroke: none;
+}
+
 .diagram {
-  padding-block: var(--space-12);
+  padding-block: var(--space-16);
   background: var(--surface-muted);
+  border-bottom: 1px solid var(--color-line);
 }
 
 .services {
   display: grid;
-  gap: var(--space-8) var(--space-12);
+  gap: var(--space-6);
 }
 
 .services li {
-  --icon-size: 1.75rem;
-
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: var(--space-2) var(--space-4);
-}
-
-.services app-icon {
-  color: var(--color-pine-500);
+  --icon-size: 1.5rem;
 }
 
 .services h3 {
-  align-self: center;
+  font-size: var(--text-xl);
 }
 
 .services p {
-  grid-column: 2;
   color: var(--text-muted);
 }
 
@@ -83,9 +129,13 @@
 }
 
 @media (min-width: 60rem) {
-  .hero {
-    grid-template-columns: 1.4fr 1fr;
-    gap: var(--space-12);
+  .hero-art {
+    display: block;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1.3fr 1fr;
+    gap: var(--space-16);
   }
 
   .steps {
