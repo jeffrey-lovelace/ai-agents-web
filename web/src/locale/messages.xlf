@@ -31,9 +31,9 @@
         <source>Otros idiomas</source>
       </segment>
     </unit>
-    <unit id="1052762040571175913">
+    <unit id="1093208260144183904">
       <segment>
-        <source>Agenda por WhatsApp</source>
+        <source>Es una demostración con inteligencia artificial: puede equivocarse. La clínica no existe y no se reserva nada de verdad. No escribas datos personales. Microsoft procesa lo que escribes para generar la respuesta y nosotros no guardamos la conversación.</source>
       </segment>
     </unit>
     <unit id="1106459723941260003">
@@ -41,9 +41,19 @@
         <source>Sí, tengo estos horarios libres mañana. ¿Cuál te queda mejor?</source>
       </segment>
     </unit>
+    <unit id="1140270431584700899">
+      <segment>
+        <source>Conversación con el agente</source>
+      </segment>
+    </unit>
     <unit id="1143281550296279111">
       <segment>
         <source>Ver qué pagas cada mes</source>
+      </segment>
+    </unit>
+    <unit id="1158433355087633928">
+      <segment>
+        <source>Ya usaste las conversaciones de prueba de hoy. Vuelve mañana o mira cómo sería tener este agente en tu negocio.</source>
       </segment>
     </unit>
     <unit id="1228507392998879916">
@@ -111,6 +121,11 @@
         <source>Plazo de entrega</source>
       </segment>
     </unit>
+    <unit id="1588890066546304055">
+      <segment>
+        <source>Este agente es parte del paquete «Agente de citas»: responde por WhatsApp con los datos y la agenda de tu negocio.</source>
+      </segment>
+    </unit>
     <unit id="1593755652278611236">
       <segment>
         <source>Solo una parte</source>
@@ -126,6 +141,11 @@
         <source>Los pasos cambian cada vez: primero hay que ordenar cómo se hace.</source>
       </segment>
     </unit>
+    <unit id="1655533675812257443">
+      <segment>
+        <source>Tengo libres el martes a las 10:30, el miércoles a las 9:00 y el viernes a las 8:30. ¿Cuál prefieres?</source>
+      </segment>
+    </unit>
     <unit id="1660243517658382117">
       <segment>
         <source>Te respondemos al correo que nos dejaste, en <ph id="0" equiv="answerTime" disp="ANSWER_TIME"/> como máximo.</source>
@@ -139,6 +159,11 @@
     <unit id="1700564087986995782">
       <segment>
         <source>Agentes de IA a la medida de tu empresa</source>
+      </segment>
+    </unit>
+    <unit id="1752762693092564989">
+      <segment>
+        <source>Tú</source>
       </segment>
     </unit>
     <unit id="1752795784288461985">
@@ -191,6 +216,21 @@
         <source>Respondemos por correo en <ph id="0" equiv="answerTime" disp="ANSWER_TIME"/> como máximo.</source>
       </segment>
     </unit>
+    <unit id="1896093879997026163">
+      <segment>
+        <source>Enviar</source>
+      </segment>
+    </unit>
+    <unit id="1909564112398677395">
+      <segment>
+        <source>Ver el paquete y su precio</source>
+      </segment>
+    </unit>
+    <unit id="1948047667204566534">
+      <segment>
+        <source>El agente está escribiendo…</source>
+      </segment>
+    </unit>
     <unit id="2001581185922854771">
       <segment>
         <source>Automatización de procesos</source>
@@ -236,6 +276,11 @@
         <source>Mensajes de WhatsApp</source>
       </segment>
     </unit>
+    <unit id="2278265606803280073">
+      <segment>
+        <source>Hola, ¿cuánto cuesta una limpieza?</source>
+      </segment>
+    </unit>
     <unit id="2330141591340916467">
       <segment>
         <source>Hoy les toma al año</source>
@@ -246,6 +291,11 @@
         <source>Todo lo del agente de consultas</source>
       </segment>
     </unit>
+    <unit id="2368534391694153075">
+      <segment>
+        <source>Jueves</source>
+      </segment>
+    </unit>
     <unit id="2424381464835504062">
       <segment>
         <source>Cambios</source>
@@ -254,6 +304,11 @@
     <unit id="2461918959752752253">
       <segment>
         <source>Precios</source>
+      </segment>
+    </unit>
+    <unit id="2463940605818041364">
+      <segment>
+        <source>Todavía no hay mensajes.</source>
       </segment>
     </unit>
     <unit id="2465153570780698301">
@@ -274,6 +329,11 @@
     <unit id="2592148000343663744">
       <segment>
         <source>Se repite con los mismos pasos, la información ya es digital y toma tiempo cada semana.</source>
+      </segment>
+    </unit>
+    <unit id="2603426898451246707">
+      <segment>
+        <source>Libre</source>
       </segment>
     </unit>
     <unit id="2606466501437466520">
@@ -311,6 +371,11 @@
         <source>Responde las preguntas frecuentes con la información de tu negocio.</source>
       </segment>
     </unit>
+    <unit id="2809996959832919910">
+      <segment>
+        <source>Llegaste a los 12 mensajes de esta conversación. Puedes empezar otra.</source>
+      </segment>
+    </unit>
     <unit id="2842130197275916050">
       <segment>
         <source>Nuestro trabajo: el soporte mensual</source>
@@ -346,9 +411,19 @@
         <source>Empresa <pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;field__optional&quot;&gt;" dispEnd="&lt;/span&gt;">(opcional)</pc></source>
       </segment>
     </unit>
+    <unit id="2915654803801073608">
+      <segment>
+        <source>Conversación grabada de ejemplo, no en vivo</source>
+      </segment>
+    </unit>
     <unit id="2932103066507778338">
       <segment>
         <source>Tu agente</source>
+      </segment>
+    </unit>
+    <unit id="2985315137893918810">
+      <segment>
+        <source>Semana inventada de la clínica.</source>
       </segment>
     </unit>
     <unit id="2993694689646506011">
@@ -376,6 +451,11 @@
         <source><ph id="0" equiv="rounds" disp="CHANGE_ROUNDS"/> rondas de cambios</source>
       </segment>
     </unit>
+    <unit id="3034133202174050830">
+      <segment>
+        <source>Martes</source>
+      </segment>
+    </unit>
     <unit id="3121276732294063548">
       <segment>
         <source>Enviar mensaje</source>
@@ -399,6 +479,11 @@
     <unit id="3269194279178074315">
       <segment>
         <source>Cuatro pasos, y puedes parar después de cualquiera.</source>
+      </segment>
+    </unit>
+    <unit id="3279361939339881718">
+      <segment>
+        <source>Lunes</source>
       </segment>
     </unit>
     <unit id="3286068609979955731">
@@ -431,6 +516,11 @@
         <source>Buena candidata: al menos una hora a la semana, casi siempre los mismos pasos y toda la información digital.</source>
       </segment>
     </unit>
+    <unit id="3425687686977017880">
+      <segment>
+        <source>Prueba el agente de citas</source>
+      </segment>
+    </unit>
     <unit id="343259861482902097">
       <segment>
         <source>¿No sabes por dónde empezar?</source>
@@ -444,6 +534,11 @@
     <unit id="3494331339296386342">
       <segment>
         <source>Extraen los datos de facturas, formularios o contratos y los dejan listos para revisar.</source>
+      </segment>
+    </unit>
+    <unit id="350345129707242891">
+      <segment>
+        <source>Habla con la recepción de «Sonrisa Clara», una clínica dental inventada. Pregunta por precios u horarios y pide una cita: la agenda de al lado cambia cuando el agente la confirma.</source>
       </segment>
     </unit>
     <unit id="3513929894731448506">
@@ -466,9 +561,19 @@
         <source>Agentes de IA y automatización a medida para pymes: atención de consultas, citas y documentos, conectados a las herramientas que ya usas.</source>
       </segment>
     </unit>
+    <unit id="3575861279210916236">
+      <segment>
+        <source>Una limpieza cuesta 35 dólares y dura unos 45 minutos. ¿Quieres que te proponga horarios libres?</source>
+      </segment>
+    </unit>
     <unit id="3600823402131674206">
       <segment>
         <source>Lo que llega</source>
+      </segment>
+    </unit>
+    <unit id="3609640459999171084">
+      <segment>
+        <source>Listo: limpieza el miércoles a las 9:00. Recuerda que es una demostración y no se reservó nada de verdad.</source>
       </segment>
     </unit>
     <unit id="3658918493963331526">
@@ -489,6 +594,16 @@
     <unit id="380958080870334267">
       <segment>
         <source>El agente entra a trabajar y acompañamos el arranque.</source>
+      </segment>
+    </unit>
+    <unit id="3853796394400474449">
+      <segment>
+        <source>Prueba un agente en vivo, sin registrarte. La siguiente demo está en preparación.</source>
+      </segment>
+    </unit>
+    <unit id="3937062669465434797">
+      <segment>
+        <source>Empezar otra conversación</source>
       </segment>
     </unit>
     <unit id="3964194227078158174">
@@ -541,6 +656,11 @@
         <source>Recibimos tu mensaje</source>
       </segment>
     </unit>
+    <unit id="4211272861640406383">
+      <segment>
+        <source>Sí, mejor por la mañana.</source>
+      </segment>
+    </unit>
     <unit id="4216978727216167320">
       <segment>
         <source>Facturas de proveedores</source>
@@ -549,6 +669,11 @@
     <unit id="42634379676454686">
       <segment>
         <source>Paquetes con precio fijo, desde <ph id="0" equiv="price" disp="price"/>.</source>
+      </segment>
+    </unit>
+    <unit id="4268314612684201796">
+      <segment>
+        <source>La demo en vivo llegó a su límite de hoy. Mientras tanto, esta es una conversación grabada de ejemplo.</source>
       </segment>
     </unit>
     <unit id="4278157518419511797">
@@ -569,6 +694,11 @@
     <unit id="4437579530529163411">
       <segment>
         <source>un día hábil</source>
+      </segment>
+    </unit>
+    <unit id="4536263140353672645">
+      <segment>
+        <source>Me duele una muela, ¿qué tomo?</source>
       </segment>
     </unit>
     <unit id="4585749483057432995">
@@ -604,6 +734,11 @@
     <unit id="47238868555437265">
       <segment>
         <source>Con lo que nos cuentas, te recomendamos empezar por otra tarea:</source>
+      </segment>
+    </unit>
+    <unit id="4779974222540493801">
+      <segment>
+        <source>El miércoles a las 9.</source>
       </segment>
     </unit>
     <unit id="4796283941141209205">
@@ -686,6 +821,11 @@
         <source>Probar con otra tarea</source>
       </segment>
     </unit>
+    <unit id="5221323135260499346">
+      <segment>
+        <source>Sábado</source>
+      </segment>
+    </unit>
     <unit id="5259134685819815817">
       <segment>
         <source>Ver condiciones</source>
@@ -699,6 +839,11 @@
     <unit id="5273250343351581408">
       <segment>
         <source>El plazo de entrega cuenta desde que recibimos tu formulario de incorporación completo.</source>
+      </segment>
+    </unit>
+    <unit id="5334248649571870553">
+      <segment>
+        <source>Intentar otra vez</source>
       </segment>
     </unit>
     <unit id="5337627890373672536">
@@ -821,6 +966,11 @@
         <source>Cambian cada vez</source>
       </segment>
     </unit>
+    <unit id="610127185753058923">
+      <segment>
+        <source>Hasta 500 caracteres. Sin datos personales.</source>
+      </segment>
+    </unit>
     <unit id="6134777785523892087">
       <segment>
         <source>¿Funciona con las herramientas que ya uso?</source>
@@ -829,6 +979,11 @@
     <unit id="6142485416014399752">
       <segment>
         <source>Conexión con sistemas de ventas</source>
+      </segment>
+    </unit>
+    <unit id="6153546602430353751">
+      <segment>
+        <source>Miércoles</source>
       </segment>
     </unit>
     <unit id="6173678464979217295">
@@ -894,6 +1049,11 @@
     <unit id="6426721685299385881">
       <segment>
         <source>Automatizamos el trabajo repetitivo, como responder consultas, agendar citas o leer documentos, con las herramientas que ya usas.</source>
+      </segment>
+    </unit>
+    <unit id="6437800268038213273">
+      <segment>
+        <source>El agente no pudo responder. Tu conversación sigue aquí: intenta otra vez.</source>
       </segment>
     </unit>
     <unit id="6440532434290390617">
@@ -966,6 +1126,11 @@
         <source>Preguntar por escrito</source>
       </segment>
     </unit>
+    <unit id="6875468512042014808">
+      <segment>
+        <source>El agente tardó demasiado. Tu conversación sigue aquí: intenta otra vez.</source>
+      </segment>
+    </unit>
     <unit id="6890281063616148402">
       <segment>
         <source>Facturación</source>
@@ -991,9 +1156,19 @@
         <source>Agentes de IA y automatización a medida para pequeñas y medianas empresas.</source>
       </segment>
     </unit>
+    <unit id="5110700992340045584">
+      <segment>
+        <source>Mensajes que te quedan en esta conversación: <ph id="0" equiv="count" disp="count"/></source>
+      </segment>
+    </unit>
     <unit id="7159039767307257021">
       <segment>
         <source>Salida a Google Sheets o Excel en línea</source>
+      </segment>
+    </unit>
+    <unit id="7200234637731717983">
+      <segment>
+        <source>Reservada en esta demo</source>
       </segment>
     </unit>
     <unit id="7210376979963050290">
@@ -1041,6 +1216,16 @@
         <source>Precio del soporte</source>
       </segment>
     </unit>
+    <unit id="736256419788526392">
+      <segment>
+        <source>Prueba en vivo un agente de IA que responde consultas y agenda citas para una clínica dental de ejemplo.</source>
+      </segment>
+    </unit>
+    <unit id="7379946579583324193">
+      <segment>
+        <source>Tu mensaje</source>
+      </segment>
+    </unit>
     <unit id="7440971573024418708">
       <segment>
         <source>Envíanos un mensaje</source>
@@ -1049,6 +1234,16 @@
     <unit id="748371258112034012">
       <segment>
         <source>Escribe un correo válido, por ejemplo nombre@empresa.com.</source>
+      </segment>
+    </unit>
+    <unit id="7515922089395500081">
+      <segment>
+        <source>Viernes</source>
+      </segment>
+    </unit>
+    <unit id="7520577342123180310">
+      <segment>
+        <source>¿Cuánto cuesta una limpieza?</source>
       </segment>
     </unit>
     <unit id="7526230658917668108">
@@ -1064,6 +1259,11 @@
     <unit id="7544158179573569894">
       <segment>
         <source>Hasta 15 campos por documento</source>
+      </segment>
+    </unit>
+    <unit id="7555155269295080251">
+      <segment>
+        <source>Agenda de ejemplo</source>
       </segment>
     </unit>
     <unit id="7563587907007534569">
@@ -1116,6 +1316,11 @@
         <source>Parte de la información está en papel: hay que pasarla a digital.</source>
       </segment>
     </unit>
+    <unit id="77336496310214398">
+      <segment>
+        <source>¿Qué horarios tienen libres esta semana?</source>
+      </segment>
+    </unit>
     <unit id="7739966753090163213">
       <segment>
         <source>Aparte del pago único: soporte de <ph id="0" equiv="price" disp="SUPPORT_PRICE"/> USD al mes, a nosotros, con el primer mes incluido. La IA se paga a tu proveedor, desde tu cuenta.</source>
@@ -1144,11 +1349,6 @@
     <unit id="7864762326462991523">
       <segment>
         <source>Con este mismo formulario: elige el motivo «Ayuda con mi agente» y cuéntanos qué pasó y cuándo. Respondemos por correo en <ph id="0" equiv="answerTime" disp="ANSWER_TIME"/> como máximo.</source>
-      </segment>
-    </unit>
-    <unit id="7961498605916776824">
-      <segment>
-        <source>Demos de agentes de IA para pymes: agenda por WhatsApp y lectura de documentos.</source>
       </segment>
     </unit>
     <unit id="7972859165550285696">
@@ -1226,11 +1426,6 @@
         <source>Contacto</source>
       </segment>
     </unit>
-    <unit id="8448234009614856650">
-      <segment>
-        <source>Estamos preparando las primeras. Si quieres contarnos un caso como el tuyo, escríbenos.</source>
-      </segment>
-    </unit>
     <unit id="8525246683057448108">
       <segment>
         <source>Un método de pago en el proveedor de IA</source>
@@ -1286,9 +1481,9 @@
         <source>Cuántas respuestas envía el agente cada mes.</source>
       </segment>
     </unit>
-    <unit id="8759765811272500852">
+    <unit id="877853087696080644">
       <segment>
-        <source>Un agente que responde consultas, propone horarios libres y confirma la cita.</source>
+        <source>Puedes empezar con</source>
       </segment>
     </unit>
     <unit id="8802638502889745678">

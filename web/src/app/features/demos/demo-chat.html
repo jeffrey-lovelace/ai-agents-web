@@ -1,0 +1,142 @@
+<div class="demo">
+  <section class="chat" aria-labelledby="chat-heading">
+    <h2 id="chat-heading">{{ content.heading }}</h2>
+    <p>{{ content.intro }}</p>
+    <p class="notice">{{ content.notice }}</p>
+
+    <div
+      #log
+      class="log"
+      role="log"
+      tabindex="0"
+      [attr.aria-label]="content.conversationLabel"
+      [attr.aria-busy]="conversation().waiting"
+    >
+      @for (message of conversation().messages; track $index) {
+        <p class="bubble" [class.bubble--visitor]="message.role === 'visitor'">
+          <span class="bubble__author">{{
+            message.role === 'visitor' ? content.visitorName : content.agentName
+          }}</span>
+          {{ message.text }}
+        </p>
+      } @empty {
+        <p class="log__empty">{{ content.empty }}</p>
+      }
+      @if (conversation().waiting) {
+        <p class="log__waiting">{{ content.waiting }}</p>
+      }
+    </div>
+
+    @if (conversation().failure === 'daily_limit') {
+      <app-alert tone="success">{{ failureText() }}</app-alert>
+      <section class="recorded" aria-labelledby="recorded-heading">
+        <h3 id="recorded-heading">{{ content.recordedLabel }}</h3>
+        @for (message of content.recorded; track $index) {
+          <p class="bubble" [class.bubble--visitor]="message.fromVisitor">
+            <span class="bubble__author">{{
+              message.fromVisitor ? content.visitorName : content.agentName
+            }}</span>
+            {{ message.text }}
+          </p>
+        }
+      </section>
+    } @else if (failureText(); as text) {
+      <app-alert [tone]="conversation().canRetry ? 'error' : 'success'">
+        <p>{{ text }}</p>
+        @if (conversation().canRetry) {
+          <button appButton variant="secondary" type="button" (click)="retry()">
+            {{ content.failures.retry }}
+          </button>
+        }
+      </app-alert>
+    }
+
+    @if (!conversation().started) {
+      <div class="suggestions" role="group" [attr.aria-label]="content.suggestionsLabel">
+        <p>{{ content.suggestionsLabel }}</p>
+        @for (suggestion of content.suggestions; track suggestion) {
+          <button
+            appButton
+            variant="secondary"
+            type="button"
+            [disabled]="!ready() || !conversation().canSend"
+            (click)="send(suggestion)"
+          >
+            {{ suggestion }}
+          </button>
+        }
+      </div>
+    }
+
+    <form class="compose" (submit)="$event.preventDefault(); send(draft())">
+      <div class="field">
+        <label class="field__label" for="demo-message">{{ content.form.label }}</label>
+        <textarea
+          #field
+          class="field__control"
+          id="demo-message"
+          rows="2"
+          [attr.maxlength]="maxLength"
+          aria-describedby="demo-message-hint"
+          [value]="draft()"
+          [disabled]="!ready() || !conversation().canSend"
+          (input)="updateDraft($event)"
+        ></textarea>
+        <p class="hint" id="demo-message-hint">
+          {{ content.form.hint }}
+          @if (conversation().started) {
+            {{ content.messagesLeft(conversation().visitorMessagesLeft) }}
+          }
+        </p>
+      </div>
+      <button
+        appButton
+        type="submit"
+        [disabled]="!ready() || !conversation().canSend || draft().trim() === ''"
+      >
+        {{ content.form.send }}
+        <app-icon name="arrow-right" />
+      </button>
+      @if (!ready()) {
+        <p class="hint">{{ loadingText }}</p>
+      }
+    </form>
+
+    <div class="next-step">
+      <p>{{ content.nextStep.text }}</p>
+      <a appButton variant="secondary" [routerLink]="'pricing' | pageLink">{{
+        content.nextStep.link
+      }}</a>
+      @if (conversation().started && conversation().failure !== 'visitor_limit') {
+        <button appButton variant="secondary" type="button" (click)="restart()">
+          {{ content.form.restart }}
+        </button>
+      }
+    </div>
+  </section>
+
+  <section class="calendar" aria-labelledby="calendar-heading">
+    <h2 id="calendar-heading">{{ content.calendar.heading }}</h2>
+    <p class="hint">{{ content.calendar.note }}</p>
+    <ul>
+      @for (day of calendar(); track day.day) {
+        <li>
+          <h3>{{ content.calendar.days[day.day] }}</h3>
+          <ul class="slots">
+            @for (slot of day.slots; track slot.id) {
+              <li class="slot" [class.slot--booked]="slot.booked" [attr.data-slot]="slot.id">
+                <span class="slot__time">{{ slot.time }}</span>
+                @if (slot.booked) {
+                  <app-icon name="calendar-check" />
+                  {{ content.calendar.booked }}
+                } @else {
+                  {{ content.calendar.free }}
+                }
+              </li>
+            }
+          </ul>
+        </li>
+      }
+    </ul>
+  </section>
+</div>
