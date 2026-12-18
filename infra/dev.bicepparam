@@ -1,7 +1,10 @@
 using 'main.bicep'
 
 param environmentName = 'dev'
-// App Service has no regional quota in eastus2 for this subscription; brazilsouth has it and is closest to Bolivia.
+// Storage was first created in brazilsouth, and a storage account cannot move regions.
 param location = 'brazilsouth'
+// App Service Total Regional VMs is 0 in brazilsouth and eastus2 for this subscription and cannot be raised.
+// chilecentral has 30 and is the closest region to Bolivia.
+param apiLocation = 'chilecentral'
 param apiSku = 'F1'
 param contactNoticeEmail = readEnvironmentVariable('CONTACT_NOTICE_EMAIL', '')
