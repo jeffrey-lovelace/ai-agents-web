@@ -2,6 +2,12 @@
 
 What surprised us here and how to avoid it. Newest first. Rules in `.claude/rules/learning.md`.
 
+## 2026-12: The router writes the home of /en as /en/, and a base without the slash does not help
+
+`Location.prepareExternalUrl` turns the empty home path into `/`, so `APP_BASE_HREF = '/en'` still gives `/en/`.
+`SiteLocationStrategy` removes the slash after the base is joined. Also: an error thrown in a template event
+handler does not fail a test, because Angular hands it to the `ErrorHandler`. Assert on a spy `ErrorHandler`.
+
 ## 2026-12: Hydration empties what a visitor typed before it
 
 The prerendered form is usable before scripts run, and hydration then writes the empty initial values over the
