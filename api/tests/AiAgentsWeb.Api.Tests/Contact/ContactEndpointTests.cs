@@ -34,6 +34,18 @@ public sealed class ContactEndpointTests : IDisposable
         Assert.Equal(ContactReason.BeforeBuying, submission.Reason);
     }
 
+    [Theory]
+    [InlineData("es")]
+    [InlineData("en")]
+    [InlineData("pt")]
+    public async Task Request_in_each_language_is_saved_with_it(string language)
+    {
+        using var response = await PostAsync(ContactRequests.Valid() with { Language = language });
+
+        Assert.Equal(HttpStatusCode.Accepted, response.StatusCode);
+        Assert.Equal(language, Assert.Single(Store.Submissions).Language);
+    }
+
     public static TheoryData<string, ContactRequest> InvalidRequests()
     {
         var valid = ContactRequests.Valid();
@@ -45,6 +57,10 @@ public sealed class ContactEndpointTests : IDisposable
             { "Reason", valid with { Reason = null } },
             { "Reason", valid with { Reason = (ContactReason)99 } },
             { "Message", valid with { Message = "short" } },
+            { "Language", valid with { Language = null } },
+            { "Language", valid with { Language = "fr" } },
+            { "Language", valid with { Language = "EN" } },
+            { "Language", valid with { Language = "pt-BR" } },
         };
     }
 
@@ -73,6 +89,7 @@ public sealed class ContactEndpointTests : IDisposable
               "name": "Ana Rojas",
               "email": "ana@example.com",
               "message": "I would like to automate our appointments.",
+              "language": "es",
               "elapsedMilliseconds": 15000
             }
             """;

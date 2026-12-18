@@ -14,6 +14,7 @@ public sealed class TableContactSubmissionStoreTests
             Name = "  Ana Rojas ",
             Company = " ",
             Reason = ContactReason.AgentHelp,
+            Language = "pt",
         };
         var submission = ContactSubmission.Create(request, receivedAt);
 
@@ -24,5 +25,6 @@ public sealed class TableContactSubmissionStoreTests
         Assert.Equal("Ana Rojas", entity.GetString("Name"));
         Assert.Null(entity.GetString("Company"));
         Assert.Equal("AgentHelp", entity.GetString("Reason"));
+        Assert.Equal("pt", entity.GetString("Language"));
     }
 }

@@ -11,6 +11,7 @@ internal static class ContactRequests
         Company = "Example Ltd",
         Reason = ContactReason.BeforeBuying,
         Message = "I would like to automate our appointments.",
+        Language = "es",
         ElapsedMilliseconds = 15_000,
     };
 }

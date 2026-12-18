@@ -21,6 +21,10 @@ public sealed record ContactRequest
     [Required, StringLength(2000, MinimumLength = 10)]
     public string Message { get; init; } = string.Empty;
 
+    /// <summary>Language of the page that sent the request, so the owner answers in it. Codes, not texts: see ADR 6.</summary>
+    [Required, AllowedValues("es", "en", "pt")]
+    public string? Language { get; init; }
+
     /// <summary>Honeypot: hidden in the form, so only bots fill it in.</summary>
     public string? Website { get; init; }
 
