@@ -27,14 +27,4 @@ public sealed class TableContactSubmissionStoreTests
         Assert.Equal("AgentHelp", entity.GetString("Reason"));
         Assert.Equal("pt", entity.GetString("Language"));
     }
-
-    [Fact]
-    public void Entity_of_a_request_without_a_language_has_no_language()
-    {
-        var submission = ContactSubmission.Create(ContactRequests.Valid() with { Language = null }, DateTimeOffset.UnixEpoch);
-
-        var entity = TableContactSubmissionStore.ToEntity(submission);
-
-        Assert.Null(entity.GetString("Language"));
-    }
 }

@@ -47,15 +47,6 @@ public sealed class ContactEndpointTests : IDisposable
     }
 
     [Fact]
-    public async Task Request_without_a_language_from_an_older_page_is_saved_as_unknown()
-    {
-        using var response = await PostAsync(ContactRequests.Valid() with { Language = null });
-
-        Assert.Equal(HttpStatusCode.Accepted, response.StatusCode);
-        Assert.Null(Assert.Single(Store.Submissions).Language);
-    }
-
-    [Fact]
     public async Task Unknown_language_is_explained()
     {
         using var response = await PostAsync(ContactRequests.Valid() with { Language = "fr" });
@@ -79,6 +70,7 @@ public sealed class ContactEndpointTests : IDisposable
             { "Reason", valid with { Reason = null } },
             { "Reason", valid with { Reason = (ContactReason)99 } },
             { "Message", valid with { Message = "short" } },
+            { "Language", valid with { Language = null! } },
             { "Language", valid with { Language = "" } },
             { "Language", valid with { Language = "fr" } },
             { "Language", valid with { Language = "EN" } },

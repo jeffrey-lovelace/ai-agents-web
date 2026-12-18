@@ -9,7 +9,7 @@ public sealed record ContactSubmission(
     string? Company,
     ContactReason Reason,
     string Message,
-    string? Language)
+    string Language)
 {
     public static ContactSubmission Create(ContactRequest request, DateTimeOffset receivedAt)
     {

@@ -23,10 +23,9 @@ public sealed record ContactRequest
 
     /// <summary>
     /// Language of the page that sent the request, so the owner answers in it. Codes, not texts: see ADR 6.
-    /// Optional for now, because pages left open from before it existed still post without it.
     /// </summary>
-    [AllowedValues("es", "en", "pt", null, ErrorMessage = "Language must be es, en or pt.")]
-    public string? Language { get; init; }
+    [Required, AllowedValues("es", "en", "pt", ErrorMessage = "Language must be es, en or pt.")]
+    public string Language { get; init; } = string.Empty;
 
     /// <summary>Honeypot: hidden in the form, so only bots fill it in.</summary>
     public string? Website { get; init; }
