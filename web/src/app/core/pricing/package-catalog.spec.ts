@@ -1,4 +1,4 @@
-import { PACKAGE_CATALOG, PackageTerms, publishedPackages } from './package-catalog';
+import { lowestPrice, PACKAGE_CATALOG, PackageTerms, publishedPackages } from './package-catalog';
 
 describe('Package catalog', () => {
   const unpriced: PackageTerms = { id: 'documents', price: null, deliveryBusinessDays: 7 };
@@ -23,5 +23,14 @@ describe('Package catalog', () => {
     const ids = PACKAGE_CATALOG.map((terms) => terms.id);
     expect(ids.length).toBeLessThanOrEqual(3);
     expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it('finds the lowest price and ignores packages without one', () => {
+    expect(lowestPrice([priced, unpriced, { ...priced, id: 'appointment', price: 550 }])).toBe(550);
+  });
+
+  it('has no lowest price when no package has one', () => {
+    expect(lowestPrice([unpriced])).toBeNull();
+    expect(lowestPrice([])).toBeNull();
   });
 });

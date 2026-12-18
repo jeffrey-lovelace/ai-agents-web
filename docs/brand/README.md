@@ -1,7 +1,8 @@
 # Visual identity
 
 The business fits agents to each company, so the identity comes from measuring: a dimension line, like the one
-on a technical drawing, with an agent fitted exactly between its two ends.
+on a technical drawing, with an agent fitted exactly between its two ends. The symbol is that line inside a pine
+tile, so it reads at 16px and works as an avatar and favicon.
 
 The name "Agentes a medida" is provisional. The symbol does not depend on it.
 
@@ -10,7 +11,7 @@ The name "Agentes a medida" is provisional. The symbol does not depend on it.
 | File                                                                                                         | Use                                            |
 | ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------- |
 | <img src="../../web/public/brand/logo.svg" width="220" alt="Logo"> `logo.svg`                                | Default, on light backgrounds                  |
-| `logo-reversed.svg`                                                                                          | On pine green or dark backgrounds              |
+| `logo-reversed.svg`                                                                                          | On pine green or dark backgrounds (light tile) |
 | <img src="../../web/public/brand/logo-mark.svg" width="48" alt="Symbol"> `logo-mark.svg`                     | Symbol alone, when the name is already visible |
 | `logo-mark-reversed.svg`                                                                                     | Symbol alone, on dark backgrounds              |
 | <img src="../../web/public/brand/logo-mark-mono.svg" width="48" alt="One-color symbol"> `logo-mark-mono.svg` | One-color printing                             |
@@ -18,7 +19,10 @@ The name "Agentes a medida" is provisional. The symbol does not depend on it.
 
 The files are in `web/public/brand/`, except `favicon.svg`, which is in `web/public/`.
 
-- Clear space around the logo: the width of one end stop and the gap next to it, about a quarter of its height.
+- Chosen from three options in `docs/brand/logo-options/` (`preview.png` shows them side by side). The tile
+  with the dimension line won because it stays legible at 16px and needs no extra background. Do not bring
+  back the other two without a reason.
+- Clear space around the logo: a quarter of its height.
 - Minimum height: 24px for the logo and 16px for the symbol.
 - Do not stretch it, rotate it, change its colors, add effects or place it on a busy photo.
 - The letters are outlines of Archivo (weight 680, width 112%), so the files need no font. To change the name,
@@ -68,7 +72,8 @@ for headings and 100% for text. It is served from our own site, so no visitor da
 
 | Token         | Size       | Use                                              |
 | ------------- | ---------- | ------------------------------------------------ |
-| `--text-3xl`  | 36 to 60px | Page title, weight 680                           |
+| `--text-4xl`  | 40 to 76px | Home and page titles, weight 680                 |
+| `--text-3xl`  | 36 to 60px | Large titles inside content, weight 680          |
 | `--text-2xl`  | 28 to 38px | Section title, weight 680                        |
 | `--text-xl`   | 24px       | Card title                                       |
 | `--text-lg`   | 20px       | Introductions and subtitles                      |
@@ -81,7 +86,20 @@ Sentence case everywhere. Lines of text stay under 65 characters.
 
 - Spacing follows the `--space-*` tokens, on a 4px scale. `--space-section` separates sections.
 - Corners use `--radius` (6px). Only the agent is a circle.
-- No shadows or gradients. Background and thin lines separate areas.
+- No shadows or gradients. Background and thin lines separate areas. The one pattern is the hairline grid
+  (`.grid-paper`, tokens `--grid-*`), like graph paper: behind page titles and the home hero only.
+- Cards (`.card`) have a thin border and a 3px pine top edge; `.icon-tile` holds an icon in pine 100. Use them
+  for parallel items such as services and packages, not for single paragraphs.
+- The home hero is pine 900 with a yellow action; its secondary button is outlined in pine 100. Beside the text
+  it shows `app-sample-chat`: an invented chat built in HTML, marked "Ejemplo", with no real names and no
+  third-party logos. Use the same style for any other product example.
+- `--radius-bubble` is for chat bubbles only. A note under a group of cards is an `aside` with a pine 500 left
+  edge, full width, not a fourth card.
+- Fonts: Archivo is self-hosted, preloaded and `font-display: swap`. Until it arrives, text is set in Arial
+  scaled to the same width (`Archivo Fallback` for text and buttons, `Archivo Display Fallback` for titles, in `base.css`), so lines do not
+  move. If the type scale or the font changes, measure the two factors again.
+- Social card: `web/public/brand/social-share-{es,en,pt}.png` (1200x630) is made from
+  `docs/brand/social-share-template.html`; change its text and screenshot it at 1200x630 for each language.
 - The dimension line appears in the logo, the home diagram and the steps of the process. Use it only where
   something is measured, fitted or in sequence.
 

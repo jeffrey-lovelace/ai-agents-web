@@ -28,13 +28,13 @@ translations before launch, above all prices and legal texts.
 
 **Addresses.** One build makes three sites in one folder: Spanish at the root, then `/en` and `/pt`.
 
-| Spanish | English | Portuguese |
-| --- | --- | --- |
-| `/` | `/en` | `/pt` |
-| `/servicios` | `/en/services` | `/pt/servicos` |
-| `/demos` | `/en/demos` | `/pt/demos` |
-| `/precios` | `/en/pricing` | `/pt/precos` |
-| `/contacto` | `/en/contact` | `/pt/contato` |
+| Spanish            | English                | Portuguese              |
+| ------------------ | ---------------------- | ----------------------- |
+| `/`                | `/en`                  | `/pt`                   |
+| `/servicios`       | `/en/services`         | `/pt/servicos`          |
+| `/demos`           | `/en/demos`            | `/pt/demos`             |
+| `/precios`         | `/en/pricing`          | `/pt/precos`            |
+| `/contacto`        | `/en/contact`          | `/pt/contato`           |
 | `/que-automatizar` | `/en/what-to-automate` | `/pt/o-que-automatizar` |
 
 One typed table holds them, and routes, links, picker, `hreflang` and sitemap read it. It is data and not

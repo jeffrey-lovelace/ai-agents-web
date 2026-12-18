@@ -16,12 +16,12 @@ Service with a managed identity, rate limits per IP in memory, and Table Storage
 
 Prices and terms below were read on the providers' pages on 2026-12-17, in USD per million tokens.
 
-| Option | Input / cached / output | Full conversation (50,000 in, 2,000 out) | Text kept by the provider |
-| --- | --- | --- | --- |
-| gpt-6-luna, Microsoft Foundry, Global Standard ([Azure blog](https://azure.microsoft.com/en-us/blog/gpt-6-astra-sol-and-luna-for-production-agents-in-microsoft-foundry/)) | 0.10 / 0.01 / 0.50 | about 0.006 | Not used for training; flagged samples may be stored for human review ([Microsoft](https://learn.microsoft.com/en-us/legal/cognitive-services/openai/data-privacy)) |
-| Claude Haiku 5.5, Anthropic API ([pricing](https://platform.claude.com/docs/en/about-claude/pricing)) | 0.10 / 0.01 / 0.50 | about 0.006 | Not kept by default, flagged chats up to 2 years, never trained on without permission ([Anthropic](https://platform.claude.com/docs/en/build-with-claude/api-and-data-retention)) |
-| gpt-6-luna, OpenAI API ([pricing](https://developers.openai.com/api/docs/pricing)) | 0.10 / 0.01 / 0.50 | about 0.006 | Not used for training; abuse logs up to 30 days ([OpenAI](https://developers.openai.com/api/docs/guides/your-data)) |
-| Gemini 3.1 Flash-Lite, paid tier ([pricing](https://ai.google.dev/gemini-api/docs/pricing)) | 0.25 / - / 1.50 | about 0.016 | Paid tier not used to improve products; the free tier is |
+| Option                                                                                                                                                                     | Input / cached / output | Full conversation (50,000 in, 2,000 out) | Text kept by the provider                                                                                                                                                         |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- | ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| gpt-6-luna, Microsoft Foundry, Global Standard ([Azure blog](https://azure.microsoft.com/en-us/blog/gpt-6-astra-sol-and-luna-for-production-agents-in-microsoft-foundry/)) | 0.10 / 0.01 / 0.50      | about 0.006                              | Not used for training; flagged samples may be stored for human review ([Microsoft](https://learn.microsoft.com/en-us/legal/cognitive-services/openai/data-privacy))               |
+| Claude Haiku 5.5, Anthropic API ([pricing](https://platform.claude.com/docs/en/about-claude/pricing))                                                                      | 0.10 / 0.01 / 0.50      | about 0.006                              | Not kept by default, flagged chats up to 2 years, never trained on without permission ([Anthropic](https://platform.claude.com/docs/en/build-with-claude/api-and-data-retention)) |
+| gpt-6-luna, OpenAI API ([pricing](https://developers.openai.com/api/docs/pricing))                                                                                         | 0.10 / 0.01 / 0.50      | about 0.006                              | Not used for training; abuse logs up to 30 days ([OpenAI](https://developers.openai.com/api/docs/guides/your-data))                                                               |
+| Gemini 3.1 Flash-Lite, paid tier ([pricing](https://ai.google.dev/gemini-api/docs/pricing))                                                                                | 0.25 / - / 1.50         | about 0.016                              | Paid tier not used to improve products; the free tier is                                                                                                                          |
 
 ## Decision
 
@@ -44,12 +44,12 @@ browser holds the history and sends it each turn.
 
 **Owners.**
 
-| Part | Owner | Why |
-| --- | --- | --- |
-| Clinic facts, instructions, answer schema | API, one versioned file | The visitor cannot change them |
-| Sample week and its display | Web content, translated | Prerendered and shown before any call |
-| Booked state | Browser memory | Nothing to store or delete |
-| Recorded example conversation | Web content, translated | Works when the API refuses or is down |
+| Part                                      | Owner                   | Why                                   |
+| ----------------------------------------- | ----------------------- | ------------------------------------- |
+| Clinic facts, instructions, answer schema | API, one versioned file | The visitor cannot change them        |
+| Sample week and its display               | Web content, translated | Prerendered and shown before any call |
+| Booked state                              | Browser memory          | Nothing to store or delete            |
+| Recorded example conversation             | Web content, translated | Works when the API refuses or is down |
 
 `DemoAgentService` composes small abstractions: `IDemoChatClient` (Foundry, and a scripted fake in Development and
 tests), `IDemoSpendLedger` (Table Storage, in memory in Development) and `TimeProvider`.

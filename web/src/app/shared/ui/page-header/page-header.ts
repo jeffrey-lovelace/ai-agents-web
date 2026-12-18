@@ -2,6 +2,7 @@ import { Component, input } from '@angular/core';
 
 @Component({
   selector: 'app-page-header',
+  host: { class: 'grid-paper' },
   template: `
     <div class="container">
       <h1>{{ heading() }}</h1>
@@ -12,7 +13,8 @@ import { Component, input } from '@angular/core';
     :host {
       display: block;
       padding-block: var(--space-section) var(--space-12);
-      background: var(--surface-muted);
+      background-color: var(--surface-muted);
+      border-bottom: 1px solid var(--color-line);
     }
 
     .container {
@@ -22,6 +24,7 @@ import { Component, input } from '@angular/core';
 
     h1 {
       max-width: 20ch;
+      font-size: var(--text-4xl);
     }
 
     p {

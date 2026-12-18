@@ -9,7 +9,7 @@ import { PageLinkPipe } from '../i18n/page-link';
   template: `
     <footer class="container">
       <div>
-        <img src="/brand/logo-reversed.svg" width="209" height="32" [alt]="content.brandName" />
+        <img src="/brand/logo-reversed.svg" width="235" height="36" [alt]="content.brandName" />
         <p>{{ content.footer.tagline }}</p>
       </div>
       <nav i18n-aria-label aria-label="Pie de página">

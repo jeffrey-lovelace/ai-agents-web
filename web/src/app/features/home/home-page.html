@@ -1,24 +1,37 @@
-<section class="hero container">
-  <h1>{{ content.pages.home.heading }}</h1>
-  <div class="hero-text">
-    <p>{{ content.pages.home.intro }}</p>
-    <div class="actions">
-      <a appButton [routerLink]="'contact' | pageLink">{{ content.callToAction.label }}</a>
-      <a appButton variant="secondary" [routerLink]="'services' | pageLink" i18n>Ver servicios</a>
+<section class="hero grid-paper">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <h1>{{ content.pages.home.heading }}</h1>
+      <p>{{ content.pages.home.intro }}</p>
+      <div class="actions">
+        <a appButton variant="accent" [routerLink]="'contact' | pageLink">{{
+          content.callToAction.label
+        }}</a>
+        <a appButton variant="secondary" [routerLink]="'pricing' | pageLink">{{
+          home.hero.pricesLink
+        }}</a>
+      </div>
+      <div class="facts">
+        @if (lowestPrice(); as price) {
+          <p>{{ home.hero.pricesLine(price) }}</p>
+        }
+        <p>{{ home.hero.answerNote }}</p>
+      </div>
     </div>
+    <app-sample-chat />
   </div>
 </section>
 
-<div class="diagram">
+<section class="diagram">
   <app-fit-diagram class="container" />
-</div>
+</section>
 
 <section class="section container">
   <app-section-heading [heading]="content.servicesHeading" />
   <ul class="services">
     @for (service of content.services; track service.name) {
-      <li>
-        <app-icon [name]="service.icon" />
+      <li class="card">
+        <span class="icon-tile"><app-icon [name]="service.icon" /></span>
         <h3>{{ service.name }}</h3>
         <p>{{ service.summary }}</p>
       </li>
@@ -26,6 +39,27 @@
   </ul>
   <app-guide-invitation class="invitation" />
 </section>
+
+@if (views.length) {
+  <section class="section container">
+    <app-section-heading [heading]="home.packages.heading" [intro]="home.packages.intro" />
+    <ul class="packages">
+      @for (view of views; track view.id) {
+        <li class="card">
+          <h3>{{ view.name }}</h3>
+          <p>{{ view.summary }}</p>
+          <p class="price">
+            {{ view.price }} <span>{{ view.priceNote }}</span>
+          </p>
+          <a [routerLink]="'pricing' | pageLink" [fragment]="'package-' + view.id"
+            >{{ home.packages.detailsLink
+            }}<span class="visually-hidden">: {{ view.name }}</span></a
+          >
+        </li>
+      }
+    </ul>
+  </section>
+}
 
 <section class="section section--muted">
   <div class="container">
