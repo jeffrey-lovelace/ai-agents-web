@@ -54,8 +54,8 @@ settings must allow it.
 - Order: CORS, rate limit per IP (5 every 10 minutes), validation, `ISpamRule` checks, store.
 - A message needs a `ContactReason`. Rows stored before it existed have `Phone`, `PreferredDate` and `PreferredTime` instead.
 - `language` is `es`, `en` or `pt`, exactly, and `ContactApi` takes it from the build. It is stored in `Language`,
-  the language to answer in. It is optional, so a page still open from an older web is not rejected: then the row
-  has no `Language`, like rows stored before it. Require it in a later release.
+  the language to answer in. It is required: a request without it gets a 400 that names `Language`. Rows stored
+  before it existed have no `Language`.
 - A new required request field takes two releases: accept it as optional first, require it once that web is live,
   because the API deploys before the web and open tabs keep the old bundle.
 - Spam gets 202 and is dropped, so bots learn nothing.
