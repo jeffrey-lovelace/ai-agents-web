@@ -46,6 +46,28 @@ public sealed class ContactEndpointTests : IDisposable
         Assert.Equal(language, Assert.Single(Store.Submissions).Language);
     }
 
+    [Fact]
+    public async Task Request_without_a_language_from_an_older_page_is_saved_as_unknown()
+    {
+        using var response = await PostAsync(ContactRequests.Valid() with { Language = null });
+
+        Assert.Equal(HttpStatusCode.Accepted, response.StatusCode);
+        Assert.Null(Assert.Single(Store.Submissions).Language);
+    }
+
+    [Fact]
+    public async Task Unknown_language_is_explained()
+    {
+        using var response = await PostAsync(ContactRequests.Valid() with { Language = "fr" });
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        var problem = await response.Content.ReadFromJsonAsync<JsonElement>(CancellationToken);
+        var messages = problem.GetProperty("errors").EnumerateObject()
+            .Single(error => error.Name.Equals("Language", StringComparison.OrdinalIgnoreCase))
+            .Value.EnumerateArray().Select(message => message.GetString());
+        Assert.Equal(["Language must be es, en or pt."], messages);
+    }
+
     public static TheoryData<string, ContactRequest> InvalidRequests()
     {
         var valid = ContactRequests.Valid();
@@ -57,7 +79,7 @@ public sealed class ContactEndpointTests : IDisposable
             { "Reason", valid with { Reason = null } },
             { "Reason", valid with { Reason = (ContactReason)99 } },
             { "Message", valid with { Message = "short" } },
-            { "Language", valid with { Language = null } },
+            { "Language", valid with { Language = "" } },
             { "Language", valid with { Language = "fr" } },
             { "Language", valid with { Language = "EN" } },
             { "Language", valid with { Language = "pt-BR" } },

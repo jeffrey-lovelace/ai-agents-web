@@ -9,13 +9,12 @@ public sealed record ContactSubmission(
     string? Company,
     ContactReason Reason,
     string Message,
-    string Language)
+    string? Language)
 {
     public static ContactSubmission Create(ContactRequest request, DateTimeOffset receivedAt)
     {
         ArgumentNullException.ThrowIfNull(request);
         var reason = request.Reason ?? throw new ArgumentException("The request has no reason.", nameof(request));
-        var language = request.Language ?? throw new ArgumentException("The request has no language.", nameof(request));
 
         return new ContactSubmission(
             Guid.NewGuid(),
@@ -25,7 +24,7 @@ public sealed record ContactSubmission(
             NormalizeOptional(request.Company),
             reason,
             request.Message.Trim(),
-            language);
+            request.Language);
     }
 
     private static string? NormalizeOptional(string? value) =>
