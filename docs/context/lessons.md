@@ -50,3 +50,9 @@ Azure credentials in the usual `repo:owner/name:...` format are rejected. Check 
 
 It needs `"test": { "runner": "Microsoft.Testing.Platform" }` in `api/global.json`. The old packages
 `Microsoft.NET.Test.Sdk` and `xunit.runner.visualstudio` are not used.
+
+## App Service quota is per region, and some regions have none
+
+A deployment failed with `SubscriptionIsOverQuotaForSku` (F1 limit 0) although the Quotas page showed `0 of 30` for F1 in that
+region. The limit that applies is "Total Regional VMs" under App Service in Quotas, which was `0 of 0` in `eastus2`, `eastus`
+and `centralus` and cannot be raised there. Check that row for the target region before choosing one.
