@@ -39,8 +39,9 @@ INFORMATION END
 
 - [ ] Channel connected: {{CHANNEL}} (WhatsApp number verified by Meta, or the web chat on the agreed page).
 - [ ] Model: the small model the pricing study assumes. Cost per conversation stays near 0.006 USD.
-- [ ] Limit per conversation of 12 visitor messages of 500 characters, and a spending limit at the provider.
+- [ ] Limit per conversation, default 12 visitor messages of 500 characters (taken from the live demo; the
+      owner may change it), and a spending limit at the provider. Tell the customer the limit in the handover.
 - [ ] Greeting says it is an automatic assistant, in {{LANGUAGE}}.
 - [ ] Conversations are not used to train the provider's models (paid tier).
 - [ ] Keys live in the customer's account or Key Vault, never in a file or a message.
-- [ ] Handoff tested: the person receives the conversation.
+- [ ] Handoff tested: the contact given works and the person answers.
