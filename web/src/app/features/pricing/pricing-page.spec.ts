@@ -1,0 +1,267 @@
+import { ApplicationRef, ErrorHandler, LOCALE_ID } from '@angular/core';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { RouterTestingHarness } from '@angular/router/testing';
+import { ContactDraftStore } from '../../core/contact-draft/contact-draft-store';
+import { PACKAGE_CATALOG, PackageTerms, PRICE_CURRENCY } from '../../core/pricing/package-catalog';
+import { PACKAGE_TERMS, PRODUCTION_BUILD } from '../../core/pricing/package-tokens';
+import { PACKAGE_TEXTS, PACKAGES_CONTENT } from '../../content/packages-content';
+import { SITE_CONTENT } from '../../content/site-content';
+import { buildPackageView, formatPrice } from '../../shared/ui/price-card/package-view';
+import { PricingPage } from './pricing-page';
+
+function render(
+  options: { locale?: string; terms?: readonly PackageTerms[]; production?: boolean } = {},
+): HTMLElement {
+  TestBed.configureTestingModule({
+    providers: [
+      provideRouter([{ path: '**', children: [] }]),
+      { provide: LOCALE_ID, useValue: options.locale ?? 'es' },
+      { provide: PACKAGE_TERMS, useValue: options.terms ?? PACKAGE_CATALOG },
+      { provide: PRODUCTION_BUILD, useValue: options.production ?? false },
+    ],
+  });
+  const fixture: ComponentFixture<PricingPage> = TestBed.createComponent(PricingPage);
+  fixture.detectChanges();
+  return fixture.nativeElement as HTMLElement;
+}
+
+const { labels } = PACKAGES_CONTENT;
+
+describe('PricingPage', () => {
+  let element: HTMLElement;
+
+  beforeEach(() => {
+    element = render();
+  });
+
+  const cards = () => Array.from(element.querySelectorAll<HTMLElement>('app-price-card'));
+  const labelsOf = (card: HTMLElement) =>
+    Array.from(card.querySelectorAll('dt')).map((term) => term.textContent?.trim());
+  const factOf = (card: HTMLElement, label: string): HTMLElement => {
+    const term = Array.from(card.querySelectorAll('dt')).find(
+      (item) => item.textContent?.trim() === label,
+    );
+    const fact = term?.closest<HTMLElement>('.fact');
+    if (!fact) {
+      throw new Error(`Missing fact: ${label}`);
+    }
+    return fact;
+  };
+
+  it('shows one card for each package, named by its heading', () => {
+    expect(cards()).toHaveLength(PACKAGE_CATALOG.length);
+    for (const card of cards()) {
+      const heading = card.querySelector('h2');
+      expect(card.getAttribute('aria-labelledby')).toBe(heading?.id);
+    }
+  });
+
+  it('shows the price with its currency and "one time" right under the summary', () => {
+    PACKAGE_CATALOG.forEach((terms, index) => {
+      const line = cards()[index].querySelector('.price-line')?.textContent ?? '';
+      expect(line).toContain(formatPrice(terms.price ?? 0, 'es'));
+      expect(line).toContain(PRICE_CURRENCY);
+      expect(line).toContain(PACKAGES_CONTENT.oneTime);
+      expect(cards()[index].querySelector('.price-line .visually-hidden')?.textContent).toContain(
+        labels.price,
+      );
+    });
+  });
+
+  it('shows includes, delivery, rounds, refund and monthly costs, with exclusions and what to provide folded', () => {
+    PACKAGE_CATALOG.forEach((terms, index) => {
+      const card = cards()[index];
+      const text = PACKAGE_TEXTS[terms.id];
+      expect(factOf(card, labels.includes).textContent).toContain(text.includes[0]);
+      expect(factOf(card, labels.delivery).textContent).toContain(`${terms.deliveryBusinessDays}`);
+      expect(factOf(card, labels.rounds).textContent).toContain(PACKAGES_CONTENT.roundsShort);
+      expect(factOf(card, labels.refund).textContent).toContain(PACKAGES_CONTENT.refundShort);
+      expect(factOf(card, labels.monthly).textContent).toContain(
+        text.usesWhatsApp
+          ? PACKAGES_CONTENT.monthlyWithWhatsApp
+          : PACKAGES_CONTENT.monthlyWithoutWhatsApp,
+      );
+      const details = card.querySelector('details');
+      expect(details?.hasAttribute('open')).toBe(false);
+      expect(details?.textContent).toContain(text.excludes[0]);
+      expect(details?.textContent).toContain(text.provides[0]);
+    });
+  });
+
+  it('shows the same facts in the same order in every package', () => {
+    const [first, ...others] = cards().map(labelsOf);
+    expect(first).toEqual([
+      labels.includes,
+      labels.delivery,
+      labels.rounds,
+      labels.refund,
+      labels.monthly,
+      labels.excludes,
+      labels.provides,
+    ]);
+    for (const order of others) {
+      expect(order).toEqual(first);
+    }
+  });
+
+  it('links the refund and the monthly costs to one section each, and the sections exist', () => {
+    for (const card of cards()) {
+      const links = Array.from(card.querySelectorAll('dd a')).map((link) =>
+        link.getAttribute('href'),
+      );
+      expect(links).toHaveLength(2);
+    }
+    expect(element.querySelector('#refund-and-changes h2')?.textContent).toContain(
+      PACKAGES_CONTENT.terms.heading,
+    );
+    expect(element.querySelector('#monthly-costs')).not.toBeNull();
+  });
+
+  it('keeps the long texts out of the cards and states them once in the page', () => {
+    for (const card of cards()) {
+      expect(card.textContent).not.toContain(PACKAGES_CONTENT.terms.refund[2]);
+      expect(card.textContent).not.toContain(PACKAGES_CONTENT.terms.changes[2]);
+    }
+    const terms = element.querySelector('#refund-and-changes')?.textContent ?? '';
+    for (const line of [...PACKAGES_CONTENT.terms.refund, ...PACKAGES_CONTENT.terms.changes]) {
+      expect(terms).toContain(line);
+    }
+    expect(terms).toContain(PACKAGES_CONTENT.terms.refund[0]);
+  });
+
+  it('shows the support plan once, as the first row of what the customer pays each month', () => {
+    const work = SITE_CONTENT.pricing.monthlyCosts.work;
+    const section = element.querySelector('#monthly-costs');
+    expect((section?.textContent ?? '').split(work.support.price).length - 1).toBe(1);
+    const firstArticle = element.querySelector('#monthly-costs article');
+    expect(firstArticle?.textContent).toContain(work.support.price);
+  });
+
+  it('states in the card all the refund cases and who is paid each month, per package', () => {
+    const [enquiry, , documents] = cards();
+    const enquiryMonthly = factOf(enquiry, labels.monthly).textContent ?? '';
+    const documentsMonthly = factOf(documents, labels.monthly).textContent ?? '';
+    expect(enquiryMonthly).toContain('Meta');
+    expect(enquiryMonthly).toContain('99');
+    expect(documentsMonthly).not.toContain('Meta');
+    expect(documentsMonthly).toContain('99');
+    const refund = factOf(enquiry, labels.refund).textContent ?? '';
+    expect(refund).toContain('50%');
+    expect(refund).toContain(PACKAGES_CONTENT.refundShort);
+  });
+
+  it('says that every customer pays the same amount and how BNB customers pay', () => {
+    expect(element.textContent).toContain(PACKAGES_CONTENT.payment);
+  });
+
+  it('answers a task that fits no package in its own section with a link to the form', () => {
+    expect(element.textContent).toContain(PACKAGES_CONTENT.outsideScope.text);
+    const links = Array.from(element.querySelectorAll('a')).filter(
+      (link) => link.textContent?.trim() === PACKAGES_CONTENT.outsideScope.label,
+    );
+    expect(links).toHaveLength(1);
+  });
+
+  it('leaves a message with the package name for the contact form', async () => {
+    const store = TestBed.inject(ContactDraftStore);
+    const button = Array.from(cards()[1].querySelectorAll('a')).find(
+      (link) => link.textContent?.trim() === PACKAGES_CONTENT.request.label,
+    );
+    button?.click();
+    await TestBed.inject(ApplicationRef).whenStable();
+    expect(store.read()?.message).toBe(
+      PACKAGES_CONTENT.request.message(PACKAGE_TEXTS[PACKAGE_CATALOG[1].id].name),
+    );
+  });
+});
+
+describe('PricingPage requests', () => {
+  const requestFrom = async (index: number) => {
+    const link = Array.from(
+      document.querySelectorAll('app-price-card')[index].querySelectorAll('a'),
+    ).find((item) => item.textContent?.trim() === PACKAGES_CONTENT.request.label);
+    link?.click();
+    await TestBed.inject(ApplicationRef).whenStable();
+  };
+
+  it('keeps a draft that the visitor already wrote and adds the package line after it', async () => {
+    render();
+    const store = TestBed.inject(ContactDraftStore);
+    store.save({ message: 'My own words', startedAt: 1 });
+    await requestFrom(0);
+    const line = PACKAGES_CONTENT.request.message(PACKAGE_TEXTS[PACKAGE_CATALOG[0].id].name);
+    expect(store.read()?.message).toBe(`My own words\n${line}`);
+    expect(store.read()?.startedAt).toBe(1);
+    await requestFrom(0);
+    expect(store.read()?.message).toBe(`My own words\n${line}`);
+  });
+});
+
+describe('PricingPage sections', () => {
+  it.each(['refund-and-changes', 'monthly-costs'])(
+    'moves the focus to the heading of the section %s that a link opens',
+    async (fragment) => {
+      TestBed.configureTestingModule({
+        providers: [provideRouter([{ path: '', component: PricingPage }])],
+      });
+      const harness = await RouterTestingHarness.create();
+      await harness.navigateByUrl(`/#${fragment}`, PricingPage);
+      const heading = document.querySelector(`#${fragment} h2`);
+      expect(heading?.getAttribute('tabindex')).toBe('-1');
+      expect(document.activeElement).toBe(heading);
+    },
+  );
+
+  it('ignores a fragment that is not a section, even one that is not a valid selector', async () => {
+    // Errors in render callbacks go to the ErrorHandler instead of failing the navigation.
+    const errors = { handleError: vi.fn() };
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter([{ path: '', component: PricingPage }]),
+        { provide: ErrorHandler, useValue: errors },
+      ],
+    });
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl('/#a"]b', PricingPage);
+    expect(errors.handleError).not.toHaveBeenCalled();
+    expect(document.querySelector('[tabindex="-1"]')).toBeNull();
+  });
+});
+
+describe('PricingPage prices', () => {
+  it.each([
+    ['es', 'USD 1.090'],
+    ['en', 'USD 1,090'],
+    ['pt', 'USD 1.090'],
+  ])('writes 1,090 in %s as %s', (locale, expected) => {
+    const element = render({ locale });
+    const prices = Array.from(element.querySelectorAll('.price')).map((item) => item.textContent);
+    expect(prices).toContain(expected);
+  });
+
+  it('does not publish a package without a price in a production build', () => {
+    const unpriced: PackageTerms = { id: 'documents', price: null, deliveryBusinessDays: 7 };
+    const element = render({ terms: [PACKAGE_CATALOG[0], unpriced], production: true });
+    expect(element.querySelectorAll('app-price-card')).toHaveLength(1);
+  });
+
+  it('shows a package without a price in development, to review it', () => {
+    const unpriced: PackageTerms = { id: 'documents', price: null, deliveryBusinessDays: 7 };
+    const element = render({ terms: [PACKAGE_CATALOG[0], unpriced], production: false });
+    expect(element.querySelectorAll('app-price-card')).toHaveLength(2);
+    expect(element.textContent).toContain(PACKAGES_CONTENT.unavailable);
+  });
+});
+
+describe('buildPackageView', () => {
+  it('shows a message instead of a price while the owner has not set it', () => {
+    const view = buildPackageView(
+      { id: 'documents', price: null, deliveryBusinessDays: 7 },
+      PACKAGE_TEXTS.documents,
+      PACKAGES_CONTENT,
+      'es',
+    );
+    expect(view.price).toBe(PACKAGES_CONTENT.unavailable);
+  });
+});

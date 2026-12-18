@@ -3,8 +3,8 @@
   <div class="hero-text">
     <p>{{ content.pages.home.intro }}</p>
     <div class="actions">
-      <a appButton routerLink="/contacto">{{ content.callToAction.label }}</a>
-      <a appButton variant="secondary" routerLink="/servicios">Ver servicios</a>
+      <a appButton [routerLink]="'contact' | pageLink">{{ content.callToAction.label }}</a>
+      <a appButton variant="secondary" [routerLink]="'services' | pageLink" i18n>Ver servicios</a>
     </div>
   </div>
 </section>

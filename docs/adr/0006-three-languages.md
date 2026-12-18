@@ -72,7 +72,13 @@ build writes a placeholder, and `configure-deployment.mjs` replaces it with the 
 ## Consequences
 
 - No cost. Three sites are far below the limits of the Free plan: 250 MB and 15,000 files.
-- A change to a Spanish text needs its two translations in the same pull request.
+- A change to a Spanish text needs its two translations in the same pull request. CI accepts the state
+  `translated`, so a machine translation can merge. The prod deployment runs `check-languages.mjs --release`,
+  which requires `reviewed` or `final`: a fluent reader checks every target, above all prices and legal text,
+  before it reaches visitors.
+- Static Web Apps redirects `/en/` and `/pt/` to the address without the slash. A location strategy drops
+  that slash from the router's home links and address bar, and `check-languages`
+  fails on a prerendered link to `/en/` or `/pt/`.
 - `/` goes against Google's advice not to redirect by language. Skipping crawlers keeps the Spanish home in the
   index, but the list of crawlers is a guess that has to be checked in Search Console.
 - Changing language loads another site, so a half-written form is lost.

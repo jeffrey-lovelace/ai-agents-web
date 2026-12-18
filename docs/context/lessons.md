@@ -2,6 +2,21 @@
 
 What surprised us here and how to avoid it. Newest first. Rules in `.claude/rules/learning.md`.
 
+## 2026-12: The router writes the home of /en as /en/, and a base without the slash does not help
+
+`Location.prepareExternalUrl` turns the empty home path into `/`, so `APP_BASE_HREF = '/en'` still gives `/en/`.
+`SiteLocationStrategy` removes the slash after the base is joined. Also: an error thrown in a template event
+handler does not fail a test, because Angular hands it to the `ErrorHandler`. Assert on a spy `ErrorHandler`.
+
+## 2026-12: Hydration empties what a visitor typed before it
+
+The prerendered form is usable before scripts run, and hydration then writes the empty initial values over the
+DOM. `restoreTypedValues(form, host)` in the component constructor reads them first. It relies on
+`formControlName` showing in the markup, and on a `value` attribute for radios (`[attr.value]` next to
+`[value]`, which the server does not write). It covers text, select, textarea and radio only: a future
+checkbox needs its own handling (its value is "on" when unchecked). A type="number" field also gives a wrong value for `0,5` in an
+English browser: parse text with `parseHoursPerWeek`.
+
 ## 2026-12: A hook that blocks commands also blocks innocent ones
 
 It happened three times: text or flags of one command were taken for those of another. Use `splitCommands`,

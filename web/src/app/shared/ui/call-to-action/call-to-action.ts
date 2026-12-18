@@ -1,18 +1,19 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { SITE_CONTENT } from '../../../content/site-content';
+import { PageLinkPipe } from '../../../core/i18n/page-link';
 import { Button } from '../button/button';
 
 @Component({
   selector: 'app-call-to-action',
-  imports: [Button, RouterLink],
+  imports: [Button, PageLinkPipe, RouterLink],
   template: `
     <div class="container">
       <div class="text">
         <h2>{{ content.heading }}</h2>
         <p>{{ content.text }}</p>
       </div>
-      <a appButton variant="accent" routerLink="/contacto">{{ content.label }}</a>
+      <a appButton variant="accent" [routerLink]="'contact' | pageLink">{{ content.label }}</a>
     </div>
   `,
   styles: `

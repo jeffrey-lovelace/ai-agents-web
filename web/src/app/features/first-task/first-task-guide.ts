@@ -1,15 +1,27 @@
-import { afterNextRender, Component, ElementRef, inject, Injector, signal } from '@angular/core';
+import {
+  afterNextRender,
+  Component,
+  ElementRef,
+  inject,
+  Injector,
+  LOCALE_ID,
+  signal,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { FORM_LOADING_TEXT } from '../../content/form-loading';
 import { SITE_CONTENT } from '../../content/site-content';
+import { PageLinkPipe } from '../../core/i18n/page-link';
 import { ContactDraftStore } from '../../core/contact-draft/contact-draft-store';
+import { TypedValuesRestorer } from '../../core/forms/restore-typed-values';
 import { Button } from '../../shared/ui/button/button';
 import { DigitalState, FirstTaskAssessment, StepStability } from './first-task-assessment';
+import { hoursPerWeekValidator, parseHoursPerWeek } from './hours-per-week';
 
 @Component({
   selector: 'app-first-task-guide',
-  imports: [Button, ReactiveFormsModule, RouterLink],
+  imports: [Button, PageLinkPipe, ReactiveFormsModule, RouterLink],
   templateUrl: './first-task-guide.html',
   styleUrl: './first-task-guide.css',
 })
@@ -17,10 +29,16 @@ export class FirstTaskGuide {
   private readonly draftStore = inject(ContactDraftStore);
   private readonly formBuilder = inject(NonNullableFormBuilder);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly typedValuesRestorer = inject(TypedValuesRestorer);
   private readonly injector = inject(Injector);
+  /** The hours go into a message the visitor reads, so they use the decimal mark of the page: 0,5 or 0.5. */
+  private readonly hoursFormat = new Intl.NumberFormat(inject(LOCALE_ID), {
+    maximumFractionDigits: 2,
+  });
   private shownAt = 0;
 
   protected readonly content = SITE_CONTENT.firstTask;
+  protected readonly loadingText = FORM_LOADING_TEXT;
   protected readonly assessment = signal<FirstTaskAssessment | null>(null);
 
   /** False in the prerendered page: the guide needs JavaScript. */
@@ -28,15 +46,13 @@ export class FirstTaskGuide {
 
   protected readonly form = this.formBuilder.group({
     task: ['', Validators.required],
-    hoursPerWeek: [
-      null as number | null,
-      [Validators.required, Validators.min(0.1), Validators.max(168)],
-    ],
+    hoursPerWeek: ['', hoursPerWeekValidator],
     steps: ['' as StepStability | '', Validators.required],
     information: ['' as DigitalState | '', Validators.required],
   });
 
   constructor() {
+    this.typedValuesRestorer.restore(this.form, this.host.nativeElement);
     afterNextRender(() => {
       this.shownAt = Date.now();
       this.ready.set(true);
@@ -54,7 +70,8 @@ export class FirstTaskGuide {
 
   protected showResult(): void {
     this.form.markAllAsTouched();
-    const { hoursPerWeek, steps, information } = this.form.getRawValue();
+    const { hoursPerWeek: typedHours, steps, information } = this.form.getRawValue();
+    const hoursPerWeek = parseHoursPerWeek(typedHours);
     if (this.form.invalid || hoursPerWeek === null || steps === '' || information === '') {
       this.focusFirstInvalidField();
       return;
@@ -75,14 +92,15 @@ export class FirstTaskGuide {
   }
 
   private writeMessage(assessment: FirstTaskAssessment): string {
-    const { task, hoursPerWeek, steps, information } = this.form.getRawValue();
+    const { task, steps, information } = this.form.getRawValue();
+    const { hoursPerWeek } = assessment;
     const { message, questions, results } = this.content;
     const labelOf = (options: readonly { value: string; label: string }[], value: string) =>
       options.find((option) => option.value === value)?.label ?? '';
 
     return [
       `${message.task}: ${labelOf(questions.task.options, task)}`,
-      `${message.hoursPerWeek}: ${hoursPerWeek}`,
+      `${message.hoursPerWeek}: ${this.hoursFormat.format(hoursPerWeek)}`,
       `${message.steps}: ${labelOf(questions.steps.options, steps)}`,
       `${message.information}: ${labelOf(questions.information.options, information)}`,
       `${message.result}: ${results[assessment.result].heading}`,

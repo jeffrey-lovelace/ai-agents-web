@@ -1,8 +1,9 @@
+import { Language, PageKey } from '../core/i18n/site-addresses';
 import { IconName } from '../shared/ui/icon/icon-name';
 
 export interface NavigationLink {
   readonly label: string;
-  readonly path: string;
+  readonly page: PageKey;
 }
 
 /** Title and description are for search engines; heading and intro are shown on the page. */
@@ -32,12 +33,56 @@ export interface DemoContent {
   readonly status: string;
 }
 
-export interface PricingPlan {
+/** The words of one package. Its price, currency and delivery time are in `core/pricing/package-catalog.ts`. */
+export interface PackageText {
   readonly name: string;
   readonly summary: string;
-  /** Null until the price is decided: the page then shows `priceFallback`. */
-  readonly price: string | null;
   readonly includes: readonly string[];
+  readonly excludes: readonly string[];
+  readonly provides: readonly string[];
+  /** Whether the package has the WhatsApp cost, paid to Meta, among its monthly costs. */
+  readonly usesWhatsApp: boolean;
+}
+
+export interface PackagesContent {
+  /** One label per fact, in the order that every card shows them. */
+  readonly labels: {
+    readonly price: string;
+    readonly includes: string;
+    readonly delivery: string;
+    readonly rounds: string;
+    readonly refund: string;
+    readonly monthly: string;
+    readonly excludes: string;
+    readonly provides: string;
+  };
+  readonly oneTime: string;
+  readonly detailsSummary: string;
+  readonly deliveryText: (days: number) => string;
+  readonly roundsShort: string;
+  readonly refundShort: string;
+  readonly refundLink: string;
+  /** Who is paid each month, apart from the one-time price: the two variants of the monthly costs section. */
+  readonly monthlyWithWhatsApp: string;
+  readonly monthlyWithoutWhatsApp: string;
+  readonly monthlyLink: string;
+  readonly request: { readonly label: string; readonly message: (packageName: string) => string };
+  readonly payment: string;
+  /** Shown instead of the price in development when the owner has not set it. */
+  readonly unavailable: string;
+  readonly terms: {
+    readonly heading: string;
+    readonly intro: string;
+    readonly changesLabel: string;
+    readonly changes: readonly string[];
+    readonly refundLabel: string;
+    readonly refund: readonly string[];
+  };
+  readonly outsideScope: {
+    readonly heading: string;
+    readonly text: string;
+    readonly label: string;
+  };
 }
 
 /** A running cost that the visitor pays to someone: who is paid and what changes the amount. */
@@ -47,8 +92,17 @@ export interface MonthlyCost {
   readonly changesWith: string;
 }
 
+/** Our work is paid once for the package, and monthly for the support plan, which is a separate plan. */
 export interface WorkCost extends MonthlyCost {
   readonly setup: string;
+  readonly support: {
+    readonly priceLabel: string;
+    readonly price: string;
+    readonly coversLabel: string;
+    readonly covers: readonly string[];
+    readonly withoutLabel: string;
+    readonly without: string;
+  };
 }
 
 export interface MessagingCost extends MonthlyCost {
@@ -125,6 +179,35 @@ export interface FrequentQuestion {
   readonly answer: string;
 }
 
+export interface ContactContent {
+  readonly privacyNote: string;
+  readonly successHeading: string;
+  readonly successText: string;
+  readonly submitLabel: string;
+  readonly sendingLabel: string;
+  readonly reason: {
+    readonly label: string;
+    readonly placeholder: string;
+    readonly error: string;
+    readonly options: readonly ChoiceOption<ContactReason>[];
+  };
+  readonly formHeading: string;
+  readonly questions: { readonly heading: string; readonly items: readonly FrequentQuestion[] };
+}
+
+/** The not-found page in one language. */
+export interface NotFoundText {
+  readonly heading: string;
+  readonly intro: string;
+  readonly homeLabel: string;
+}
+
+export interface NotFoundContent {
+  readonly title: string;
+  readonly description: string;
+  readonly texts: Readonly<Record<Language, NotFoundText>>;
+}
+
 export interface SiteContent {
   readonly brandName: string;
   readonly navigation: readonly NavigationLink[];
@@ -134,15 +217,8 @@ export interface SiteContent {
     readonly text: string;
   };
   readonly footer: { readonly tagline: string };
-  readonly pages: {
-    readonly home: PageContent;
-    readonly services: PageContent;
-    readonly demos: PageContent;
-    readonly pricing: PageContent;
-    readonly contact: PageContent;
-    readonly firstTask: PageContent;
-    readonly notFound: PageContent;
-  };
+  readonly pages: Readonly<Record<PageKey, PageContent>>;
+  readonly languagePicker: { readonly label: string; readonly note: string };
   readonly fitDiagram: {
     readonly incomingLabel: string;
     readonly incoming: readonly string[];
@@ -160,23 +236,8 @@ export interface SiteContent {
   readonly firstTask: FirstTaskContent;
   readonly demos: readonly DemoContent[];
   readonly pricing: {
-    readonly priceFallback: string;
-    readonly note: string;
-    readonly plans: readonly PricingPlan[];
+    readonly packages: PackagesContent;
     readonly monthlyCosts: MonthlyCostsContent;
   };
-  readonly contact: {
-    readonly privacyNote: string;
-    readonly successHeading: string;
-    readonly successText: string;
-    readonly submitLabel: string;
-    readonly reason: {
-      readonly label: string;
-      readonly placeholder: string;
-      readonly error: string;
-      readonly options: readonly ChoiceOption<ContactReason>[];
-    };
-    readonly formHeading: string;
-    readonly questions: { readonly heading: string; readonly items: readonly FrequentQuestion[] };
-  };
+  readonly contact: ContactContent;
 }

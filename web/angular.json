@@ -18,6 +18,7 @@
           "builder": "@angular/build:application",
           "options": {
             "browser": "src/main.ts",
+            "polyfills": ["@angular/localize/init"],
             "tsConfig": "tsconfig.app.json",
             "assets": [
               {
@@ -28,7 +29,9 @@
             "styles": ["src/styles/index.css"],
             "server": "src/main.server.ts",
             "outputMode": "static",
-            "ssr": true
+            "ssr": true,
+            "localize": true,
+            "i18nMissingTranslation": "error"
           },
           "configurations": {
             "production": {
@@ -57,7 +60,14 @@
             "development": {
               "optimization": false,
               "extractLicenses": false,
-              "sourceMap": true
+              "sourceMap": true,
+              "localize": false
+            },
+            "en": {
+              "localize": ["en"]
+            },
+            "pt": {
+              "localize": ["pt"]
             }
           },
           "defaultConfiguration": "production"
@@ -70,12 +80,48 @@
             },
             "development": {
               "buildTarget": "web:build:development"
+            },
+            "en": {
+              "buildTarget": "web:build:development,en"
+            },
+            "pt": {
+              "buildTarget": "web:build:development,pt"
             }
           },
           "defaultConfiguration": "development"
         },
         "test": {
-          "builder": "@angular/build:unit-test"
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "polyfills": ["@angular/localize/init"]
+          }
+        },
+        "extract-i18n": {
+          "builder": "ng-extract-i18n-merge:ng-extract-i18n-merge",
+          "options": {
+            "buildTarget": "web:build",
+            "format": "xlf2",
+            "outputPath": "src/locale",
+            "targetFiles": ["messages.en.xlf", "messages.pt.xlf"],
+            "newTranslationTargetsBlank": true,
+            "includeContext": false
+          }
+        }
+      },
+      "i18n": {
+        "sourceLocale": {
+          "code": "es",
+          "subPath": ""
+        },
+        "locales": {
+          "en": {
+            "translation": "src/locale/messages.en.xlf",
+            "subPath": "en"
+          },
+          "pt": {
+            "translation": "src/locale/messages.pt.xlf",
+            "subPath": "pt"
+          }
         }
       }
     }

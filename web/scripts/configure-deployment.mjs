@@ -1,28 +1,55 @@
 // Points an already built site at one environment, so the same build goes to dev and prod.
-// Usage: node configure-deployment.mjs <site folder> <API origin>
-import { readFile, writeFile } from 'node:fs/promises';
+// Usage: node configure-deployment.mjs <site folder> <API origin> <site origin>
+import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { ORIGIN_PLACEHOLDER } from '../src/app/core/i18n/site-addresses.ts';
 
-const [siteFolder, apiUrl] = process.argv.slice(2);
-if (!siteFolder || !apiUrl) {
-  throw new Error('Usage: configure-deployment.mjs <site folder> <API origin>');
+const API_PLACEHOLDER = 'https://api.invalid';
+
+function httpsOrigin(url, name) {
+  const { origin, protocol } = new URL(url);
+  if (protocol !== 'https:') {
+    throw new Error(`The ${name} origin must use https: ${url}`);
+  }
+  return origin;
 }
 
-const { origin, protocol } = new URL(apiUrl);
-if (protocol !== 'https:') {
-  throw new Error(`The API origin must use https: ${apiUrl}`);
+async function replaceIn(path, placeholder, value, { required = true } = {}) {
+  const text = await readFile(path, 'utf8');
+  const replaced = text.replaceAll(placeholder, value);
+  if (replaced === text && required) {
+    throw new Error(`${placeholder} was not found in ${path}`);
+  }
+  await writeFile(path, replaced);
 }
 
-await writeFile(
-  join(siteFolder, 'app-config.json'),
-  `${JSON.stringify({ apiBaseUrl: origin }, null, 2)}\n`,
-);
+export async function configureDeployment(siteFolder, apiUrl, siteUrl) {
+  const apiOrigin = httpsOrigin(apiUrl, 'API');
+  const siteOrigin = httpsOrigin(siteUrl, 'site');
 
-const hostingConfigPath = join(siteFolder, 'staticwebapp.config.json');
-const hostingConfig = await readFile(hostingConfigPath, 'utf8');
-const placeholder = 'https://api.invalid';
-const configured = hostingConfig.replaceAll(placeholder, origin);
-if (configured === hostingConfig) {
-  throw new Error(`${placeholder} was not found in ${hostingConfigPath}`);
+  await writeFile(
+    join(siteFolder, 'app-config.json'),
+    `${JSON.stringify({ apiBaseUrl: apiOrigin }, null, 2)}\n`,
+  );
+  await replaceIn(join(siteFolder, 'staticwebapp.config.json'), API_PLACEHOLDER, apiOrigin);
+
+  // Canonical links, hreflang and the sitemap need absolute addresses, which only the deployment knows.
+  // Some pages have none, such as the not-found one.
+  const pages = (await readdir(siteFolder, { recursive: true })).filter((file) =>
+    file.endsWith('.html'),
+  );
+  for (const page of pages) {
+    await replaceIn(join(siteFolder, page), ORIGIN_PLACEHOLDER, siteOrigin, { required: false });
+  }
+  for (const file of ['sitemap.xml', 'robots.txt']) {
+    await replaceIn(join(siteFolder, file), ORIGIN_PLACEHOLDER, siteOrigin);
+  }
 }
-await writeFile(hostingConfigPath, configured);
+
+if (import.meta.main) {
+  const [siteFolder, apiUrl, siteUrl] = process.argv.slice(2);
+  if (!siteFolder || !apiUrl || !siteUrl) {
+    throw new Error('Usage: configure-deployment.mjs <site folder> <API origin> <site origin>');
+  }
+  await configureDeployment(siteFolder, apiUrl, siteUrl);
+}

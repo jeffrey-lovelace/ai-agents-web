@@ -6,7 +6,7 @@
 } @else {
   <form [formGroup]="form" (ngSubmit)="submit()">
     <div class="field">
-      <label class="field__label" for="name">Nombre</label>
+      <label class="field__label" for="name" i18n>Nombre</label>
       <input
         class="field__control"
         id="name"
@@ -17,13 +17,13 @@
       />
       <p class="field__error" id="name-error">
         @if (isInvalid('name')) {
-          Escribe tu nombre, entre 2 y 100 caracteres.
+          <ng-container i18n>Escribe tu nombre, entre 2 y 100 caracteres.</ng-container>
         }
       </p>
     </div>
 
     <div class="field">
-      <label class="field__label" for="email">Correo electrónico</label>
+      <label class="field__label" for="email" i18n>Correo electrónico</label>
       <input
         class="field__control"
         id="email"
@@ -35,13 +35,15 @@
       />
       <p class="field__error" id="email-error">
         @if (isInvalid('email')) {
-          Escribe un correo válido, por ejemplo nombre&#64;empresa.com.
+          <ng-container i18n
+            >Escribe un correo válido, por ejemplo nombre&#64;empresa.com.</ng-container
+          >
         }
       </p>
     </div>
 
     <div class="field">
-      <label class="field__label" for="company"
+      <label class="field__label" for="company" i18n
         >Empresa <span class="field__optional">(opcional)</span></label
       >
       <input
@@ -54,7 +56,7 @@
       />
       <p class="field__error" id="company-error">
         @if (isInvalid('company')) {
-          Usa 120 caracteres como máximo.
+          <ng-container i18n>Usa 120 caracteres como máximo.</ng-container>
         }
       </p>
     </div>
@@ -81,7 +83,7 @@
     </div>
 
     <div class="field wide">
-      <label class="field__label" for="message">Mensaje</label>
+      <label class="field__label" for="message" i18n>Mensaje</label>
       <textarea
         class="field__control"
         id="message"
@@ -92,14 +94,14 @@
       ></textarea>
       <p class="field__error" id="message-error">
         @if (isInvalid('message')) {
-          Cuéntanos un poco más, entre 10 y 2000 caracteres.
+          <ng-container i18n>Cuéntanos un poco más, entre 10 y 2000 caracteres.</ng-container>
         }
       </p>
     </div>
 
     <!-- Honeypot: people never see it, bots fill it in. -->
     <div class="website" aria-hidden="true">
-      <label for="website">Sitio web</label>
+      <label for="website" i18n>Sitio web</label>
       <input id="website" formControlName="website" tabindex="-1" autocomplete="off" />
     </div>
 
@@ -107,8 +109,16 @@
       @if (errorMessage(); as message) {
         <app-alert tone="error">{{ message }}</app-alert>
       }
-      <button appButton type="submit" [disabled]="!ready() || state() === 'sending'">
-        {{ state() === 'sending' ? 'Enviando' : content.submitLabel }}
+      @if (!ready()) {
+        <p class="privacy" id="form-loading" role="status">{{ loadingText }}</p>
+      }
+      <button
+        appButton
+        type="submit"
+        [disabled]="!ready() || state() === 'sending'"
+        [attr.aria-describedby]="ready() ? null : 'form-loading'"
+      >
+        {{ state() === 'sending' ? content.sendingLabel : content.submitLabel }}
       </button>
       <p class="privacy">{{ content.privacyNote }}</p>
     </div>

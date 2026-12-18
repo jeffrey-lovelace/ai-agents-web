@@ -157,6 +157,9 @@ and `main: checks and history`.
 - Name: "Agentes a medida" is provisional. `docs/brand/README.md` explains how to change it.
 - Prices: the three plans show "Precio según alcance" until you set them.
 - Texts: the services, the work process and the plans are a draft. Check that they describe what you will offer.
+- Translations: before the first prod release, a fluent reader checks `web/src/locale/messages.en.xlf` and
+  `messages.pt.xlf`, above all prices and legal text, and changes `state="translated"` to `state="reviewed"`
+  on each target that is right. Until then the prod deployment stops at "Check reviewed translations".
 - Niche of the first package.
 - Domain: add it to the Static Web App, and to `customWebOrigins` in `infra/prod.bicepparam`.
 - How long to keep contact requests, and a privacy policy that says so.

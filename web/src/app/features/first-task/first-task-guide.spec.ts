@@ -1,7 +1,17 @@
+import { LOCALE_ID, WritableSignal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { FormGroup } from '@angular/forms';
 import { provideRouter } from '@angular/router';
 import { ContactDraftStore } from '../../core/contact-draft/contact-draft-store';
+import { restoreTypedValues, TypedValuesRestorer } from '../../core/forms/restore-typed-values';
 import { FirstTaskGuide } from './first-task-guide';
+
+const PRERENDERED_MARKUP = `
+  <select formcontrolname="task"><option value="" disabled></option>
+    <option value="appointments" selected></option></select>
+  <input formcontrolname="hoursPerWeek" value="1,5" />
+  <input type="radio" formcontrolname="steps" value="same" />
+  <input type="radio" formcontrolname="steps" value="mostly" checked />`;
 
 describe('FirstTaskGuide', () => {
   let fixture: ComponentFixture<FirstTaskGuide>;
@@ -56,6 +66,14 @@ describe('FirstTaskGuide', () => {
     ]);
   });
 
+  it('writes the value of each option in the markup, so the prerendered page can be read back', () => {
+    const values = [...element.querySelectorAll<HTMLInputElement>('input[type=radio]')].map(
+      (radio) => radio.getAttribute('value'),
+    );
+
+    expect(values).toEqual(['same', 'mostly', 'varies', 'digital', 'partly', 'paper']);
+  });
+
   it('marks the missing answers and focuses the first one', async () => {
     fill('#task', 'appointments');
     await submit();
@@ -87,6 +105,43 @@ describe('FirstTaskGuide', () => {
     expect(find('.result').textContent).toContain('312 horas');
     expect(find('.result').textContent).toContain('no de un ahorro');
   });
+
+  it.each([
+    ['0,5', 'Todavía no conviene automatizarla', '26 horas'],
+    ['0.5', 'Todavía no conviene automatizarla', '26 horas'],
+    ['1,5', 'Buena primera candidata', '78 horas'],
+    ['1.5', 'Buena primera candidata', '78 horas'],
+  ])('reads %s hours with a comma or a point', async (hours, heading, perYear) => {
+    fill('#task', 'appointments');
+    fill('#hours', hours);
+    await choose(0, 0);
+    await submit();
+
+    expect(find('.result').textContent).toContain(heading);
+    expect(find('.result').textContent).toContain(perYear);
+  });
+
+  it('offers a decimal keyboard on a text field, so the browser language does not matter', () => {
+    const hours = find<HTMLInputElement>('#hours');
+
+    expect(hours.type).toBe('text');
+    expect(hours.inputMode).toBe('decimal');
+  });
+
+  it.each(['mucho', '0', '169', '1,5,5'])(
+    'shows the error of the hours and focuses them for %j',
+    async (hours) => {
+      fill('#task', 'appointments');
+      fill('#hours', hours);
+      await choose(0, 0);
+      await submit();
+
+      expect(find('#hours-error').textContent).toContain('Escribe las horas');
+      expect(find('#hours').getAttribute('aria-invalid')).toBe('true');
+      expect(document.activeElement?.id).toBe('hours');
+      expect(element.querySelector('.result')).toBeNull();
+    },
+  );
 
   it('hides the result when an answer changes', async () => {
     fill('#task', 'appointments');
@@ -150,5 +205,87 @@ describe('FirstTaskGuide', () => {
         'Resultado de la guía: Todavía no conviene automatizarla',
       ].join('\n'),
     );
+  });
+
+  it.each([
+    ['es', '0,5'],
+    ['pt', '0,5'],
+    ['en', '0.5'],
+  ])('writes the hours in the message with the decimal mark of %s', async (locale, hours) => {
+    element.remove();
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter([{ path: '**', children: [] }]),
+        { provide: LOCALE_ID, useValue: locale },
+      ],
+    });
+    fixture = TestBed.createComponent(FirstTaskGuide);
+    element = fixture.nativeElement as HTMLElement;
+    document.body.append(element);
+    await fixture.whenStable();
+    fill('#task', 'appointments');
+    fill('#hours', '0.5');
+    await choose(0, 0);
+    await submit();
+
+    // The address of the contact page is in the language of the locale: /contacto, /contato, /contact.
+    find<HTMLAnchorElement>('.result a[href^="/conta"]').click();
+
+    expect(TestBed.inject(ContactDraftStore).read()?.message).toContain(`: ${hours}\n`);
+  });
+
+  it('keeps what was typed in the prerendered markup, read from the host before the form binds', async () => {
+    let restoredHost: HTMLElement | undefined;
+    const prerendered = document.createElement('div');
+    prerendered.innerHTML = PRERENDERED_MARKUP;
+    element.remove();
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter([{ path: '**', children: [] }]),
+        {
+          provide: TypedValuesRestorer,
+          useValue: {
+            restore: (form: FormGroup, host: HTMLElement) => {
+              restoredHost = host;
+              restoreTypedValues(form, prerendered);
+            },
+          },
+        },
+      ],
+    });
+
+    fixture = TestBed.createComponent(FirstTaskGuide);
+    element = fixture.nativeElement as HTMLElement;
+    document.body.append(element);
+    await fixture.whenStable();
+
+    expect(restoredHost).toBe(element);
+    expect(find<HTMLSelectElement>('#task').value).toBe('appointments');
+    expect(find<HTMLInputElement>('#hours').value).toBe('1,5');
+    expect(find<HTMLInputElement>('input[type=radio]:checked').value).toBe('mostly');
+  });
+
+  it('says why the button waits until the page is interactive, and stops saying it after', async () => {
+    // The prerendered page is the one where the page is not ready yet.
+    const ready = (fixture.componentInstance as unknown as { ready: WritableSignal<boolean> })
+      .ready;
+    ready.set(false);
+    fixture.detectChanges();
+
+    const submitButton = find<HTMLButtonElement>('button[type=submit]');
+    const status = find('#guide-loading');
+    expect(submitButton.disabled).toBe(true);
+    expect(status.getAttribute('role')).toBe('status');
+    expect(status.textContent).toContain('Cargando el formulario');
+    expect(submitButton.getAttribute('aria-describedby')).toBe('guide-loading');
+
+    ready.set(true);
+    fixture.detectChanges();
+
+    expect(element.querySelector('#guide-loading')).toBeNull();
+    expect(submitButton.disabled).toBe(false);
+    expect(submitButton.hasAttribute('aria-describedby')).toBe(false);
   });
 });

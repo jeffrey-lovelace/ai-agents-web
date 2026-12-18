@@ -1,8 +1,18 @@
+import { WritableSignal } from '@angular/core';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { FormGroup } from '@angular/forms';
 import { ContactDraftStore } from '../../core/contact-draft/contact-draft-store';
+import { restoreTypedValues, TypedValuesRestorer } from '../../core/forms/restore-typed-values';
 import { ContactForm } from './contact-form';
+
+const PRERENDERED_MARKUP = `
+  <input formcontrolname="name" value="Ana Rojas" />
+  <input formcontrolname="email" value="ana@example.com" />
+  <select formcontrolname="reason"><option value="" disabled></option>
+    <option value="AgentHelp" selected></option></select>
+  <textarea formcontrolname="message">Quiero automatizar las citas.</textarea>`;
 
 const API_URL = 'https://api.example';
 
@@ -143,5 +153,59 @@ describe('ContactForm', () => {
 
     expect(element.querySelector('[role=alert]')?.textContent).toContain(message);
     expect(element.querySelector<HTMLInputElement>('#name')?.value).toBe('Ana Rojas');
+  });
+
+  it('keeps what was typed in the prerendered markup, read from the host before the form binds', async () => {
+    let restoredHost: HTMLElement | undefined;
+    const prerendered = document.createElement('div');
+    prerendered.innerHTML = PRERENDERED_MARKUP;
+    element.remove();
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        {
+          provide: TypedValuesRestorer,
+          useValue: {
+            restore: (form: FormGroup, host: HTMLElement) => {
+              restoredHost = host;
+              restoreTypedValues(form, prerendered);
+            },
+          },
+        },
+      ],
+    });
+
+    await showForm();
+
+    expect(restoredHost).toBe(element);
+    expect(element.querySelector<HTMLInputElement>('#name')?.value).toBe('Ana Rojas');
+    expect(element.querySelector<HTMLInputElement>('#email')?.value).toBe('ana@example.com');
+    expect(element.querySelector<HTMLSelectElement>('#reason')?.value).toBe('AgentHelp');
+    expect(element.querySelector<HTMLTextAreaElement>('#message')?.value).toBe(
+      'Quiero automatizar las citas.',
+    );
+  });
+
+  it('says why the button waits until the page is interactive, and stops saying it after', async () => {
+    // The prerendered page is the one where the page is not ready yet.
+    const ready = (fixture.componentInstance as unknown as { ready: WritableSignal<boolean> })
+      .ready;
+    ready.set(false);
+    fixture.detectChanges();
+
+    const submitButton = element.querySelector<HTMLButtonElement>('button[type=submit]');
+    const status = element.querySelector('#form-loading');
+    expect(submitButton?.disabled).toBe(true);
+    expect(status?.getAttribute('role')).toBe('status');
+    expect(status?.textContent).toContain('Cargando el formulario');
+    expect(submitButton?.getAttribute('aria-describedby')).toBe('form-loading');
+
+    ready.set(true);
+    fixture.detectChanges();
+
+    expect(element.querySelector('#form-loading')).toBeNull();
+    expect(submitButton?.hasAttribute('aria-describedby')).toBe(false);
   });
 });

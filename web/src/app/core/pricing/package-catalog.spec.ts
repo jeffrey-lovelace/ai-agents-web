@@ -1,0 +1,27 @@
+import { PACKAGE_CATALOG, PackageTerms, publishedPackages } from './package-catalog';
+
+describe('Package catalog', () => {
+  const unpriced: PackageTerms = { id: 'documents', price: null, deliveryBusinessDays: 7 };
+  const priced: PackageTerms = { id: 'enquiry', price: 690, deliveryBusinessDays: 10 };
+
+  it('does not publish a package without a price in production', () => {
+    expect(publishedPackages([priced, unpriced], true)).toEqual([priced]);
+  });
+
+  it('keeps a package without a price in development, to review it', () => {
+    expect(publishedPackages([priced, unpriced], false)).toEqual([priced, unpriced]);
+  });
+
+  it('has a price and a delivery time for every package that the owner decided', () => {
+    expect(publishedPackages(PACKAGE_CATALOG, true)).toHaveLength(PACKAGE_CATALOG.length);
+    for (const terms of PACKAGE_CATALOG) {
+      expect(terms.deliveryBusinessDays).toBeGreaterThan(0);
+    }
+  });
+
+  it('offers at most three packages, each with its own id', () => {
+    const ids = PACKAGE_CATALOG.map((terms) => terms.id);
+    expect(ids.length).toBeLessThanOrEqual(3);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+});

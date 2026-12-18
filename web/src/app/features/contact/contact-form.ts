@@ -2,9 +2,11 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { afterNextRender, Component, ElementRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FORM_LOADING_TEXT } from '../../content/form-loading';
 import { SITE_CONTENT } from '../../content/site-content';
 import { ContactReason } from '../../content/site-content.model';
 import { ContactDraftStore } from '../../core/contact-draft/contact-draft-store';
+import { TypedValuesRestorer } from '../../core/forms/restore-typed-values';
 import { Alert } from '../../shared/ui/alert/alert';
 import { Button } from '../../shared/ui/button/button';
 import { ContactApi } from './contact-api';
@@ -22,9 +24,11 @@ export class ContactForm {
   private readonly draftStore = inject(ContactDraftStore);
   private readonly formBuilder = inject(NonNullableFormBuilder);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly typedValuesRestorer = inject(TypedValuesRestorer);
   private startedAt = 0;
 
   protected readonly content = SITE_CONTENT.contact;
+  protected readonly loadingText = FORM_LOADING_TEXT;
   protected readonly state = signal<SubmissionState>('editing');
   protected readonly errorMessage = signal<string | null>(null);
 
@@ -62,6 +66,7 @@ export class ContactForm {
   });
 
   constructor() {
+    this.typedValuesRestorer.restore(this.form, this.host.nativeElement);
     this.form.controls.message.valueChanges.pipe(takeUntilDestroyed()).subscribe((message) => {
       this.draftStore.edit(message);
     });
@@ -114,11 +119,11 @@ export class ContactForm {
     const status = error instanceof HttpErrorResponse ? error.status : undefined;
     switch (status) {
       case 400:
-        return 'Algún dato no es válido. Revisa los campos y vuelve a enviar.';
+        return $localize`Algún dato no es válido. Revisa los campos y vuelve a enviar.`;
       case 429:
-        return 'Recibimos varios envíos seguidos. Espera unos minutos y vuelve a intentar.';
+        return $localize`Recibimos varios envíos seguidos. Espera unos minutos y vuelve a intentar.`;
       default:
-        return 'No pudimos enviar tu mensaje. Tus datos siguen aquí: intenta otra vez en un momento.';
+        return $localize`No pudimos enviar tu mensaje. Tus datos siguen aquí: intenta otra vez en un momento.`;
     }
   }
 }

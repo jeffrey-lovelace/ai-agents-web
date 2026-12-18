@@ -6,7 +6,8 @@ Angular 22 prerendered site, ASP.NET Core (.NET 10) API, Azure with Bicep, GitHu
 ## Rules
 
 Everything written in the repository or on GitHub is in English, including pull requests, reviews and
-comments. Only the text visitors read is in Spanish. Answer the user in their language.
+comments. The text visitors read is written in Spanish first, then translated to English and Portuguese
+(of Brazil) in the same pull request. Answer the user in their language.
 
 `.claude/rules/engineering.md` applies to every change: object-oriented design, SOLID, code and identifiers
 in English, no emojis (SVG icons instead), no secrets, tests with each behavior. `web.md`, `api.md` and
@@ -24,15 +25,18 @@ Open a file only when the task needs it.
 | Colors, type, icons, components, voice | `docs/brand/README.md` |
 | Scope | `docs/specification.md` |
 | Pending Azure setup | `docs/manual-steps.md` |
-| Site texts and prices | `web/src/app/content/site-content.ts` |
+| Site texts | `web/src/app/content/`, translations in `web/src/locale/` |
+| Package prices and terms (one file) | `web/src/app/core/pricing/package-catalog.ts` |
+| Public addresses in each language | `web/src/app/core/i18n/site-addresses.ts` |
 
 ## Commands
 
 | Where | Command | Use |
 | --- | --- | --- |
 | `web/` | `npm start` | Site at http://localhost:4200 |
-| `web/` | `npm run lint && npm run format:check && npm test` | Checks |
-| `web/` | `npm run build && npm run check:csp` | Build, then check it against the CSP |
+| `web/` | `npm run lint && npm run format:check && npm test && npm run test:scripts` | Checks |
+| `web/` | `npm run build && npm run check:csp && npm run check:languages` | Build, then check CSP and translations |
+| `web/` | `npx ng extract-i18n` | Add new texts to `src/locale/*.xlf`, then translate them |
 | `web/` | `npm run icons` | Rebuild the icon sprite after editing `scripts/icons.json` |
 | `api/` | `dotnet run --project src/AiAgentsWeb.Api` | API at http://localhost:5080 |
 | `api/` | `dotnet format --verify-no-changes && dotnet test` | Checks |

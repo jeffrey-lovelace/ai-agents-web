@@ -1,25 +1,26 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { SITE_CONTENT } from '../../content/site-content';
+import { PageLinkPipe } from '../i18n/page-link';
 
 @Component({
   selector: 'app-site-footer',
-  imports: [RouterLink],
+  imports: [PageLinkPipe, RouterLink],
   template: `
     <footer class="container">
       <div>
         <img src="/brand/logo-reversed.svg" width="209" height="32" [alt]="content.brandName" />
         <p>{{ content.footer.tagline }}</p>
       </div>
-      <nav aria-label="Pie de página">
+      <nav i18n-aria-label aria-label="Pie de página">
         <ul>
-          @for (link of content.navigation; track link.path) {
+          @for (link of content.navigation; track link.page) {
             <li>
-              <a [routerLink]="link.path">{{ link.label }}</a>
+              <a [routerLink]="link.page | pageLink">{{ link.label }}</a>
             </li>
           }
           <li>
-            <a routerLink="/contacto">{{ content.pages.contact.title }}</a>
+            <a [routerLink]="'contact' | pageLink">{{ content.pages.contact.title }}</a>
           </li>
         </ul>
       </nav>

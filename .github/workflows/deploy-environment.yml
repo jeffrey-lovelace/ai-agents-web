@@ -29,6 +29,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      # configure-deployment.mjs reads the address table in TypeScript, which needs Node 22.18 or later.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: web
@@ -37,6 +41,11 @@ jobs:
         with:
           name: api
           path: artifacts/api
+
+      # CI accepts machine translations. Visitors in prod read only what a fluent reader reviewed (ADR 6).
+      - name: Check reviewed translations
+        if: inputs.environment == 'prod'
+        run: node web/scripts/check-languages.mjs --release web/src/locale artifacts/web
 
       - uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
         with:
@@ -73,8 +82,9 @@ jobs:
           API_ORIGIN: ${{ steps.infrastructure.outputs.apiOrigin }}
           RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
           WEB_NAME: ${{ steps.infrastructure.outputs.webName }}
+          WEB_ORIGIN: ${{ steps.infrastructure.outputs.webOrigin }}
         run: |
-          node web/scripts/configure-deployment.mjs artifacts/web "$API_ORIGIN"
+          node web/scripts/configure-deployment.mjs artifacts/web "$API_ORIGIN" "$WEB_ORIGIN"
           token=$(az staticwebapp secrets list --name "$WEB_NAME" \
             --resource-group "$RESOURCE_GROUP" --query properties.apiKey --output tsv)
           echo "::add-mask::$token"
