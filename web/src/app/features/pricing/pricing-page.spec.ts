@@ -1,4 +1,4 @@
-import { ApplicationRef, LOCALE_ID } from '@angular/core';
+import { ApplicationRef, ErrorHandler, LOCALE_ID } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
@@ -212,6 +212,21 @@ describe('PricingPage sections', () => {
       expect(document.activeElement).toBe(heading);
     },
   );
+
+  it('ignores a fragment that is not a section, even one that is not a valid selector', async () => {
+    // Errors in render callbacks go to the ErrorHandler instead of failing the navigation.
+    const errors = { handleError: vi.fn() };
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter([{ path: '', component: PricingPage }]),
+        { provide: ErrorHandler, useValue: errors },
+      ],
+    });
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl('/#a"]b', PricingPage);
+    expect(errors.handleError).not.toHaveBeenCalled();
+    expect(document.querySelector('[tabindex="-1"]')).toBeNull();
+  });
 });
 
 describe('PricingPage prices', () => {

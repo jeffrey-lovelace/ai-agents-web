@@ -139,7 +139,11 @@ export class PricingPage {
     if (!fragment) {
       return;
     }
-    const heading = this.host.nativeElement.querySelector<HTMLElement>(`[id="${fragment}"] h2`);
+    // The fragment comes from the address, so it is never put into a selector.
+    const section = Array.from(this.host.nativeElement.querySelectorAll<HTMLElement>('[id]')).find(
+      (element) => element.id === fragment,
+    );
+    const heading = section?.querySelector<HTMLElement>('h2');
     heading?.setAttribute('tabindex', '-1');
     heading?.focus();
   }
