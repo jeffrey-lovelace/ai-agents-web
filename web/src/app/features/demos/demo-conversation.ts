@@ -27,7 +27,9 @@ export type DemoFailure =
 
 /** A failure after which the same turn can be sent again. An invalid turn would fail the same way. */
 export function isRetryable(failure: DemoFailure): boolean {
-  return ['provider_failed', 'ledger_unavailable', 'provider_timeout', 'unreachable'].includes(failure);
+  return ['provider_failed', 'ledger_unavailable', 'provider_timeout', 'unreachable'].includes(
+    failure,
+  );
 }
 
 export const MAX_VISITOR_MESSAGES = 12;
