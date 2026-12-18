@@ -102,6 +102,8 @@ describe('DemoConversation', () => {
   it('retries provider and network failures only', () => {
     expect(isRetryable('provider_failed')).toBe(true);
     expect(isRetryable('unreachable')).toBe(true);
+    expect(isRetryable('ledger_unavailable')).toBe(true);
+    expect(isRetryable('provider_timeout')).toBe(true);
     expect(isRetryable('invalid')).toBe(false);
     expect(isRetryable('daily_limit')).toBe(false);
     expect(isRetryable('visitor_limit')).toBe(false);
