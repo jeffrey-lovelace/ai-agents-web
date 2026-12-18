@@ -3,8 +3,9 @@
 // in the picker wins over the device language. See docs/adr/0006-three-languages.md.
 (function () {
   var TRANSLATED = ['en', 'pt'];
+  // "bot" only as a word of its own or before "/", so that phones such as CUBOT are not taken for crawlers.
   var CRAWLER =
-    /bot|crawl|spider|slurp|facebookexternalhit|embedly|preview|lighthouse|headlesschrome/i;
+    /\bbot\b|bot\/|crawl|spider|slurp|facebookexternalhit|embedly|preview|lighthouse|headlesschrome|google-inspectiontool|googleother/i;
 
   function cameFromThisSite() {
     try {

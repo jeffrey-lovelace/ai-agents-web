@@ -13,6 +13,7 @@ function run({
   chosen = null,
   referrer = '',
   userAgent = BROWSER,
+  storageBlocked = false,
 } = {}) {
   let replacedWith = null;
   const location = {
@@ -26,7 +27,14 @@ function run({
   };
   const navigator = { languages, language: languages[0], userAgent };
   const document = { referrer, documentElement: { style: {} } };
-  const localStorage = { getItem: (key) => (key === 'language' ? chosen : null) };
+  const localStorage = {
+    getItem: (key) => {
+      if (storageBlocked) {
+        throw new Error('SecurityError: The operation is insecure.');
+      }
+      return key === 'language' ? chosen : null;
+    },
+  };
   new Function('location', 'navigator', 'document', 'localStorage', script)(
     location,
     navigator,
@@ -71,7 +79,26 @@ test('leaves alone a visitor who comes from a page of the site', () => {
   );
 });
 
+test('uses the device language when the browser blocks storage', () => {
+  assert.equal(run({ languages: ['pt-BR'], storageBlocked: true }).replacedWith, '/pt');
+  assert.equal(run({ languages: ['es-BO'], storageBlocked: true }).replacedWith, null);
+});
+
 test('leaves crawlers on the Spanish home', () => {
-  const userAgent = 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)';
-  assert.equal(run({ languages: ['en-US'], userAgent }).replacedWith, null);
+  for (const userAgent of [
+    'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)',
+    'Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)',
+    'Mozilla/5.0 (compatible; Google-InspectionTool/1.0;)',
+    'Mozilla/5.0 (compatible; GoogleOther)',
+    'Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) Chrome/140.0 Mobile Safari/537.36 (compatible; Googlebot/2.1)',
+    'Mozilla/5.0 (compatible; some bot; +https://example.test)',
+  ]) {
+    assert.equal(run({ languages: ['en-US'], userAgent }).replacedWith, null, userAgent);
+  }
+});
+
+test('does not take a phone named like a bot for a crawler', () => {
+  const userAgent =
+    'Mozilla/5.0 (Linux; Android 12; CUBOT KINGKONG 7) AppleWebKit/537.36 Chrome/140.0 Mobile Safari/537.36';
+  assert.equal(run({ languages: ['en-US'], userAgent }).replacedWith, '/en');
 });
