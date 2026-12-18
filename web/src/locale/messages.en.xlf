@@ -549,7 +549,7 @@
     <unit id="4824438139640971600">
       <segment state="translated">
         <source>Si preguntas por escrito, llevamos tus respuestas al formulario. Puedes cambiarlas antes de enviar.</source>
-        <target>If you ask in writing, we bring your answers to the form. You can change them before sending.</target>
+        <target>If you ask us by message, we&apos;ll copy your answers into the form. You can change them before sending.</target>
       </segment>
     </unit>
     <unit id="4882317594238460412">
@@ -855,7 +855,7 @@
     <unit id="6831174645392417041">
       <segment state="translated">
         <source>Preguntar por escrito</source>
-        <target>Ask in writing</target>
+        <target>Ask us by message</target>
       </segment>
     </unit>
     <unit id="6890281063616148402">
@@ -969,7 +969,7 @@
     <unit id="7762431820267813507">
       <segment state="translated">
         <source>Desde el 1 de octubre de 2026, los mensajes de utilidad dentro de la ventana de 24 horas también se cobran.</source>
-        <target>From October 1, 2026, utility messages within the 24-hour window are also charged.</target>
+        <target>Since October 1, 2026, utility messages within the 24-hour window are also charged.</target>
       </segment>
     </unit>
     <unit id="7763627330169865819">
@@ -1167,7 +1167,7 @@
     <unit id="9122357352708324257">
       <segment state="translated">
         <source>Cargando el formulario. El botón se activa en un momento.</source>
-        <target>Loading the form. The button turns on in a moment.</target>
+        <target>Loading the form. The button becomes active in a moment.</target>
       </segment>
     </unit>
     <unit id="9153966355312654794">
