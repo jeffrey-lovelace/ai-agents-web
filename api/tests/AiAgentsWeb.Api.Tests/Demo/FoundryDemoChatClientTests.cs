@@ -1,0 +1,132 @@
+using System.Net;
+using System.Text;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using AiAgentsWeb.Api.Demo;
+using AiAgentsWeb.Api.Demo.Agent;
+using Azure.Core;
+using Microsoft.Extensions.Options;
+
+namespace AiAgentsWeb.Api.Tests.Demo;
+
+public sealed class FoundryDemoChatClientTests
+{
+    private static CancellationToken CancellationToken => TestContext.Current.CancellationToken;
+
+    private static DemoPrompt Prompt => DemoPrompt.From(DemoRequests.WithVisitorMessages(2), 400);
+
+    [Fact]
+    public void Body_puts_the_instructions_first_the_history_next_and_the_slots_last()
+    {
+        var body = FoundryDemoChatClient.Body(Prompt, "demo-agent");
+
+        var messages = body["messages"]!.AsArray().Select(message => (Role: (string)message!["role"]!, Text: (string)message["content"]!)).ToList();
+        Assert.Equal(["system", "user", "assistant", "user", "system"], messages.Select(message => message.Role));
+        Assert.Equal(DemoClinicInstructions.Text, messages[0].Text);
+        Assert.Equal("Pregunta 2", messages[3].Text);
+        Assert.Equal("Page language: es. Free slots: tue-10:30, tue-16:00, wed-09:00.", messages[4].Text);
+        Assert.Equal("demo-agent", (string)body["model"]!);
+        Assert.Equal(400, (int)body["max_completion_tokens"]!);
+        Assert.Equal("none", (string)body["reasoning_effort"]!);
+        Assert.True((bool)body["response_format"]!["json_schema"]!["strict"]!);
+    }
+
+    [Fact]
+    public void Answer_gives_the_reply_the_slot_and_the_tokens()
+    {
+        var completion = FoundryDemoChatClient.Read(Response("""{"reply":" Listo, martes 10:30. ","bookedSlot":"tue-10:30"}"""));
+
+        Assert.Equal(new DemoCompletion("Listo, martes 10:30.", "tue-10:30", new DemoTokenUsage(3_000, 2_048, 60)), completion);
+    }
+
+    [Fact]
+    public void Answer_without_a_slot_books_nothing()
+    {
+        var completion = FoundryDemoChatClient.Read(Response("""{"reply":"Hola","bookedSlot":null}"""));
+
+        Assert.Null(completion.BookedSlot);
+    }
+
+    [Theory]
+    [InlineData("content_filter", """{"reply":"x","bookedSlot":null}""")]
+    [InlineData("length", """{"reply":"x","booked""")]
+    [InlineData("stop", "not json")]
+    [InlineData("stop", """{"reply":"  ","bookedSlot":null}""")]
+    [InlineData("stop", """{"bookedSlot":null}""")]
+    public void Answer_that_cannot_be_shown_is_a_provider_failure(string finishReason, string content)
+    {
+        Assert.Throws<DemoProviderException>(() => FoundryDemoChatClient.Read(Response(content, finishReason)));
+    }
+
+    [Fact]
+    public async Task Call_uses_the_managed_identity_token_and_the_v1_path()
+    {
+        using var handler = new RecordingHandler(HttpStatusCode.OK, ResponseText("""{"reply":"Hola","bookedSlot":null}"""));
+        var client = Client(handler);
+
+        var completion = await client.CompleteAsync(Prompt, CancellationToken);
+
+        Assert.Equal("Hola", completion.Reply);
+        Assert.Equal(new Uri("https://ai-test.openai.azure.com/openai/v1/chat/completions"), handler.Request!.RequestUri);
+        Assert.Equal("Bearer", handler.Request.Headers.Authorization!.Scheme);
+        Assert.Equal("token-for-https://cognitiveservices.azure.com/.default", handler.Request.Headers.Authorization.Parameter);
+    }
+
+    [Theory]
+    [InlineData(HttpStatusCode.TooManyRequests)]
+    [InlineData(HttpStatusCode.InternalServerError)]
+    [InlineData(HttpStatusCode.BadRequest)]
+    public async Task Failed_call_does_not_carry_the_provider_body(HttpStatusCode status)
+    {
+        using var handler = new RecordingHandler(status, """{"error":"Pregunta 2 was filtered"}""");
+
+        var exception = await Assert.ThrowsAsync<DemoProviderException>(() => Client(handler).CompleteAsync(Prompt, CancellationToken));
+
+        Assert.Equal($"The provider answered {(int)status}.", exception.Message);
+    }
+
+    private static FoundryDemoChatClient Client(HttpMessageHandler handler) => new(
+#pragma warning disable CA2000 // The client owns nothing that outlives the test; the handler is disposed by the test.
+        new HttpClient(handler, disposeHandler: false),
+#pragma warning restore CA2000
+        new FakeCredential(),
+        Options.Create(new DemoOptions { Endpoint = new Uri("https://ai-test.openai.azure.com/"), Deployment = "demo-agent" }));
+
+    private static JsonElement Response(string content, string finishReason = "stop") =>
+        JsonDocument.Parse(ResponseText(content, finishReason)).RootElement;
+
+    private static string ResponseText(string content, string finishReason = "stop") => new JsonObject
+    {
+        ["choices"] = new JsonArray(new JsonObject
+        {
+            ["finish_reason"] = finishReason,
+            ["message"] = new JsonObject { ["role"] = "assistant", ["content"] = content },
+        }),
+        ["usage"] = new JsonObject
+        {
+            ["prompt_tokens"] = 3_000,
+            ["completion_tokens"] = 60,
+            ["prompt_tokens_details"] = new JsonObject { ["cached_tokens"] = 2_048 },
+        },
+    }.ToJsonString();
+
+    private sealed class FakeCredential : TokenCredential
+    {
+        public override AccessToken GetToken(TokenRequestContext requestContext, CancellationToken cancellationToken) =>
+            new($"token-for-{string.Join(' ', requestContext.Scopes)}", DateTimeOffset.MaxValue);
+
+        public override ValueTask<AccessToken> GetTokenAsync(TokenRequestContext requestContext, CancellationToken cancellationToken) =>
+            ValueTask.FromResult(GetToken(requestContext, cancellationToken));
+    }
+
+    private sealed class RecordingHandler(HttpStatusCode status, string body) : HttpMessageHandler
+    {
+        public HttpRequestMessage? Request { get; private set; }
+
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            Request = request;
+            return Task.FromResult(new HttpResponseMessage(status) { Content = new StringContent(body, Encoding.UTF8, "application/json") });
+        }
+    }
+}
