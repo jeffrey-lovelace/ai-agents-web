@@ -55,4 +55,5 @@ It needs `"test": { "runner": "Microsoft.Testing.Platform" }` in `api/global.jso
 
 A deployment failed with `SubscriptionIsOverQuotaForSku` (F1 limit 0) although the Quotas page showed `0 of 30` for F1 in that
 region. The limit that applies is "Total Regional VMs" under App Service in Quotas, which was `0 of 0` in `eastus2`, `eastus`
-and `centralus` and cannot be raised there. Check that row for the target region before choosing one.
+`centralus` and `brazilsouth`, and cannot be raised there. Check that row for the target region before choosing one. A failed
+deployment can leave the storage account behind, and storage cannot change region: `apiLocation` moves only the App Service.

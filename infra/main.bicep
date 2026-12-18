@@ -4,8 +4,11 @@ targetScope = 'resourceGroup'
 @allowed(['dev', 'prod'])
 param environmentName string
 
-@description('Region of the API and its storage.')
+@description('Region of the storage account.')
 param location string = resourceGroup().location
+
+@description('Region of the App Service plan and app. App Service quota differs by region, so it can differ from storage.')
+param apiLocation string = location
 
 @description('Static Web Apps exists in a few regions only. Its content is served globally.')
 @allowed(['centralus', 'eastasia', 'eastus2', 'westeurope', 'westus2'])
@@ -52,7 +55,7 @@ module api 'modules/api.bicep' = {
   params: {
     name: 'app-${workload}-${environmentName}-${suffix}'
     planName: 'asp-${workload}-${environmentName}'
-    location: location
+    location: apiLocation
     tags: tags
     sku: apiSku
     storageAccountName: storage.outputs.name
