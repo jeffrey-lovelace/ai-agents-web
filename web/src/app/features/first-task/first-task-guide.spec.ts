@@ -1,4 +1,4 @@
-import { WritableSignal } from '@angular/core';
+import { LOCALE_ID, WritableSignal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormGroup } from '@angular/forms';
 import { provideRouter } from '@angular/router';
@@ -205,6 +205,34 @@ describe('FirstTaskGuide', () => {
         'Resultado de la guía: Todavía no conviene automatizarla',
       ].join('\n'),
     );
+  });
+
+  it.each([
+    ['es', '0,5'],
+    ['pt', '0,5'],
+    ['en', '0.5'],
+  ])('writes the hours in the message with the decimal mark of %s', async (locale, hours) => {
+    element.remove();
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter([{ path: '**', children: [] }]),
+        { provide: LOCALE_ID, useValue: locale },
+      ],
+    });
+    fixture = TestBed.createComponent(FirstTaskGuide);
+    element = fixture.nativeElement as HTMLElement;
+    document.body.append(element);
+    await fixture.whenStable();
+    fill('#task', 'appointments');
+    fill('#hours', '0.5');
+    await choose(0, 0);
+    await submit();
+
+    // The address of the contact page is in the language of the locale: /contacto, /contato, /contact.
+    find<HTMLAnchorElement>('.result a[href^="/conta"]').click();
+
+    expect(TestBed.inject(ContactDraftStore).read()?.message).toContain(`: ${hours}\n`);
   });
 
   it('keeps what was typed in the prerendered markup, read from the host before the form binds', async () => {

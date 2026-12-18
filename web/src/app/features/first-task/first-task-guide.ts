@@ -1,4 +1,12 @@
-import { afterNextRender, Component, ElementRef, inject, Injector, signal } from '@angular/core';
+import {
+  afterNextRender,
+  Component,
+  ElementRef,
+  inject,
+  Injector,
+  LOCALE_ID,
+  signal,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -23,6 +31,10 @@ export class FirstTaskGuide {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly typedValuesRestorer = inject(TypedValuesRestorer);
   private readonly injector = inject(Injector);
+  /** The hours go into a message the visitor reads, so they use the decimal mark of the page: 0,5 or 0.5. */
+  private readonly hoursFormat = new Intl.NumberFormat(inject(LOCALE_ID), {
+    maximumFractionDigits: 2,
+  });
   private shownAt = 0;
 
   protected readonly content = SITE_CONTENT.firstTask;
@@ -88,7 +100,7 @@ export class FirstTaskGuide {
 
     return [
       `${message.task}: ${labelOf(questions.task.options, task)}`,
-      `${message.hoursPerWeek}: ${hoursPerWeek}`,
+      `${message.hoursPerWeek}: ${this.hoursFormat.format(hoursPerWeek)}`,
       `${message.steps}: ${labelOf(questions.steps.options, steps)}`,
       `${message.information}: ${labelOf(questions.information.options, information)}`,
       `${message.result}: ${results[assessment.result].heading}`,
