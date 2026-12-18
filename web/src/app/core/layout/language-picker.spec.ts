@@ -1,3 +1,4 @@
+import { ErrorHandler, Provider } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
@@ -7,9 +8,17 @@ import { CHOSEN_LANGUAGE_KEY, LANGUAGE } from '../i18n/language';
 import { Language } from '../i18n/site-addresses';
 import { LanguagePicker } from './language-picker';
 
-async function renderPicker(language: Language, url: string): Promise<HTMLElement> {
+async function renderPicker(
+  language: Language,
+  url: string,
+  providers: Provider[] = [],
+): Promise<HTMLElement> {
   TestBed.configureTestingModule({
-    providers: [provideRouter(buildRoutes(language)), { provide: LANGUAGE, useValue: language }],
+    providers: [
+      provideRouter(buildRoutes(language)),
+      { provide: LANGUAGE, useValue: language },
+      ...providers,
+    ],
   });
   await RouterTestingHarness.create(url);
   const fixture = TestBed.createComponent(LanguagePicker);
@@ -36,7 +45,7 @@ describe('Language picker', () => {
       ['en', '/en/pricing'],
       ['pt', '/pt/precos'],
     ]);
-    expect(picker.querySelector('[aria-current="page"]')?.getAttribute('lang')).toBe('es');
+    expect(picker.querySelector('[aria-current="true"]')?.getAttribute('lang')).toBe('es');
   });
 
   it('works the same from another language', async () => {
@@ -48,13 +57,21 @@ describe('Language picker', () => {
     ]);
   });
 
-  it('leads to each home from the not-found page', async () => {
+  it('leads to each home from the not-found page, with no language current', async () => {
     const picker = await renderPicker('en', '/unknown-address');
 
     expect(links(picker)).toEqual([
       ['es', '/'],
+      ['en', '/en'],
       ['pt', '/pt'],
     ]);
+    expect(picker.querySelector('[aria-current]')).toBeNull();
+  });
+
+  it('does not talk about saving a choice on the not-found page', async () => {
+    const picker = await renderPicker('es', '/no-encontrada');
+
+    expect(picker.textContent).not.toContain(SITE_CONTENT.languagePicker.note);
   });
 
   it('says that it saves the choice', async () => {
@@ -72,6 +89,22 @@ describe('Language picker', () => {
     english?.click();
 
     expect(localStorage.getItem(CHOSEN_LANGUAGE_KEY)).toBe('en');
+  });
+
+  it('still opens the language when the browser blocks storage', async () => {
+    const errors = { handleError: vi.fn() };
+    const picker = await renderPicker('es', '/', [{ provide: ErrorHandler, useValue: errors }]);
+    const english = picker.querySelector<HTMLAnchorElement>('a[hreflang="en"]');
+    english?.addEventListener('click', (event) => event.preventDefault());
+    const setItem = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new DOMException('The operation is insecure.', 'SecurityError');
+    });
+
+    english?.click();
+
+    expect(setItem).toHaveBeenCalledWith(CHOSEN_LANGUAGE_KEY, 'en');
+    expect(errors.handleError).not.toHaveBeenCalled();
+    setItem.mockRestore();
   });
 
   it('saves nothing until the visitor chooses', async () => {

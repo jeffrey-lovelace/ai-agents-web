@@ -20,7 +20,7 @@ import { pageOf } from '../routing/current-page';
         @for (link of links(); track link.language) {
           <li>
             @if (link.current) {
-              <span [lang]="link.language" aria-current="page">{{ link.name }}</span>
+              <span [lang]="link.language" aria-current="true">{{ link.name }}</span>
             } @else {
               <a
                 [href]="link.address"
@@ -34,7 +34,9 @@ import { pageOf } from '../routing/current-page';
         }
       </ul>
     </nav>
-    <p>{{ content.note }}</p>
+    @if (page()) {
+      <p>{{ content.note }}</p>
+    }
   `,
   styles: `
     :host {
@@ -53,8 +55,10 @@ import { pageOf } from '../routing/current-page';
 
     a,
     span {
-      display: inline-block;
-      padding-block: var(--space-2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
     }
 
     span {
@@ -63,6 +67,16 @@ import { pageOf } from '../routing/current-page';
 
     p {
       color: var(--text-muted);
+    }
+
+    /* On a phone the sentence wraps below the links: one short line under them, so the page stays up. */
+    @media (max-width: 40rem) {
+      p {
+        flex-basis: 100%;
+        margin-top: var(--space-1);
+        text-align: end;
+        line-height: 1.25;
+      }
     }
   `,
 })
@@ -83,13 +97,17 @@ export class LanguagePicker {
     LANGUAGES.map((language) => ({
       language,
       name: LANGUAGE_NAMES[language],
-      // The not-found page has no translation: its links lead to each home.
+      // The not-found page speaks the three languages and has no translation: its links lead to each home.
       address: addressOf(this.page() ?? 'home', language),
-      current: language === this.language,
+      current: this.page() !== undefined && language === this.language,
     })),
   );
 
   protected remember(language: Language): void {
-    localStorage.setItem(CHOSEN_LANGUAGE_KEY, language);
+    try {
+      localStorage.setItem(CHOSEN_LANGUAGE_KEY, language);
+    } catch {
+      // Blocked storage throws a SecurityError. The link still opens the language; only the choice is lost.
+    }
   }
 }
