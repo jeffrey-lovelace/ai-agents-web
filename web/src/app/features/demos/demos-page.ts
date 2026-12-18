@@ -3,12 +3,16 @@ import { SITE_CONTENT } from '../../content/site-content';
 import { CallToAction } from '../../shared/ui/call-to-action/call-to-action';
 import { Icon } from '../../shared/ui/icon/icon';
 import { PageHeader } from '../../shared/ui/page-header/page-header';
+import { DemoChat } from './demo-chat';
 
 @Component({
   selector: 'app-demos-page',
-  imports: [CallToAction, Icon, PageHeader],
+  imports: [CallToAction, DemoChat, Icon, PageHeader],
   template: `
     <app-page-header [heading]="page.heading" [intro]="page.intro" />
+    <div class="section container">
+      <app-demo-chat />
+    </div>
     <ul class="section container">
       @for (demo of demos; track demo.name) {
         <li>
