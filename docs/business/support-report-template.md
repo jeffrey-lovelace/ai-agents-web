@@ -34,7 +34,7 @@ Change hours used: `<hours>` of `<included hours>`
 Suggested improvement: `<one sentence>`
 
 If you want the report to include something else or leave something out, reply to this email. You can cancel
-any time with the contact form and the reason "Help with my agent"; we confirm the end date by email. The first
+any time with the contact form and the reason "Help with my agent"; support is paid monthly in advance and is not refundable, the month already paid runs to its end, and we confirm the end date by email. The first
 month is included in every package: if you do not continue with support, the agent stops when the included
 month ends, and we tell you 15 days before.
 

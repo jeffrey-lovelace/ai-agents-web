@@ -954,6 +954,12 @@
         <target>AI usage</target>
       </segment>
     </unit>
+    <unit id="5662999609624586980">
+      <segment state="translated">
+        <source>El soporte se paga por mes adelantado y no es reembolsable. El mes ya pagado corre hasta su fin. Te confirmamos por correo la fecha en que termina.</source>
+        <target>Support is paid monthly in advance and is not refundable. The month you have paid for runs to its end. We confirm by email the date on which it ends.</target>
+      </segment>
+    </unit>
     <unit id="5703789394938798274">
       <segment state="translated">
         <source>Aparte del pago único: soporte de <ph id="0" equiv="price" disp="SUPPORT_PRICE"/> USD al mes, a nosotros, con el primer mes incluido. WhatsApp se paga a Meta y la IA a tu proveedor, desde tu cuenta.</source>
@@ -1474,12 +1480,6 @@
       <segment state="translated">
         <source>Acceso a tu calendario por invitación</source>
         <target>Access to your calendar by invitation</target>
-      </segment>
-    </unit>
-    <unit id="8020706714988120362">
-      <segment state="translated">
-        <source>Te confirmamos por correo la fecha en que termina el soporte.</source>
-        <target>We confirm by email the date on which support ends.</target>
       </segment>
     </unit>
     <unit id="8028245636970784825">

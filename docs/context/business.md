@@ -42,7 +42,10 @@ requirements after 14 days and gives 3 days to review a delivery.
 
 Its own plan, **99 a month**, cancel any time, first month included in every package. It covers hosting
 of the agent (estimate 10), monitoring, updates of the customer's information, and up to 1 hour of changes.
-Without it, the agent stops at the end of the included month, with 15 days notice. LATAM maintenance plans
+Without it, the agent stops at the end of the included month, with 15 days notice.
+Support is paid monthly in advance and is not refundable. A month already paid runs to its end. If a customer
+gives notice with fewer than 15 days left, the current paid cycle still ends on its date, or the end is agreed by
+email. The site never promises extensions. LATAM maintenance plans
 cost 80-200 a month for similar work.
 
 ## Break-even (estimates)
