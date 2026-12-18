@@ -13,7 +13,7 @@ import {
   COSTS_SECTION,
   PackageView,
   publishedViews,
-  REFUND_SECTION,
+  PAYMENTS_SECTION,
 } from '../../shared/ui/price-card/package-view';
 import { PriceCard } from '../../shared/ui/price-card/price-card';
 import { SectionHeading } from '../../shared/ui/section-heading/section-heading';
@@ -50,7 +50,7 @@ import { MonthlyCosts } from './monthly-costs';
     <div class="section container" [id]="costsSection">
       <app-monthly-costs [costs]="pricing.monthlyCosts" />
     </div>
-    <div class="section container" [id]="refundSection">
+    <div class="section container" [id]="paymentsSection">
       <app-section-heading [heading]="packages.terms.heading" [intro]="packages.terms.intro" />
       <div class="terms">
         <section>
@@ -62,9 +62,9 @@ import { MonthlyCosts } from './monthly-costs';
           </ul>
         </section>
         <section>
-          <h3>{{ packages.terms.refundLabel }}</h3>
+          <h3>{{ packages.terms.paymentsLabel }}</h3>
           <ul>
-            @for (line of packages.terms.refund; track line) {
+            @for (line of packages.terms.payments; track line) {
               <li>{{ line }}</li>
             }
           </ul>
@@ -122,7 +122,7 @@ export class PricingPage {
   protected readonly pricing = SITE_CONTENT.pricing;
   protected readonly packages = SITE_CONTENT.pricing.packages;
   protected readonly costsSection = COSTS_SECTION;
-  protected readonly refundSection = REFUND_SECTION;
+  protected readonly paymentsSection = PAYMENTS_SECTION;
   protected readonly views: readonly PackageView[] = this.buildViews();
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 

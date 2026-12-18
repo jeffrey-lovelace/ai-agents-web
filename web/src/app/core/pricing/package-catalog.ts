@@ -21,7 +21,6 @@ export const PRICE_CURRENCY = 'USD';
 export const CHANGE_ROUNDS = 2;
 export const DEFECT_REPORT_DAYS = 7;
 export const ONBOARDING_FORM_DAYS = 30;
-export const REFUND_AFTER_WORK_STARTS_PERCENT = 50;
 
 /** A separate plan: it is not part of a package price. The first month is included in every package. */
 export const MONTHLY_SUPPORT = {
