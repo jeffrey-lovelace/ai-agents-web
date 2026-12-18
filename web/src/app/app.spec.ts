@@ -73,6 +73,12 @@ describe('Site pages', () => {
       }
       expect(harness.routeNativeElement?.querySelectorAll('h1').length).toBe(1);
       expect(TestBed.inject(Title).getTitle()).toContain(NOT_FOUND_CONTENT.title);
+      const description = document
+        .querySelector('meta[name="description"]')
+        ?.getAttribute('content');
+      expect(description).toContain('no existe');
+      expect(description).toContain('does not exist');
+      expect(description).toContain('não existe');
       // A page that does not exist has no address of its own: the links of the last page go away.
       expect(linkHrefs('link[rel="canonical"], link[hreflang]')).toEqual([]);
     },
