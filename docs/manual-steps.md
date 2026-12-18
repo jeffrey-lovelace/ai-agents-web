@@ -161,3 +161,18 @@ and `main: checks and history`.
 - Domain: add it to the Static Web App, and to `customWebOrigins` in `infra/prod.bicepparam`.
 - How long to keep contact requests, and a privacy policy that says so.
 - License: "all rights reserved" for now.
+
+## 5. Live demo agent
+
+[ADR 8](adr/0008-live-demo-agent-on-foundry.md) proposes gpt-6-luna on Microsoft Foundry, reached with the API's
+managed identity, so there is no key to add. Before the first deployment of the demo:
+
+1. Approve the provider in ADR 8, or ask for Claude Haiku 5.5 instead (that one needs a key in Key Vault).
+2. Register the provider: `az provider register --namespace Microsoft.CognitiveServices --wait`.
+3. In the [Foundry portal](https://ai.azure.com), check that your subscription has Global Standard quota for
+   gpt-6-luna in the region of section 1.1 (about 30,000 tokens per minute per environment). Request it if not.
+4. Give the deployment identities of section 1.2 the role "Role Based Access Control Administrator" on their
+   resource group, limited to the role "Cognitive Services OpenAI User", so Bicep can grant it to the API.
+5. In Cost Management, add a monthly budget of 40 USD on `rg-aiagents-prod` and 10 USD on `rg-aiagents-dev`,
+   with email alerts at 50% and 100%. A budget only warns; the API's daily limit is what stops spending.
+6. Read the page text that names Microsoft as the processor of what visitors type.
