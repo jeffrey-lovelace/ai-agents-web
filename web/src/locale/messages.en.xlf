@@ -822,6 +822,12 @@
         <target>It takes less than an hour a week, so there is little to gain.</target>
       </segment>
     </unit>
+    <unit id="4998787707708783209">
+      <segment state="translated">
+        <source>Puedes cancelar cuando quieras: escríbenos con el formulario de contacto, con el motivo «Ayuda con mi agente».</source>
+        <target>You can cancel any time: write to us with the contact form, choosing the reason “Help with my agent”.</target>
+      </segment>
+    </unit>
     <unit id="5007148937561258707">
       <segment state="translated">
         <source>Pie de página</source>
@@ -840,12 +846,6 @@
         <target>Handoff to a person when the agent does not know</target>
       </segment>
     </unit>
-    <unit id="5093340565680243403">
-      <segment state="translated">
-        <source>Te confirmamos por escrito. El soporte y el agente siguen hasta el final del mes ya pagado.</source>
-        <target>We confirm in writing. Support and the agent continue until the end of the month you have already paid for.</target>
-      </segment>
-    </unit>
     <unit id="510557694361116394">
       <segment state="translated">
         <source>Cuántas conversaciones atiende el agente y las tarifas de ese proveedor.</source>
@@ -861,7 +861,7 @@
     <unit id="5150678187672476907">
       <segment state="translated">
         <source>Logo de Agentes a medida y el título «Agentes de IA a la medida de tu empresa», en blanco sobre un fondo verde oscuro con una línea de medida y un círculo amarillo.</source>
-        <target>Agentes a medida logo and the title &quot;AI agents made to fit your business&quot;, in white on a dark green background with a dimension line and a yellow circle.</target>
+        <target>Agentes a medida logo and the title "AI agents made to fit your business", in white on a dark green background with a dimension line and a yellow circle.</target>
       </segment>
     </unit>
     <unit id="5183358387290063279">
@@ -1113,7 +1113,7 @@
     <unit id="634465272143580651">
       <segment state="translated">
         <source>El informe solo tiene números y temas resumidos. Nunca guarda ni muestra el texto de las conversaciones de tus clientes ni sus datos.</source>
-        <target>The report only has numbers and summarised topics. It never stores or shows the text of your customers' conversations or their personal data.</target>
+        <target>The report only has numbers and summarised topics. It never stores or shows the text of your customers&apos; conversations or their personal data.</target>
       </segment>
     </unit>
     <unit id="6372121399047465754">
@@ -1216,12 +1216,6 @@
       <segment state="translated">
         <source>Te decimos por correo si conviene automatizarla y por dónde empezar, en <ph id="0" equiv="answerTime" disp="ANSWER_TIME"/> como máximo.</source>
         <target>We tell you by email whether it is worth automating and where to start, within <ph id="0" equiv="answerTime" disp="ANSWER_TIME"/>.</target>
-      </segment>
-    </unit>
-    <unit id="6752075337038051058">
-      <segment state="translated">
-        <source>Si el soporte termina, el agente deja de funcionar. Te avisamos <ph id="0" equiv="days" disp="MONTHLY_SUPPORT.stopNoticeDays"/> días antes.</source>
-        <target>If support ends, the agent stops working. We tell you <ph id="0" equiv="days" disp="MONTHLY_SUPPORT.stopNoticeDays"/> days before.</target>
       </segment>
     </unit>
     <unit id="675757690269432118">
@@ -1482,6 +1476,12 @@
         <target>Access to your calendar by invitation</target>
       </segment>
     </unit>
+    <unit id="8020706714988120362">
+      <segment state="translated">
+        <source>Te confirmamos por correo la fecha en que termina el soporte.</source>
+        <target>We confirm by email the date on which support ends.</target>
+      </segment>
+    </unit>
     <unit id="8028245636970784825">
       <segment state="translated">
         <source>Hasta <ph id="0" equiv="hours" disp="hours"/> horas de cambios al mes</source>
@@ -1536,12 +1536,6 @@
         <target>What is not included and what you provide</target>
       </segment>
     </unit>
-    <unit id="8309003243080578294">
-      <segment state="translated">
-        <source>Escríbenos con el formulario de contacto, con el motivo &quot;Ayuda con mi agente&quot;, y di que quieres cancelar.</source>
-        <target>Write to us with the contact form, choosing the reason &quot;Help with my agent&quot;, and say you want to cancel.</target>
-      </segment>
-    </unit>
     <unit id="8333078247564197520">
       <segment state="translated">
         <source>Es un ejemplo con cifras inventadas. No es de ningún cliente.</source>
@@ -1564,6 +1558,12 @@
       <segment state="translated">
         <source>20 documentos de muestra</source>
         <target>20 sample documents</target>
+      </segment>
+    </unit>
+    <unit id="8416814062025781671">
+      <segment state="translated">
+        <source>El primer mes viene incluido en cada paquete. Si no sigues con el soporte, el agente deja de funcionar al terminar el mes incluido. Te avisamos <ph id="0" equiv="days" disp="MONTHLY_SUPPORT.stopNoticeDays"/> días antes.</source>
+        <target>The first month is included in every package. If you do not continue with support, the agent stops working when the included month ends. We tell you <ph id="0" equiv="days" disp="MONTHLY_SUPPORT.stopNoticeDays"/> days before.</target>
       </segment>
     </unit>
     <unit id="8433768950518578342">
@@ -1719,7 +1719,7 @@
     <unit id="9004799950954044975">
       <segment state="translated">
         <source>Agregar a la información del agente los precios de los servicios nuevos</source>
-        <target>Add the prices of the new services to the agent's information</target>
+        <target>Add the prices of the new services to the agent&apos;s information</target>
       </segment>
     </unit>
     <unit id="9090265985558106617">

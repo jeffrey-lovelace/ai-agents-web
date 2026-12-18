@@ -8,7 +8,7 @@ Rules:
 - Counts and topics only. Never copy the text of a conversation, a name, an email or a phone number of the
   customer's own customers. Group questions into short topics ("holiday opening hours").
 - The hours of changes come from what was logged for that customer. The plan includes
-  `MONTHLY_SUPPORT.includedChangeHours` in `web/src/app/core/pricing/package-catalog.ts`.
+  1 hour a month.
 - Do not store the finished report in this repository: it is customer data.
 
 ## Steps
@@ -33,6 +33,10 @@ Change hours used: `<hours>` of `<included hours>`
 
 Suggested improvement: `<one sentence>`
 
-If you want the report to include something else or leave something out, reply to this email. To cancel, use the contact form
-with the reason "Help with my agent" and say so: support and the agent continue until the end of the month already paid, and we tell
-you `MONTHLY_SUPPORT.stopNoticeDays` days before the agent stops.
+If you want the report to include something else or leave something out, reply to this email. You can cancel
+any time with the contact form and the reason "Help with my agent"; we confirm the end date by email. The first
+month is included in every package: if you do not continue with support, the agent stops when the included
+month ends, and we tell you 15 days before.
+
+The 1 hour and the 15 days come from `MONTHLY_SUPPORT` in `web/src/app/core/pricing/package-catalog.ts`: change
+this text with them.

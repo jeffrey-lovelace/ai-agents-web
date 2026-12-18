@@ -686,6 +686,11 @@
         <source>Toma menos de una hora a la semana, así que hay poco que ganar.</source>
       </segment>
     </unit>
+    <unit id="4998787707708783209">
+      <segment>
+        <source>Puedes cancelar cuando quieras: escríbenos con el formulario de contacto, con el motivo «Ayuda con mi agente».</source>
+      </segment>
+    </unit>
     <unit id="5007148937561258707">
       <segment>
         <source>Pie de página</source>
@@ -699,11 +704,6 @@
     <unit id="5059310302228446704">
       <segment>
         <source>Traspaso a una persona cuando el agente no sabe</source>
-      </segment>
-    </unit>
-    <unit id="5093340565680243403">
-      <segment>
-        <source>Te confirmamos por escrito. El soporte y el agente siguen hasta el final del mes ya pagado.</source>
       </segment>
     </unit>
     <unit id="510557694361116394">
@@ -1016,11 +1016,6 @@
         <source>Te decimos por correo si conviene automatizarla y por dónde empezar, en <ph id="0" equiv="answerTime" disp="ANSWER_TIME"/> como máximo.</source>
       </segment>
     </unit>
-    <unit id="6752075337038051058">
-      <segment>
-        <source>Si el soporte termina, el agente deja de funcionar. Te avisamos <ph id="0" equiv="days" disp="MONTHLY_SUPPORT.stopNoticeDays"/> días antes.</source>
-      </segment>
-    </unit>
     <unit id="675757690269432118">
       <segment>
         <source>Tenemos tres paquetes con precio cerrado en dólares. Están en la página de precios. Si tu tarea no encaja en ninguno, te respondemos por escrito con el paquete que sí encaja o con un «no hacemos esto».</source>
@@ -1236,6 +1231,11 @@
         <source>Acceso a tu calendario por invitación</source>
       </segment>
     </unit>
+    <unit id="8020706714988120362">
+      <segment>
+        <source>Te confirmamos por correo la fecha en que termina el soporte.</source>
+      </segment>
+    </unit>
     <unit id="8028245636970784825">
       <segment>
         <source>Hasta <ph id="0" equiv="hours" disp="hours"/> horas de cambios al mes</source>
@@ -1281,11 +1281,6 @@
         <source>Qué no incluye y qué aportas tú</source>
       </segment>
     </unit>
-    <unit id="8309003243080578294">
-      <segment>
-        <source>Escríbenos con el formulario de contacto, con el motivo &quot;Ayuda con mi agente&quot;, y di que quieres cancelar.</source>
-      </segment>
-    </unit>
     <unit id="8333078247564197520">
       <segment>
         <source>Es un ejemplo con cifras inventadas. No es de ningún cliente.</source>
@@ -1304,6 +1299,11 @@
     <unit id="841654195831557751">
       <segment>
         <source>20 documentos de muestra</source>
+      </segment>
+    </unit>
+    <unit id="8416814062025781671">
+      <segment>
+        <source>El primer mes viene incluido en cada paquete. Si no sigues con el soporte, el agente deja de funcionar al terminar el mes incluido. Te avisamos <ph id="0" equiv="days" disp="MONTHLY_SUPPORT.stopNoticeDays"/> días antes.</source>
       </segment>
     </unit>
     <unit id="8433768950518578342">

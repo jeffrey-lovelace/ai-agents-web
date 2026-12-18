@@ -822,6 +822,12 @@
         <target>Leva menos de uma hora por semana, então há pouco a ganhar.</target>
       </segment>
     </unit>
+    <unit id="4998787707708783209">
+      <segment state="translated">
+        <source>Puedes cancelar cuando quieras: escríbenos con el formulario de contacto, con el motivo «Ayuda con mi agente».</source>
+        <target>Você pode cancelar quando quiser: escreva para nós pelo formulário de contato, com o motivo “Ajuda com o meu agente”.</target>
+      </segment>
+    </unit>
     <unit id="5007148937561258707">
       <segment state="translated">
         <source>Pie de página</source>
@@ -838,12 +844,6 @@
       <segment state="translated">
         <source>Traspaso a una persona cuando el agente no sabe</source>
         <target>Transferência para uma pessoa quando o agente não sabe</target>
-      </segment>
-    </unit>
-    <unit id="5093340565680243403">
-      <segment state="translated">
-        <source>Te confirmamos por escrito. El soporte y el agente siguen hasta el final del mes ya pagado.</source>
-        <target>Confirmamos por escrito. O suporte e o agente continuam até o fim do mês já pago.</target>
       </segment>
     </unit>
     <unit id="510557694361116394">
@@ -1218,12 +1218,6 @@
         <target>Dizemos por e-mail se vale a pena automatizá-la e por onde começar, em até <ph id="0" equiv="answerTime" disp="ANSWER_TIME"/>.</target>
       </segment>
     </unit>
-    <unit id="6752075337038051058">
-      <segment state="translated">
-        <source>Si el soporte termina, el agente deja de funcionar. Te avisamos <ph id="0" equiv="days" disp="MONTHLY_SUPPORT.stopNoticeDays"/> días antes.</source>
-        <target>Se o suporte terminar, o agente deixa de funcionar. Avisamos você <ph id="0" equiv="days" disp="MONTHLY_SUPPORT.stopNoticeDays"/> dias antes.</target>
-      </segment>
-    </unit>
     <unit id="675757690269432118">
       <segment state="translated">
         <source>Tenemos tres paquetes con precio cerrado en dólares. Están en la página de precios. Si tu tarea no encaja en ninguno, te respondemos por escrito con el paquete que sí encaja o con un «no hacemos esto».</source>
@@ -1482,6 +1476,12 @@
         <target>Acesso ao seu calendário por convite</target>
       </segment>
     </unit>
+    <unit id="8020706714988120362">
+      <segment state="translated">
+        <source>Te confirmamos por correo la fecha en que termina el soporte.</source>
+        <target>Confirmamos por e-mail a data em que o suporte termina.</target>
+      </segment>
+    </unit>
     <unit id="8028245636970784825">
       <segment state="translated">
         <source>Hasta <ph id="0" equiv="hours" disp="hours"/> horas de cambios al mes</source>
@@ -1536,12 +1536,6 @@
         <target>O que não está incluído e o que você fornece</target>
       </segment>
     </unit>
-    <unit id="8309003243080578294">
-      <segment state="translated">
-        <source>Escríbenos con el formulario de contacto, con el motivo &quot;Ayuda con mi agente&quot;, y di que quieres cancelar.</source>
-        <target>Escreva para nós pelo formulário de contato, com o motivo &quot;Ajuda com o meu agente&quot;, e diga que quer cancelar.</target>
-      </segment>
-    </unit>
     <unit id="8333078247564197520">
       <segment state="translated">
         <source>Es un ejemplo con cifras inventadas. No es de ningún cliente.</source>
@@ -1564,6 +1558,12 @@
       <segment state="translated">
         <source>20 documentos de muestra</source>
         <target>20 documentos de amostra</target>
+      </segment>
+    </unit>
+    <unit id="8416814062025781671">
+      <segment state="translated">
+        <source>El primer mes viene incluido en cada paquete. Si no sigues con el soporte, el agente deja de funcionar al terminar el mes incluido. Te avisamos <ph id="0" equiv="days" disp="MONTHLY_SUPPORT.stopNoticeDays"/> días antes.</source>
+        <target>O primeiro mês está incluído em cada pacote. Se você não continuar com o suporte, o agente deixa de funcionar ao fim do mês incluído. Avisamos você <ph id="0" equiv="days" disp="MONTHLY_SUPPORT.stopNoticeDays"/> dias antes.</target>
       </segment>
     </unit>
     <unit id="8433768950518578342">

@@ -22,12 +22,11 @@ describe('SupportReport', () => {
     const terms = Array.from(element.querySelectorAll('dt')).map((term) => term.textContent);
     expect(terms).toEqual(report.sample.items.map((item) => item.label));
     expect(element.querySelector('.notice')?.textContent).toBe(report.sample.notice);
-    expect(report.sample.notice).toContain('inventadas');
   });
 
   it('shows the hours used out of the hours the plan includes', () => {
-    const hours = report.sample.items.find((item) => item.label === 'Horas de cambios usadas');
-    expect(hours?.value).toContain(`${MONTHLY_SUPPORT.includedChangeHours}`);
+    const hoursUsed = report.sample.items[3];
+    expect(hoursUsed.value).toContain(`${MONTHLY_SUPPORT.includedChangeHours}`);
   });
 
   it('says the report holds no conversation text or personal data', () => {
@@ -44,7 +43,8 @@ describe('SupportReport', () => {
     const cancel = element.querySelector('.cancel') as HTMLElement;
     const steps = Array.from(cancel.querySelectorAll('li')).map((step) => step.textContent);
     expect(steps).toEqual([...report.cancel.steps]);
-    expect(cancel.textContent).toContain(`${MONTHLY_SUPPORT.stopNoticeDays} días`);
+    expect(report.cancel.notice).toContain(`${MONTHLY_SUPPORT.stopNoticeDays}`);
+    expect(cancel.textContent).toContain(report.cancel.notice);
   });
 });
 

@@ -32,9 +32,9 @@ export const SUPPORT_REPORT_CONTENT: SupportReportContent = {
   cancel: {
     heading: $localize`Cómo cancelar el soporte`,
     steps: [
-      $localize`Escríbenos con el formulario de contacto, con el motivo "Ayuda con mi agente", y di que quieres cancelar.`,
-      $localize`Te confirmamos por escrito. El soporte y el agente siguen hasta el final del mes ya pagado.`,
+      $localize`Puedes cancelar cuando quieras: escríbenos con el formulario de contacto, con el motivo «Ayuda con mi agente».`,
+      $localize`Te confirmamos por correo la fecha en que termina el soporte.`,
     ],
-    notice: $localize`Si el soporte termina, el agente deja de funcionar. Te avisamos ${MONTHLY_SUPPORT.stopNoticeDays}:days: días antes.`,
+    notice: $localize`El primer mes viene incluido en cada paquete. Si no sigues con el soporte, el agente deja de funcionar al terminar el mes incluido. Te avisamos ${MONTHLY_SUPPORT.stopNoticeDays}:days: días antes.`,
   },
 };
