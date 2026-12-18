@@ -51,7 +51,7 @@ export const SITE_CONTENT: SiteContent = {
     },
     pricing: {
       title: $localize`Precios`,
-      description: $localize`Paquetes de agentes de IA con precio cerrado en dólares: qué incluyen, qué no, plazo, cambios y reembolso.`,
+      description: $localize`Paquetes de agentes de IA con precio cerrado en dólares: qué incluyen, qué no, plazo, cambios y pagos.`,
       heading: $localize`Pagas por lo que tu empresa necesita`,
       intro: $localize`Hasta tres paquetes, cada uno con su precio, su alcance y su plazo escritos aquí, antes de que nos escribas.`,
     },

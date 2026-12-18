@@ -51,7 +51,7 @@ export interface PackagesContent {
     readonly includes: string;
     readonly delivery: string;
     readonly rounds: string;
-    readonly refund: string;
+    readonly payments: string;
     readonly monthly: string;
     readonly excludes: string;
     readonly provides: string;
@@ -60,8 +60,8 @@ export interface PackagesContent {
   readonly detailsSummary: string;
   readonly deliveryText: (days: number) => string;
   readonly roundsShort: string;
-  readonly refundShort: string;
-  readonly refundLink: string;
+  readonly nonRefundable: string;
+  readonly paymentTermsLink: string;
   /** Who is paid each month, apart from the one-time price: the two variants of the monthly costs section. */
   readonly monthlyWithWhatsApp: string;
   readonly monthlyWithoutWhatsApp: string;
@@ -75,8 +75,8 @@ export interface PackagesContent {
     readonly intro: string;
     readonly changesLabel: string;
     readonly changes: readonly string[];
-    readonly refundLabel: string;
-    readonly refund: readonly string[];
+    readonly paymentsLabel: string;
+    readonly payments: readonly string[];
   };
   readonly outsideScope: {
     readonly heading: string;
