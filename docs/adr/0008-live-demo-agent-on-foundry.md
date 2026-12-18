@@ -1,7 +1,7 @@
 # 8. Live demo agent on Microsoft Foundry
 
-Status: proposed, 2026-12-17. The owner chooses and pays for the AI provider, so it is accepted when the owner
-approves it.
+Status: proposed, 2026-12-17; model amended 2026-12-18 (see [Amendment](#amendment-2026-12-18-gpt-54-mini)). The
+owner chooses and pays for the AI provider, so it is accepted when the owner approves it.
 
 ## Context
 
@@ -25,11 +25,13 @@ Prices and terms below were read on the providers' pages on 2026-12-17, in USD p
 
 ## Decision
 
-**Provider.** gpt-6-luna as a Global Standard deployment in a Microsoft Foundry resource, declared in Bicep in each
+**Provider.** A Microsoft Foundry resource with one model deployment (gpt-6-luna as Global Standard when this was
+proposed, replaced by gpt-5.4-mini as Data Zone Standard, see the amendment), declared in Bicep in each
 environment's resource group. The API reaches it with its managed identity and the role "Cognitive Services OpenAI
 User". Local keys are turned off (`disableLocalAuth`), so there is no key to keep, rotate or leak, and nothing
-reaches the browser. The deployment's tokens-per-minute quota is set low (about 30,000) as an outer brake that holds
-even if the API has a bug. The model name and prices are configuration, not code.
+reaches the browser. The deployment's tokens-per-minute quota is set low (about 30,000) as a rate brake against bursts and
+bugs. It is not a spending cap: 30,000 tokens per minute sustained for a day would cost about 35 USD, so the daily
+ledger in the API is the real cap. The model name and prices are configuration, not code.
 
 **Flow.** One endpoint, `POST /api/demo/messages`, under the existing CORS. The server keeps no conversation: the
 browser holds the history and sends it each turn.
@@ -115,3 +117,40 @@ visitor limits by parameter. Cost about 0.07 a run.
 - Visitor limits reset on restart and can be dodged by changing IP; spending cannot pass the daily limit.
 - Model prices live in configuration and must be updated when the provider changes them.
 - `docs/manual-steps.md` lists what the owner does by hand.
+
+## Amendment 2026-12-18: gpt-5.4-mini
+
+The subscription has no quota for gpt-6-luna, and Foundry rejected the quota request because the subscription type
+is not eligible. The models with quota in `eastus2` were compared. Prices in USD per million tokens, read on
+2026-12-18 in the Foundry model catalog (`eastus2` meters) and the OpenAI model pages
+([gpt-5.4-mini](https://developers.openai.com/api/docs/models/gpt-5.4-mini),
+[gpt-4.1-mini](https://developers.openai.com/api/docs/models/gpt-4.1-mini),
+[gpt-4o-mini](https://developers.openai.com/api/docs/models/gpt-4o-mini),
+[o4-mini](https://developers.openai.com/api/docs/models/o4-mini)); retirements from
+[Foundry model retirements](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirements).
+
+| Model, deployment, quota                        | Input / cached / output | Full conversation, no cache | Notes                                                 |
+| ----------------------------------------------- | ----------------------- | --------------------------- | ----------------------------------------------------- |
+| gpt-5.4-mini, Data Zone Standard (US), 200k TPM | 0.825 / 0.0825 / 4.95   | about 0.051                 | Newest; no reasoning by default; not retiring soon    |
+| gpt-4.1-mini, Global Standard, 200k TPM         | 0.40 / 0.10 / 1.60      | about 0.023                 | Retires 2027-04-14; deprecated at OpenAI              |
+| GPT-4o-mini, Standard, 200k TPM                 | 0.15 / 0.075 / 0.60     | about 0.009                 | Retires 2027-04-14; weakest at following instructions |
+| o4-mini, Global Standard, 100k TPM              | 1.10 / 0.275 / 4.40     | more, plus reasoning tokens | Reasoning model: slower, cost hard to bound           |
+
+**Decision.** gpt-5.4-mini, version `2026-03-17`, Data Zone Standard in `eastus2`, 30,000 tokens per minute per
+environment, reasoning effort `none`, automatic version upgrades off. The other two cheap models retire in four
+months, so the demo would need a new model, prompt and release tests by April; a wrong or clumsy answer in Spanish
+costs more than tokens, since the visitor is a possible customer. Data Zone keeps processing in the US and costs
+10% more than Global, whose quota is 0 for this model here.
+
+**Privacy terms of Data Zone Standard.** Prompts and responses are processed within the data zone (anywhere in the
+United States for a resource there), and data stored at rest, including the abuse monitoring store, stays in the
+resource's geography. Abuse monitoring still applies: flagged prompts and completions may be reviewed by authorized
+Microsoft staff, and the data is not used for training
+([Microsoft](https://learn.microsoft.com/en-us/legal/cognitive-services/openai/data-privacy), read 2026-12-18). The
+privacy cell of the gpt-6-luna row in the table above describes Global Standard and no longer applies.
+
+**Cost.** The daily limits do not change: 1 USD in prod and 0.25 in dev, at most 1.25 a day or about 38 a month
+together. A full conversation of 12 messages costs about 0.05 without prompt caching and about 0.02 with it, since
+each turn resends the previous one as a prefix: 20 to 50 full conversations a day in prod, more for the usual short
+ones. The API keeps the three prices in configuration; the Foundry resource is in `eastus2` while the API runs in
+`chilecentral`, which adds network latency but no cost.

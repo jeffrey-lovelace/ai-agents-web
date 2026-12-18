@@ -7,4 +7,6 @@ param location = 'brazilsouth'
 // chilecentral has 30 and is the closest region to Bolivia.
 param apiLocation = 'chilecentral'
 param apiSku = 'F1'
+// docs/context/business.md: 1 USD a day in prod, a quarter of it in dev.
+param demoDailyLimitUsd = '0.25'
 param contactNoticeEmail = readEnvironmentVariable('CONTACT_NOTICE_EMAIL', '')

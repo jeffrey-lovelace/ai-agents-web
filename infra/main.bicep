@@ -18,6 +18,12 @@ param webLocation string = 'eastus2'
 @allowed(['F1', 'B1', 'P0v3'])
 param apiSku string
 
+@description('Region of the demo agent model. Model quota differs by region: gpt-5.4-mini has Data Zone quota in eastus2.')
+param aiLocation string = 'eastus2'
+
+@description('Most the demo agent may spend in a UTC day, in USD. The API stops calling the model beyond it.')
+param demoDailyLimitUsd string
+
 @description('Extra origins that may call the API, such as https://www.example.com.')
 param customWebOrigins string[] = []
 
@@ -50,6 +56,8 @@ module storage 'modules/storage.bicep' = {
   }
 }
 
+var aiName = 'ai-${workload}-${environmentName}-${suffix}'
+
 module api 'modules/api.bicep' = {
   name: 'api'
   params: {
@@ -62,6 +70,35 @@ module api 'modules/api.bicep' = {
     tableServiceUri: storage.outputs.tableServiceUri
     tableName: storage.outputs.tableName
     allowedOrigins: concat([web.outputs.origin], customWebOrigins)
+    demo: {
+      // Known before the resource exists, because the resource needs the API's identity first.
+      endpoint: 'https://${aiName}.openai.azure.com/'
+      deployment: demoModel.deploymentName
+      spendTableName: storage.outputs.demoSpendTableName
+      dailyLimitUsd: demoDailyLimitUsd
+    }
+  }
+}
+
+var demoModel = {
+  deploymentName: 'demo-agent'
+  name: 'gpt-5.4-mini'
+  version: '2026-03-17'
+  sku: 'DataZoneStandard'
+}
+
+module demoAi 'modules/demo-ai.bicep' = {
+  name: 'demo-ai'
+  params: {
+    name: aiName
+    location: aiLocation
+    tags: tags
+    deploymentName: demoModel.deploymentName
+    modelName: demoModel.name
+    modelVersion: demoModel.version
+    deploymentSku: demoModel.sku
+    capacity: 30
+    apiPrincipalId: api.outputs.principalId
   }
 }
 

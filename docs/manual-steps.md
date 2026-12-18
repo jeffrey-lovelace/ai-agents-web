@@ -169,15 +169,15 @@ and `main: checks and history`.
 
 ## 5. Live demo agent
 
-[ADR 8](adr/0008-live-demo-agent-on-foundry.md) proposes gpt-6-luna on Microsoft Foundry, reached with the API's
-managed identity, so there is no key to add. Before the first deployment of the demo:
+[ADR 8](adr/0008-live-demo-agent-on-foundry.md) proposes gpt-5.4-mini (Data Zone Standard, `eastus2`) on Microsoft
+Foundry, reached with the API's managed identity, so there is no key to add. Bicep creates the Foundry resource, the
+model deployment and the role. Before the first deployment of the demo:
 
-1. Approve the provider in ADR 8, or ask for Claude Haiku 5.5 instead (that one needs a key in Key Vault).
+1. Approve the provider and model in ADR 8, or ask for Claude Haiku 5.5 instead (that one needs a key in Key Vault).
 2. Register the provider: `az provider register --namespace Microsoft.CognitiveServices --wait`. Done 2026-12-18.
-3. In the [Foundry portal](https://ai.azure.com), request Global Standard quota for gpt-6-luna in the region of
-   section 1.1: about 30,000 tokens per minute per environment, 60,000 in all, since quota is per subscription
-   and region. Check it with `az cognitiveservices usage list --location <region> --query "[?contains(name.value,
-   'gpt-6-luna')]" -o table`. On 2026-12-18 the limit was 0.
+3. Quota: each environment uses 30,000 tokens per minute of the 200,000 that the subscription has for
+   gpt-5.4-mini Data Zone Standard in `eastus2`. Nothing to request. The resource `jeffcristhlb-4789-resource` in
+   `rg-aiagents-dev` was made by hand and is not used: delete it when you like, so nobody pays for it by mistake.
 4. Let the deployment identities of section 1.2 also grant "Cognitive Services OpenAI User", so Bicep can give
    it to the API. Create the new assignment before you delete the old one (`az role assignment list --scope
    <group>`), or the identity is left without it:
