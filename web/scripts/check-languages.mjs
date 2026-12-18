@@ -131,7 +131,9 @@ export async function checkLanguages(localeFolder, siteFolder, { release = false
   for (const language of TRANSLATED_LANGUAGES) {
     const file = `messages.${language}.xlf`;
     const targetUnits = parseUnits(await readFile(join(localeFolder, file), 'utf8'));
-    problems.push(...findTranslationProblems(sourceUnits, targetUnits, { release }).map((p) => `${file}: ${p}`));
+    problems.push(
+      ...findTranslationProblems(sourceUnits, targetUnits, { release }).map((p) => `${file}: ${p}`),
+    );
 
     const pages = await readPages(join(siteFolder, language));
     if (pages.length === 0) {
@@ -142,7 +144,9 @@ export async function checkLanguages(localeFolder, siteFolder, { release = false
         problems.push(`${language}/${page}: shows the Spanish text "${leak}"`);
       }
       for (const href of findTrailingSlashHomeLinks(html)) {
-        problems.push(`${language}/${page}: links to "${href}", which redirects. Link to the home without the slash.`);
+        problems.push(
+          `${language}/${page}: links to "${href}", which redirects. Link to the home without the slash.`,
+        );
       }
     }
   }
