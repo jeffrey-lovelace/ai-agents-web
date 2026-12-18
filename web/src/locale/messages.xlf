@@ -191,6 +191,11 @@
         <source>Respondemos por correo en <ph id="0" equiv="answerTime" disp="ANSWER_TIME"/> como máximo.</source>
       </segment>
     </unit>
+    <unit id="1977541917686375857">
+      <segment>
+        <source>20 documentos de muestra reales del tipo que quieres leer, sin datos que no puedas compartir</source>
+      </segment>
+    </unit>
     <unit id="2001581185922854771">
       <segment>
         <source>Automatización de procesos</source>
@@ -571,11 +576,6 @@
         <source>un día hábil</source>
       </segment>
     </unit>
-    <unit id="4585749483057432995">
-      <segment>
-        <source>Un método de pago en Meta y en el proveedor de IA</source>
-      </segment>
-    </unit>
     <unit id="4612780073711333550">
       <segment>
         <source>Esta tarea reúne lo que buscamos para empezar.</source>
@@ -731,11 +731,6 @@
         <source>Si la cuenta no tiene método de pago, Meta deja de entregar los mensajes de servicio una vez usados los gratuitos.</source>
       </segment>
     </unit>
-    <unit id="5465577048036019877">
-      <segment>
-        <source>Un número disponible para WhatsApp</source>
-      </segment>
-    </unit>
     <unit id="5467367289821227995">
       <segment>
         <source>Otros canales</source>
@@ -829,6 +824,11 @@
     <unit id="6142485416014399752">
       <segment>
         <source>Conexión con sistemas de ventas</source>
+      </segment>
+    </unit>
+    <unit id="6160629196000617799">
+      <segment>
+        <source>Un número que no esté en uso en la app de WhatsApp y que reciba un código de verificación por SMS</source>
       </segment>
     </unit>
     <unit id="6173678464979217295">
@@ -991,6 +991,11 @@
         <source>Agentes de IA y automatización a medida para pequeñas y medianas empresas.</source>
       </segment>
     </unit>
+    <unit id="7156746102901236405">
+      <segment>
+        <source>Un método de pago en Meta y en el proveedor de IA: Meta cobra algunos mensajes según sus tarifas vigentes</source>
+      </segment>
+    </unit>
     <unit id="7159039767307257021">
       <segment>
         <source>Salida a Google Sheets o Excel en línea</source>
@@ -1054,6 +1059,11 @@
     <unit id="7526230658917668108">
       <segment>
         <source>¿Qué automatizo primero?</source>
+      </segment>
+    </unit>
+    <unit id="7538489008768747751">
+      <segment>
+        <source>El calendario que ya usas (Google u Outlook), con acceso por invitación</source>
       </segment>
     </unit>
     <unit id="7544005586832612256">
@@ -1136,11 +1146,6 @@
         <source>Ver el resultado</source>
       </segment>
     </unit>
-    <unit id="785551270148662387">
-      <segment>
-        <source>Un solo precio en dólares (USD) para todos los clientes. Si pagas por BNB, pagas el mismo monto en bolivianos al tipo de cambio oficial del BCB del día del pago.</source>
-      </segment>
-    </unit>
     <unit id="7864762326462991523">
       <segment>
         <source>Con este mismo formulario: elige el motivo «Ayuda con mi agente» y cuéntanos qué pasó y cuándo. Respondemos por correo en <ph id="0" equiv="answerTime" disp="ANSWER_TIME"/> como máximo.</source>
@@ -1159,11 +1164,6 @@
     <unit id="7983857361358584429">
       <segment>
         <source>¿Cuánto cuesta un agente?</source>
-      </segment>
-    </unit>
-    <unit id="8017385808671141923">
-      <segment>
-        <source>Acceso a tu calendario por invitación</source>
       </segment>
     </unit>
     <unit id="8028245636970784825">
@@ -1216,14 +1216,14 @@
         <source>Planillas</source>
       </segment>
     </unit>
-    <unit id="841654195831557751">
-      <segment>
-        <source>20 documentos de muestra</source>
-      </segment>
-    </unit>
     <unit id="8433768950518578342">
       <segment>
         <source>Contacto</source>
+      </segment>
+    </unit>
+    <unit id="8444357030817068113">
+      <segment>
+        <source>Una cuenta de Meta Business a tu nombre: te guiamos para crearla y Meta puede pedir verificar tu negocio, lo que puede tardar días</source>
       </segment>
     </unit>
     <unit id="8448234009614856650">
@@ -1329,6 +1329,11 @@
     <unit id="8954792707480990555">
       <segment>
         <source>Nosotros. El paquete se paga una sola vez. El soporte mensual es un plan aparte: el primer mes viene incluido en cada paquete y puedes cancelarlo cuando quieras. No incluimos ni revendemos los otros dos costos.</source>
+      </segment>
+    </unit>
+    <unit id="8980597983558299873">
+      <segment>
+        <source>Un solo precio en dólares (USD) para todos los clientes, desde cualquier país. Te decimos cómo pagar al confirmar tu pedido.</source>
       </segment>
     </unit>
     <unit id="8988995352274164771">

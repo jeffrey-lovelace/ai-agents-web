@@ -228,6 +228,12 @@
         <target>Respondemos por e-mail em até <ph id="0" equiv="answerTime" disp="ANSWER_TIME"/>.</target>
       </segment>
     </unit>
+    <unit id="1977541917686375857">
+      <segment state="translated">
+        <source>20 documentos de muestra reales del tipo que quieres leer, sin datos que no puedas compartir</source>
+        <target>20 documentos de exemplo reais do tipo que você quer ler, sem dados que não possa compartilhar</target>
+      </segment>
+    </unit>
     <unit id="2001581185922854771">
       <segment state="translated">
         <source>Automatización de procesos</source>
@@ -684,12 +690,6 @@
         <target>um dia útil</target>
       </segment>
     </unit>
-    <unit id="4585749483057432995">
-      <segment state="translated">
-        <source>Un método de pago en Meta y en el proveedor de IA</source>
-        <target>Uma forma de pagamento na Meta e no provedor de IA</target>
-      </segment>
-    </unit>
     <unit id="4612780073711333550">
       <segment state="translated">
         <source>Esta tarea reúne lo que buscamos para empezar.</source>
@@ -813,7 +813,7 @@
     <unit id="5150678187672476907">
       <segment state="translated">
         <source>Logo de Agentes a medida y el título «Agentes de IA a la medida de tu empresa», en blanco sobre un fondo verde oscuro con una línea de medida y un círculo amarillo.</source>
-        <target>Logotipo da Agentes a medida e o título "Agentes de IA sob medida para a sua empresa", em branco sobre um fundo verde escuro com uma linha de medida e um círculo amarelo.</target>
+        <target>Logotipo da Agentes a medida e o título &quot;Agentes de IA sob medida para a sua empresa&quot;, em branco sobre um fundo verde escuro com uma linha de medida e um círculo amarelo.</target>
       </segment>
     </unit>
     <unit id="5183358387290063279">
@@ -874,12 +874,6 @@
       <segment state="translated">
         <source>Si la cuenta no tiene método de pago, Meta deja de entregar los mensajes de servicio una vez usados los gratuitos.</source>
         <target>Se a conta não tiver forma de pagamento, a Meta deixa de entregar as mensagens de serviço quando as gratuitas acabam.</target>
-      </segment>
-    </unit>
-    <unit id="5465577048036019877">
-      <segment state="translated">
-        <source>Un número disponible para WhatsApp</source>
-        <target>Um número disponível para o WhatsApp</target>
       </segment>
     </unit>
     <unit id="5467367289821227995">
@@ -994,6 +988,12 @@
       <segment state="translated">
         <source>Conexión con sistemas de ventas</source>
         <target>Conexão com sistemas de vendas</target>
+      </segment>
+    </unit>
+    <unit id="6160629196000617799">
+      <segment state="translated">
+        <source>Un número que no esté en uso en la app de WhatsApp y que reciba un código de verificación por SMS</source>
+        <target>Um número que não esteja em uso no app do WhatsApp e que receba um código de verificação por SMS</target>
       </segment>
     </unit>
     <unit id="6173678464979217295">
@@ -1188,6 +1188,12 @@
         <target>Agentes de IA e automação sob medida para pequenas e médias empresas.</target>
       </segment>
     </unit>
+    <unit id="7156746102901236405">
+      <segment state="translated">
+        <source>Un método de pago en Meta y en el proveedor de IA: Meta cobra algunos mensajes según sus tarifas vigentes</source>
+        <target>Um método de pagamento na Meta e no provedor de IA: a Meta cobra algumas mensagens conforme suas tarifas vigentes</target>
+      </segment>
+    </unit>
     <unit id="7159039767307257021">
       <segment state="translated">
         <source>Salida a Google Sheets o Excel en línea</source>
@@ -1264,6 +1270,12 @@
       <segment state="translated">
         <source>¿Qué automatizo primero?</source>
         <target>O que eu automatizo primeiro?</target>
+      </segment>
+    </unit>
+    <unit id="7538489008768747751">
+      <segment state="translated">
+        <source>El calendario que ya usas (Google u Outlook), con acceso por invitación</source>
+        <target>O calendário que você já usa (Google ou Outlook), com acesso por convite</target>
       </segment>
     </unit>
     <unit id="7544005586832612256">
@@ -1362,12 +1374,6 @@
         <target>Ver o resultado</target>
       </segment>
     </unit>
-    <unit id="785551270148662387">
-      <segment state="translated">
-        <source>Un solo precio en dólares (USD) para todos los clientes. Si pagas por BNB, pagas el mismo monto en bolivianos al tipo de cambio oficial del BCB del día del pago.</source>
-        <target>Um único preço em dólares (USD) para todos os clientes. Se você pagar pelo BNB, paga o mesmo valor em bolivianos pela taxa de câmbio oficial do BCB do dia do pagamento.</target>
-      </segment>
-    </unit>
     <unit id="7864762326462991523">
       <segment state="translated">
         <source>Con este mismo formulario: elige el motivo «Ayuda con mi agente» y cuéntanos qué pasó y cuándo. Respondemos por correo en <ph id="0" equiv="answerTime" disp="ANSWER_TIME"/> como máximo.</source>
@@ -1390,12 +1396,6 @@
       <segment state="translated">
         <source>¿Cuánto cuesta un agente?</source>
         <target>Quanto custa um agente?</target>
-      </segment>
-    </unit>
-    <unit id="8017385808671141923">
-      <segment state="translated">
-        <source>Acceso a tu calendario por invitación</source>
-        <target>Acesso ao seu calendário por convite</target>
       </segment>
     </unit>
     <unit id="8028245636970784825">
@@ -1458,16 +1458,16 @@
         <target>Planilhas</target>
       </segment>
     </unit>
-    <unit id="841654195831557751">
-      <segment state="translated">
-        <source>20 documentos de muestra</source>
-        <target>20 documentos de amostra</target>
-      </segment>
-    </unit>
     <unit id="8433768950518578342">
       <segment state="translated">
         <source>Contacto</source>
         <target>Contato</target>
+      </segment>
+    </unit>
+    <unit id="8444357030817068113">
+      <segment state="translated">
+        <source>Una cuenta de Meta Business a tu nombre: te guiamos para crearla y Meta puede pedir verificar tu negocio, lo que puede tardar días</source>
+        <target>Uma conta do Meta Business em seu nome: guiamos você para criá-la e a Meta pode pedir a verificação da sua empresa, o que pode levar dias</target>
       </segment>
     </unit>
     <unit id="8448234009614856650">
@@ -1594,6 +1594,12 @@
       <segment state="translated">
         <source>Nosotros. El paquete se paga una sola vez. El soporte mensual es un plan aparte: el primer mes viene incluido en cada paquete y puedes cancelarlo cuando quieras. No incluimos ni revendemos los otros dos costos.</source>
         <target>Nós. O pacote é pago uma única vez. O suporte mensal é um plano separado: o primeiro mês está incluído em cada pacote e você pode cancelar quando quiser. Não incluímos nem revendemos os outros dois custos.</target>
+      </segment>
+    </unit>
+    <unit id="8980597983558299873">
+      <segment state="translated">
+        <source>Un solo precio en dólares (USD) para todos los clientes, desde cualquier país. Te decimos cómo pagar al confirmar tu pedido.</source>
+        <target>Um único preço em dólares (USD) para todos os clientes, de qualquer país. Dizemos como pagar quando confirmarmos o seu pedido.</target>
       </segment>
     </unit>
     <unit id="8988995352274164771">
