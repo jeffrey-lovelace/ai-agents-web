@@ -1,3 +1,4 @@
+import { MONTHLY_SUPPORT } from '../core/pricing/package-catalog';
 import { MonthlyCostsContent } from './site-content.model';
 
 // Meta changes its rates often: update the text and checkedOn together, after reading the source again.
@@ -7,8 +8,8 @@ export const MONTHLY_COSTS_CONTENT: MonthlyCostsContent = {
   labels: { payee: $localize`Quién cobra`, changesWith: $localize`Qué lo cambia` },
   work: {
     name: $localize`Nuestro trabajo`,
-    payee: $localize`Nosotros, según la etapa que elijas. No incluimos ni revendemos los otros dos costos.`,
-    changesWith: $localize`El alcance del agente. Recibes por escrito un precio cerrado antes de empezar.`,
+    payee: $localize`Nosotros. El paquete se paga una sola vez. Desde el segundo mes, el soporte mensual cuesta ${MONTHLY_SUPPORT.priceMonthly}:price: USD al mes y puedes cancelarlo cuando quieras. No incluimos ni revendemos los otros dos costos.`,
+    changesWith: $localize`Nada: el precio de cada paquete es cerrado y el soporte mensual tiene un precio fijo.`,
     setup: $localize`Nuestro trabajo incluye crear la cuenta de WhatsApp (Meta) y la cuenta de tu proveedor de IA a tu nombre, para que ellos te cobren directamente.`,
   },
   messages: {

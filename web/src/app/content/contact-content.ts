@@ -23,7 +23,7 @@ export const CONTACT_CONTENT: ContactContent = {
     items: [
       {
         question: $localize`¿Cuánto cuesta un agente?`,
-        answer: $localize`Depende de la tarea. Cuéntanos tu caso y recibes por escrito el alcance, el plazo y un precio cerrado antes de empezar.`,
+        answer: $localize`Tenemos tres paquetes con precio cerrado en dólares. Están en la página de precios. Si tu tarea no encaja en ninguno, te respondemos por escrito con el paquete que sí encaja o con un «no hacemos esto».`,
       },
       {
         question: $localize`¿Funciona con las herramientas que ya uso?`,

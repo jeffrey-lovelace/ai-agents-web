@@ -21,7 +21,7 @@ settings must allow it.
 | `src/app/content/` | Every text of the site in Spanish, typed and marked with `$localize`; `multilingual-content.ts` holds the texts shown in the three languages at once |
 | `src/locale/` | `messages.xlf` (extracted) and its translations `messages.en.xlf`, `messages.pt.xlf` |
 | `src/app/core/` | Header, footer, language picker, address table (`i18n/site-addresses.ts`), page metadata and search links, runtime configuration, contact draft, restoring what was typed before hydration |
-| `src/app/shared/ui/` | Button, icon, alert, page header, section heading, price card, call to action, guide invitation |
+| `src/app/shared/ui/` | Button, icon, alert, page header, section heading, package card (`price-card`), call to action, guide invitation |
 | `src/app/features/` | One folder per page: home, services, demos, pricing, contact, first-task, not-found |
 | `src/styles/` | Tokens, base and global component styles |
 | `public/` | Logos, icon sprite, `language.js`, `robots.txt`, `app-config.json`, `staticwebapp.config.json` (headers and 404) |
@@ -43,7 +43,10 @@ settings must allow it.
   `app-config.json` and in the CSP, and the site origin in pages, sitemap and `robots.txt`, at deploy time.
 - `/contacto` is the only support channel, always in writing. `ANSWER_TIME` in the content is the answer time the site
   promises. `written-only.spec.ts` fails if a page or a translation offers a call.
-- `price: null` in the content shows "Precio según alcance".
+- Prices live in one file, `web/src/app/core/pricing/package-catalog.ts`: USD price, delivery days, change rounds,
+  support price. It has no text or framework code, so the checkout (#16) and the API can read it. The texts of
+  each package are in `content/packages-content.ts`. A package with `price: null` shows only in development:
+  `publishedPackages` drops it when `isDevMode()` is false.
 
 ## API (`api/`)
 

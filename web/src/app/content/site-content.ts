@@ -2,6 +2,7 @@ import { ANSWER_TIME } from './answer-time';
 import { CONTACT_CONTENT } from './contact-content';
 import { FIRST_TASK_CONTENT } from './first-task-content';
 import { MONTHLY_COSTS_CONTENT } from './monthly-costs-content';
+import { PACKAGES_CONTENT } from './packages-content';
 import { SiteContent } from './site-content.model';
 
 /**
@@ -50,9 +51,9 @@ export const SITE_CONTENT: SiteContent = {
     },
     pricing: {
       title: $localize`Precios`,
-      description: $localize`Cómo se contrata un agente de IA a medida y qué incluye cada etapa.`,
+      description: $localize`Paquetes de agentes de IA con precio cerrado en dólares: qué incluyen, qué no, plazo, cambios y reembolso.`,
       heading: $localize`Pagas por lo que tu empresa necesita`,
-      intro: $localize`Cada etapa se contrata por separado y tiene un alcance acordado por escrito.`,
+      intro: $localize`Hasta tres paquetes, cada uno con su precio, su alcance y su plazo escritos aquí, antes de que nos escribas.`,
     },
     contact: {
       title: $localize`Contacto`,
@@ -130,8 +131,8 @@ export const SITE_CONTENT: SiteContent = {
         detail: $localize`Nos escribes qué tarea es, quién la hace hoy y qué herramientas usa.`,
       },
       {
-        name: $localize`Propuesta`,
-        detail: $localize`Recibes el alcance, el plazo y el precio por escrito.`,
+        name: $localize`Respuesta`,
+        detail: $localize`Recibes por escrito el paquete que encaja, con su alcance, plazo y precio.`,
       },
       {
         name: $localize`Prueba`,
@@ -159,40 +160,7 @@ export const SITE_CONTENT: SiteContent = {
     },
   ],
   pricing: {
-    priceFallback: $localize`Precio según alcance`,
-    note: $localize`Escríbenos tu caso: te decimos qué etapa te conviene y recibes un precio cerrado antes de empezar.`,
-    plans: [
-      {
-        name: $localize`Diagnóstico`,
-        summary: $localize`Para saber qué conviene automatizar y qué no.`,
-        price: null,
-        includes: [
-          $localize`Revisión de tus tareas`,
-          $localize`Prioridades recomendadas`,
-          $localize`Propuesta con alcance y plazo`,
-        ],
-      },
-      {
-        name: $localize`Agente a medida`,
-        summary: $localize`Para resolver una tarea concreta de principio a fin.`,
-        price: null,
-        includes: [
-          $localize`Diseño y desarrollo`,
-          $localize`Conexión con tus herramientas`,
-          $localize`Prueba con casos reales`,
-        ],
-      },
-      {
-        name: $localize`Acompañamiento`,
-        summary: $localize`Para que el agente siga funcionando bien con el tiempo.`,
-        price: null,
-        includes: [
-          $localize`Seguimiento del uso`,
-          $localize`Ajustes y mejoras`,
-          $localize`Soporte a tu equipo`,
-        ],
-      },
-    ],
+    packages: PACKAGES_CONTENT,
     monthlyCosts: MONTHLY_COSTS_CONTENT,
   },
   contact: CONTACT_CONTENT,

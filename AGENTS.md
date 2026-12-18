@@ -25,7 +25,8 @@ Open a file only when the task needs it.
 | Colors, type, icons, components, voice | `docs/brand/README.md` |
 | Scope | `docs/specification.md` |
 | Pending Azure setup | `docs/manual-steps.md` |
-| Site texts and prices | `web/src/app/content/`, translations in `web/src/locale/` |
+| Site texts | `web/src/app/content/`, translations in `web/src/locale/` |
+| Package prices and terms (one file) | `web/src/app/core/pricing/package-catalog.ts` |
 | Public addresses in each language | `web/src/app/core/i18n/site-addresses.ts` |
 
 ## Commands

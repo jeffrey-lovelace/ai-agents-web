@@ -1,42 +1,80 @@
 import { Component, input } from '@angular/core';
-import { PricingPlan } from '../../../content/site-content.model';
-import { Icon } from '../icon/icon';
+import { PackageView } from './package-view';
 
 @Component({
   selector: 'app-price-card',
-  imports: [Icon],
   template: `
-    <h2>{{ plan().name }}</h2>
-    <p class="summary">{{ plan().summary }}</p>
-    <p class="price">{{ plan().price ?? priceFallback() }}</p>
-    <ul>
-      @for (item of plan().includes; track item) {
-        <li><app-icon name="check" />{{ item }}</li>
+    <h2>{{ view().name }}</h2>
+    <p class="summary">{{ view().summary }}</p>
+    <dl>
+      <div class="fact fact--price">
+        <dt>{{ priceLabel() }}</dt>
+        <dd>
+          <span class="price">{{ view().price }}</span>
+          <span class="note">{{ view().priceNote }}</span>
+        </dd>
+      </div>
+      @for (fact of view().facts; track fact.label) {
+        <div class="fact">
+          <dt>{{ fact.label }}</dt>
+          <dd>
+            @if (fact.values.length === 1) {
+              {{ fact.values[0] }}
+            } @else {
+              <ul>
+                @for (value of fact.values; track value) {
+                  <li>{{ value }}</li>
+                }
+              </ul>
+            }
+          </dd>
+        </div>
       }
-    </ul>
+    </dl>
   `,
   styles: `
     :host {
       display: grid;
-      grid-template-rows: subgrid;
-      grid-row: span 4;
+      align-content: start;
       gap: var(--space-4);
       padding: var(--space-8) var(--space-6);
       border: 1px solid var(--color-line);
       border-radius: var(--radius);
+      overflow-wrap: anywhere;
     }
 
     h2 {
       font-size: var(--text-xl);
     }
 
-    .summary {
+    .summary,
+    dd {
       color: var(--text-muted);
     }
 
+    dl {
+      display: grid;
+      gap: var(--space-4);
+    }
+
+    .fact {
+      display: grid;
+      gap: var(--space-2);
+      padding-top: var(--space-4);
+      border-top: 1px solid var(--color-line);
+    }
+
+    dt {
+      font-weight: 680;
+    }
+
+    dd {
+      margin: 0;
+    }
+
     .price {
-      padding-block: var(--space-4);
-      border-block: 1px solid var(--color-line);
+      display: block;
+      color: var(--color-ink);
       font-size: var(--text-lg);
       font-stretch: var(--width-display);
       font-weight: 680;
@@ -44,22 +82,13 @@ import { Icon } from '../icon/icon';
 
     ul {
       display: grid;
-      gap: var(--space-3);
-      align-content: start;
-    }
-
-    li {
-      display: flex;
-      gap: var(--space-3);
-    }
-
-    li app-icon {
-      margin-top: 0.2em;
-      color: var(--color-pine-500);
+      gap: var(--space-2);
+      padding-left: var(--space-5);
+      list-style: disc;
     }
   `,
 })
 export class PriceCard {
-  readonly plan = input.required<PricingPlan>();
-  readonly priceFallback = input.required<string>();
+  readonly view = input.required<PackageView>();
+  readonly priceLabel = input.required<string>();
 }

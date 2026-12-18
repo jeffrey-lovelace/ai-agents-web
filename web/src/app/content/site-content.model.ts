@@ -33,12 +33,46 @@ export interface DemoContent {
   readonly status: string;
 }
 
-export interface PricingPlan {
+/** The words of one package. Its price, currency and delivery time are in `package-catalog.ts`. */
+export interface PackageText {
   readonly name: string;
   readonly summary: string;
-  /** Null until the price is decided: the page then shows `priceFallback`. */
-  readonly price: string | null;
   readonly includes: readonly string[];
+  readonly excludes: readonly string[];
+  readonly provides: readonly string[];
+  /** Each recurring cost with who is paid, apart from the one-time price. */
+  readonly monthlyCosts: readonly string[];
+}
+
+export interface PackagesContent {
+  readonly labels: {
+    readonly price: string;
+    readonly oneTime: string;
+    readonly includes: string;
+    readonly excludes: string;
+    readonly provides: string;
+    readonly delivery: string;
+    readonly rounds: string;
+    readonly monthly: string;
+    readonly refund: string;
+  };
+  readonly deliveryText: (days: number) => string;
+  readonly roundsText: string;
+  readonly refund: readonly string[];
+  readonly payment: string;
+  /** Shown instead of the price in development when the owner has not set it. */
+  readonly unavailable: string;
+  readonly outsideScope: { readonly heading: string; readonly text: string };
+  readonly support: {
+    readonly heading: string;
+    readonly intro: string;
+    readonly priceLabel: string;
+    readonly priceText: string;
+    readonly coversLabel: string;
+    readonly covers: readonly string[];
+    readonly withoutLabel: string;
+    readonly without: string;
+  };
 }
 
 /** A running cost that the visitor pays to someone: who is paid and what changes the amount. */
@@ -183,9 +217,7 @@ export interface SiteContent {
   readonly firstTask: FirstTaskContent;
   readonly demos: readonly DemoContent[];
   readonly pricing: {
-    readonly priceFallback: string;
-    readonly note: string;
-    readonly plans: readonly PricingPlan[];
+    readonly packages: PackagesContent;
     readonly monthlyCosts: MonthlyCostsContent;
   };
   readonly contact: ContactContent;

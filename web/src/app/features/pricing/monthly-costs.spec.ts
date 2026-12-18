@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { MONTHLY_SUPPORT } from '../../core/pricing/package-catalog';
 import { SITE_CONTENT } from '../../content/site-content';
 import { MonthlyCosts } from './monthly-costs';
 
@@ -41,9 +42,10 @@ describe('MonthlyCosts', () => {
     expect(work.textContent).toContain(costs.work.setup);
   });
 
-  it('shows no amount for our work', () => {
+  it('shows the support price as the only amount of our work, and the packages as one-time', () => {
     const work = articleWithHeading(SITE_CONTENT.pricing.monthlyCosts.work.name);
-    expect(work.textContent).not.toMatch(/\d|[$€]/);
+    expect(work.textContent?.match(/\d+/g)).toEqual([`${MONTHLY_SUPPORT.priceMonthly}`]);
+    expect(work.textContent).toContain('una sola vez');
   });
 
   it('states the WhatsApp rules, the date checked and links to the official rates', () => {
