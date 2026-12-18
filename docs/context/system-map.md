@@ -8,7 +8,8 @@ How the system works today. Correct it in the same change that alters it.
 flowchart LR
   visitor[Visitor] --> web[Static Web Apps: prerendered Angular]
   visitor -- POST /api/contact --> api[App Service: ASP.NET Core]
-  api -- managed identity --> table[(Table Storage: ContactSubmissions)]
+  api -- managed identity --> table[(Table Storage: ContactSubmissions, DemoSpend)]
+  api -- managed identity --> ai[Foundry in eastus2: gpt-5.4-mini]
 ```
 
 The browser calls the API directly, on another origin. Both the site CSP (`connect-src`) and the API CORS
