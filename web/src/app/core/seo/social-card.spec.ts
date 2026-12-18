@@ -1,6 +1,7 @@
 import { DOCUMENT } from '@angular/common';
 import { PLATFORM_ID } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { SOCIAL_CONTENT } from '../../content/social-content';
 import { LANGUAGE } from '../i18n/language';
 import { ORIGIN_PLACEHOLDER } from '../i18n/site-addresses';
 import { SocialCard } from './social-card';
@@ -29,6 +30,12 @@ describe('Social card', () => {
     expect(tag('og:url')).toBe(`${ORIGIN_PLACEHOLDER}/pt/precos`);
     expect(tag('og:locale')).toBe('pt_BR');
     expect(tag('twitter:card')).toBe('summary_large_image');
+  });
+
+  it('describes the image with its own alt text, not with the page title', () => {
+    TestBed.inject(SocialCard).update({ title: 'Título', description: 'Texto', page: 'home' });
+
+    expect(tag('og:image:alt')).toBe(SOCIAL_CONTENT.imageAlt);
   });
 
   it('writes the title and description of the page for both networks', () => {

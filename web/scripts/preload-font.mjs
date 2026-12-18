@@ -17,3 +17,12 @@ export function withFontPreload(html, fileName) {
   }
   return html.replace('<link rel="stylesheet"', `${link}<link rel="stylesheet"`);
 }
+
+/** The main font among the files of a `media` folder. A build without it must fail, not preload a missing file. */
+export function findMainFont(files, folder) {
+  const font = files.find((file) => MAIN_FONT_PATTERN.test(file));
+  if (!font) {
+    throw new Error(`No file matching ${MAIN_FONT_PATTERN} in ${folder}: the font was not built.`);
+  }
+  return font;
+}

@@ -1,6 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { Meta } from '@angular/platform-browser';
 import { SITE_CONTENT } from '../../content/site-content';
+import { SOCIAL_CONTENT } from '../../content/social-content';
 import { LANGUAGE } from '../i18n/language';
 import { addressOf, PageKey } from '../i18n/site-addresses';
 import { SiteOrigin } from './site-origin';
@@ -29,7 +30,7 @@ export class SocialCard {
       'og:image': `${this.origin}${socialImagePath(this.language)}`,
       'og:image:width': '1200',
       'og:image:height': '630',
-      'og:image:alt': SITE_CONTENT.pages.home.heading,
+      'og:image:alt': SOCIAL_CONTENT.imageAlt,
       'twitter:card': 'summary_large_image',
       'twitter:title': card.title,
       'twitter:description': card.description,

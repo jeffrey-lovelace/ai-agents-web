@@ -810,6 +810,12 @@
         <target>Algum dado não é válido. Revise os campos e envie de novo.</target>
       </segment>
     </unit>
+    <unit id="5150678187672476907">
+      <segment state="translated">
+        <source>Logo de Agentes a medida y el título «Agentes de IA a la medida de tu empresa», en blanco sobre un fondo verde oscuro con una línea de medida y un círculo amarillo.</source>
+        <target>Logotipo da Agentes a medida e o título "Agentes de IA sob medida para a sua empresa", em branco sobre um fundo verde escuro com uma linha de medida e um círculo amarelo.</target>
+      </segment>
+    </unit>
     <unit id="5183358387290063279">
       <segment state="translated">
         <source>Probar con otra tarea</source>

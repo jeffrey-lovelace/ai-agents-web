@@ -40,23 +40,26 @@
   <app-guide-invitation class="invitation" />
 </section>
 
-<section class="section container">
-  <app-section-heading [heading]="home.packages.heading" [intro]="home.packages.intro" />
-  <ul class="packages">
-    @for (view of views; track view.id) {
-      <li class="card">
-        <h3>{{ view.name }}</h3>
-        <p>{{ view.summary }}</p>
-        <p class="price">
-          {{ view.price }} <span>{{ view.priceNote }}</span>
-        </p>
-        <a [routerLink]="'pricing' | pageLink" [fragment]="'package-' + view.id"
-          >{{ home.packages.detailsLink }}<span class="visually-hidden">: {{ view.name }}</span></a
-        >
-      </li>
-    }
-  </ul>
-</section>
+@if (views.length) {
+  <section class="section container">
+    <app-section-heading [heading]="home.packages.heading" [intro]="home.packages.intro" />
+    <ul class="packages">
+      @for (view of views; track view.id) {
+        <li class="card">
+          <h3>{{ view.name }}</h3>
+          <p>{{ view.summary }}</p>
+          <p class="price">
+            {{ view.price }} <span>{{ view.priceNote }}</span>
+          </p>
+          <a [routerLink]="'pricing' | pageLink" [fragment]="'package-' + view.id"
+            >{{ home.packages.detailsLink
+            }}<span class="visually-hidden">: {{ view.name }}</span></a
+          >
+        </li>
+      }
+    </ul>
+  </section>
+}
 
 <section class="section section--muted">
   <div class="container">

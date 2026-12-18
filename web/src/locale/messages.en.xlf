@@ -810,6 +810,12 @@
         <target>Some details are not valid. Check the fields and send again.</target>
       </segment>
     </unit>
+    <unit id="5150678187672476907">
+      <segment state="translated">
+        <source>Logo de Agentes a medida y el título «Agentes de IA a la medida de tu empresa», en blanco sobre un fondo verde oscuro con una línea de medida y un círculo amarillo.</source>
+        <target>Agentes a medida logo and the title "AI agents made to fit your business", in white on a dark green background with a dimension line and a yellow circle.</target>
+      </segment>
+    </unit>
     <unit id="5183358387290063279">
       <segment state="translated">
         <source>Probar con otra tarea</source>

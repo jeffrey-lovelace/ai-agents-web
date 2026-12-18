@@ -2,7 +2,7 @@
 // Usage: node finish-build.mjs [site folder]. See docs/adr/0006-three-languages.md.
 import { readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { MAIN_FONT_PATTERN, withFontPreload } from './preload-font.mjs';
+import { findMainFont, withFontPreload } from './preload-font.mjs';
 import { buildSitemap } from './sitemap.mjs';
 
 const site = process.argv[2] ?? 'dist/web/browser';
@@ -20,9 +20,8 @@ await writeFile(join(site, 'sitemap.xml'), buildSitemap());
 // Each language is a site of its own, with its own copy of the font and its own base address.
 const LANGUAGE_FOLDERS = ['en', 'pt'];
 for (const folder of ['', ...LANGUAGE_FOLDERS]) {
-  const font = (await readdir(join(site, folder, 'media'))).find((file) =>
-    MAIN_FONT_PATTERN.test(file),
-  );
+  const media = join(site, folder, 'media');
+  const font = findMainFont(await readdir(media).catch(() => []), media);
   const pages = (await readdir(join(site, folder), { recursive: true })).filter(
     (file) =>
       file.endsWith('.html') && (folder !== '' || !LANGUAGE_FOLDERS.includes(file.split('/')[0])),

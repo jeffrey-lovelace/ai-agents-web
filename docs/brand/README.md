@@ -96,7 +96,7 @@ Sentence case everywhere. Lines of text stay under 65 characters.
 - `--radius-bubble` is for chat bubbles only. A note under a group of cards is an `aside` with a pine 500 left
   edge, full width, not a fourth card.
 - Fonts: Archivo is self-hosted, preloaded and `font-display: swap`. Until it arrives, text is set in Arial
-  scaled to the same width (`Archivo Fallback`, `Archivo Display Fallback` in `base.css`), so lines do not
+  scaled to the same width (`Archivo Fallback` for text and buttons, `Archivo Display Fallback` for titles, in `base.css`), so lines do not
   move. If the type scale or the font changes, measure the two factors again.
 - Social card: `web/public/brand/social-share-{es,en,pt}.png` (1200x630) is made from
   `docs/brand/social-share-template.html`; change its text and screenshot it at 1200x630 for each language.

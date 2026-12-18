@@ -55,6 +55,20 @@
   font-size: var(--text-base);
 }
 
+/*
+ * On a phone a line of text or a row of buttons can break one way with the fallback font and another with
+ * Archivo, a few pixels apart, and the page below jumps. Stack the buttons and keep two lines for each note.
+ */
+@media (max-width: 30rem) {
+  .actions {
+    display: grid;
+  }
+
+  .facts p {
+    min-height: 3.2em;
+  }
+}
+
 .packages {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
