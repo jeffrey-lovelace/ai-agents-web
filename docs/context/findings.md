@@ -3,17 +3,17 @@
 Confirmed findings of blocker or important severity. When one repeats, raise its count instead of adding a
 row. At two, run the `retrospective` skill.
 
-| Finding | Area | Count | Last seen | Status |
-| --- | --- | --- | --- | --- |
-| Inline scripts in prerendered pages blocked by the CSP | web | 1 | 2026-12-16 | Resolved: `npm run check:csp` |
-| Malformed JSON answered 500 in Development | api | 1 | 2026-12-16 | Resolved: endpoint test |
-| Push hook missed uncommitted changes and let the push through on its own errors | agents | 1 | 2026-12-16 | Resolved: hook fails closed |
-| A requirement could be built without the owner accepting its current text | agents | 1 | 2026-12-16 | Resolved: hook, and checks in `build-next` |
-| A hook took text or flags of something else for a command: sent together, in a pipeline, in a heredoc | agents | 3 | 2026-12-16 | Resolved: one parser for both hooks, with tests and a [lesson](lessons.md) |
-| Comment hook let `gh issue list --json comments` through, and the reader dropped the line of a review comment | agents | 1 | 2026-12-16 | Resolved: tests |
-| Contact alert could stay silent on the first request after a quiet day | infra | 1 | 2026-12-16 | Resolved: five minute window |
-| Agent instructions contradicted each other between lead and approver | agents | 1 | 2026-12-16 | Resolved in both files |
-| An owner decision given with the requirement was left out of the visitor text | web | 1 | 2026-12-17 | Resolved: spec checks the account setup text |
-| A component called new behavior that no test covered, so removing the call kept every test green | web | 1 | 2026-12-17 | Resolved: component tests through an injected service |
-| Machine translations could reach prod visitors with no fluent review | web | 1 | 2026-12-17 | Resolved: `check-languages --release` in the prod deployment |
-| Home links and the router used `/en/` and `/pt/`, which Static Web Apps redirects | web | 1 | 2026-12-17 | Resolved: `SiteLocationStrategy`, checked in `check-languages` |
+| Finding                                                                                                       | Area   | Count | Last seen  | Status                                                                     |
+| ------------------------------------------------------------------------------------------------------------- | ------ | ----- | ---------- | -------------------------------------------------------------------------- |
+| Inline scripts in prerendered pages blocked by the CSP                                                        | web    | 1     | 2026-12-16 | Resolved: `npm run check:csp`                                              |
+| Malformed JSON answered 500 in Development                                                                    | api    | 1     | 2026-12-16 | Resolved: endpoint test                                                    |
+| Push hook missed uncommitted changes and let the push through on its own errors                               | agents | 1     | 2026-12-16 | Resolved: hook fails closed                                                |
+| A requirement could be built without the owner accepting its current text                                     | agents | 1     | 2026-12-16 | Resolved: hook, and checks in `build-next`                                 |
+| A hook took text or flags of something else for a command: sent together, in a pipeline, in a heredoc         | agents | 3     | 2026-12-16 | Resolved: one parser for both hooks, with tests and a [lesson](lessons.md) |
+| Comment hook let `gh issue list --json comments` through, and the reader dropped the line of a review comment | agents | 1     | 2026-12-16 | Resolved: tests                                                            |
+| Contact alert could stay silent on the first request after a quiet day                                        | infra  | 1     | 2026-12-16 | Resolved: five minute window                                               |
+| Agent instructions contradicted each other between lead and approver                                          | agents | 1     | 2026-12-16 | Resolved in both files                                                     |
+| An owner decision given with the requirement was left out of the visitor text                                 | web    | 1     | 2026-12-17 | Resolved: spec checks the account setup text                               |
+| A component called new behavior that no test covered, so removing the call kept every test green              | web    | 1     | 2026-12-17 | Resolved: component tests through an injected service                      |
+| Machine translations could reach prod visitors with no fluent review                                          | web    | 1     | 2026-12-17 | Resolved: `check-languages --release` in the prod deployment               |
+| Home links and the router used `/en/` and `/pt/`, which Static Web Apps redirects                             | web    | 1     | 2026-12-17 | Resolved: `SiteLocationStrategy`, checked in `check-languages`             |

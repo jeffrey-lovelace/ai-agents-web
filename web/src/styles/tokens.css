@@ -26,9 +26,12 @@
   --focus: var(--color-pine-500);
 
   /* Typography: one family, two widths */
-  --font-family: 'Archivo Variable', 'Segoe UI', system-ui, sans-serif;
+  --font-family: 'Archivo Variable', 'Archivo Fallback', 'Segoe UI', system-ui, sans-serif;
+  --font-family-display:
+    'Archivo Variable', 'Archivo Display Fallback', 'Segoe UI', system-ui, sans-serif;
   --width-text: 100%;
   --width-display: 112%;
+  --text-xs: 0.8125rem;
   --text-sm: 0.9375rem;
   --text-base: 1.0625rem;
   --text-lg: 1.25rem;
@@ -50,6 +53,7 @@
   --space-section: clamp(3.5rem, 2.5rem + 4vw, 6rem);
 
   --radius: 0.375rem;
+  --radius-bubble: 1rem;
   --page-width: 72rem;
   --page-gutter: clamp(1.25rem, 4vw, 2.5rem);
   --transition: 150ms ease-out;

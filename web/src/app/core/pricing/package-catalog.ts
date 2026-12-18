@@ -43,3 +43,9 @@ export function publishedPackages(
 ): readonly PackageTerms[] {
   return production ? catalog.filter((terms) => terms.price !== null) : catalog;
 }
+
+/** The lowest price among the packages that have one, or null when none does. */
+export function lowestPrice(catalog: readonly PackageTerms[]): number | null {
+  const prices = catalog.flatMap((terms) => (terms.price === null ? [] : [terms.price]));
+  return prices.length === 0 ? null : Math.min(...prices);
+}

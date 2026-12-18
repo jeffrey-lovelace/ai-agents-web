@@ -42,6 +42,12 @@
         <target>Scheduling on WhatsApp</target>
       </segment>
     </unit>
+    <unit id="1106459723941260003">
+      <segment state="translated">
+        <source>Sí, tengo estos horarios libres mañana. ¿Cuál te queda mejor?</source>
+        <target>Yes, I have these times free tomorrow. Which suits you best?</target>
+      </segment>
+    </unit>
     <unit id="1143281550296279111">
       <segment state="translated">
         <source>Ver qué pagas cada mes</source>
@@ -106,6 +112,12 @@
       <segment state="translated">
         <source>Idioma</source>
         <target>Language</target>
+      </segment>
+    </unit>
+    <unit id="1508508358123506629">
+      <segment state="translated">
+        <source>Ejemplo</source>
+        <target>Example</target>
       </segment>
     </unit>
     <unit id="1525120929403698658">
@@ -228,6 +240,12 @@
         <target>I want to order the &quot;<ph id="0" equiv="name" disp="packageName"/>&quot; package.</target>
       </segment>
     </unit>
+    <unit id="2061766161112519422">
+      <segment state="translated">
+        <source>16:30</source>
+        <target>16:30</target>
+      </segment>
+    </unit>
     <unit id="2090485092107532642">
       <segment state="translated">
         <source>Precio</source>
@@ -288,10 +306,22 @@
         <target>Pricing</target>
       </segment>
     </unit>
+    <unit id="2465153570780698301">
+      <segment state="translated">
+        <source>Agente</source>
+        <target>Agent</target>
+      </segment>
+    </unit>
     <unit id="2557454442563794981">
       <segment state="translated">
         <source>Escribe tu nombre, entre 2 y 100 caracteres.</source>
         <target>Enter your name, between 2 and 100 characters.</target>
+      </segment>
+    </unit>
+    <unit id="2568424544507799931">
+      <segment state="translated">
+        <source>10:00</source>
+        <target>10:00</target>
       </segment>
     </unit>
     <unit id="2592148000343663744">
@@ -304,6 +334,12 @@
       <segment state="translated">
         <source>Valen para los tres paquetes.</source>
         <target>They apply to all packages.</target>
+      </segment>
+    </unit>
+    <unit id="2607524883014904413">
+      <segment state="translated">
+        <source>Ejemplo de una conversación entre un cliente y un agente de citas</source>
+        <target>Example of a conversation between a customer and an appointment agent</target>
       </segment>
     </unit>
     <unit id="2634922418213092372">
@@ -364,6 +400,12 @@
       <segment state="translated">
         <source>Encadenan las tareas que hoy alguien repite a mano entre varias aplicaciones.</source>
         <target>They link up the tasks that someone repeats by hand across several apps today.</target>
+      </segment>
+    </unit>
+    <unit id="2890457252551975968">
+      <segment state="translated">
+        <source>Paquetes con precio fijo</source>
+        <target>Packages with a fixed price</target>
       </segment>
     </unit>
     <unit id="2907866240987983421">
@@ -448,6 +490,12 @@
       <segment state="translated">
         <source>Reembolso</source>
         <target>Refund</target>
+      </segment>
+    </unit>
+    <unit id="3376424332148222112">
+      <segment state="translated">
+        <source>Listo, tu cita quedó agendada para mañana a las 16:30.</source>
+        <target>Done, your appointment is booked for tomorrow at 16:30.</target>
       </segment>
     </unit>
     <unit id="3377628714832620899">
@@ -540,6 +588,12 @@
         <target>The agent starts working and we support you through the launch.</target>
       </segment>
     </unit>
+    <unit id="3964194227078158174">
+      <segment state="translated">
+        <source>A las 16:30, gracias.</source>
+        <target>At 16:30, thanks.</target>
+      </segment>
+    </unit>
     <unit id="3970182766701829603">
       <segment state="translated">
         <source>Cambian a veces</source>
@@ -576,6 +630,12 @@
         <target>Tell us which task takes up most of your time</target>
       </segment>
     </unit>
+    <unit id="4135022473486695782">
+      <segment state="translated">
+        <source>Cada paquete tiene su precio, su alcance y su plazo por escrito, antes de que nos escribas.</source>
+        <target>Each package has its price, scope and delivery time in writing, before you write to us.</target>
+      </segment>
+    </unit>
     <unit id="4153752274313537500">
       <segment state="translated">
         <source>Saltar al contenido</source>
@@ -592,6 +652,12 @@
       <segment state="translated">
         <source>Facturas de proveedores</source>
         <target>Supplier invoices</target>
+      </segment>
+    </unit>
+    <unit id="42634379676454686">
+      <segment state="translated">
+        <source>Paquetes con precio fijo, desde <ph id="0" equiv="price" disp="price"/>.</source>
+        <target>Packages with a fixed price, from <ph id="0" equiv="price" disp="price"/>.</target>
       </segment>
     </unit>
     <unit id="4278157518419511797">
@@ -900,6 +966,12 @@
         <target>Internal notices</target>
       </segment>
     </unit>
+    <unit id="6017590621903682316">
+      <segment state="translated">
+        <source>Hola, ¿tienen una cita libre para mañana?</source>
+        <target>Hi, do you have an appointment free tomorrow?</target>
+      </segment>
+    </unit>
     <unit id="6098886491992321901">
       <segment state="translated">
         <source>Cambian cada vez</source>
@@ -1188,6 +1260,12 @@
         <target>What should I automate first?</target>
       </segment>
     </unit>
+    <unit id="7544005586832612256">
+      <segment state="translated">
+        <source>Cliente</source>
+        <target>Customer</target>
+      </segment>
+    </unit>
     <unit id="7544158179573569894">
       <segment state="translated">
         <source>Hasta 15 campos por documento</source>
@@ -1222,6 +1300,12 @@
       <segment state="translated">
         <source>Lectura de documentos</source>
         <target>Document reading</target>
+      </segment>
+    </unit>
+    <unit id="7607208936794683365">
+      <segment state="translated">
+        <source>Ver detalle</source>
+        <target>See details</target>
       </segment>
     </unit>
     <unit id="7666909286662104523">
@@ -1314,12 +1398,6 @@
         <target>Up to <ph id="0" equiv="hours" disp="hours"/> hours of changes a month</target>
       </segment>
     </unit>
-    <unit id="8086993185149244462">
-      <segment state="translated">
-        <source>Ver servicios</source>
-        <target>See services</target>
-      </segment>
-    </unit>
     <unit id="8123908071404477280">
       <segment state="translated">
         <source>Un canal: WhatsApp o chat en tu sitio web</source>
@@ -1360,6 +1438,12 @@
       <segment state="translated">
         <source>Qué no incluye y qué aportas tú</source>
         <target>What is not included and what you provide</target>
+      </segment>
+    </unit>
+    <unit id="8395542535891348294">
+      <segment state="translated">
+        <source>Tu negocio</source>
+        <target>Your business</target>
       </segment>
     </unit>
     <unit id="8408524888783055670">

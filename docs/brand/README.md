@@ -90,7 +90,16 @@ Sentence case everywhere. Lines of text stay under 65 characters.
   (`.grid-paper`, tokens `--grid-*`), like graph paper: behind page titles and the home hero only.
 - Cards (`.card`) have a thin border and a 3px pine top edge; `.icon-tile` holds an icon in pine 100. Use them
   for parallel items such as services and packages, not for single paragraphs.
-- The home hero is pine 900 with a yellow action; its secondary button is outlined in pine 100.
+- The home hero is pine 900 with a yellow action; its secondary button is outlined in pine 100. Beside the text
+  it shows `app-sample-chat`: an invented chat built in HTML, marked "Ejemplo", with no real names and no
+  third-party logos. Use the same style for any other product example.
+- `--radius-bubble` is for chat bubbles only. A note under a group of cards is an `aside` with a pine 500 left
+  edge, full width, not a fourth card.
+- Fonts: Archivo is self-hosted, preloaded and `font-display: swap`. Until it arrives, text is set in Arial
+  scaled to the same width (`Archivo Fallback`, `Archivo Display Fallback` in `base.css`), so lines do not
+  move. If the type scale or the font changes, measure the two factors again.
+- Social card: `web/public/brand/social-share-{es,en,pt}.png` (1200x630) is made from
+  `docs/brand/social-share-template.html`; change its text and screenshot it at 1200x630 for each language.
 - The dimension line appears in the logo, the home diagram and the steps of the process. Use it only where
   something is measured, fitted or in sequence.
 

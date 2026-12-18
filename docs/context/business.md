@@ -10,15 +10,15 @@ One USD price for every customer. Customers who pay through BNB pay the same amo
 BCB rate of the payment day. Market bands: marketplaces 30-330, LATAM small providers 300-2,500 setup and
 80-500 a month, US/EU agencies 1,000-15,000.
 
-| | Enquiry agent | Appointment agent | Document reading |
-| --- | --- | --- | --- |
-| Price, one time | **690** | **1,090** | **550** |
-| For | Answers frequent questions with the customer's own information | Enquiries plus proposing free times, booking and confirming | Data from one document type into a spreadsheet |
-| Includes | One channel (WhatsApp or web chat); information up to 20 pages; handoff to a person | One channel, one calendar (Google or Outlook), up to 5 services; everything in the enquiry agent | One document type (invoices or one form), up to 15 fields, Google Sheets or Excel online, up to 500 documents a month |
-| Excludes | Payments, sales systems, other channels, other languages | Payments, reminders campaigns, several calendars or branches | Handwriting, several document types, accounting systems |
-| Customer provides | Information, a phone number for WhatsApp, a payment method at Meta and at the AI provider | Same, plus calendar access by invitation | 20 sample documents and the target sheet |
-| Delivery | 10 business days | 15 business days | 7 business days |
-| Hours, estimate | 10 (18 the first time) | 16 (26 the first time) | 8 (14 the first time) |
+|                   | Enquiry agent                                                                             | Appointment agent                                                                                | Document reading                                                                                                      |
+| ----------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
+| Price, one time   | **690**                                                                                   | **1,090**                                                                                        | **550**                                                                                                               |
+| For               | Answers frequent questions with the customer's own information                            | Enquiries plus proposing free times, booking and confirming                                      | Data from one document type into a spreadsheet                                                                        |
+| Includes          | One channel (WhatsApp or web chat); information up to 20 pages; handoff to a person       | One channel, one calendar (Google or Outlook), up to 5 services; everything in the enquiry agent | One document type (invoices or one form), up to 15 fields, Google Sheets or Excel online, up to 500 documents a month |
+| Excludes          | Payments, sales systems, other channels, other languages                                  | Payments, reminders campaigns, several calendars or branches                                     | Handwriting, several document types, accounting systems                                                               |
+| Customer provides | Information, a phone number for WhatsApp, a payment method at Meta and at the AI provider | Same, plus calendar access by invitation                                                         | 20 sample documents and the target sheet                                                                              |
+| Delivery          | 10 business days                                                                          | 15 business days                                                                                 | 7 business days                                                                                                       |
+| Hours, estimate   | 10 (18 the first time)                                                                    | 16 (26 the first time)                                                                           | 8 (14 the first time)                                                                                                 |
 
 Delivery time counts from a complete onboarding form, because Meta's business verification can take days.
 The limits in the table (pages, fields, documents, services) are our proposal, not market data.
@@ -56,12 +56,12 @@ cost 80-200 a month for similar work.
 
 ## Live demo (#15)
 
-| Model | Cost per full conversation, estimate |
-| --- | --- |
-| Claude Haiku 5.5 | about 0.006 |
-| OpenAI gpt-6-luna | about 0.006 |
-| Gemini 3.1 Flash-Lite | about 0.016 |
-| Claude Sonnet 5.5, for comparison | about 0.12 |
+| Model                             | Cost per full conversation, estimate |
+| --------------------------------- | ------------------------------------ |
+| Claude Haiku 5.5                  | about 0.006                          |
+| OpenAI gpt-6-luna                 | about 0.006                          |
+| Gemini 3.1 Flash-Lite             | about 0.016                          |
+| Claude Sonnet 5.5, for comparison | about 0.12                           |
 
 Model of a full conversation: 2,500 tokens of instructions and sample data, 12 visitor messages, the history
 resent each turn: about 50,000 input and 2,000 output tokens.

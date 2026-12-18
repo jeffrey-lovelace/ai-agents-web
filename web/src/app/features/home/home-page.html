@@ -7,17 +7,18 @@
         <a appButton variant="accent" [routerLink]="'contact' | pageLink">{{
           content.callToAction.label
         }}</a>
-        <a appButton variant="secondary" [routerLink]="'services' | pageLink" i18n>Ver servicios</a>
+        <a appButton variant="secondary" [routerLink]="'pricing' | pageLink">{{
+          home.hero.pricesLink
+        }}</a>
+      </div>
+      <div class="facts">
+        @if (lowestPrice(); as price) {
+          <p>{{ home.hero.pricesLine(price) }}</p>
+        }
+        <p>{{ home.hero.answerNote }}</p>
       </div>
     </div>
-    <svg class="hero-art" viewBox="0 0 400 320" aria-hidden="true" focusable="false">
-      <line class="art-stop" x1="40" y1="40" x2="40" y2="280" />
-      <line class="art-stop" x1="360" y1="40" x2="360" y2="280" />
-      <line class="art-measure" x1="40" y1="160" x2="360" y2="160" />
-      <line class="art-ticks art-ticks--minor" x1="40" y1="285" x2="361" y2="285" />
-      <line class="art-ticks art-ticks--major" x1="40" y1="290" x2="361" y2="290" />
-      <circle class="art-agent" cx="200" cy="160" r="62" />
-    </svg>
+    <app-sample-chat />
   </div>
 </section>
 
@@ -37,6 +38,24 @@
     }
   </ul>
   <app-guide-invitation class="invitation" />
+</section>
+
+<section class="section container">
+  <app-section-heading [heading]="home.packages.heading" [intro]="home.packages.intro" />
+  <ul class="packages">
+    @for (view of views; track view.id) {
+      <li class="card">
+        <h3>{{ view.name }}</h3>
+        <p>{{ view.summary }}</p>
+        <p class="price">
+          {{ view.price }} <span>{{ view.priceNote }}</span>
+        </p>
+        <a [routerLink]="'pricing' | pageLink" [fragment]="'package-' + view.id"
+          >{{ home.packages.detailsLink }}<span class="visually-hidden">: {{ view.name }}</span></a
+        >
+      </li>
+    }
+  </ul>
 </section>
 
 <section class="section section--muted">

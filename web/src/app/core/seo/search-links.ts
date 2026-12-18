@@ -1,24 +1,15 @@
-import { DOCUMENT, isPlatformBrowser } from '@angular/common';
-import { inject, Injectable, PLATFORM_ID } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
+import { inject, Injectable } from '@angular/core';
 import { LANGUAGE } from '../i18n/language';
-import {
-  addressOf,
-  Language,
-  LANGUAGES,
-  ORIGIN_PLACEHOLDER,
-  PageKey,
-  SOURCE_LANGUAGE,
-} from '../i18n/site-addresses';
+import { addressOf, Language, LANGUAGES, PageKey, SOURCE_LANGUAGE } from '../i18n/site-addresses';
+import { SiteOrigin } from './site-origin';
 
 /** Tells search engines the address of a page and of the same page in the other languages. */
 @Injectable({ providedIn: 'root' })
 export class SearchLinks {
   private readonly document = inject(DOCUMENT);
   private readonly language = inject(LANGUAGE);
-  // In the browser the page already knows its origin, and must not write the placeholder back.
-  private readonly origin = isPlatformBrowser(inject(PLATFORM_ID))
-    ? this.document.location.origin
-    : ORIGIN_PLACEHOLDER;
+  private readonly origin = inject(SiteOrigin).value;
 
   /** Without a page, such as the not-found one, there is nothing to point at. */
   update(page: PageKey | undefined): void {

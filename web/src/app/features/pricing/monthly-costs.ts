@@ -59,11 +59,11 @@ import { SectionHeading } from '../../shared/ui/section-heading/section-heading'
           <dd>{{ costs().ai.changesWith }}</dd>
         </dl>
       </article>
-      <article>
-        <h3>{{ costs().withoutWhatsApp.question }}</h3>
-        <p>{{ costs().withoutWhatsApp.answer }}</p>
-      </article>
     </div>
+    <aside>
+      <h3>{{ costs().withoutWhatsApp.question }}</h3>
+      <p>{{ costs().withoutWhatsApp.answer }}</p>
+    </aside>
   `,
   styles: `
     .costs {
@@ -75,11 +75,26 @@ import { SectionHeading } from '../../shared/ui/section-heading/section-heading'
     article {
       display: grid;
       align-content: start;
-      gap: var(--space-4);
-      padding: var(--space-8) var(--space-6);
+      gap: var(--space-3);
+      padding: var(--space-6);
       border: 1px solid var(--color-line);
+      border-top: 3px solid var(--color-pine-700);
       border-radius: var(--radius);
       overflow-wrap: anywhere;
+    }
+
+    /* A note about the three costs above, not a fourth cost: it runs the full width. */
+    aside {
+      display: grid;
+      gap: var(--space-2);
+      margin-top: var(--space-6);
+      padding: var(--space-4) var(--space-6);
+      border-left: 3px solid var(--color-pine-500);
+      background: var(--surface-muted);
+    }
+
+    aside p {
+      color: var(--text-muted);
     }
 
     h3 {
@@ -96,8 +111,12 @@ import { SectionHeading } from '../../shared/ui/section-heading/section-heading'
     }
 
     dd {
-      margin: 0 0 var(--space-3);
+      margin: 0 0 var(--space-2);
       color: var(--text-muted);
+    }
+
+    dd:last-child {
+      margin-bottom: 0;
     }
 
     ul {

@@ -46,35 +46,49 @@
   background: rgb(220 235 230 / 14%);
 }
 
-/* The dimension line again, now with a ruler under it: the agent is the thing being fitted. */
-.hero-art {
-  display: none;
-  width: 100%;
-  max-width: 28rem;
-  justify-self: center;
-  fill: none;
-  stroke: var(--color-pine-100);
-  stroke-width: 6;
+.facts {
+  display: grid;
+  gap: var(--space-1);
 }
 
-/* Ticks are dashes of a thick line: a short one every 20 units, a long one every 80. */
-.art-ticks {
-  opacity: 0.6;
+.facts p {
+  font-size: var(--text-base);
 }
 
-.art-ticks--minor {
-  stroke-width: 10;
-  stroke-dasharray: 2 18;
+.packages {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--space-6);
 }
 
-.art-ticks--major {
-  stroke-width: 20;
-  stroke-dasharray: 2 78;
+.packages h3 {
+  font-size: var(--text-xl);
 }
 
-.art-agent {
-  fill: var(--color-tape-400);
-  stroke: none;
+.packages p {
+  color: var(--text-muted);
+}
+
+.packages .price {
+  color: var(--color-pine-700);
+  font-size: var(--text-2xl);
+  font-stretch: var(--width-display);
+  font-weight: 680;
+  line-height: 1.1;
+}
+
+.packages .price span {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  font-stretch: var(--width-text);
+  font-weight: 400;
+}
+
+.packages a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 620;
 }
 
 .diagram {
@@ -129,10 +143,6 @@
 }
 
 @media (min-width: 60rem) {
-  .hero-art {
-    display: block;
-  }
-
   .hero-grid {
     grid-template-columns: 1.3fr 1fr;
     gap: var(--space-16);
