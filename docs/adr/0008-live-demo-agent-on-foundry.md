@@ -25,11 +25,13 @@ Prices and terms below were read on the providers' pages on 2026-12-17, in USD p
 
 ## Decision
 
-**Provider.** gpt-6-luna (replaced by gpt-5.4-mini, see the amendment) as a Global Standard deployment in a Microsoft Foundry resource, declared in Bicep in each
+**Provider.** A Microsoft Foundry resource with one model deployment (gpt-6-luna as Global Standard when this was
+proposed, replaced by gpt-5.4-mini as Data Zone Standard, see the amendment), declared in Bicep in each
 environment's resource group. The API reaches it with its managed identity and the role "Cognitive Services OpenAI
 User". Local keys are turned off (`disableLocalAuth`), so there is no key to keep, rotate or leak, and nothing
-reaches the browser. The deployment's tokens-per-minute quota is set low (about 30,000) as an outer brake that holds
-even if the API has a bug. The model name and prices are configuration, not code.
+reaches the browser. The deployment's tokens-per-minute quota is set low (about 30,000) as a rate brake against bursts and
+bugs. It is not a spending cap: 30,000 tokens per minute sustained for a day would cost about 35 USD, so the daily
+ledger in the API is the real cap. The model name and prices are configuration, not code.
 
 **Flow.** One endpoint, `POST /api/demo/messages`, under the existing CORS. The server keeps no conversation: the
 browser holds the history and sends it each turn.
@@ -139,6 +141,13 @@ environment, reasoning effort `none`, automatic version upgrades off. The other 
 months, so the demo would need a new model, prompt and release tests by April; a wrong or clumsy answer in Spanish
 costs more than tokens, since the visitor is a possible customer. Data Zone keeps processing in the US and costs
 10% more than Global, whose quota is 0 for this model here.
+
+**Privacy terms of Data Zone Standard.** Prompts and responses are processed within the data zone (anywhere in the
+United States for a resource there), and data stored at rest, including the abuse monitoring store, stays in the
+resource's geography. Abuse monitoring still applies: flagged prompts and completions may be reviewed by authorized
+Microsoft staff, and the data is not used for training
+([Microsoft](https://learn.microsoft.com/en-us/legal/cognitive-services/openai/data-privacy), read 2026-12-18). The
+privacy cell of the gpt-6-luna row in the table above describes Global Standard and no longer applies.
 
 **Cost.** The daily limits do not change: 1 USD in prod and 0.25 in dev, at most 1.25 a day or about 38 a month
 together. A full conversation of 12 messages costs about 0.05 without prompt caching and about 0.02 with it, since
