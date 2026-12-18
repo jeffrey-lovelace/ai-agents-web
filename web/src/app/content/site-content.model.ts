@@ -40,6 +40,8 @@ export interface PackageText {
   readonly includes: readonly string[];
   readonly excludes: readonly string[];
   readonly provides: readonly string[];
+  /** Whether the package has the WhatsApp cost, paid to Meta, among its monthly costs. */
+  readonly usesWhatsApp: boolean;
 }
 
 export interface PackagesContent {
@@ -60,7 +62,9 @@ export interface PackagesContent {
   readonly roundsShort: string;
   readonly refundShort: string;
   readonly refundLink: string;
-  readonly monthlyShort: string;
+  /** Who is paid each month, apart from the one-time price: the two variants of the monthly costs section. */
+  readonly monthlyWithWhatsApp: string;
+  readonly monthlyWithoutWhatsApp: string;
   readonly monthlyLink: string;
   readonly request: { readonly label: string; readonly message: (packageName: string) => string };
   readonly payment: string;

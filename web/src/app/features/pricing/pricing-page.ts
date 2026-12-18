@@ -1,5 +1,6 @@
-import { Component, LOCALE_ID, inject } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { afterNextRender, Component, ElementRef, Injector, LOCALE_ID, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ContactDraftStore } from '../../core/contact-draft/contact-draft-store';
 import { PageLinkPipe } from '../../core/i18n/page-link';
 import { publishedPackages } from '../../core/pricing/package-catalog';
@@ -124,13 +125,38 @@ export class PricingPage {
   protected readonly costsSection = COSTS_SECTION;
   protected readonly refundSection = REFUND_SECTION;
   protected readonly views: readonly PackageView[] = this.buildViews();
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+
+  constructor() {
+    const injector = inject(Injector);
+    inject(ActivatedRoute)
+      .fragment.pipe(takeUntilDestroyed())
+      .subscribe((fragment) => afterNextRender(() => this.focusHeadingOf(fragment), { injector }));
+  }
+
+  /** The router scrolls to a section but leaves the focus behind: move it to the heading. */
+  private focusHeadingOf(fragment: string | null): void {
+    if (!fragment) {
+      return;
+    }
+    const heading = this.host.nativeElement.querySelector<HTMLElement>(`[id="${fragment}"] h2`);
+    heading?.setAttribute('tabindex', '-1');
+    heading?.focus();
+  }
 
   /** Leaves a message for the contact form, which the visitor can edit. */
   protected requestPackage(view: PackageView): void {
-    this.draftStore.save({
-      message: this.packages.request.message(view.name),
-      startedAt: this.shownAt,
-    });
+    const line = this.packages.request.message(view.name);
+    const draft = this.draftStore.read();
+    if (!draft) {
+      // The page load time stands for the start of writing, as in the guide: the API uses it to spot bots.
+      this.draftStore.save({ message: line, startedAt: this.shownAt });
+      return;
+    }
+    // A draft the visitor already has is kept, and the package line goes after it.
+    if (!draft.message.includes(line)) {
+      this.draftStore.edit(`${draft.message}\n${line}`);
+    }
   }
 
   private buildViews(): PackageView[] {

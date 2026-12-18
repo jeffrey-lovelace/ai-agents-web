@@ -1,11 +1,14 @@
 import {
   CHANGE_ROUNDS,
   DEFECT_REPORT_DAYS,
+  MONTHLY_SUPPORT,
   ONBOARDING_FORM_DAYS,
   PackageId,
   REFUND_AFTER_WORK_STARTS_PERCENT,
 } from '../core/pricing/package-catalog';
 import { PackageText, PackagesContent } from './site-content.model';
+
+const SUPPORT_PRICE = MONTHLY_SUPPORT.priceMonthly;
 
 /** The words of each package. Its numbers are in `package-catalog.ts`. */
 export const PACKAGE_TEXTS: Readonly<Record<PackageId, PackageText>> = {
@@ -28,6 +31,7 @@ export const PACKAGE_TEXTS: Readonly<Record<PackageId, PackageText>> = {
       $localize`Un número disponible para WhatsApp`,
       $localize`Un método de pago en Meta y en el proveedor de IA`,
     ],
+    usesWhatsApp: true,
   },
   appointment: {
     name: $localize`Agente de citas`,
@@ -48,6 +52,7 @@ export const PACKAGE_TEXTS: Readonly<Record<PackageId, PackageText>> = {
       $localize`Acceso a tu calendario por invitación`,
       $localize`Un método de pago en Meta y en el proveedor de IA`,
     ],
+    usesWhatsApp: true,
   },
   documents: {
     name: $localize`Lectura de documentos`,
@@ -68,6 +73,7 @@ export const PACKAGE_TEXTS: Readonly<Record<PackageId, PackageText>> = {
       $localize`La planilla de destino`,
       $localize`Un método de pago en el proveedor de IA`,
     ],
+    usesWhatsApp: false,
   },
 };
 
@@ -86,9 +92,10 @@ export const PACKAGES_CONTENT: PackagesContent = {
   detailsSummary: $localize`Qué no incluye y qué aportas tú`,
   deliveryText: (days) => $localize`${days}:days: días hábiles desde el formulario completo`,
   roundsShort: $localize`${CHANGE_ROUNDS}:rounds: rondas de cambios`,
-  refundShort: $localize`Reembolso completo antes de empezar`,
+  refundShort: $localize`Reembolso completo antes de empezar, ${REFUND_AFTER_WORK_STARTS_PERCENT}:percent:% antes de la primera entrega, ninguno después de aceptarla`,
   refundLink: $localize`Ver condiciones`,
-  monthlyShort: $localize`Costos mensuales aparte`,
+  monthlyWithWhatsApp: $localize`Aparte del pago único: soporte de ${SUPPORT_PRICE}:price: USD al mes, a nosotros, con el primer mes incluido. WhatsApp se paga a Meta y la IA a tu proveedor, desde tu cuenta.`,
+  monthlyWithoutWhatsApp: $localize`Aparte del pago único: soporte de ${SUPPORT_PRICE}:price: USD al mes, a nosotros, con el primer mes incluido. La IA se paga a tu proveedor, desde tu cuenta.`,
   monthlyLink: $localize`Ver qué pagas cada mes`,
   request: {
     label: $localize`Pedir este paquete`,

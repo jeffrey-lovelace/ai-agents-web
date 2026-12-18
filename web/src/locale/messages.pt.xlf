@@ -54,12 +54,6 @@
         <target>Não, está em papel</target>
       </segment>
     </unit>
-    <unit id="1245846285389687515">
-      <segment state="translated">
-        <source>Costos mensuales aparte</source>
-        <target>Custos mensais à parte</target>
-      </segment>
-    </unit>
     <unit id="1283286640947944085">
       <segment state="translated">
         <source>¿Qué tarea tienes en mente?</source>
@@ -231,7 +225,7 @@
     <unit id="2014804034347076656">
       <segment state="translated">
         <source>Quiero pedir el paquete «<ph id="0" equiv="name" disp="packageName"/>».</source>
-        <target>Quero pedir o pacote "<ph id="0" equiv="name" disp="packageName"/>".</target>
+        <target>Quero pedir o pacote &quot;<ph id="0" equiv="name" disp="packageName"/>&quot;.</target>
       </segment>
     </unit>
     <unit id="2090485092107532642">
@@ -286,12 +280,6 @@
       <segment state="translated">
         <source>Cambios</source>
         <target>Alterações</target>
-      </segment>
-    </unit>
-    <unit id="2460085509956986873">
-      <segment state="translated">
-        <source>Reembolso completo antes de empezar</source>
-        <target>Reembolso total antes de começar</target>
       </segment>
     </unit>
     <unit id="2461918959752752253">
@@ -846,6 +834,12 @@
         <target>Uso de IA</target>
       </segment>
     </unit>
+    <unit id="5703789394938798274">
+      <segment state="translated">
+        <source>Aparte del pago único: soporte de <ph id="0" equiv="price" disp="SUPPORT_PRICE"/> USD al mes, a nosotros, con el primer mes incluido. WhatsApp se paga a Meta y la IA a tu proveedor, desde tu cuenta.</source>
+        <target>À parte do pagamento único: suporte de <ph id="0" equiv="price" disp="SUPPORT_PRICE"/> USD por mês, pago a nós, com o primeiro mês incluído. O WhatsApp é pago à Meta e a IA ao seu provedor, pela sua conta.</target>
+      </segment>
+    </unit>
     <unit id="5709437160702678118">
       <segment state="translated">
         <source>Lo que construimos</source>
@@ -934,6 +928,12 @@
       <segment state="translated">
         <source>Mensaje</source>
         <target>Mensagem</target>
+      </segment>
+    </unit>
+    <unit id="6210106829423221911">
+      <segment state="translated">
+        <source>Reembolso completo antes de empezar, <ph id="0" equiv="percent" disp="REFUND_AFTER_WORK_STARTS_PERCENT"/>% antes de la primera entrega, ninguno después de aceptarla</source>
+        <target>Reembolso total antes de começar, <ph id="0" equiv="percent" disp="REFUND_AFTER_WORK_STARTS_PERCENT"/>% antes da primeira entrega, nenhum depois de aceitá-la</target>
       </segment>
     </unit>
     <unit id="6219599159605538061">
@@ -1246,6 +1246,12 @@
       <segment state="translated">
         <source>Parte de la información está en papel: hay que pasarla a digital.</source>
         <target>Parte da informação está em papel: é preciso passá-la para o digital.</target>
+      </segment>
+    </unit>
+    <unit id="7739966753090163213">
+      <segment state="translated">
+        <source>Aparte del pago único: soporte de <ph id="0" equiv="price" disp="SUPPORT_PRICE"/> USD al mes, a nosotros, con el primer mes incluido. La IA se paga a tu proveedor, desde tu cuenta.</source>
+        <target>À parte do pagamento único: suporte de <ph id="0" equiv="price" disp="SUPPORT_PRICE"/> USD por mês, pago a nós, com o primeiro mês incluído. A IA é paga ao seu provedor, pela sua conta.</target>
       </segment>
     </unit>
     <unit id="7753414955810370344">

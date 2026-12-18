@@ -1,6 +1,7 @@
 import { ApplicationRef, LOCALE_ID } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { RouterTestingHarness } from '@angular/router/testing';
 import { ContactDraftStore } from '../../core/contact-draft/contact-draft-store';
 import { PACKAGE_CATALOG, PackageTerms, PRICE_CURRENCY } from '../../core/pricing/package-catalog';
 import { PACKAGE_TERMS, PRODUCTION_BUILD } from '../../core/pricing/package-tokens';
@@ -76,7 +77,11 @@ describe('PricingPage', () => {
       expect(factOf(card, labels.delivery).textContent).toContain(`${terms.deliveryBusinessDays}`);
       expect(factOf(card, labels.rounds).textContent).toContain(PACKAGES_CONTENT.roundsShort);
       expect(factOf(card, labels.refund).textContent).toContain(PACKAGES_CONTENT.refundShort);
-      expect(factOf(card, labels.monthly).textContent).toContain(PACKAGES_CONTENT.monthlyShort);
+      expect(factOf(card, labels.monthly).textContent).toContain(
+        text.usesWhatsApp
+          ? PACKAGES_CONTENT.monthlyWithWhatsApp
+          : PACKAGES_CONTENT.monthlyWithoutWhatsApp,
+      );
       const details = card.querySelector('details');
       expect(details?.hasAttribute('open')).toBe(false);
       expect(details?.textContent).toContain(text.excludes[0]);
@@ -127,10 +132,23 @@ describe('PricingPage', () => {
 
   it('shows the support plan once, as the first row of what the customer pays each month', () => {
     const work = SITE_CONTENT.pricing.monthlyCosts.work;
-    const text = element.textContent ?? '';
-    expect(text.split(work.support.price).length - 1).toBe(1);
+    const section = element.querySelector('#monthly-costs');
+    expect((section?.textContent ?? '').split(work.support.price).length - 1).toBe(1);
     const firstArticle = element.querySelector('#monthly-costs article');
     expect(firstArticle?.textContent).toContain(work.support.price);
+  });
+
+  it('states in the card all the refund cases and who is paid each month, per package', () => {
+    const [enquiry, , documents] = cards();
+    const enquiryMonthly = factOf(enquiry, labels.monthly).textContent ?? '';
+    const documentsMonthly = factOf(documents, labels.monthly).textContent ?? '';
+    expect(enquiryMonthly).toContain('Meta');
+    expect(enquiryMonthly).toContain('99');
+    expect(documentsMonthly).not.toContain('Meta');
+    expect(documentsMonthly).toContain('99');
+    const refund = factOf(enquiry, labels.refund).textContent ?? '';
+    expect(refund).toContain('50%');
+    expect(refund).toContain(PACKAGES_CONTENT.refundShort);
   });
 
   it('says that every customer pays the same amount and how BNB customers pay', () => {
@@ -156,6 +174,44 @@ describe('PricingPage', () => {
       PACKAGES_CONTENT.request.message(PACKAGE_TEXTS[PACKAGE_CATALOG[1].id].name),
     );
   });
+});
+
+describe('PricingPage requests', () => {
+  const requestFrom = async (index: number) => {
+    const link = Array.from(
+      document.querySelectorAll('app-price-card')[index].querySelectorAll('a'),
+    ).find((item) => item.textContent?.trim() === PACKAGES_CONTENT.request.label);
+    link?.click();
+    await TestBed.inject(ApplicationRef).whenStable();
+  };
+
+  it('keeps a draft that the visitor already wrote and adds the package line after it', async () => {
+    render();
+    const store = TestBed.inject(ContactDraftStore);
+    store.save({ message: 'My own words', startedAt: 1 });
+    await requestFrom(0);
+    const line = PACKAGES_CONTENT.request.message(PACKAGE_TEXTS[PACKAGE_CATALOG[0].id].name);
+    expect(store.read()?.message).toBe(`My own words\n${line}`);
+    expect(store.read()?.startedAt).toBe(1);
+    await requestFrom(0);
+    expect(store.read()?.message).toBe(`My own words\n${line}`);
+  });
+});
+
+describe('PricingPage sections', () => {
+  it.each(['refund-and-changes', 'monthly-costs'])(
+    'moves the focus to the heading of the section %s that a link opens',
+    async (fragment) => {
+      TestBed.configureTestingModule({
+        providers: [provideRouter([{ path: '', component: PricingPage }])],
+      });
+      const harness = await RouterTestingHarness.create();
+      await harness.navigateByUrl(`/#${fragment}`, PricingPage);
+      const heading = document.querySelector(`#${fragment} h2`);
+      expect(heading?.getAttribute('tabindex')).toBe('-1');
+      expect(document.activeElement).toBe(heading);
+    },
+  );
 });
 
 describe('PricingPage prices', () => {

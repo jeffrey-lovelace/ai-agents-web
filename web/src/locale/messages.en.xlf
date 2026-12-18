@@ -54,12 +54,6 @@
         <target>No, it is on paper</target>
       </segment>
     </unit>
-    <unit id="1245846285389687515">
-      <segment state="translated">
-        <source>Costos mensuales aparte</source>
-        <target>Monthly costs are separate</target>
-      </segment>
-    </unit>
     <unit id="1283286640947944085">
       <segment state="translated">
         <source>¿Qué tarea tienes en mente?</source>
@@ -231,7 +225,7 @@
     <unit id="2014804034347076656">
       <segment state="translated">
         <source>Quiero pedir el paquete «<ph id="0" equiv="name" disp="packageName"/>».</source>
-        <target>I want to order the "<ph id="0" equiv="name" disp="packageName"/>" package.</target>
+        <target>I want to order the &quot;<ph id="0" equiv="name" disp="packageName"/>&quot; package.</target>
       </segment>
     </unit>
     <unit id="2090485092107532642">
@@ -286,12 +280,6 @@
       <segment state="translated">
         <source>Cambios</source>
         <target>Changes</target>
-      </segment>
-    </unit>
-    <unit id="2460085509956986873">
-      <segment state="translated">
-        <source>Reembolso completo antes de empezar</source>
-        <target>Full refund before work starts</target>
       </segment>
     </unit>
     <unit id="2461918959752752253">
@@ -846,6 +834,12 @@
         <target>AI usage</target>
       </segment>
     </unit>
+    <unit id="5703789394938798274">
+      <segment state="translated">
+        <source>Aparte del pago único: soporte de <ph id="0" equiv="price" disp="SUPPORT_PRICE"/> USD al mes, a nosotros, con el primer mes incluido. WhatsApp se paga a Meta y la IA a tu proveedor, desde tu cuenta.</source>
+        <target>Apart from the one-time payment: support at <ph id="0" equiv="price" disp="SUPPORT_PRICE"/> USD a month, paid to us, first month included. WhatsApp is paid to Meta and AI to your provider, from your account.</target>
+      </segment>
+    </unit>
     <unit id="5709437160702678118">
       <segment state="translated">
         <source>Lo que construimos</source>
@@ -934,6 +928,12 @@
       <segment state="translated">
         <source>Mensaje</source>
         <target>Message</target>
+      </segment>
+    </unit>
+    <unit id="6210106829423221911">
+      <segment state="translated">
+        <source>Reembolso completo antes de empezar, <ph id="0" equiv="percent" disp="REFUND_AFTER_WORK_STARTS_PERCENT"/>% antes de la primera entrega, ninguno después de aceptarla</source>
+        <target>Full refund before work starts, <ph id="0" equiv="percent" disp="REFUND_AFTER_WORK_STARTS_PERCENT"/>% before the first delivery, none after you accept it</target>
       </segment>
     </unit>
     <unit id="6219599159605538061">
@@ -1246,6 +1246,12 @@
       <segment state="translated">
         <source>Parte de la información está en papel: hay que pasarla a digital.</source>
         <target>Part of the information is on paper: it has to be made digital.</target>
+      </segment>
+    </unit>
+    <unit id="7739966753090163213">
+      <segment state="translated">
+        <source>Aparte del pago único: soporte de <ph id="0" equiv="price" disp="SUPPORT_PRICE"/> USD al mes, a nosotros, con el primer mes incluido. La IA se paga a tu proveedor, desde tu cuenta.</source>
+        <target>Apart from the one-time payment: support at <ph id="0" equiv="price" disp="SUPPORT_PRICE"/> USD a month, paid to us, first month included. AI is paid to your provider, from your account.</target>
       </segment>
     </unit>
     <unit id="7753414955810370344">

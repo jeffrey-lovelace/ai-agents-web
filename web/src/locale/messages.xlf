@@ -46,11 +46,6 @@
         <source>No, está en papel</source>
       </segment>
     </unit>
-    <unit id="1245846285389687515">
-      <segment>
-        <source>Costos mensuales aparte</source>
-      </segment>
-    </unit>
     <unit id="1283286640947944085">
       <segment>
         <source>¿Qué tarea tienes en mente?</source>
@@ -239,11 +234,6 @@
     <unit id="2424381464835504062">
       <segment>
         <source>Cambios</source>
-      </segment>
-    </unit>
-    <unit id="2460085509956986873">
-      <segment>
-        <source>Reembolso completo antes de empezar</source>
       </segment>
     </unit>
     <unit id="2461918959752752253">
@@ -706,6 +696,11 @@
         <source>Uso de IA</source>
       </segment>
     </unit>
+    <unit id="5703789394938798274">
+      <segment>
+        <source>Aparte del pago único: soporte de <ph id="0" equiv="price" disp="SUPPORT_PRICE"/> USD al mes, a nosotros, con el primer mes incluido. WhatsApp se paga a Meta y la IA a tu proveedor, desde tu cuenta.</source>
+      </segment>
+    </unit>
     <unit id="5709437160702678118">
       <segment>
         <source>Lo que construimos</source>
@@ -779,6 +774,11 @@
     <unit id="6181392829528060012">
       <segment>
         <source>Mensaje</source>
+      </segment>
+    </unit>
+    <unit id="6210106829423221911">
+      <segment>
+        <source>Reembolso completo antes de empezar, <ph id="0" equiv="percent" disp="REFUND_AFTER_WORK_STARTS_PERCENT"/>% antes de la primera entrega, ninguno después de aceptarla</source>
       </segment>
     </unit>
     <unit id="6219599159605538061">
@@ -1039,6 +1039,11 @@
     <unit id="7732228185956385549">
       <segment>
         <source>Parte de la información está en papel: hay que pasarla a digital.</source>
+      </segment>
+    </unit>
+    <unit id="7739966753090163213">
+      <segment>
+        <source>Aparte del pago único: soporte de <ph id="0" equiv="price" disp="SUPPORT_PRICE"/> USD al mes, a nosotros, con el primer mes incluido. La IA se paga a tu proveedor, desde tu cuenta.</source>
       </segment>
     </unit>
     <unit id="7753414955810370344">

@@ -56,7 +56,7 @@ export function buildPackageView(
       },
       {
         label: labels.monthly,
-        values: [content.monthlyShort],
+        values: [text.usesWhatsApp ? content.monthlyWithWhatsApp : content.monthlyWithoutWhatsApp],
         link: { text: content.monthlyLink, fragment: COSTS_SECTION },
       },
     ],
