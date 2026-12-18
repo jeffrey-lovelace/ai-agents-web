@@ -82,6 +82,7 @@ describe('ContactForm', () => {
       company: null,
       reason: 'AgentHelp',
       website: '',
+      language: 'es',
     });
 
     call.flush(null, { status: 202, statusText: 'Accepted' });
