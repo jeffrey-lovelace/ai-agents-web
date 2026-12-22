@@ -11,7 +11,7 @@ export const PRICE_GUIDE_CONTENT: PriceGuideContent = {
   },
   market: {
     heading: $localize`Lo que cobra el mercado`,
-    intro: $localize`Son precios que otras empresas publican, no los nuestros. De cada proveedor de América Latina tomamos el plan más barato con un agente de IA que ellos instalan y el más barato que agenda citas. No contamos las plataformas de autoservicio, los proveedores que no dicen cuánto cuesta instalar o en qué país están, los precios que mezclan lo propio con lo que cobra el mercado, las implementaciones medianas, la lectura de documentos ni un asistente de reservas de PeoplePerHour, porque no pudimos confirmar su precio en dólares. Cada cifra tiene su fuente y la fecha en que se publicó o en que la leímos. Algunos precios no incluyen impuestos. Revisamos esta página cada trimestre.`,
+    intro: $localize`Son precios que otras empresas publican, no los nuestros. De cada proveedor de América Latina tomamos el plan más barato con un agente de IA que ellos instalan y el más barato que agenda citas. No contamos las plataformas de autoservicio, los proveedores que no dicen cuánto cuesta instalar o en qué país están, los precios que mezclan lo propio con lo que cobra el mercado, la lectura de documentos ni un asistente de reservas de PeoplePerHour, porque no pudimos confirmar su precio en dólares. Cada cifra tiene su fuente y la fecha en que se publicó o en que la leímos. La muestra sale de búsquedas en la web: no están todos los proveedores. Revisamos esta página cada trimestre.`,
     bands: {
       marketplaces: {
         name: $localize`Plataformas de freelancers`,
@@ -69,7 +69,7 @@ export const PRICE_GUIDE_CONTENT: PriceGuideContent = {
   totals: {
     heading: $localize`Lo que pagas en total, comparado`,
     method: (supportFromMonth) =>
-      $localize`Sumamos el precio de instalación publicado más bajo y la cuota más baja de cada mes en que se paga. En nuestro caso sumamos el paquete y el soporte mensual desde el mes ${supportFromMonth}:month:. Los cargos de Meta quedan fuera para todos, y también el uso de IA que se paga aparte. Cuando una cuota ya incluye la IA, no se puede separar. El agente de citas solo se compara con ofertas cuya página incluye agendar citas. Solo aparecen los proveedores de América Latina que publican lo necesario para calcularlo, y no todas las ofertas incluyen lo mismo. Para contar quién cuesta menos o más, cada proveedor cuenta una vez, por su oferta más barata en cada plazo.`,
+      $localize`Sumamos el precio de instalación publicado más bajo y la cuota más baja de cada mes en que se paga. En nuestro caso sumamos el paquete y el soporte mensual desde el mes ${supportFromMonth}:month:. Los cargos de Meta quedan fuera para todos, y también el uso de IA que se paga aparte. Cuando una cuota ya incluye la IA, no se puede separar. El agente de citas solo se compara con ofertas cuya página incluye agendar citas. Solo aparecen los proveedores de América Latina que publican lo necesario para calcularlo, y no todas las ofertas incluyen lo mismo. No sumamos impuestos: algunos proveedores publican sus precios sin IVA o IGV y habría que agregarlos. Para contar quién cuesta menos o más, cada proveedor cuenta una vez, por su oferta más barata en cada plazo.`,
     us: $localize`Nosotros`,
     provider: $localize`Proveedor`,
     caption: (packageName) =>

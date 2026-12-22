@@ -21,4 +21,4 @@ row. At two, run the `retrospective` skill.
 | The font swap changed line breaks on narrow screens, so the Portuguese hero shifted (CLS 0.112) | web | 1 | 2026-12-18 | Resolved: width-matched fallback fonts and stable hero rows |
 | A new required request field would have broken requests from the web still live during the deploy | api | 1 | 2026-12-18 | Resolved: `Language` optional for one release, rule in the system map |
 | A market comparison left out or mixed in offers against the rule the page states, which skewed its ranges | web | 3 | 2026-12-22 | Fixed again: same rule for all, mixed pages left out; retrospective due |
-| Figures from a provider page were misstated: optional fee added, a total read as extra, the wrong plan | web | 1 | 2026-12-22 | Fixed: notes and fields per offer, tested totals; owner checks by eye |
+| Figures from a provider page were misstated: optional fee added, a total read as extra, the wrong plan | web | 2 | 2026-12-22 | Fixed again after the owner side read the pages; retrospective due |

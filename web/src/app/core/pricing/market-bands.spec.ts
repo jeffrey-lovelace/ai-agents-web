@@ -54,7 +54,7 @@ describe('Market bands', () => {
 
   // The ranges of "Reading" in docs/business/pricing-study.md.
   it.each([
-    ['latam', { min: 0, max: 4000 }, { min: 0, max: 299 }],
+    ['latam', { min: 0, max: 8957 }, { min: 0, max: 448 }],
     ['agencies', { min: 1000, max: 15000 }, { min: 200, max: 5000 }],
   ])('sums up the %s band from its figures', (id, setup, monthly) => {
     const band = bandOf(id);

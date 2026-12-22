@@ -7,9 +7,9 @@ The lead decides from this file. The owner keeps payment and AI provider account
 ## Packages (#14)
 
 One USD price for every customer. Customers who pay through BNB pay the same amount in Bs at the official
-BCB rate of the payment day. Market bands: marketplaces 30-330, LATAM entry plans 0-4,000 setup and
-0-299 a month (19 providers; 14 install for less than 690), US/EU agencies 1,000-15,000. Total over 12 months
-with support: 7 of 15 providers cost less than the enquiry agent, 3 of 5 less than the appointment agent.
+BCB rate of the payment day. Market bands: marketplaces 30-330, LATAM entry plans 0-8,957 setup and
+0-448 a month (29 providers; 20 install for less than 690), US/EU agencies 1,000-15,000. Total over 12 months
+with support: 13 of 25 providers cost less than the enquiry agent, 6 of 10 less than the appointment agent.
 
 |                   | Enquiry agent                                                                             | Appointment agent                                                                                | Document reading                                                                                                      |
 | ----------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
