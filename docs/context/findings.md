@@ -14,9 +14,10 @@ row. At two, run the `retrospective` skill.
 | Contact alert could stay silent on the first request after a quiet day                                        | infra  | 1     | 2026-12-16 | Resolved: five minute window                                               |
 | Agent instructions contradicted each other between lead and approver                                          | agents | 1     | 2026-12-16 | Resolved in both files                                                     |
 | An owner decision given with the requirement was left out of the visitor text                                 | web    | 1     | 2026-12-17 | Resolved: spec checks the account setup text                               |
-| A component called new behavior that no test covered, so removing the call kept every test green              | web    | 1     | 2026-12-17 | Resolved: component tests through an injected service                      |
+| A component called new behavior that no test covered, so removing the call kept every test green              | web    | 2     | 2026-12-22 | Fixed again in the price guide spec; retrospective due                     |
 | Machine translations could reach prod visitors with no fluent review                                          | web    | 1     | 2026-12-17 | Resolved: `check-languages --release` in the prod deployment               |
 | Home links and the router used `/en/` and `/pt/`, which Static Web Apps redirects                             | web    | 1     | 2026-12-17 | Resolved: `SiteLocationStrategy`, checked in `check-languages`             |
 | A CSS token used in components was never defined, so price cards had no padding and no check failed | web | 1 | 2026-12-18 | Resolved: `--space-5` defined |
 | The font swap changed line breaks on narrow screens, so the Portuguese hero shifted (CLS 0.112) | web | 1 | 2026-12-18 | Resolved: width-matched fallback fonts and stable hero rows |
 | A new required request field would have broken requests from the web still live during the deploy | api | 1 | 2026-12-18 | Resolved: `Language` optional for one release, rule in the system map |
+| A market comparison left out or mixed in offers against the rule the page states, which skewed its ranges | web | 1 | 2026-12-22 | Resolved: spec holds the ranges of the pricing study |

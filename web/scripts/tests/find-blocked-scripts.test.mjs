@@ -25,3 +25,24 @@ test('does not take another type for a data block', () => {
   assert.equal(findBlockedScripts('<script data-type="application/json">x()</script>').length, 1);
   assert.equal(findBlockedScripts('<script type="application/ld+json+x">x()</script>').length, 1);
 });
+
+test('reads the first of repeated attributes, as the browser does', () => {
+  const html = '<script type="text/javascript" type="application/ld+json">x()</script>';
+  assert.equal(findBlockedScripts(html).length, 1);
+});
+
+test('does not read an attribute inside the value of another one', () => {
+  for (const tag of [
+    `<script data-x=' type="application/ld+json"'>`,
+    `<script data-x=" src=main.js">`,
+    `<script data-x='>' >`,
+  ]) {
+    assert.equal(findBlockedScripts(`${tag}x()</script>`).length, 1, tag);
+  }
+});
+
+test('blocks a tag that it cannot read to the end, or with an empty src', () => {
+  assert.equal(findBlockedScripts('<script a="b type="application/json">x()</script>').length, 1);
+  assert.equal(findBlockedScripts('<script src>x()</script>').length, 1);
+  assert.equal(findBlockedScripts('<SCRIPT>x()</SCRIPT>').length, 1);
+});

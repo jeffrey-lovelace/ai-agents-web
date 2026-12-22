@@ -18,13 +18,17 @@ describe('Market bands', () => {
       expect(source.url, id).toMatch(/^https:\/\//);
       expect(source.date, id).toMatch(ISO_DATE);
       expect(Number.isNaN(Date.parse(source.date)), id).toBe(false);
+      if (source.updated) {
+        expect(source.updated, id).toMatch(ISO_DATE);
+        expect(source.updated >= source.date, id).toBe(true);
+      }
       expect(source.publisher.length, id).toBeGreaterThan(0);
     }
   });
 
   it('does not date a source after the review of the guide', () => {
     for (const { id, source } of figures) {
-      expect(source.date <= GUIDE_REVIEWED_ON, id).toBe(true);
+      expect((source.updated ?? source.date) <= GUIDE_REVIEWED_ON, id).toBe(true);
     }
   });
 
@@ -38,13 +42,17 @@ describe('Market bands', () => {
     }
   });
 
-  it('sums up a band from its figures', () => {
-    const latam = MARKET_BANDS.find((band) => band.id === 'latam');
-    if (!latam) {
+  // The ranges of "Reading" in docs/business/pricing-study.md.
+  it.each([
+    ['latam', { min: 300, max: 2500 }, { min: 80, max: 500 }],
+    ['agencies', { min: 1000, max: 15000 }, { min: 200, max: 5000 }],
+  ])('sums up the %s band from its figures', (id, setup, monthly) => {
+    const band = MARKET_BANDS.find((item) => item.id === id);
+    if (!band) {
       throw new Error('Missing band');
     }
-    expect(setupBounds(latam)).toMatchObject({ min: 200, max: 2500 });
-    expect(monthlyBounds(latam)).toMatchObject({ min: 80, max: 830 });
+    expect(setupBounds(band)).toMatchObject(setup);
+    expect(monthlyBounds(band)).toMatchObject(monthly);
   });
 
   it('still holds the claim of the guide: our prices sit inside the LATAM band', () => {

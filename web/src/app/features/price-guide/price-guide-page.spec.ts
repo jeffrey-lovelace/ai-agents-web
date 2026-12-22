@@ -67,6 +67,57 @@ describe('PriceGuidePage', () => {
     expect(cards).toHaveLength(PACKAGE_CATALOG.length - 1);
   });
 
+  it('says where our prices stand in the market', () => {
+    const { element } = render();
+    const { heading, text } = SITE_CONTENT.priceGuide.market.placement;
+    const prices = {
+      enquiry: formatPrice(690, 'es'),
+      appointment: formatPrice(1090, 'es'),
+      support: formatPrice(MONTHLY_SUPPORT.priceMonthly, 'es'),
+    };
+
+    expect(element.textContent).toContain(heading);
+    expect(element.textContent).toContain(text(prices));
+  });
+
+  it('shows what is paid every month', () => {
+    const { element } = render();
+    const block = element.querySelector('app-monthly-costs');
+
+    expect(block?.textContent).toContain(SITE_CONTENT.pricing.monthlyCosts.messages.name);
+  });
+
+  it('does not quote or place a chat package that has no price', () => {
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter(routes),
+        {
+          provide: PACKAGE_TERMS,
+          useValue: PACKAGE_CATALOG.map((terms) =>
+            terms.id === 'enquiry' ? { ...terms, price: null } : terms,
+          ),
+        },
+      ],
+    });
+    const fixture = TestBed.createComponent(PriceGuidePage);
+    fixture.detectChanges();
+    const element = fixture.nativeElement as HTMLElement;
+
+    const { faq, market } = SITE_CONTENT.priceGuide;
+    expect(element.textContent).not.toContain(market.placement.heading);
+    const names = jsonLd()['@graph'].find((node) => node['@type'] === 'FAQPage')?.['mainEntity'];
+    expect((names as { name: string }[]).map((question) => question.name)).toEqual(
+      faq.others.map((question) => question.question),
+    );
+  });
+
+  it('gives the article the headline that the page shows', () => {
+    const { element } = render();
+    const article = jsonLd()['@graph'].find((node) => node['@type'] === 'Article');
+
+    expect(article?.['headline']).toBe(element.querySelector('h1')?.textContent?.trim());
+  });
+
   it('gives every market figure a link to its source and the date of the source', () => {
     const { element } = render();
     const links = [...element.querySelectorAll<HTMLAnchorElement>('app-market-comparison a')];

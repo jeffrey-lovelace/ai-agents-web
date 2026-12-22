@@ -20,6 +20,8 @@ export interface MarketSource {
   readonly url: string;
   /** ISO date (YYYY-MM-DD). */
   readonly date: string;
+  /** ISO date of the last update that the article states. */
+  readonly updated?: string;
   /** `published` is the date of the article. `consulted` is the day we read an offer that has no date. */
   readonly dateKind: 'published' | 'consulted';
 }
@@ -63,17 +65,11 @@ const FALC: MarketSource = {
   dateKind: 'published',
 };
 
-const AXTRA: MarketSource = {
-  publisher: 'Axtra Technology',
-  url: 'https://axtratechnology.com/es/blog/cuanto-cuesta-un-agente-de-ia-para-whatsapp/',
-  date: '2026-11-21',
-  dateKind: 'published',
-};
-
 const HEEYA: MarketSource = {
   publisher: 'Heeya',
   url: 'https://heeya.fr/en/blog/how-much-does-an-ai-chatbot-cost-2026',
   date: '2026-05-08',
+  updated: '2026-12-05',
   dateKind: 'published',
 };
 
@@ -81,6 +77,7 @@ const SUPERDUPR: MarketSource = {
   publisher: 'SuperDupr',
   url: 'https://superdupr.com/blog/ai-automation-pricing',
   date: '2026-04-06',
+  updated: '2026-11-20',
   dateKind: 'published',
 };
 
@@ -116,12 +113,6 @@ export const MARKET_BANDS: readonly MarketBand[] = [
         monthly: { min: 250, max: 500 },
         source: FALC,
       },
-      {
-        id: 'axtraChatbot',
-        setup: { min: 200, max: 1000 },
-        monthly: { min: 130, max: 830 },
-        source: AXTRA,
-      },
     ],
   },
   {
@@ -137,6 +128,12 @@ export const MARKET_BANDS: readonly MarketBand[] = [
         id: 'superduprCustom',
         // Its 30 to 100 a month are API fees, not what a provider charges, so they are not a monthly price.
         setup: { min: 1000, max: 5000 },
+        source: SUPERDUPR,
+      },
+      {
+        id: 'superduprPackage',
+        setup: { min: 5000, max: 10000 },
+        monthly: { min: 200, max: 2000 },
         source: SUPERDUPR,
       },
     ],

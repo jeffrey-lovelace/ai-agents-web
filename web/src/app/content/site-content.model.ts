@@ -246,6 +246,7 @@ export interface PriceGuideContent {
     readonly dateText: {
       readonly published: (date: string) => string;
       readonly consulted: (date: string) => string;
+      readonly updated: (date: string) => string;
     };
     readonly placement: {
       readonly heading: string;
@@ -254,7 +255,9 @@ export interface PriceGuideContent {
   };
   readonly faq: {
     readonly heading: string;
-    readonly items: (prices: GuidePrices) => readonly FrequentQuestion[];
+    /** Quotes the prices of both chat packages, so it only shows when both have one. */
+    readonly price: (prices: GuidePrices) => FrequentQuestion;
+    readonly others: readonly FrequentQuestion[];
   };
   readonly next: {
     readonly heading: string;

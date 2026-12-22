@@ -152,10 +152,10 @@ export class MarketComparison {
     };
   }
 
-  private dateText({ date, dateKind }: MarketSource): string {
+  private dateText({ date, dateKind, updated }: MarketSource): string {
+    const words = this.content.dateText;
     const day = formatDay(date, this.locale);
-    return dateKind === 'published'
-      ? this.content.dateText.published(day)
-      : this.content.dateText.consulted(day);
+    const first = dateKind === 'published' ? words.published(day) : words.consulted(day);
+    return updated ? `${first}, ${words.updated(formatDay(updated, this.locale))}` : first;
   }
 }

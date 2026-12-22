@@ -42,7 +42,9 @@ without public prices.
 | SuperDupr's own chatbot or scheduling package | 5,000-10,000   | 200-2,000; support 300-1,500            | same                                                                                                    |
 
 **Reading.** Three bands: marketplaces (30-330, one or two revisions, days), LATAM small providers (300-2,500
-setup, 80-500 a month), US/EU agencies (1,000-15,000, 200-5,000 a month). A senior developer who delivers in
+setup, 80-500 a month; without subscription products such as Aurora Inbox, whose
+[price page](https://aurorainbox.com/precios) sells plans you sign up for, read 2026-12-22, advanced agents or
+mid-size implementations), US/EU agencies (1,000-15,000, 200-5,000 a month). A senior developer who delivers in
 writing, with the customer's own accounts, fits the upper LATAM band and the lower agency band.
 
 ### Refunds and rounds of changes

@@ -2,7 +2,7 @@ import { Component, DestroyRef, inject, LOCALE_ID } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { PACKAGE_TEXTS } from '../../content/packages-content';
 import { SITE_CONTENT } from '../../content/site-content';
-import { GuidePrices } from '../../content/site-content.model';
+import { FrequentQuestion, GuidePrices } from '../../content/site-content.model';
 import { LANGUAGE } from '../../core/i18n/language';
 import { PageLinkPipe } from '../../core/i18n/page-link';
 import { addressOf } from '../../core/i18n/site-addresses';
@@ -173,14 +173,14 @@ export class PriceGuidePage {
   protected readonly packagesContent = SITE_CONTENT.pricing.packages;
   protected readonly monthlyCosts = SITE_CONTENT.pricing.monthlyCosts;
 
-  private readonly prices: GuidePrices = this.guidePrices();
+  /** Null while a chat package has no price: nothing can then quote them or place them in the market. */
+  private readonly chatPrices: GuidePrices | null = this.buildChatPrices();
   protected readonly updated = this.content.updatedLabel(formatDay(GUIDE_REVIEWED_ON, this.locale));
-  protected readonly supportNote = this.content.ours.supportNote(this.prices.support);
-  protected readonly questions = this.content.faq.items(this.prices);
+  protected readonly supportNote = this.content.ours.supportNote(this.supportPrice());
+  protected readonly questions = this.buildQuestions();
   protected readonly packages: readonly OurPackage[] = this.buildPackages();
-  /** Without a price for both chat packages there is nothing to place against the market. */
-  protected readonly placement = this.hasChatPrices()
-    ? this.content.market.placement.text(this.prices)
+  protected readonly placement = this.chatPrices
+    ? this.content.market.placement.text(this.chatPrices)
     : null;
 
   constructor() {
@@ -189,7 +189,7 @@ export class PriceGuidePage {
       buildPriceGuideSchema({
         url: `${inject(SiteOrigin).value}${addressOf('priceGuide', inject(LANGUAGE))}`,
         language: inject(LANGUAGE),
-        headline: this.page.title,
+        headline: this.page.heading,
         description: this.page.description,
         publishedOn: GUIDE_PUBLISHED_ON,
         modifiedOn: GUIDE_REVIEWED_ON,
@@ -200,25 +200,31 @@ export class PriceGuidePage {
     inject(DestroyRef).onDestroy(() => structuredData.clear());
   }
 
-  private priceOf(id: PackageId): number | null {
-    return this.terms.find((terms) => terms.id === id)?.price ?? null;
+  private priceText(price: number): string {
+    return formatPrice(price, this.locale);
   }
 
-  private priceText(id: PackageId): string {
-    const price = this.priceOf(id);
-    return price === null ? this.packagesContent.unavailable : formatPrice(price, this.locale);
+  private supportPrice(): string {
+    return this.priceText(MONTHLY_SUPPORT.priceMonthly);
   }
 
-  private guidePrices(): GuidePrices {
+  private buildChatPrices(): GuidePrices | null {
+    const priceOf = (id: PackageId) => this.terms.find((terms) => terms.id === id)?.price ?? null;
+    const enquiry = priceOf('enquiry');
+    const appointment = priceOf('appointment');
+    if (enquiry === null || appointment === null) {
+      return null;
+    }
     return {
-      enquiry: this.priceText('enquiry'),
-      appointment: this.priceText('appointment'),
-      support: formatPrice(MONTHLY_SUPPORT.priceMonthly, this.locale),
+      enquiry: this.priceText(enquiry),
+      appointment: this.priceText(appointment),
+      support: this.supportPrice(),
     };
   }
 
-  private hasChatPrices(): boolean {
-    return this.priceOf('enquiry') !== null && this.priceOf('appointment') !== null;
+  private buildQuestions(): readonly FrequentQuestion[] {
+    const { price, others } = this.content.faq;
+    return this.chatPrices ? [price(this.chatPrices), ...others] : others;
   }
 
   private buildPackages(): readonly OurPackage[] {
@@ -226,7 +232,7 @@ export class PriceGuidePage {
       id: terms.id,
       name: PACKAGE_TEXTS[terms.id].name,
       summary: PACKAGE_TEXTS[terms.id].summary,
-      price: this.priceText(terms.id),
+      price: terms.price === null ? this.packagesContent.unavailable : this.priceText(terms.price),
       delivery: this.packagesContent.deliveryText(terms.deliveryBusinessDays),
     }));
   }

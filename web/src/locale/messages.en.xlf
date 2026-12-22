@@ -114,6 +114,12 @@
         <target>Agent with memory, CRM and calendar</target>
       </segment>
     </unit>
+    <unit id="1401185116169039352">
+      <segment state="translated">
+        <source>Paquete propio de SuperDupr: chatbot o agenda de citas</source>
+        <target>SuperDupr's own package: chatbot or appointment scheduling</target>
+      </segment>
+    </unit>
     <unit id="1441869666896917689">
       <segment state="translated">
         <source>Bot básico: preguntas frecuentes y calificación simple</source>
@@ -642,6 +648,12 @@
         <target>The agent starts working and we support you through the launch.</target>
       </segment>
     </unit>
+    <unit id="3874929694375063776">
+      <segment state="translated">
+        <source>actualizado el <ph id="0" equiv="date" disp="date"/></source>
+        <target>updated on <ph id="0" equiv="date" disp="date"/></target>
+      </segment>
+    </unit>
     <unit id="3964194227078158174">
       <segment state="translated">
         <source>A las 16:30, gracias.</source>
@@ -940,6 +952,12 @@
       <segment state="translated">
         <source>Conectan el agente con tu agenda, tu correo, tus planillas o tu sistema de gestión.</source>
         <target>They connect the agent to your calendar, your email, your spreadsheets or your management system.</target>
+      </segment>
+    </unit>
+    <unit id="5411040752599692257">
+      <segment state="translated">
+        <source>Son precios que otras empresas publican, no los nuestros. Elegimos ofertas parecidas a nuestros paquetes de chat. Quedan fuera los agentes con pagos o varios canales, las implementaciones medianas, las plataformas y los productos por suscripción, la lectura de documentos y un asistente de reservas de PeoplePerHour, porque no pudimos confirmar su precio en dólares. Cada cifra tiene su fuente y la fecha en que se publicó o en que la leímos. Los precios cambian, y revisamos esta página cada trimestre.</source>
+        <target>These are prices that other companies publish, not ours. We picked offers similar to our chat packages. Left out are agents with payments or several channels, mid-size implementations, platforms and subscription products, document reading, and a PeoplePerHour booking assistant, because we could not confirm its price in dollars. Each figure has its source and the date it was published or we read it. Prices change, and we review this page every quarter.</target>
       </segment>
     </unit>
     <unit id="5447297917740266271">
@@ -1326,12 +1344,6 @@
         <target>Output to Google Sheets or Excel online</target>
       </segment>
     </unit>
-    <unit id="718729004425261885">
-      <segment state="translated">
-        <source>Son precios que otras empresas publican, no los nuestros. Elegimos ofertas parecidas a nuestros paquetes: quedan fuera los agentes con pagos o varios canales y las plataformas donde configuras el agente tú mismo, que cuestan menos. Cada cifra tiene su fuente y la fecha en que se publicó o en que la leímos. Los precios cambian, y revisamos esta página cada trimestre.</source>
-        <target>These are prices that other companies publish, not ours. We picked offers similar to our packages: agents with payments or several channels are left out, as are platforms where you set up the agent yourself, which cost less. Each figure has its source and the date it was published or we read it. Prices change, and we review this page every quarter.</target>
-      </segment>
-    </unit>
     <unit id="7201053455100480821">
       <segment state="translated">
         <source>publicado el <ph id="0" equiv="date" disp="date"/></source>
@@ -1366,12 +1378,6 @@
       <segment state="translated">
         <source>Alojamiento del agente</source>
         <target>Hosting of the agent</target>
-      </segment>
-    </unit>
-    <unit id="7278167231300479828">
-      <segment state="translated">
-        <source>Chatbot con IA de una plataforma de mensajería, según Axtra</source>
-        <target>AI chatbot from a messaging platform, as reported by Axtra</target>
       </segment>
     </unit>
     <unit id="7332750694780531538">

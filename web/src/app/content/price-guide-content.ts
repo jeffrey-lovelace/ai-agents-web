@@ -11,7 +11,7 @@ export const PRICE_GUIDE_CONTENT: PriceGuideContent = {
   },
   market: {
     heading: $localize`Lo que cobra el mercado`,
-    intro: $localize`Son precios que otras empresas publican, no los nuestros. Elegimos ofertas parecidas a nuestros paquetes: quedan fuera los agentes con pagos o varios canales y las plataformas donde configuras el agente tú mismo, que cuestan menos. Cada cifra tiene su fuente y la fecha en que se publicó o en que la leímos. Los precios cambian, y revisamos esta página cada trimestre.`,
+    intro: $localize`Son precios que otras empresas publican, no los nuestros. Elegimos ofertas parecidas a nuestros paquetes de chat. Quedan fuera los agentes con pagos o varios canales, las implementaciones medianas, las plataformas y los productos por suscripción, la lectura de documentos y un asistente de reservas de PeoplePerHour, porque no pudimos confirmar su precio en dólares. Cada cifra tiene su fuente y la fecha en que se publicó o en que la leímos. Los precios cambian, y revisamos esta página cada trimestre.`,
     bands: {
       marketplaces: {
         name: $localize`Plataformas de freelancers`,
@@ -31,9 +31,9 @@ export const PRICE_GUIDE_CONTENT: PriceGuideContent = {
       fiverrBooking: $localize`Bot de reservas de citas con IA`,
       falcBasic: $localize`Bot básico: preguntas frecuentes y calificación simple`,
       falcCalendar: $localize`Agente con memoria, CRM y calendario`,
-      axtraChatbot: $localize`Chatbot con IA de una plataforma de mensajería, según Axtra`,
       heeyaAgency: $localize`Chatbot hecho por una agencia`,
       superduprCustom: $localize`Chatbot a medida, según el rango de mercado que publica SuperDupr`,
+      superduprPackage: $localize`Paquete propio de SuperDupr: chatbot o agenda de citas`,
     },
     labels: {
       setup: $localize`Pago único`,
@@ -47,6 +47,7 @@ export const PRICE_GUIDE_CONTENT: PriceGuideContent = {
     dateText: {
       published: (date) => $localize`publicado el ${date}:date:`,
       consulted: (date) => $localize`leído el ${date}:date:`,
+      updated: (date) => $localize`actualizado el ${date}:date:`,
     },
     placement: {
       heading: $localize`Dónde quedan nuestros precios`,
@@ -56,11 +57,11 @@ export const PRICE_GUIDE_CONTENT: PriceGuideContent = {
   },
   faq: {
     heading: $localize`Preguntas frecuentes`,
-    items: ({ enquiry, appointment, support }) => [
-      {
-        question: $localize`¿Cuánto cuesta un agente de IA para WhatsApp?`,
-        answer: $localize`Nuestro agente de consultas cuesta ${enquiry}:enquiry: y el de citas ${appointment}:appointment:, en un solo pago. Después, Meta cobra a tu cuenta los mensajes que pasen del límite gratuito y el proveedor de IA cobra lo que uses. Nuestro soporte mensual cuesta ${support}:support: al mes, y el primer mes viene incluido.`,
-      },
+    price: ({ enquiry, appointment, support }) => ({
+      question: $localize`¿Cuánto cuesta un agente de IA para WhatsApp?`,
+      answer: $localize`Nuestro agente de consultas cuesta ${enquiry}:enquiry: y el de citas ${appointment}:appointment:, en un solo pago. Después, Meta cobra a tu cuenta los mensajes que pasen del límite gratuito y el proveedor de IA cobra lo que uses. Nuestro soporte mensual cuesta ${support}:support: al mes, y el primer mes viene incluido.`,
+    }),
+    others: [
       {
         question: $localize`¿Por qué los precios del mercado son tan distintos?`,
         answer: $localize`Porque cada oferta incluye cosas distintas: cuántos canales, cuánta información, si agenda citas o se conecta a un CRM, cuántos cambios y si cobra soporte cada mes. Antes de comparar, pregunta qué incluye cada precio.`,
