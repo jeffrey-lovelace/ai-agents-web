@@ -39,13 +39,20 @@ export interface MarketBand {
 }
 
 /** The day the figures below were read and checked against their sources. */
-export const GUIDE_REVIEWED_ON = '2026-12-18';
-export const GUIDE_PUBLISHED_ON = '2026-12-18';
+export const GUIDE_REVIEWED_ON = '2026-12-22';
+export const GUIDE_PUBLISHED_ON = '2026-12-22';
 
 const FIVERR_WHATSAPP_GIG: MarketSource = {
   publisher: 'Fiverr',
   url: 'https://fiverr.com/sashanclrp/build-your-whatsapp-ai-customer-support-agent',
-  date: '2026-12-18',
+  date: '2026-12-22',
+  dateKind: 'consulted',
+};
+
+const FIVERR_BOOKING_GIG: MarketSource = {
+  publisher: 'Fiverr',
+  url: 'https://fiverr.com/hyperbuild/build-an-ai-appointment-booking-system-for-your-business',
+  date: '2026-12-22',
   dateKind: 'consulted',
 };
 
@@ -82,10 +89,15 @@ export const MARKET_BANDS: readonly MarketBand[] = [
     id: 'marketplaces',
     figures: [
       {
-        id: 'fiverr-whatsapp-support',
+        id: 'fiverrSupport',
         setup: { min: 195 },
         monthly: { min: 50, orMore: true },
         source: FIVERR_WHATSAPP_GIG,
+      },
+      {
+        id: 'fiverrBooking',
+        setup: { min: 90 },
+        source: FIVERR_BOOKING_GIG,
       },
     ],
   },
@@ -93,19 +105,19 @@ export const MARKET_BANDS: readonly MarketBand[] = [
     id: 'latam',
     figures: [
       {
-        id: 'falc-basic',
+        id: 'falcBasic',
         setup: { min: 300, max: 700 },
         monthly: { min: 80, max: 200 },
         source: FALC,
       },
       {
-        id: 'falc-calendar',
+        id: 'falcCalendar',
         setup: { min: 800, max: 2500 },
         monthly: { min: 250, max: 500 },
         source: FALC,
       },
       {
-        id: 'axtra-chatbot',
+        id: 'axtraChatbot',
         setup: { min: 200, max: 1000 },
         monthly: { min: 130, max: 830 },
         source: AXTRA,
@@ -116,15 +128,15 @@ export const MARKET_BANDS: readonly MarketBand[] = [
     id: 'agencies',
     figures: [
       {
-        id: 'heeya-agency',
+        id: 'heeyaAgency',
         setup: { min: 1500, max: 15000 },
         monthly: { min: 500, max: 5000 },
         source: HEEYA,
       },
       {
-        id: 'superdupr-custom',
+        id: 'superduprCustom',
+        // Its 30 to 100 a month are API fees, not what a provider charges, so they are not a monthly price.
         setup: { min: 1000, max: 5000 },
-        monthly: { min: 30, max: 100 },
         source: SUPERDUPR,
       },
     ],

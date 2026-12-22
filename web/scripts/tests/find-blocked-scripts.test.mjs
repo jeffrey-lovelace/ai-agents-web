@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { findBlockedScripts } from '../check-inline-scripts.mjs';
+import { findBlockedScripts } from '../find-blocked-scripts.mjs';
 
 test('blocks an inline script that runs', () => {
   assert.equal(findBlockedScripts('<head><script>alert(1)</script></head>').length, 1);
@@ -22,5 +22,6 @@ test('allows the data blocks that the browser never runs', () => {
 
 test('does not take another type for a data block', () => {
   assert.equal(findBlockedScripts('<script type="text/javascript">x()</script>').length, 1);
+  assert.equal(findBlockedScripts('<script data-type="application/json">x()</script>').length, 1);
   assert.equal(findBlockedScripts('<script type="application/ld+json+x">x()</script>').length, 1);
 });

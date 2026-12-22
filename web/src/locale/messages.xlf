@@ -51,11 +51,6 @@
         <source>Ver qué pagas cada mes</source>
       </segment>
     </unit>
-    <unit id="119174133904681596">
-      <segment>
-        <source>Chatbot a medida. Lo mensual son solo las cuotas de uso de la API.</source>
-      </segment>
-    </unit>
     <unit id="1228507392998879916">
       <segment>
         <source>No, está en papel</source>
@@ -264,11 +259,6 @@
     <unit id="2197048900919554515">
       <segment>
         <source>Información digital</source>
-      </segment>
-    </unit>
-    <unit id="2203858242050798892">
-      <segment>
-        <source>Dos costos más, que se pagan directamente desde tu cuenta: los mensajes de WhatsApp a Meta y el uso de IA a tu proveedor. Los detalles y la fuente de Meta están en la sección de costos de cada mes, más arriba.</source>
       </segment>
     </unit>
     <unit id="2268118916326564641">
@@ -711,6 +701,11 @@
         <source>¿Los pasos son siempre los mismos?</source>
       </segment>
     </unit>
+    <unit id="4967737920633139822">
+      <segment>
+        <source>Bot de reservas de citas con IA</source>
+      </segment>
+    </unit>
     <unit id="4984245304390588542">
       <segment>
         <source>Toma menos de una hora a la semana, así que hay poco que ganar.</source>
@@ -846,11 +841,6 @@
         <source>Motivo</source>
       </segment>
     </unit>
-    <unit id="5777321481400863108">
-      <segment>
-        <source>Son precios que otras empresas publican, no los nuestros. Cada cifra tiene su fuente y la fecha en que se publicó o en que la leímos. Los precios cambian, y revisamos esta página cada trimestre.</source>
-      </segment>
-    </unit>
     <unit id="5778077810920325902">
       <segment>
         <source>Pasa los datos de un tipo de documento a una planilla.</source>
@@ -859,6 +849,11 @@
     <unit id="5778977088491422788">
       <segment>
         <source>Quiero automatizar</source>
+      </segment>
+    </unit>
+    <unit id="5796705328652124933">
+      <segment>
+        <source>Chatbot a medida, según el rango de mercado que publica SuperDupr</source>
       </segment>
     </unit>
     <unit id="581391949723657178">
@@ -1081,9 +1076,9 @@
         <source>La planilla de destino</source>
       </segment>
     </unit>
-    <unit id="6969740536098305991">
+    <unit id="1198116645341957156">
       <segment>
-        <source>de <ph id="0" equiv="from" disp="from"/> a <ph id="1" equiv="to" disp="to"/></source>
+        <source>entre <ph id="0" equiv="from" disp="from"/> y <ph id="1" equiv="to" disp="to"/></source>
       </segment>
     </unit>
     <unit id="6998684462912987572">
@@ -1109,6 +1104,11 @@
     <unit id="7159039767307257021">
       <segment>
         <source>Salida a Google Sheets o Excel en línea</source>
+      </segment>
+    </unit>
+    <unit id="718729004425261885">
+      <segment>
+        <source>Son precios que otras empresas publican, no los nuestros. Elegimos ofertas parecidas a nuestros paquetes: quedan fuera los agentes con pagos o varios canales y las plataformas donde configuras el agente tú mismo, que cuestan menos. Cada cifra tiene su fuente y la fecha en que se publicó o en que la leímos. Los precios cambian, y revisamos esta página cada trimestre.</source>
       </segment>
     </unit>
     <unit id="7201053455100480821">
@@ -1199,6 +1199,11 @@
     <unit id="7544158179573569894">
       <segment>
         <source>Hasta 15 campos por documento</source>
+      </segment>
+    </unit>
+    <unit id="7552686337318553308">
+      <segment>
+        <source>Cada mes hay tres costos: nuestro soporte mensual, los mensajes de WhatsApp y el uso de IA. Los dos últimos se pagan a Meta y a tu proveedor de IA, directamente desde tu cuenta. Los detalles y la fuente de Meta están en la sección de costos de cada mes, más arriba.</source>
       </segment>
     </unit>
     <unit id="7563587907007534569">

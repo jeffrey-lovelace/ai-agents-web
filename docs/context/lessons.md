@@ -2,6 +2,11 @@
 
 What surprised us here and how to avoid it. Newest first. Rules in `.claude/rules/learning.md`.
 
+## 2026-12: Below Node 24 a script check passes without running
+
+`import.meta.main` is undefined before Node 24.2, so `check:languages` exits 0 and checks nothing. Run
+`node -v` first: CI uses Node 24. `check:csp` does not depend on it.
+
 ## 2026-12: Many local requests to the contact API hit the rate limit
 
 Start it with `ASPNETCORE_ENVIRONMENT=Development ContactRateLimit__PermitLimit=100 dotnet run --project

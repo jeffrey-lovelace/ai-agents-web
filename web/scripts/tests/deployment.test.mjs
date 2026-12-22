@@ -26,7 +26,7 @@ async function builtSite() {
 
 test('lists every page of the three sites with its translations', () => {
   const sitemap = buildSitemap('https://example.test');
-  assert.equal(sitemap.match(/<loc>/g).length, 18);
+  assert.equal(sitemap.match(/<loc>/g).length, 21);
   assert.match(sitemap, /<loc>https:\/\/example\.test\/pt\/o-que-automatizar<\/loc>/);
   assert.match(sitemap, /hreflang="x-default" href="https:\/\/example\.test\/que-automatizar"/);
 });

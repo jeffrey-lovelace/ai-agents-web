@@ -11,7 +11,7 @@ export const PRICE_GUIDE_CONTENT: PriceGuideContent = {
   },
   market: {
     heading: $localize`Lo que cobra el mercado`,
-    intro: $localize`Son precios que otras empresas publican, no los nuestros. Cada cifra tiene su fuente y la fecha en que se publicó o en que la leímos. Los precios cambian, y revisamos esta página cada trimestre.`,
+    intro: $localize`Son precios que otras empresas publican, no los nuestros. Elegimos ofertas parecidas a nuestros paquetes: quedan fuera los agentes con pagos o varios canales y las plataformas donde configuras el agente tú mismo, que cuestan menos. Cada cifra tiene su fuente y la fecha en que se publicó o en que la leímos. Los precios cambian, y revisamos esta página cada trimestre.`,
     bands: {
       marketplaces: {
         name: $localize`Plataformas de freelancers`,
@@ -27,12 +27,13 @@ export const PRICE_GUIDE_CONTENT: PriceGuideContent = {
       },
     },
     figures: {
-      'fiverr-whatsapp-support': $localize`Agente de soporte por WhatsApp. Lo mensual es el alojamiento.`,
-      'falc-basic': $localize`Bot básico: preguntas frecuentes y calificación simple`,
-      'falc-calendar': $localize`Agente con memoria, CRM y calendario`,
-      'axtra-chatbot': $localize`Chatbot con IA de una plataforma de mensajería, según Axtra`,
-      'heeya-agency': $localize`Chatbot hecho por una agencia`,
-      'superdupr-custom': $localize`Chatbot a medida. Lo mensual son solo las cuotas de uso de la API.`,
+      fiverrSupport: $localize`Agente de soporte por WhatsApp. Lo mensual es el alojamiento.`,
+      fiverrBooking: $localize`Bot de reservas de citas con IA`,
+      falcBasic: $localize`Bot básico: preguntas frecuentes y calificación simple`,
+      falcCalendar: $localize`Agente con memoria, CRM y calendario`,
+      axtraChatbot: $localize`Chatbot con IA de una plataforma de mensajería, según Axtra`,
+      heeyaAgency: $localize`Chatbot hecho por una agencia`,
+      superduprCustom: $localize`Chatbot a medida, según el rango de mercado que publica SuperDupr`,
     },
     labels: {
       setup: $localize`Pago único`,
@@ -40,7 +41,7 @@ export const PRICE_GUIDE_CONTENT: PriceGuideContent = {
       source: $localize`Fuente`,
     },
     range: {
-      between: (from, to) => $localize`de ${from}:from: a ${to}:to:`,
+      between: (from, to) => $localize`entre ${from}:from: y ${to}:to:`,
       orMore: (from) => $localize`desde ${from}:from:`,
     },
     dateText: {
@@ -66,7 +67,7 @@ export const PRICE_GUIDE_CONTENT: PriceGuideContent = {
       },
       {
         question: $localize`¿Qué pago además del paquete?`,
-        answer: $localize`Dos costos más, que se pagan directamente desde tu cuenta: los mensajes de WhatsApp a Meta y el uso de IA a tu proveedor. Los detalles y la fuente de Meta están en la sección de costos de cada mes, más arriba.`,
+        answer: $localize`Cada mes hay tres costos: nuestro soporte mensual, los mensajes de WhatsApp y el uso de IA. Los dos últimos se pagan a Meta y a tu proveedor de IA, directamente desde tu cuenta. Los detalles y la fuente de Meta están en la sección de costos de cada mes, más arriba.`,
       },
       {
         question: $localize`¿Puedo tener el agente sin WhatsApp?`,

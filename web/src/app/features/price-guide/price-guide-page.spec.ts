@@ -1,4 +1,5 @@
 import { DOCUMENT } from '@angular/common';
+import { LOCALE_ID } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { routes } from '../../app.routes';
@@ -13,7 +14,11 @@ import { PriceGuidePage } from './price-guide-page';
 describe('PriceGuidePage', () => {
   function render(production = true) {
     TestBed.configureTestingModule({
-      providers: [provideRouter(routes), { provide: PRODUCTION_BUILD, useValue: production }],
+      providers: [
+        provideRouter(routes),
+        { provide: LOCALE_ID, useValue: 'es' },
+        { provide: PRODUCTION_BUILD, useValue: production },
+      ],
     });
     const fixture = TestBed.createComponent(PriceGuidePage);
     fixture.detectChanges();
@@ -31,14 +36,14 @@ describe('PriceGuidePage', () => {
       const card = [...element.querySelectorAll('.packages article')].find((item) =>
         item.textContent?.includes(PACKAGE_TEXTS[terms.id].name),
       );
-      expect(card?.textContent, terms.id).toContain(formatPrice(terms.price ?? 0, 'en-US'));
+      expect(card?.textContent, terms.id).toContain(formatPrice(terms.price ?? 0, 'es'));
     }
   });
 
   it('shows the support price from the catalog', () => {
     const { element } = render();
     expect(element.querySelector('aside')?.textContent).toContain(
-      formatPrice(MONTHLY_SUPPORT.priceMonthly, 'en-US'),
+      formatPrice(MONTHLY_SUPPORT.priceMonthly, 'es'),
     );
   });
 
