@@ -1,3 +1,4 @@
+using System.Net;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text.Json;
@@ -45,21 +46,50 @@ public sealed class FoundryDemoChatClient(
         request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token.Token);
 
         using var response = await httpClient.SendAsync(request, cancellationToken);
+        if (response.StatusCode == HttpStatusCode.BadRequest && await IsContentFilterAsync(response, cancellationToken))
+        {
+            return DemoCompletion.Filtered(prompt.Language, usage: null);
+        }
+
         if (!response.IsSuccessStatusCode)
         {
-            // The body may quote the prompt, so only the status is kept.
-            throw new DemoProviderException($"The provider answered {(int)response.StatusCode}.");
+            // The body may quote the prompt, so only the status is kept. A timeout is billed, the rest are not.
+            throw new DemoProviderException($"The provider answered {(int)response.StatusCode}.")
+            {
+                ModelMayHaveRun = response.StatusCode == HttpStatusCode.RequestTimeout,
+            };
         }
 
         try
         {
             using var document = await JsonDocument.ParseAsync(
                 await response.Content.ReadAsStreamAsync(cancellationToken), cancellationToken: cancellationToken);
-            return Read(document.RootElement);
+            return Read(document.RootElement, prompt.Language);
         }
         catch (JsonException exception)
         {
-            throw new DemoProviderException("The answer was not JSON.", exception);
+            throw new DemoProviderException("The answer was not JSON.", exception) { ModelMayHaveRun = true };
+        }
+    }
+
+    // Only the error code is read: the rest of the body can quote the prompt.
+    private static async Task<bool> IsContentFilterAsync(HttpResponseMessage response, CancellationToken cancellationToken)
+    {
+        try
+        {
+            using var document = await JsonDocument.ParseAsync(
+                await response.Content.ReadAsStreamAsync(cancellationToken), cancellationToken: cancellationToken);
+            return document.RootElement.ValueKind == JsonValueKind.Object
+                && document.RootElement.TryGetProperty("error", out var error)
+                && error.ValueKind == JsonValueKind.Object
+                && error.TryGetProperty("code", out var code)
+                && code.ValueKind == JsonValueKind.String
+                && code.ValueEquals("content_filter");
+        }
+        catch (JsonException)
+        {
+            // Not the documented error shape, so it is reported as any other 400.
+            return false;
         }
     }
 
@@ -107,44 +137,62 @@ public sealed class FoundryDemoChatClient(
         };
     }
 
-    public static DemoCompletion Read(JsonElement root)
+    public static DemoCompletion Read(JsonElement root, string language)
     {
+        // Read first: a call whose answer cannot be shown is billed all the same.
+        var usage = Usage(root);
         try
         {
             var choice = root.GetProperty("choices")[0];
             var finishReason = choice.GetProperty("finish_reason").GetString();
+            if (finishReason == "content_filter")
+            {
+                return DemoCompletion.Filtered(language, usage);
+            }
+
             if (finishReason != "stop")
             {
-                // "content_filter" or "length": there is no complete answer to show.
-                throw new DemoProviderException($"The answer ended with {finishReason}.");
+                // "length": there is no complete answer to show.
+                throw Unusable($"The answer ended with {finishReason}.", usage);
             }
 
             using var answer = JsonDocument.Parse(choice.GetProperty("message").GetProperty("content").GetString() ?? "");
             var reply = answer.RootElement.GetProperty("reply").GetString();
             if (string.IsNullOrWhiteSpace(reply))
             {
-                throw new DemoProviderException("The answer had no reply.");
+                throw Unusable("The answer had no reply.", usage);
             }
 
             var bookedSlot = answer.RootElement.GetProperty("bookedSlot");
             return new DemoCompletion(
                 reply.Trim(),
                 bookedSlot.ValueKind == JsonValueKind.String ? bookedSlot.GetString() : null,
-                Usage(root.GetProperty("usage")));
+                usage ?? throw Unusable("The answer had no usage.", usage));
         }
         catch (Exception exception) when (exception is JsonException or KeyNotFoundException or InvalidOperationException or IndexOutOfRangeException)
         {
-            throw new DemoProviderException("The answer did not have the expected shape.", exception);
+            throw Unusable("The answer did not have the expected shape.", usage, exception);
         }
     }
 
-    private static DemoTokenUsage Usage(JsonElement usage)
+    private static DemoProviderException Unusable(string message, DemoTokenUsage? usage, Exception? innerException = null) =>
+        new(message, innerException) { ModelMayHaveRun = true, Usage = usage };
+
+    private static DemoTokenUsage? Usage(JsonElement root)
     {
-        var cached = usage.TryGetProperty("prompt_tokens_details", out var details)
-            && details.TryGetProperty("cached_tokens", out var cachedTokens)
-            ? cachedTokens.GetInt32()
-            : 0;
-        return new DemoTokenUsage(usage.GetProperty("prompt_tokens").GetInt32(), cached, usage.GetProperty("completion_tokens").GetInt32());
+        try
+        {
+            var usage = root.GetProperty("usage");
+            var cached = usage.TryGetProperty("prompt_tokens_details", out var details)
+                && details.TryGetProperty("cached_tokens", out var cachedTokens)
+                ? cachedTokens.GetInt32()
+                : 0;
+            return new DemoTokenUsage(usage.GetProperty("prompt_tokens").GetInt32(), cached, usage.GetProperty("completion_tokens").GetInt32());
+        }
+        catch (Exception exception) when (exception is KeyNotFoundException or InvalidOperationException or FormatException)
+        {
+            return null;
+        }
     }
 
     private static JsonObject Message(string role, string content) => new() { ["role"] = role, ["content"] = content };

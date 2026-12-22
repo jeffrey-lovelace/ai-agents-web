@@ -72,8 +72,10 @@ tests), `IDemoSpendLedger` (Table Storage, in memory in Development) and `TimePr
    reservation succeeds only if the total stays within the limit, so calls at the same time cannot pass it together.
    The worst case is 30,000 input tokens (one per character of the longest request, instructions included, which a
    test keeps true) and 400 output tokens, about 0.027 USD. After the call the reservation is replaced by the cost
-   the provider reports. A call that times out or whose visitor leaves keeps the worst case as spent, because the
-   model may have run; a provider failure gives the reservation back. Settling uses no cancellation token, since the
+   the provider reports, also when the answer cannot be shown. A call that may have run without reporting tokens (a
+   timeout, a visitor who leaves, a prompt the content filter rejects) keeps the worst case as spent; a failure in
+   which the provider did no processing gives the reservation back. Azure bills a 400 from the content filter and a
+   408 ([FAQ](https://learn.microsoft.com/azure/foundry-classic/openai/faq), read 2026-12-22). Settling uses no cancellation token, since the
    model was already paid for. If the table fails before the call, the answer is 503 `ledger_unavailable` and the
    model is not called; if it fails after, the reply is still sent and the reservation stays, which overstates the
    spend. The only spend above the limit is the real cost of a call over its reservation, which the token limits
@@ -87,11 +89,12 @@ invented, that nothing is booked, asks not to type personal data, and names Micr
 **Containment.** The model has no tools and no data beyond the clinic facts, so an injected instruction can only
 produce a bad answer for the visitor who wrote it. A forged agent message in the history harms only its sender. The
 answer follows a JSON schema; the API accepts `bookedSlot` only if it is in `freeSlots`. The web shows answers as
-plain text, never HTML or links. Foundry's default content filter stays on; a filtered answer becomes
-`provider_failed`. The instructions forbid medical advice and topics outside the clinic.
+plain text, never HTML or links. Foundry's default content filter stays on; a prompt it rejects (400 with code
+`content_filter`) or an answer it stops (`finish_reason` `content_filter`) is a normal turn with a fixed reply in the
+page language, which says what the agent can help with and books nothing. The instructions forbid medical advice and topics outside the clinic.
 
 **Language.** The instructions ask for the language of the visitor's last message among Spanish, English and
-Portuguese, and `language` when it is unclear. Clinic facts are written once; the model translates them.
+Portuguese, and `language` only when the visitor's messages do not show one of them. Clinic facts are written once; the model translates them.
 
 **Daily limit reached.** The web shows the recorded example conversation from its content, labeled as recorded,
 then the package and the restart action. No provider call, so it costs nothing.

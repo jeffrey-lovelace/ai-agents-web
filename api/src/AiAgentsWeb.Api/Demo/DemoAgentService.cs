@@ -52,7 +52,11 @@ public sealed partial class DemoAgentService(
         var completion = await CompleteAsync(request, cancellationToken);
         if (completion.Refusal is { } refusal)
         {
-            if (refusal == DemoRefusal.ProviderFailed)
+            if (completion.Usage is { } failedUsage)
+            {
+                await SettleAsync(today, reserved, failedUsage);
+            }
+            else if (!completion.ModelMayHaveRun)
             {
                 await ReleaseAsync(today, reserved);
             }
@@ -61,7 +65,12 @@ public sealed partial class DemoAgentService(
         }
 
         var answer = completion.Answer!;
-        await SettleAsync(today, reserved, answer.Usage);
+
+        // A billed turn without token counts, as a filtered prompt, keeps the worst case as spent.
+        if (answer.Usage is { } usage)
+        {
+            await SettleAsync(today, reserved, usage);
+        }
 
         // The model may name a slot the visitor never had; only a free one counts as booked.
         var bookedSlot = request.FreeSlots!.Contains(answer.BookedSlot) ? answer.BookedSlot : null;
@@ -95,8 +104,7 @@ public sealed partial class DemoAgentService(
         }
     }
 
-    private async Task<(DemoCompletion? Answer, DemoRefusal? Refusal)> CompleteAsync(
-        DemoMessageRequest request, CancellationToken cancellationToken)
+    private async Task<Completion> CompleteAsync(DemoMessageRequest request, CancellationToken cancellationToken)
     {
         using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
         timeout.CancelAfter(TimeSpan.FromSeconds(options.Value.TimeoutSeconds));
@@ -105,24 +113,24 @@ public sealed partial class DemoAgentService(
         try
         {
             var answer = await chatClient.CompleteAsync(DemoPrompt.From(request, options.Value.MaxOutputTokens), timeout.Token);
-            LogReplied(DemoClinicInstructions.Version, answer.Usage.InputTokens, answer.Usage.CachedInputTokens,
-                answer.Usage.OutputTokens, Stopwatch.GetElapsedTime(started).TotalMilliseconds);
-            return (answer, null);
+            LogReplied(DemoClinicInstructions.Version, answer.IsFiltered, answer.Usage?.InputTokens, answer.Usage?.CachedInputTokens,
+                answer.Usage?.OutputTokens, Stopwatch.GetElapsedTime(started).TotalMilliseconds);
+            return new Completion(answer);
         }
         catch (OperationCanceledException) when (timeout.IsCancellationRequested && !cancellationToken.IsCancellationRequested)
         {
-            return (null, DemoRefusal.ProviderTimeout);
+            return new Completion(Refusal: DemoRefusal.ProviderTimeout, ModelMayHaveRun: true);
         }
         catch (DemoProviderException exception)
         {
             // The message names a status or a shape, never what the visitor wrote.
             LogProviderFailed(exception.Message);
-            return (null, DemoRefusal.ProviderFailed);
+            return new Completion(Refusal: DemoRefusal.ProviderFailed, ModelMayHaveRun: exception.ModelMayHaveRun, Usage: exception.Usage);
         }
         catch (HttpRequestException exception)
         {
             LogProviderFailed(exception.HttpRequestError.ToString());
-            return (null, DemoRefusal.ProviderFailed);
+            return new Completion(Refusal: DemoRefusal.ProviderFailed);
         }
     }
 
@@ -133,8 +141,8 @@ public sealed partial class DemoAgentService(
     }
 
     // Outcome, token counts and time only: conversation text is never logged (issue 15).
-    [LoggerMessage(LogLevel.Information, "Demo agent replied with instructions {Version}: {InputTokens} input tokens ({CachedInputTokens} cached), {OutputTokens} output tokens, {ElapsedMilliseconds} ms.")]
-    private partial void LogReplied(string version, int inputTokens, int cachedInputTokens, int outputTokens, double elapsedMilliseconds);
+    [LoggerMessage(LogLevel.Information, "Demo agent replied with instructions {Version} (filtered: {Filtered}): {InputTokens} input tokens ({CachedInputTokens} cached), {OutputTokens} output tokens, {ElapsedMilliseconds} ms.")]
+    private partial void LogReplied(string version, bool filtered, int? inputTokens, int? cachedInputTokens, int? outputTokens, double elapsedMilliseconds);
 
     [LoggerMessage(LogLevel.Information, "Demo agent refused: {Code}.")]
     private partial void LogRefused(string code);
@@ -144,4 +152,8 @@ public sealed partial class DemoAgentService(
 
     [LoggerMessage(LogLevel.Warning, "Demo agent provider failed: {Reason}")]
     private partial void LogProviderFailed(string reason);
+
+    /// <summary>What the call to the model gave: an answer, or why there is none and what it may have cost.</summary>
+    private sealed record Completion(
+        DemoCompletion? Answer = null, DemoRefusal? Refusal = null, bool ModelMayHaveRun = false, DemoTokenUsage? Usage = null);
 }
