@@ -1,4 +1,5 @@
 import { Language, PageKey } from '../core/i18n/site-addresses';
+import { MarketBandId } from '../core/pricing/market-bands';
 import { IconName } from '../shared/ui/icon/icon-name';
 
 export interface NavigationLink {
@@ -68,6 +69,8 @@ export interface PackagesContent {
   readonly monthlyLink: string;
   readonly request: { readonly label: string; readonly message: (packageName: string) => string };
   readonly payment: string;
+  /** Leads to the price guide, which compares these prices with the market. */
+  readonly marketGuideLink: string;
   /** Shown instead of the price in development when the owner has not set it. */
   readonly unavailable: string;
   readonly terms: {
@@ -208,6 +211,58 @@ export interface NotFoundContent {
   readonly texts: Readonly<Record<Language, NotFoundText>>;
 }
 
+/** The prices that the text of the price guide quotes, already formatted for the language of the page. */
+export interface GuidePrices {
+  readonly enquiry: string;
+  readonly appointment: string;
+  readonly support: string;
+}
+
+/** The page "how much a WhatsApp AI agent costs". The amounts it compares are in `core/pricing/`. */
+export interface PriceGuideContent {
+  readonly updatedLabel: (date: string) => string;
+  readonly ours: {
+    readonly heading: string;
+    readonly intro: string;
+    readonly supportNote: (support: string) => string;
+  };
+  readonly market: {
+    readonly heading: string;
+    readonly intro: string;
+    readonly bands: Readonly<
+      Record<MarketBandId, { readonly name: string; readonly summary: string }>
+    >;
+    /** What each figure of `MARKET_BANDS` describes, by its id. */
+    readonly figures: Readonly<Record<string, string>>;
+    readonly labels: {
+      readonly setup: string;
+      readonly monthly: string;
+      readonly source: string;
+    };
+    readonly range: {
+      readonly between: (from: string, to: string) => string;
+      readonly orMore: (from: string) => string;
+    };
+    readonly dateText: {
+      readonly published: (date: string) => string;
+      readonly consulted: (date: string) => string;
+    };
+    readonly placement: {
+      readonly heading: string;
+      readonly text: (prices: GuidePrices) => string;
+    };
+  };
+  readonly faq: {
+    readonly heading: string;
+    readonly items: (prices: GuidePrices) => readonly FrequentQuestion[];
+  };
+  readonly next: {
+    readonly heading: string;
+    readonly text: string;
+    readonly packagesLabel: string;
+  };
+}
+
 export interface SiteContent {
   readonly brandName: string;
   readonly navigation: readonly NavigationLink[];
@@ -240,4 +295,5 @@ export interface SiteContent {
     readonly monthlyCosts: MonthlyCostsContent;
   };
   readonly contact: ContactContent;
+  readonly priceGuide: PriceGuideContent;
 }

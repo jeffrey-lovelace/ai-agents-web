@@ -46,6 +46,9 @@ import { MonthlyCosts } from './monthly-costs';
         }
       </div>
       <p class="note">{{ packages.payment }}</p>
+      <p class="note">
+        <a [routerLink]="'priceGuide' | pageLink">{{ packages.marketGuideLink }}</a>
+      </p>
     </div>
     <div class="section container" [id]="costsSection">
       <app-monthly-costs [costs]="pricing.monthlyCosts" />

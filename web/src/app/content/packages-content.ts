@@ -102,6 +102,7 @@ export const PACKAGES_CONTENT: PackagesContent = {
     message: (packageName) => $localize`Quiero pedir el paquete «${packageName}:name:».`,
   },
   payment: $localize`Un solo precio en dólares (USD) para todos los clientes. Si pagas por BNB, pagas el mismo monto en bolivianos al tipo de cambio oficial del BCB del día del pago.`,
+  marketGuideLink: $localize`Compara con los precios del mercado`,
   unavailable: $localize`Precio por definir`,
   terms: {
     heading: $localize`Reembolso y cambios`,

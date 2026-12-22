@@ -42,6 +42,12 @@
         <target>Agenda pelo WhatsApp</target>
       </segment>
     </unit>
+    <unit id="1060214334427062339">
+      <segment state="initial">
+        <source>Lo que cobra el mercado</source>
+        <target/>
+      </segment>
+    </unit>
     <unit id="1106459723941260003">
       <segment state="translated">
         <source>Sí, tengo estos horarios libres mañana. ¿Cuál te queda mejor?</source>
@@ -52,6 +58,12 @@
       <segment state="translated">
         <source>Ver qué pagas cada mes</source>
         <target>Ver o que você paga por mês</target>
+      </segment>
+    </unit>
+    <unit id="119174133904681596">
+      <segment state="initial">
+        <source>Chatbot a medida. Lo mensual son solo las cuotas de uso de la API.</source>
+        <target/>
       </segment>
     </unit>
     <unit id="1228507392998879916">
@@ -100,6 +112,18 @@
       <segment state="translated">
         <source>Qué aportas tú</source>
         <target>O que você fornece</target>
+      </segment>
+    </unit>
+    <unit id="1396520622016100964">
+      <segment state="initial">
+        <source>Agente con memoria, CRM y calendario</source>
+        <target/>
+      </segment>
+    </unit>
+    <unit id="1441869666896917689">
+      <segment state="initial">
+        <source>Bot básico: preguntas frecuentes y calificación simple</source>
+        <target/>
       </segment>
     </unit>
     <unit id="1448595369074913320">
@@ -234,10 +258,22 @@
         <target>Automação de processos</target>
       </segment>
     </unit>
+    <unit id="2003447078558159009">
+      <segment state="initial">
+        <source>Actualizado el <ph id="0" equiv="date" disp="date"/></source>
+        <target/>
+      </segment>
+    </unit>
     <unit id="2014804034347076656">
       <segment state="translated">
         <source>Quiero pedir el paquete «<ph id="0" equiv="name" disp="packageName"/>».</source>
         <target>Quero pedir o pacote &quot;<ph id="0" equiv="name" disp="packageName"/>&quot;.</target>
+      </segment>
+    </unit>
+    <unit id="2044615518521603508">
+      <segment state="initial">
+        <source>Nuestros paquetes de chat cuestan <ph id="0" equiv="enquiry" disp="enquiry"/> y <ph id="1" equiv="appointment" disp="appointment"/>, y el soporte <ph id="2" equiv="support" disp="support"/> al mes. Los tres precios están dentro de lo que cobran los proveedores pequeños de América Latina.</source>
+        <target/>
       </segment>
     </unit>
     <unit id="2061766161112519422">
@@ -258,6 +294,12 @@
         <target>O que automatizar primeiro</target>
       </segment>
     </unit>
+    <unit id="2120515285226677040">
+      <segment state="initial">
+        <source>Proveedores pequeños de América Latina</source>
+        <target/>
+      </segment>
+    </unit>
     <unit id="2172607415773368692">
       <segment state="translated">
         <source>Escríbenos tus preguntas sobre agentes de IA, tu agente o tu facturación. Respondemos por correo.</source>
@@ -274,6 +316,12 @@
       <segment state="translated">
         <source>Información digital</source>
         <target>Informação digital</target>
+      </segment>
+    </unit>
+    <unit id="2203858242050798892">
+      <segment state="initial">
+        <source>Dos costos más, que se pagan directamente desde tu cuenta: los mensajes de WhatsApp a Meta y el uso de IA a tu proveedor. Los detalles y la fuente de Meta están en la sección de costos de cada mes, más arriba.</source>
+        <target/>
       </segment>
     </unit>
     <unit id="2268118916326564641">
@@ -298,6 +346,12 @@
       <segment state="translated">
         <source>Cambios</source>
         <target>Alterações</target>
+      </segment>
+    </unit>
+    <unit id="2430821295238308800">
+      <segment state="initial">
+        <source>Una persona que vende un servicio cerrado, con entrega en pocos días.</source>
+        <target/>
       </segment>
     </unit>
     <unit id="2461918959752752253">
@@ -394,6 +448,12 @@
       <segment state="translated">
         <source>Descubre qué automatizar primero</source>
         <target>Descubra o que automatizar primeiro</target>
+      </segment>
+    </unit>
+    <unit id="2883864039964395141">
+      <segment state="initial">
+        <source>Agente de soporte por WhatsApp. Lo mensual es el alojamiento.</source>
+        <target/>
       </segment>
     </unit>
     <unit id="2885404249774973560">
@@ -582,6 +642,12 @@
         <target>A informação que vocês usam já é digital?</target>
       </segment>
     </unit>
+    <unit id="3794286939641125313">
+      <segment state="initial">
+        <source>desde <ph id="0" equiv="from" disp="from"/></source>
+        <target/>
+      </segment>
+    </unit>
     <unit id="380958080870334267">
       <segment state="translated">
         <source>El agente entra a trabajar y acompañamos el arranque.</source>
@@ -684,6 +750,12 @@
         <target>um dia útil</target>
       </segment>
     </unit>
+    <unit id="4510328962648814156">
+      <segment state="initial">
+        <source>leído el <ph id="0" equiv="date" disp="date"/></source>
+        <target/>
+      </segment>
+    </unit>
     <unit id="4585749483057432995">
       <segment state="translated">
         <source>Un método de pago en Meta y en el proveedor de IA</source>
@@ -736,6 +808,12 @@
       <segment state="translated">
         <source>Si preguntas por escrito, llevamos tus respuestas al formulario. Puedes cambiarlas antes de enviar.</source>
         <target>Se você perguntar por escrito, levamos suas respostas para o formulário. Você pode alterá-las antes de enviar.</target>
+      </segment>
+    </unit>
+    <unit id="4865848136482063272">
+      <segment state="initial">
+        <source>Fuente</source>
+        <target/>
       </segment>
     </unit>
     <unit id="4882317594238460412">
@@ -813,7 +891,7 @@
     <unit id="5150678187672476907">
       <segment state="translated">
         <source>Logo de Agentes a medida y el título «Agentes de IA a la medida de tu empresa», en blanco sobre un fondo verde oscuro con una línea de medida y un círculo amarillo.</source>
-        <target>Logotipo da Agentes a medida e o título "Agentes de IA sob medida para a sua empresa", em branco sobre um fundo verde escuro com uma linha de medida e um círculo amarelo.</target>
+        <target>Logotipo da Agentes a medida e o título &quot;Agentes de IA sob medida para a sua empresa&quot;, em branco sobre um fundo verde escuro com uma linha de medida e um círculo amarelo.</target>
       </segment>
     </unit>
     <unit id="5183358387290063279">
@@ -838,6 +916,12 @@
       <segment state="translated">
         <source>El plazo de entrega cuenta desde que recibimos tu formulario de incorporación completo.</source>
         <target>O prazo de entrega conta a partir do recebimento do seu formulário de integração completo.</target>
+      </segment>
+    </unit>
+    <unit id="5330889073281205039">
+      <segment state="initial">
+        <source>Plataformas de freelancers</source>
+        <target/>
       </segment>
     </unit>
     <unit id="5337627890373672536">
@@ -930,6 +1014,12 @@
         <target>Motivo</target>
       </segment>
     </unit>
+    <unit id="5777321481400863108">
+      <segment state="initial">
+        <source>Son precios que otras empresas publican, no los nuestros. Cada cifra tiene su fuente y la fecha en que se publicó o en que la leímos. Los precios cambian, y revisamos esta página cada trimestre.</source>
+        <target/>
+      </segment>
+    </unit>
     <unit id="5778077810920325902">
       <segment state="translated">
         <source>Pasa los datos de un tipo de documento a una planilla.</source>
@@ -940,6 +1030,12 @@
       <segment state="translated">
         <source>Quiero automatizar</source>
         <target>Quero automatizar</target>
+      </segment>
+    </unit>
+    <unit id="581391949723657178">
+      <segment state="initial">
+        <source>Sí. El agente de consultas también funciona como chat en tu sitio web. Entonces no hay costo de WhatsApp: pagas nuestro trabajo y el uso de IA.</source>
+        <target/>
       </segment>
     </unit>
     <unit id="5833200508907133541">
@@ -1050,6 +1146,12 @@
         <target>Principal</target>
       </segment>
     </unit>
+    <unit id="633973828557936300">
+      <segment state="initial">
+        <source>Chatbot hecho por una agencia</source>
+        <target/>
+      </segment>
+    </unit>
     <unit id="6372121399047465754">
       <segment state="translated">
         <source>Un mensaje de un cliente</source>
@@ -1060,6 +1162,12 @@
       <segment state="translated">
         <source>Guardamos tu elección en este navegador.</source>
         <target>Guardamos sua escolha neste navegador.</target>
+      </segment>
+    </unit>
+    <unit id="6406705881173728586">
+      <segment state="initial">
+        <source>Lo que cobramos nosotros</source>
+        <target/>
       </segment>
     </unit>
     <unit id="6411639783448214132">
@@ -1078,6 +1186,12 @@
       <segment state="translated">
         <source>Agente de citas</source>
         <target>Agente de agendamentos</target>
+      </segment>
+    </unit>
+    <unit id="6470241440206758356">
+      <segment state="initial">
+        <source>¿Cuánto cuesta un agente de IA para WhatsApp?</source>
+        <target/>
       </segment>
     </unit>
     <unit id="6474870131697357009">
@@ -1102,6 +1216,12 @@
       <segment state="translated">
         <source>Menú</source>
         <target>Menu</target>
+      </segment>
+    </unit>
+    <unit id="6589259190072546154">
+      <segment state="initial">
+        <source>Elige un paquete o cuéntanos tu caso</source>
+        <target/>
       </segment>
     </unit>
     <unit id="65917712830014106">
@@ -1176,6 +1296,18 @@
         <target>A planilha de destino</target>
       </segment>
     </unit>
+    <unit id="6969740536098305991">
+      <segment state="initial">
+        <source>de <ph id="0" equiv="from" disp="from"/> a <ph id="1" equiv="to" disp="to"/></source>
+        <target/>
+      </segment>
+    </unit>
+    <unit id="6998684462912987572">
+      <segment state="initial">
+        <source>Pago único</source>
+        <target/>
+      </segment>
+    </unit>
     <unit id="7035715790225339832">
       <segment state="translated">
         <source>Agenda y correo</source>
@@ -1188,10 +1320,22 @@
         <target>Agentes de IA e automação sob medida para pequenas e médias empresas.</target>
       </segment>
     </unit>
+    <unit id="7105823905178391615">
+      <segment state="initial">
+        <source>Agencias de EE. UU. y Europa</source>
+        <target/>
+      </segment>
+    </unit>
     <unit id="7159039767307257021">
       <segment state="translated">
         <source>Salida a Google Sheets o Excel en línea</source>
         <target>Saída para Google Sheets ou Excel online</target>
+      </segment>
+    </unit>
+    <unit id="7201053455100480821">
+      <segment state="initial">
+        <source>publicado el <ph id="0" equiv="date" disp="date"/></source>
+        <target/>
       </segment>
     </unit>
     <unit id="7210376979963050290">
@@ -1206,6 +1350,12 @@
         <target>Um guia curto para saber se uma tarefa da sua empresa é boa para automatizar primeiro.</target>
       </segment>
     </unit>
+    <unit id="7248898424628874441">
+      <segment state="initial">
+        <source>Cuánto cuesta un agente de IA para WhatsApp</source>
+        <target/>
+      </segment>
+    </unit>
     <unit id="7251165615028280900">
       <segment state="translated">
         <source>Un tipo de documento: facturas o un formulario</source>
@@ -1216,6 +1366,12 @@
       <segment state="translated">
         <source>Alojamiento del agente</source>
         <target>Hospedagem do agente</target>
+      </segment>
+    </unit>
+    <unit id="7278167231300479828">
+      <segment state="initial">
+        <source>Chatbot con IA de una plataforma de mensajería, según Axtra</source>
+        <target/>
       </segment>
     </unit>
     <unit id="7332750694780531538">
@@ -1234,6 +1390,12 @@
       <segment state="translated">
         <source>¿Tu tarea no encaja en un paquete?</source>
         <target>Sua tarefa não se encaixa em nenhum pacote?</target>
+      </segment>
+    </unit>
+    <unit id="7354788863375255580">
+      <segment state="initial">
+        <source>Pagas una sola vez por el paquete. El precio es cerrado y es el mismo para todos los clientes.</source>
+        <target/>
       </segment>
     </unit>
     <unit id="7360191471587363741">
@@ -1314,10 +1476,34 @@
         <target>Ver detalhes</target>
       </segment>
     </unit>
+    <unit id="7646218820860279418">
+      <segment state="initial">
+        <source>¿Cuánto cuesta un agente de IA para WhatsApp?</source>
+        <target/>
+      </segment>
+    </unit>
     <unit id="7666909286662104523">
       <segment state="translated">
         <source>Usamos estos datos solo para responder tu consulta.</source>
         <target>Usamos estes dados só para responder à sua mensagem.</target>
+      </segment>
+    </unit>
+    <unit id="7699084197014795944">
+      <segment state="initial">
+        <source>Dónde quedan nuestros precios</source>
+        <target/>
+      </segment>
+    </unit>
+    <unit id="7702176831012511923">
+      <segment state="initial">
+        <source>Si no sabes cuál te conviene, empieza por la guía de qué automatizar primero o escríbenos.</source>
+        <target/>
+      </segment>
+    </unit>
+    <unit id="7709143463672745848">
+      <segment state="initial">
+        <source>Porque cada oferta incluye cosas distintas: cuántos canales, cuánta información, si agenda citas o se conecta a un CRM, cuántos cambios y si cobra soporte cada mes. Antes de comparar, pregunta qué incluye cada precio.</source>
+        <target/>
       </segment>
     </unit>
     <unit id="7717599673781965128">
@@ -1374,6 +1560,12 @@
         <target>Com este mesmo formulário: escolha o motivo “Ajuda com o meu agente” e conte o que aconteceu e quando. Respondemos por e-mail em até <ph id="0" equiv="answerTime" disp="ANSWER_TIME"/>.</target>
       </segment>
     </unit>
+    <unit id="787973327183551937">
+      <segment state="initial">
+        <source>El soporte mensual es un plan aparte: <ph id="0" equiv="support" disp="support"/> al mes, y el primer mes viene incluido en cada paquete.</source>
+        <target/>
+      </segment>
+    </unit>
     <unit id="7961498605916776824">
       <segment state="translated">
         <source>Demos de agentes de IA para pymes: agenda por WhatsApp y lectura de documentos.</source>
@@ -1392,6 +1584,12 @@
         <target>Quanto custa um agente?</target>
       </segment>
     </unit>
+    <unit id="80121841502401949">
+      <segment state="initial">
+        <source>Los precios de nuestros paquetes, los costos de cada mes y lo que cobra el mercado, con fuentes y fechas, para que decidas sin pedir una cotización.</source>
+        <target/>
+      </segment>
+    </unit>
     <unit id="8017385808671141923">
       <segment state="translated">
         <source>Acceso a tu calendario por invitación</source>
@@ -1402,6 +1600,12 @@
       <segment state="translated">
         <source>Hasta <ph id="0" equiv="hours" disp="hours"/> horas de cambios al mes</source>
         <target>Até <ph id="0" equiv="hours" disp="hours"/> horas de alterações por mês</target>
+      </segment>
+    </unit>
+    <unit id="8070339724966329058">
+      <segment state="initial">
+        <source>Proyectos a medida con un equipo, que suelen cobrar una cuota mensual.</source>
+        <target/>
       </segment>
     </unit>
     <unit id="8123908071404477280">
@@ -1476,6 +1680,12 @@
         <target>Estamos preparando as primeiras. Se quiser nos contar um caso parecido com o seu, escreva para nós.</target>
       </segment>
     </unit>
+    <unit id="8508686170389163100">
+      <segment state="initial">
+        <source>Ver los paquetes</source>
+        <target/>
+      </segment>
+    </unit>
     <unit id="8525246683057448108">
       <segment state="translated">
         <source>Un método de pago en el proveedor de IA</source>
@@ -1530,10 +1740,22 @@
         <target>O que fica feito</target>
       </segment>
     </unit>
+    <unit id="8682982545691269217">
+      <segment state="initial">
+        <source>Precio de un agente de IA para WhatsApp en una pyme: nuestros paquetes, lo que cobran Meta y la IA cada mes, y los precios del mercado con su fuente y fecha.</source>
+        <target/>
+      </segment>
+    </unit>
     <unit id="8722981513047696373">
       <segment state="translated">
         <source>Qué lo cambia</source>
         <target>O que muda o valor</target>
+      </segment>
+    </unit>
+    <unit id="8748783776636068966">
+      <segment state="initial">
+        <source>Nuestro agente de consultas cuesta <ph id="0" equiv="enquiry" disp="enquiry"/> y el de citas <ph id="1" equiv="appointment" disp="appointment"/>, en un solo pago. Después, Meta cobra a tu cuenta los mensajes que pasen del límite gratuito y el proveedor de IA cobra lo que uses. Nuestro soporte mensual cuesta <ph id="2" equiv="support" disp="support"/> al mes, y el primer mes viene incluido.</source>
+        <target/>
       </segment>
     </unit>
     <unit id="8757536177028910400">
@@ -1596,10 +1818,28 @@
         <target>Nós. O pacote é pago uma única vez. O suporte mensal é um plano separado: o primeiro mês está incluído em cada pacote e você pode cancelar quando quiser. Não incluímos nem revendemos os outros dois custos.</target>
       </segment>
     </unit>
+    <unit id="8961578970591024693">
+      <segment state="initial">
+        <source>Compara con los precios del mercado</source>
+        <target/>
+      </segment>
+    </unit>
     <unit id="8988995352274164771">
       <segment state="translated">
         <source>Ver precios</source>
         <target>Ver preços</target>
+      </segment>
+    </unit>
+    <unit id="9024481976464811508">
+      <segment state="initial">
+        <source>¿Por qué los precios del mercado son tan distintos?</source>
+        <target/>
+      </segment>
+    </unit>
+    <unit id="904392773696411087">
+      <segment state="initial">
+        <source>Empresas que instalan el agente y cobran un mantenimiento cada mes.</source>
+        <target/>
       </segment>
     </unit>
     <unit id="9090265985558106617">
@@ -1624,6 +1864,18 @@
       <segment state="translated">
         <source>Cargando el formulario. El botón se activa en un momento.</source>
         <target>Carregando o formulário. O botão é ativado em um instante.</target>
+      </segment>
+    </unit>
+    <unit id="9123841924563127068">
+      <segment state="initial">
+        <source>¿Puedo tener el agente sin WhatsApp?</source>
+        <target/>
+      </segment>
+    </unit>
+    <unit id="9169377365999463453">
+      <segment state="initial">
+        <source>¿Qué pago además del paquete?</source>
+        <target/>
       </segment>
     </unit>
     <unit id="9186089630098666751">

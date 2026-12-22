@@ -3,6 +3,7 @@ import { CONTACT_CONTENT } from './contact-content';
 import { FIRST_TASK_CONTENT } from './first-task-content';
 import { MONTHLY_COSTS_CONTENT } from './monthly-costs-content';
 import { PACKAGES_CONTENT } from './packages-content';
+import { PRICE_GUIDE_CONTENT } from './price-guide-content';
 import { SiteContent } from './site-content.model';
 
 /**
@@ -66,6 +67,12 @@ export const SITE_CONTENT: SiteContent = {
       description: $localize`Una guía corta para saber si una tarea de tu empresa es buena para automatizar primero.`,
       heading: $localize`¿Qué automatizo primero?`,
       intro: $localize`Piensa en una tarea que se repite y responde cuatro preguntas. Ves el resultado al momento y no guardamos tus respuestas.`,
+    },
+    priceGuide: {
+      title: $localize`Cuánto cuesta un agente de IA para WhatsApp`,
+      description: $localize`Precio de un agente de IA para WhatsApp en una pyme: nuestros paquetes, lo que cobran Meta y la IA cada mes, y los precios del mercado con su fuente y fecha.`,
+      heading: $localize`¿Cuánto cuesta un agente de IA para WhatsApp?`,
+      intro: $localize`Los precios de nuestros paquetes, los costos de cada mes y lo que cobra el mercado, con fuentes y fechas, para que decidas sin pedir una cotización.`,
     },
   },
   fitDiagram: {
@@ -164,4 +171,5 @@ export const SITE_CONTENT: SiteContent = {
     monthlyCosts: MONTHLY_COSTS_CONTENT,
   },
   contact: CONTACT_CONTENT,
+  priceGuide: PRICE_GUIDE_CONTENT,
 };

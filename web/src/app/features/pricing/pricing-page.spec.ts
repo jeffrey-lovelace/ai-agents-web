@@ -49,6 +49,13 @@ describe('PricingPage', () => {
     return fact;
   };
 
+  it('leads to the price guide, which compares the prices with the market', () => {
+    const link = element.querySelector<HTMLAnchorElement>(
+      'a[href="/cuanto-cuesta-agente-ia-whatsapp"]',
+    );
+    expect(link?.textContent).toContain(PACKAGES_CONTENT.marketGuideLink);
+  });
+
   it('shows one card for each package, named by its heading', () => {
     expect(cards()).toHaveLength(PACKAGE_CATALOG.length);
     for (const card of cards()) {
