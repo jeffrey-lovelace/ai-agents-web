@@ -33,25 +33,22 @@ delivery is accepted. Running costs (Meta, AI) are paid by the customer directly
 
 ## Payment rule
 
-- No refunds of any kind, for packages or for monthly support (owner decision, 2026-12-18). Payments are not
-  refundable.
+- No refunds of any kind, for packages or for monthly support (owner decision, 2026-12-18).
 - Work starts when we accept the complete onboarding form.
 - No onboarding form after 30 days (one reminder at day 3, per #16): the order is closed and the payment is not
   refunded.
 - Work outside the scope is a new package or "we do not do this", never a custom quote.
 
-Market reference (not followed on refunds): Webflow packages refund in full before work begins; Fiverr cancels
-orders without requirements after 14 days and gives 3 days to review a delivery.
+Market reference on refunds, not followed: `docs/business/pricing-study.md`.
 
 ## Monthly support
 
 Its own plan, **99 a month**, cancel any time, first month included in every package. It covers hosting
 of the agent (estimate 10), monitoring, updates of the customer's information, and up to 1 hour of changes.
 Without it, the agent stops at the end of the included month, with 15 days notice.
-Support is paid monthly in advance and is not refundable. A month already paid runs to its end. If a customer
-gives notice with fewer than 15 days left, the current paid cycle still ends on its date, or the end is agreed by
-email. The site never promises extensions. LATAM maintenance plans
-cost 80-200 a month for similar work.
+It is paid monthly in advance. A paid month runs to its end; with fewer than 15 days notice, the cycle still ends on
+its date, or the end is agreed by email. The site never promises extensions. LATAM maintenance plans cost 80-200 a
+month for similar work.
 
 ## Break-even (estimates)
 
