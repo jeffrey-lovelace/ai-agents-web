@@ -3,6 +3,7 @@ param location string
 param tags object
 
 var contactTableName = 'ContactSubmissions'
+var demoSpendTableName = 'DemoSpend'
 
 resource account 'Microsoft.Storage/storageAccounts@2024-01-01' = {
   name: name
@@ -26,9 +27,15 @@ resource account 'Microsoft.Storage/storageAccounts@2024-01-01' = {
     resource contactTable 'tables' = {
       name: contactTableName
     }
+
+    // Token counts and cost per day of the demo agent; never conversation text.
+    resource demoSpendTable 'tables' = {
+      name: demoSpendTableName
+    }
   }
 }
 
 output name string = account.name
 output tableServiceUri string = account.properties.primaryEndpoints.table
 output tableName string = contactTableName
+output demoSpendTableName string = demoSpendTableName

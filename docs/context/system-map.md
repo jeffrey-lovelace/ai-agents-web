@@ -8,7 +8,8 @@ How the system works today. Correct it in the same change that alters it.
 flowchart LR
   visitor[Visitor] --> web[Static Web Apps: prerendered Angular]
   visitor -- POST /api/contact --> api[App Service: ASP.NET Core]
-  api -- managed identity --> table[(Table Storage: ContactSubmissions)]
+  api -- managed identity --> table[(Table Storage: ContactSubmissions, DemoSpend)]
+  api -- managed identity --> ai[Foundry in eastus2: gpt-5.4-mini]
 ```
 
 The browser calls the API directly, on another origin. Both the site CSP (`connect-src`) and the API CORS
@@ -51,11 +52,15 @@ settings must allow it.
 ## API (`api/`)
 
 - `POST /api/contact`: 202 accepted, 400 invalid, 429 too many. `GET /health`.
+- `POST /api/demo/messages` ([ADR 8](../adr/0008-live-demo-agent-on-foundry.md)): the browser sends the whole
+  conversation; refusals are ProblemDetails with a `code`. Order: validation, 12 visitor messages, visitor allowance
+  per IP in memory, `DemoSpend` daily limit (reserve the worst case, settle after), model. Prices, limits and timeout in `Demo` settings; the clinic and
+  rules in `DemoClinicInstructions` (raise its `Version`). Development uses `ScriptedDemoChatClient`, no Azure.
 - Order: CORS, rate limit per IP (5 every 10 minutes), validation, `ISpamRule` checks, store.
 - A message needs a `ContactReason`. Rows stored before it existed have `Phone`, `PreferredDate` and `PreferredTime` instead.
 - `language` is `es`, `en` or `pt`, exactly, and `ContactApi` takes it from the build. It is stored in `Language`,
-  the language to answer in. It is optional, so a page still open from an older web is not rejected: then the row
-  has no `Language`, like rows stored before it. Require it in a later release.
+  the language to answer in. It is required: a request without it gets a 400 that names `Language`. Rows stored
+  before it existed have no `Language`.
 - A new required request field takes two releases: accept it as optional first, require it once that web is live,
   because the API deploys before the web and open tabs keep the old bundle.
 - Spam gets 202 and is dropped, so bots learn nothing.
@@ -77,6 +82,7 @@ settings must allow it.
   merge commit: it runs CI, then prod after approval ([ADR 7](../adr/0007-develop-and-releases.md)).
 - Deployments are skipped until the variable `AZURE_DEPLOY_ENABLED` is `true`.
 - Previews cannot send the form, because the API does not allow their origin.
+- `docs/delivery/` holds the base to deliver the enquiry agent: onboarding form, instructions template, 30-question test set, handover checklist, with time boxes. Hours of each delivery go to the log in `docs/business/pricing-study.md`. No customer data goes there.
 
 ## Not built yet
 
