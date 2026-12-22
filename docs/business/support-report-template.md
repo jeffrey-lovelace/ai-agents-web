@@ -37,8 +37,8 @@ If you want the report to include something else or leave something out, reply t
 any time with the contact form and the reason "Help with my agent". Support is paid monthly in advance and is
 not refundable. The month already paid runs to its end, and then the agent stops. We confirm the date by email.
 
-Only in the report of the included first month, add: "This month was included in your package. If you do not
-continue with support, the agent stops when it ends, and we tell you 15 days before."
+The included first month needs its own email, 15 days before it ends, because this report would come too late: "Your
+included month ends on `<date>`. If you do not continue with support, the agent stops that day."
 
 The 1 hour and the 15 days come from `MONTHLY_SUPPORT` in `web/src/app/core/pricing/package-catalog.ts`: change
 this text with them.
