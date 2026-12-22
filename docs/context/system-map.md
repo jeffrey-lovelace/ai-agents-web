@@ -27,7 +27,7 @@ settings must allow it.
 | `public/`            | Logos, icon sprite, `language.js`, `robots.txt`, `app-config.json`, `staticwebapp.config.json` (headers and 404)                                                                           |
 | `scripts/`           | Icon sprite, CSP and language checks, sitemap and post-build step, deployment configuration, and their tests                                                                               |
 
-- Live demo chat on `/demos` (`web/src/app/features/demos/`, issue 15): `DemoConversation` is the immutable state of one conversation, kept in browser memory only; `DemoApi` posts all of it to `/api/demo/messages` each turn and maps the API's error codes to a `DemoFailure`. The sample week is `demo-week.ts`; texts and the recorded example conversation are in `content/demo-chat-content.ts`.
+- Live demo chat on `/demos` (`web/src/app/features/demos/`, issue 15): `DemoConversation` is the immutable state of one conversation, kept in browser memory only; `DemoApi` posts it to `/api/demo/messages` each turn, without the exchanges the content filter blocked, and maps the API's error codes to a `DemoFailure`. The sample week is `demo-week.ts`; texts and the recorded example conversation are in `content/demo-chat-content.ts`.
 - Three languages, one build ([ADR 6](../adr/0006-three-languages.md)): Spanish at `/`, English at `/en`,
   Portuguese at `/pt`. Six pages each, with the addresses of `site-addresses.ts`, plus `/no-encontrada`, the one
   404 page, in the three languages. `npm run build` runs `finish-build.mjs`: it removes the copied config files

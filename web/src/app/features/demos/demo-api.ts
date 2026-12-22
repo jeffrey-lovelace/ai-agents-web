@@ -33,7 +33,7 @@ export function demoFailureOf(error: unknown): DemoFailure {
   return API_CODES.find((known) => known === code) ?? 'provider_failed';
 }
 
-/** Sends the whole conversation each turn: the server keeps none of it. Errors arrive as a `DemoFailure`. */
+/** Sends the conversation's history each turn: the server keeps none of it. Errors arrive as a `DemoFailure`. */
 @Injectable({ providedIn: 'root' })
 export class DemoApi {
   private readonly http = inject(HttpClient);
@@ -43,7 +43,7 @@ export class DemoApi {
   send(conversation: DemoConversation): Observable<DemoReply> {
     const request = {
       language: this.language,
-      messages: conversation.messages,
+      messages: conversation.history,
       freeSlots: conversation.freeSlots,
     };
     return this.config.load().pipe(

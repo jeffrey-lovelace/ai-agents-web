@@ -5,6 +5,8 @@ export type DemoRole = 'visitor' | 'agent';
 export interface DemoMessage {
   readonly role: DemoRole;
   readonly text: string;
+  /** Shown to the visitor, but not sent again. */
+  readonly filtered?: boolean;
 }
 
 /** What the API answers to one turn. */
@@ -12,6 +14,8 @@ export interface DemoReply {
   readonly reply: string;
   readonly bookedSlot: string | null;
   readonly visitorMessagesLeft: number;
+  /** The content filter blocked the turn: sending it again would block every later one. */
+  readonly filtered?: boolean;
 }
 
 /** Why a turn got no answer: the API's codes, plus `unreachable` when the API could not be reached at all. */
@@ -54,6 +58,11 @@ export class DemoConversation {
 
   get freeSlots(): readonly string[] {
     return DEMO_SLOTS.filter((slot) => !this.bookedSlots.includes(slot));
+  }
+
+  /** What the next turn sends. */
+  get history(): readonly DemoMessage[] {
+    return this.messages.filter((message) => !message.filtered);
   }
 
   get started(): boolean {
@@ -99,12 +108,20 @@ export class DemoConversation {
   }
 
   answer(reply: DemoReply): DemoConversation {
-    const messages = [...this.messages, { role: 'agent' as const, text: reply.reply }];
+    const exchange: DemoMessage[] = [
+      ...this.messages.slice(-1),
+      { role: 'agent', text: reply.reply },
+    ];
+    const messages = [
+      ...this.messages.slice(0, -1),
+      ...(reply.filtered ? exchange.map((message) => ({ ...message, filtered: true })) : exchange),
+    ];
     // Only a slot that is still free can be booked, whatever the answer says.
     const booked =
       reply.bookedSlot !== null && this.freeSlots.includes(reply.bookedSlot)
         ? [...this.bookedSlots, reply.bookedSlot]
         : this.bookedSlots;
+    // The API counts the messages it receives, so it reports too many after a filtered turn.
     const left = Math.max(0, Math.min(this.visitorMessagesLeft - 1, reply.visitorMessagesLeft));
     return new DemoConversation(messages, booked, left, false, null);
   }

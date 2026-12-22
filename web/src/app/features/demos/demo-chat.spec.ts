@@ -4,6 +4,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { DEMO_CHAT_CONTENT } from '../../content/demo-chat-content';
 import { DemoChat } from './demo-chat';
+import { MAX_VISITOR_MESSAGES } from './demo-conversation';
 
 const API_URL = 'https://api.example';
 const MESSAGES_URL = `${API_URL}/api/demo/messages`;
@@ -55,6 +56,16 @@ describe('DemoChat', () => {
   }
 
   const text = (): string => element.textContent ?? '';
+
+  /** Sends one message, answers it and returns the messages the request carried. */
+  async function turn(message: string, answer: object): Promise<unknown> {
+    await write(message);
+    flushConfig();
+    const request = http.expectOne(MESSAGES_URL);
+    request.flush({ bookedSlot: null, visitorMessagesLeft: 11, ...answer });
+    await fixture.whenStable();
+    return (request.request.body as { messages: unknown }).messages;
+  }
 
   it('warns that it is an AI, an invented business and nothing is booked', () => {
     expect(text()).toContain('inteligencia artificial');
@@ -266,6 +277,68 @@ describe('DemoChat', () => {
     await fixture.whenStable();
 
     expect(element.querySelectorAll('.slot--booked')).toHaveLength(1);
+  });
+
+  describe('a turn blocked by the content filter', () => {
+    const blocked = { reply: 'No puedo responder a eso.', filtered: true };
+
+    it('stays on screen and is left out of what is sent afterwards', async () => {
+      await turn('bloqueado', blocked);
+
+      const sent = await turn('Hola', { reply: 'Hola.' });
+
+      expect(sent).toEqual([{ role: 'visitor', text: 'Hola' }]);
+      const log = element.querySelector('[role=log]')?.textContent;
+      expect(log).toContain('bloqueado');
+      expect(log).toContain('No puedo responder a eso.');
+    });
+
+    it('is left out every time, while the answered turns are kept', async () => {
+      await turn('uno', { reply: 'Uno.' });
+      await turn('bloqueado', blocked);
+      await turn('otro bloqueado', blocked);
+
+      const sent = await turn('dos', { reply: 'Dos.' });
+
+      expect(sent).toEqual([
+        { role: 'visitor', text: 'uno' },
+        { role: 'agent', text: 'Uno.' },
+        { role: 'visitor', text: 'dos' },
+      ]);
+      expect(element.querySelectorAll('[role=log] .bubble')).toHaveLength(8);
+    });
+
+    it('still counts, although the API no longer receives it', async () => {
+      await turn('bloqueado', { ...blocked, visitorMessagesLeft: 11 });
+      await turn('Hola', { reply: 'Hola.', visitorMessagesLeft: 11 });
+
+      expect(text()).toContain('Mensajes que te quedan en esta conversación: 10');
+    });
+
+    it('does not let the visitor write more than the limit', async () => {
+      for (let number = 1; number <= MAX_VISITOR_MESSAGES; number++) {
+        // What the API answers when it never receives an earlier turn.
+        await turn(`mensaje ${number}`, blocked);
+      }
+
+      expect(text()).toContain('Mensajes que te quedan en esta conversación: 0');
+      expect(element.querySelector<HTMLTextAreaElement>('#demo-message')?.disabled).toBe(true);
+    });
+
+    it('stays left out when a later turn is retried', async () => {
+      await turn('bloqueado', blocked);
+      await write('Hola');
+      await reach({ code: 'provider_failed' }, 502);
+      element.querySelector<HTMLButtonElement>('app-alert button')?.click();
+      await fixture.whenStable();
+      flushConfig();
+      const retry = http.expectOne(MESSAGES_URL);
+
+      expect((retry.request.body as { messages: unknown }).messages).toEqual([
+        { role: 'visitor', text: 'Hola' },
+      ]);
+      retry.flush({ reply: 'Ya', bookedSlot: null, visitorMessagesLeft: 11 });
+    });
   });
 
   describe('keyboard focus after a failure that closes the conversation', () => {
