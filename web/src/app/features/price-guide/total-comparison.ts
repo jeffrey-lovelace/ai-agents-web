@@ -5,6 +5,7 @@ import { providerCount, providersStartingBelow } from '../../core/pricing/market
 import {
   COMPARED_MONTHS,
   compareTotals,
+  isStartingTotal,
   offerTotal,
   ownTotal,
 } from '../../core/pricing/total-cost';
@@ -16,7 +17,12 @@ interface Row {
   readonly name: string;
   readonly url: string | null;
   readonly notes: readonly string[];
-  readonly totals: readonly number[];
+  readonly totals: readonly Total[];
+}
+
+interface Total {
+  readonly amount: number;
+  readonly from: boolean;
 }
 
 /** One of our packages against the offers of Latin America, by what a customer pays in all. */
@@ -66,7 +72,7 @@ export interface ComparedPackage {
               }
             </th>
             @for (total of row.totals; track $index) {
-              <td>{{ number(total) }}</td>
+              <td>{{ cell(total) }}</td>
             }
           </tr>
         }
@@ -154,15 +160,21 @@ export class TotalComparison {
       name: this.content.us,
       url: null,
       notes: [],
-      totals: this.terms.map((months) => ownTotal(this.item().price, months)),
+      totals: this.terms.map((months) => ({
+        amount: ownTotal(this.item().price, months),
+        from: false,
+      })),
     };
     const theirs = this.offers().flatMap((offer) => this.rowOf(offer));
-    return [...theirs, ours].sort((a, b) => a.totals[1] - b.totals[1]);
+    return [...theirs, ours].sort((a, b) => a.totals[1].amount - b.totals[1].amount);
   });
 
   private rowOf(offer: LatamOffer): readonly Row[] {
-    const totals = this.terms.map((months) => offerTotal(offer, months));
-    if (!totals.every((total): total is number => total !== null)) {
+    const totals = this.terms.flatMap((months) => {
+      const amount = offerTotal(offer, months);
+      return amount === null ? [] : [{ amount, from: isStartingTotal(offer, months) }];
+    });
+    if (totals.length < this.terms.length) {
       return [];
     }
     return [
@@ -183,8 +195,9 @@ export class TotalComparison {
     return formatPrice(amount, this.locale);
   }
 
-  protected number(amount: number): string {
+  protected cell({ amount, from }: Total): string {
     const grouping = { useGrouping: 'always' as unknown as boolean };
-    return new Intl.NumberFormat(this.locale, grouping).format(amount);
+    const number = new Intl.NumberFormat(this.locale, grouping).format(amount);
+    return from ? this.content.from(number) : number;
   }
 }

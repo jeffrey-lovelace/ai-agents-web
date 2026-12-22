@@ -30,6 +30,8 @@ export interface MarketFigure {
   readonly setup: PriceRange;
   /** Price per month, when the source gives one. */
   readonly monthly?: PriceRange;
+  /** The part of the one-time price paid at the start, when the monthly fees pay the rest. */
+  readonly paidUpFront?: number;
   /** The agent keeps working without the monthly fee, so it is not part of what must be paid. */
   readonly monthlyOptional?: boolean;
   /** Months at the start without the monthly fee. */

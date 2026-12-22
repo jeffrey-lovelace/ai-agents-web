@@ -168,6 +168,12 @@
         <target>Delivery time</target>
       </segment>
     </unit>
+    <unit id="1576846122090957874">
+      <segment state="translated">
+        <source>La instalación se paga con un anticipo y <ph id="0" equiv="months" disp="months"/> cuotas mensuales, que terminan ahí.</source>
+        <target>The installation price is paid with a down payment and <ph id="0" equiv="months" disp="months"/> monthly fees, which end there.</target>
+      </segment>
+    </unit>
     <unit id="1593755652278611236">
       <segment state="translated">
         <source>Solo una parte</source>
@@ -346,12 +352,6 @@
       <segment state="translated">
         <source>Información digital</source>
         <target>Digital information</target>
-      </segment>
-    </unit>
-    <unit id="2241182115934926509">
-      <segment state="translated">
-        <source>A los <ph id="0" equiv="months" disp="months"/> meses pagas <ph id="1" equiv="ours" disp="ours"/> con nosotros. De <ph id="2" equiv="providers" disp="providers"/> proveedores, <ph id="3" equiv="cheaper" disp="cheaper"/> cuestan menos y <ph id="4" equiv="dearer" disp="dearer"/> cuestan más.</source>
-        <target>After <ph id="0" equiv="months" disp="months"/> months you pay <ph id="1" equiv="ours" disp="ours"/> with us. Of <ph id="2" equiv="providers" disp="providers"/> providers, <ph id="3" equiv="cheaper" disp="cheaper"/> cost less and <ph id="4" equiv="dearer" disp="dearer"/> cost more.</target>
       </segment>
     </unit>
     <unit id="2268118916326564641">
@@ -808,6 +808,12 @@
       <segment state="translated">
         <source>No dice quién paga la IA.</source>
         <target>Does not say who pays for the AI.</target>
+      </segment>
+    </unit>
+    <unit id="4251524482498859848">
+      <segment state="translated">
+        <source>desde <ph id="0" equiv="amount" disp="amount"/></source>
+        <target>from <ph id="0" equiv="amount" disp="amount"/></target>
       </segment>
     </unit>
     <unit id="42634379676454686">
@@ -1368,12 +1374,6 @@
         <target>Payments</target>
       </segment>
     </unit>
-    <unit id="6704166948742887409">
-      <segment state="translated">
-        <source>El pago único es el anticipo, y la cuota mensual termina a los <ph id="0" equiv="months" disp="months"/> meses.</source>
-        <target>The one-time payment is the down payment, and the monthly fee ends after <ph id="0" equiv="months" disp="months"/> months.</target>
-      </segment>
-    </unit>
     <unit id="6728313150947160892">
       <segment state="translated">
         <source>Te decimos por correo si conviene automatizarla y por dónde empezar, en <ph id="0" equiv="answerTime" disp="ANSWER_TIME"/> como máximo.</source>
@@ -1824,6 +1824,12 @@
         <target>Answer</target>
       </segment>
     </unit>
+    <unit id="8607530004033900725">
+      <segment state="translated">
+        <source>A los <ph id="0" equiv="months" disp="months"/> meses pagas <ph id="1" equiv="ours" disp="ours"/> con nosotros. De <ph id="2" equiv="providers" disp="providers"/> proveedores, <ph id="3" equiv="cheaper" disp="cheaper"/> cuestan menos, <ph id="4" equiv="startingCheaper" disp="startingCheaper"/> empiezan por menos pero pueden costar más y <ph id="5" equiv="dearer" disp="dearer"/> cuestan más.</source>
+        <target>After <ph id="0" equiv="months" disp="months"/> months you pay <ph id="1" equiv="ours" disp="ours"/> with us. Of <ph id="2" equiv="providers" disp="providers"/> providers, <ph id="3" equiv="cheaper" disp="cheaper"/> cost less, <ph id="4" equiv="startingCheaper" disp="startingCheaper"/> start lower but may cost more and <ph id="5" equiv="dearer" disp="dearer"/> cost more.</target>
+      </segment>
+    </unit>
     <unit id="8643680036781781676">
       <segment state="translated">
         <source>El proveedor de IA que elijas, directamente a tu cuenta.</source>
@@ -1908,10 +1914,10 @@
         <target>The agent stops working at the end of the included month. We give you <ph id="0" equiv="days" disp="MONTHLY_SUPPORT.stopNoticeDays"/> days notice.</target>
       </segment>
     </unit>
-    <unit id="3793604962104417444">
+    <unit id="2335519645684470633">
       <segment state="translated">
-        <source>Sumamos el precio de instalación publicado más bajo y la cuota más baja de cada mes en que se paga. En nuestro caso sumamos el paquete y el soporte mensual desde el mes <ph id="0" equiv="month" disp="supportFromMonth"/>. Los cargos de Meta quedan fuera para todos, y también el uso de IA que se paga aparte. Cuando una cuota ya incluye la IA, no se puede separar. El agente de citas solo se compara con ofertas cuya página incluye agendar citas. Solo aparecen los proveedores de América Latina que publican lo necesario para calcularlo, y no todas las ofertas incluyen lo mismo. No sumamos impuestos: algunos proveedores publican sus precios sin IVA o IGV y habría que agregarlos. Para contar quién cuesta menos o más, cada proveedor cuenta una vez, por su oferta más barata en cada plazo.</source>
-        <target>We add the lowest published installation price and the lowest monthly fee for each month it is paid. For us we add the package and the monthly support from month <ph id="0" equiv="month" disp="supportFromMonth"/>. Meta charges are left out for everybody, and so is AI usage that is paid apart. Where a fee already includes the AI, it cannot be separated. The appointment agent is compared only with offers whose page includes booking appointments. Only providers in Latin America that publish what is needed to compute it appear, and not all offers include the same. We do not add taxes: some providers publish their prices without IVA or IGV, and it would have to be added. To count who costs less or more, each provider counts once, by its cheapest offer at each term.</target>
+        <source>Sumamos lo que se paga al empezar y la cuota más baja de cada mes en que se paga. Un total que dice «desde» parte de un precio publicado como mínimo o como rango, así que puede costar más. En nuestro caso sumamos el paquete y el soporte mensual desde el mes <ph id="0" equiv="month" disp="supportFromMonth"/>. Los cargos de Meta quedan fuera para todos, y también el uso de IA que se paga aparte. Cuando una cuota ya incluye la IA, no se puede separar. El agente de citas solo se compara con ofertas cuya página incluye agendar citas. Solo aparecen los proveedores de América Latina que publican lo necesario para calcularlo, y no todas las ofertas incluyen lo mismo. No sumamos impuestos: algunos proveedores publican sus precios sin IVA o IGV y habría que agregarlos. Para contar quién cuesta menos o más, cada proveedor cuenta una vez, por su oferta más barata en cada plazo.</source>
+        <target>We add what is paid at the start and the lowest monthly fee for each month it is paid. A total that says "from" rests on a price published as a minimum or as a range, so it may cost more. For us we add the package and the monthly support from month <ph id="0" equiv="month" disp="supportFromMonth"/>. Meta charges are left out for everybody, and so is AI usage that is paid apart. Where a fee already includes the AI, it cannot be separated. The appointment agent is compared only with offers whose page includes booking appointments. Only providers in Latin America that publish what is needed to compute it appear, and not all offers include the same. We do not add taxes: some providers publish their prices without IVA or IGV, and it would have to be added. To count who costs less or more, each provider counts once, by its cheapest offer at each term.</target>
       </segment>
     </unit>
     <unit id="8928918080037635275">

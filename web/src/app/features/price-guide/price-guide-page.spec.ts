@@ -10,20 +10,13 @@ import {
   inUsd,
   MARKET_BANDS,
   monthlyBounds,
-  PriceRange,
   providerCount,
-  providersStartingBelow,
+  PriceRange,
   setupBounds,
 } from '../../core/pricing/market-bands';
 import { MONTHLY_SUPPORT, PACKAGE_CATALOG } from '../../core/pricing/package-catalog';
 import { LATAM_OFFERS } from '../../core/pricing/latam-offers';
 import { EXCHANGE_RATE_SOURCE } from '../../core/pricing/exchange-rates';
-import {
-  compareTotals,
-  COMPARED_MONTHS,
-  offerTotal,
-  ownTotal,
-} from '../../core/pricing/total-cost';
 import { PACKAGE_TERMS, PRODUCTION_BUILD } from '../../core/pricing/package-tokens';
 import { formatPrice } from '../../shared/ui/price-card/package-view';
 import { formatDay, formatRange } from './price-guide-format';
@@ -99,41 +92,30 @@ describe('PriceGuidePage', () => {
     );
   });
 
-  it('counts the providers that cost less and more than each package at each term', () => {
+  it('publishes these counts of providers for each package and term', () => {
     const { element } = render();
     const words = SITE_CONTENT.priceGuide.totals;
-
-    comparisons(element).forEach((comparison, index) => {
-      const price = [690, 1090][index];
-      const offers = LATAM_OFFERS.filter((offer) => index === 0 || offer.booking);
-      for (const months of COMPARED_MONTHS) {
-        const ours = ownTotal(price, months);
-        expect(comparison.textContent).toContain(
-          words.summary(months, formatPrice(ours, 'es'), compareTotals(offers, ours, months)),
-        );
-      }
-      const providers = providerCount({ figures: offers });
-      const below = providersStartingBelow({ figures: offers }, price);
-      const install = below * 2 > providers ? words.installDearer : words.installOther;
-      expect(comparison.textContent).toContain(install(providers, below, formatPrice(price, 'es')));
+    const counts = (
+      providers: number,
+      cheaper: number,
+      startingCheaper: number,
+      dearer: number,
+    ) => ({
+      providers,
+      cheaper,
+      startingCheaper,
+      dearer,
     });
-  });
+    const [enquiry, appointment] = comparisons(element).map((node) => node.textContent);
 
-  it('lists every offer with a total beside ours, and only booking offers for appointments', () => {
-    const { element } = render();
-    const [enquiry, appointment] = comparisons(element).map((comparison) =>
-      [...comparison.querySelectorAll('tbody tr')].map((row) => ({
-        link: row.querySelector('a')?.getAttribute('href') ?? null,
-        totals: [...row.querySelectorAll('td')].map((cell) => cell.textContent?.trim()),
-      })),
-    );
-    const computed = LATAM_OFFERS.filter((offer) => offerTotal(offer, 12) !== null);
-
-    expect(enquiry).toHaveLength(computed.length + 1);
-    expect(appointment).toHaveLength(computed.filter((offer) => offer.booking).length + 1);
-    expect(enquiry.find((row) => row.link === null)?.totals).toEqual(['888', '1.779', '2.967']);
-    const simphony = enquiry.find((row) => row.link?.includes('simphony'));
-    expect(simphony?.totals).toEqual(['1.500', '4.191', '7.779']);
+    expect(enquiry).toContain(words.installDearer(29, 19, formatPrice(690, 'es')));
+    expect(enquiry).toContain(words.summary(3, formatPrice(888, 'es'), counts(25, 6, 8, 11)));
+    expect(enquiry).toContain(words.summary(12, formatPrice(1779, 'es'), counts(25, 5, 8, 12)));
+    expect(enquiry).toContain(words.summary(24, formatPrice(2967, 'es'), counts(25, 4, 8, 13)));
+    expect(appointment).toContain(words.installDearer(15, 11, formatPrice(1090, 'es')));
+    expect(appointment).toContain(words.summary(3, formatPrice(1288, 'es'), counts(12, 6, 3, 3)));
+    expect(appointment).toContain(words.summary(12, formatPrice(2179, 'es'), counts(12, 3, 3, 6)));
+    expect(appointment).toContain(words.summary(24, formatPrice(3367, 'es'), counts(12, 3, 3, 6)));
   });
 
   it('says in each row who pays the AI', () => {

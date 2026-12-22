@@ -153,9 +153,11 @@ export const NORTH_OFFERS: readonly LatamOffer[] = [
   {
     id: 'kosmo',
     country: 'MX',
+    currency: 'MXN',
     setup: { min: 0 },
-    monthly: { min: 265 },
+    monthly: { min: 4497 },
     ai: 'unstated',
+    booking: true,
     source: page('Kosmo', 'https://kosmo.com.mx/'),
   },
   {
@@ -172,7 +174,8 @@ export const NORTH_OFFERS: readonly LatamOffer[] = [
     id: 'sinergPartner',
     country: 'MX',
     currency: 'MXN',
-    setup: { min: 7000, orMore: true },
+    setup: { min: 70000, orMore: true },
+    paidUpFront: 7000,
     monthly: { min: 5250, orMore: true },
     ai: 'unstated',
     booking: true,

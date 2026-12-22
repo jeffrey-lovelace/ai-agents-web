@@ -1,4 +1,5 @@
 import { Language, PageKey } from '../core/i18n/site-addresses';
+import { TotalComparison as TotalCounts } from '../core/pricing/total-cost';
 import { MarketBandId } from '../core/pricing/market-bands';
 import { IconName } from '../shared/ui/icon/icon-name';
 
@@ -270,6 +271,8 @@ export interface PriceGuideContent {
   readonly totals: {
     readonly heading: string;
     readonly method: (supportFromMonth: number) => string;
+    /** A total that rests on a starting price. */
+    readonly from: (amount: string) => string;
     readonly us: string;
     readonly provider: string;
     readonly caption: (packageName: string) => string;
@@ -278,11 +281,7 @@ export interface PriceGuideContent {
     /** When most providers start below our price. */
     readonly installDearer: (providers: number, below: number, price: string) => string;
     readonly installOther: (providers: number, below: number, price: string) => string;
-    readonly summary: (
-      months: number,
-      ours: string,
-      counts: { readonly providers: number; readonly cheaper: number; readonly dearer: number },
-    ) => string;
+    readonly summary: (months: number, ours: string, counts: TotalCounts) => string;
   };
   readonly faq: {
     readonly heading: string;

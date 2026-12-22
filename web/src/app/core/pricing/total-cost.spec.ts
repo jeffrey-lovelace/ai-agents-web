@@ -1,7 +1,7 @@
 import { LATAM_OFFERS } from './latam-offers';
 import { MarketFigure } from './market-figure';
 import { MONTHLY_SUPPORT } from './package-catalog';
-import { compareTotals, offerTotal, ownTotal } from './total-cost';
+import { compareTotals, isStartingTotal, offerTotal, ownTotal } from './total-cost';
 
 const offer: MarketFigure = {
   id: 'a',
@@ -38,17 +38,38 @@ describe('Total cost', () => {
   });
 
   it('matches what the pages of two providers publish', () => {
-    // Sinerg-IA Partner: MXN 70,000 in all, 10% down and 12 payments of 5,250.
+    // Sinerg-IA Partner: from MXN 70,000, 10% down and 12 payments of 5,250.
+    expect(byId('sinergPartner').setup.min).toBe(70000);
+    expect(offerTotal(byId('sinergPartner'), 3)).toBe(Math.round(22750 / 20.096388));
     expect(offerTotal(byId('sinergPartner'), 12)).toBe(Math.round(70000 / 20.096388));
     // Simphony: USD 1,500 and no monthly fee for the first 90 days.
     expect(offerTotal(byId('simphony'), 12)).toBe(1500 + 9 * 299);
   });
 
-  it('counts each provider once, by its cheapest offer', () => {
-    const offers = [offer, { ...offer, setup: { min: 1000 } }];
+  it('calls a total "from" when a price it uses is a starting price or a range', () => {
+    const from = { ...offer, setup: { min: 100 }, monthly: { min: 10, orMore: true } };
 
-    expect(compareTotals(offers, 200, 3)).toEqual({ providers: 1, cheaper: 1, dearer: 0 });
-    expect(compareTotals(offers, 100, 3)).toEqual({ providers: 1, cheaper: 0, dearer: 1 });
-    expect(compareTotals(offers, 130, 3)).toEqual({ providers: 1, cheaper: 0, dearer: 0 });
+    expect(isStartingTotal({ ...offer, setup: { min: 100 } }, 3)).toBe(false);
+    expect(isStartingTotal(offer, 3)).toBe(true);
+    expect(isStartingTotal(from, 3)).toBe(true);
+    expect(isStartingTotal({ ...from, freeMonths: 3 }, 3)).toBe(false);
+    expect(isStartingTotal({ ...from, monthlyOptional: true }, 3)).toBe(false);
+  });
+
+  it('counts each provider once, and apart those that only start below our total', () => {
+    const fixed = { ...offer, setup: { min: 100 } };
+    const dear = { ...offer, setup: { min: 1000 } };
+    const counts = (cheaper: number, startingCheaper: number, dearer: number) => ({
+      providers: 1,
+      cheaper,
+      startingCheaper,
+      dearer,
+    });
+
+    expect(compareTotals([offer, dear], 200, 3)).toEqual(counts(0, 1, 0));
+    expect(compareTotals([offer, fixed], 200, 3)).toEqual(counts(1, 0, 0));
+    expect(compareTotals([dear, fixed], 200, 3)).toEqual(counts(1, 0, 0));
+    expect(compareTotals([offer], 100, 3)).toEqual(counts(0, 0, 1));
+    expect(compareTotals([offer], 130, 3)).toEqual(counts(0, 0, 0));
   });
 });

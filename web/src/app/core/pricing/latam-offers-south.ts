@@ -104,9 +104,9 @@ export const SOUTH_OFFERS: readonly LatamOffer[] = [
     country: 'CL',
     currency: 'CLP',
     setup: { min: 300000, orMore: true },
-    monthly: { min: 0 },
     ai: 'unstated',
     booking: true,
+    monthlyOptional: true,
     source: page('HojaCero', 'https://www.hojacero.cl/blog/cuanto-cuesta-agente-ia-whatsapp-chile'),
   },
   {
@@ -145,6 +145,15 @@ export const SOUTH_OFFERS: readonly LatamOffer[] = [
     setup: { min: 490 },
     monthly: { min: 50, max: 100 },
     ai: 'unstated',
+    source: page('FALC', 'https://falctec.com/precios-agentes-ia-whatsapp'),
+  },
+  {
+    id: 'falcBooking',
+    country: 'VE',
+    setup: { min: 1900 },
+    monthly: { min: 150, max: 250 },
+    ai: 'unstated',
+    booking: true,
     source: page('FALC', 'https://falctec.com/precios-agentes-ia-whatsapp'),
   },
 ];

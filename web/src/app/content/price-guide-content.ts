@@ -62,14 +62,15 @@ export const PRICE_GUIDE_CONTENT: PriceGuideContent = {
       optional: $localize`La cuota mensual es opcional y no está en los totales.`,
       freeMonths: (months) => $localize`Sin cuota mensual los primeros ${months}:months: meses.`,
       term: (months) =>
-        $localize`El pago único es el anticipo, y la cuota mensual termina a los ${months}:months: meses.`,
+        $localize`La instalación se paga con un anticipo y ${months}:months: cuotas mensuales, que terminan ahí.`,
       totalUnclear: $localize`Su página no dice si se pagan las dos cifras, así que no calculamos el total.`,
     },
   },
   totals: {
     heading: $localize`Lo que pagas en total, comparado`,
     method: (supportFromMonth) =>
-      $localize`Sumamos el precio de instalación publicado más bajo y la cuota más baja de cada mes en que se paga. En nuestro caso sumamos el paquete y el soporte mensual desde el mes ${supportFromMonth}:month:. Los cargos de Meta quedan fuera para todos, y también el uso de IA que se paga aparte. Cuando una cuota ya incluye la IA, no se puede separar. El agente de citas solo se compara con ofertas cuya página incluye agendar citas. Solo aparecen los proveedores de América Latina que publican lo necesario para calcularlo, y no todas las ofertas incluyen lo mismo. No sumamos impuestos: algunos proveedores publican sus precios sin IVA o IGV y habría que agregarlos. Para contar quién cuesta menos o más, cada proveedor cuenta una vez, por su oferta más barata en cada plazo.`,
+      $localize`Sumamos lo que se paga al empezar y la cuota más baja de cada mes en que se paga. Un total que dice «desde» parte de un precio publicado como mínimo o como rango, así que puede costar más. En nuestro caso sumamos el paquete y el soporte mensual desde el mes ${supportFromMonth}:month:. Los cargos de Meta quedan fuera para todos, y también el uso de IA que se paga aparte. Cuando una cuota ya incluye la IA, no se puede separar. El agente de citas solo se compara con ofertas cuya página incluye agendar citas. Solo aparecen los proveedores de América Latina que publican lo necesario para calcularlo, y no todas las ofertas incluyen lo mismo. No sumamos impuestos: algunos proveedores publican sus precios sin IVA o IGV y habría que agregarlos. Para contar quién cuesta menos o más, cada proveedor cuenta una vez, por su oferta más barata en cada plazo.`,
+    from: (amount) => $localize`desde ${amount}:amount:`,
     us: $localize`Nosotros`,
     provider: $localize`Proveedor`,
     caption: (packageName) =>
@@ -84,8 +85,8 @@ export const PRICE_GUIDE_CONTENT: PriceGuideContent = {
       $localize`Instalar con nosotros cuesta más que con la mayoría: ${below}:below: de ${providers}:providers: proveedores publican una instalación desde menos de ${price}:price:.`,
     installOther: (providers, below, price) =>
       $localize`${below}:below: de ${providers}:providers: proveedores publican una instalación desde menos de ${price}:price:.`,
-    summary: (months, ours, { providers, cheaper, dearer }) =>
-      $localize`A los ${months}:months: meses pagas ${ours}:ours: con nosotros. De ${providers}:providers: proveedores, ${cheaper}:cheaper: cuestan menos y ${dearer}:dearer: cuestan más.`,
+    summary: (months, ours, { providers, cheaper, startingCheaper, dearer }) =>
+      $localize`A los ${months}:months: meses pagas ${ours}:ours: con nosotros. De ${providers}:providers: proveedores, ${cheaper}:cheaper: cuestan menos, ${startingCheaper}:startingCheaper: empiezan por menos pero pueden costar más y ${dearer}:dearer: cuestan más.`,
   },
   faq: {
     heading: $localize`Preguntas frecuentes`,
