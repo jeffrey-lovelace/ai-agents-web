@@ -35,11 +35,8 @@ delivery is accepted. Running costs (Meta, AI) are paid by the customer directly
 
 - No refunds of any kind, for packages or for monthly support (owner decision, 2026-12-18).
 - Work starts when we accept the complete onboarding form.
-- No onboarding form after 30 days (one reminder at day 3, per #16): the order is closed and the payment is not
-  refunded.
+- No onboarding form after 30 days (one reminder at day 3, per #16): the order is closed.
 - Work outside the scope is a new package or "we do not do this", never a custom quote.
-
-Market reference on refunds, not followed: `docs/business/pricing-study.md`.
 
 ## Monthly support
 
@@ -84,7 +81,6 @@ resent each turn: about 50,000 input and 2,000 output tokens.
 
 - Maximum open orders at a time, so the delivery times hold. Only the owner knows the hours available.
 - Terms of service, payment rule and taxes or invoices in Bolivia: professional advice.
-- The no-refund terms await legal review: consumer law in Bolivia and the customers' countries may require
-  returning money when contracted work is not delivered.
+- Legal review of the no-refund terms: consumer law may require returning money when work is not delivered.
 - Whether to accept clinic customers who handle patient data, after legal advice.
 - AI provider account and key for the demo (ADR first).
