@@ -43,7 +43,8 @@ browser holds the history and sends it each turn.
   `filtered` is always present and true when the content filter stopped the prompt or the answer. The browser then
   shows the exchange but leaves both messages out of the history it sends next, so one filtered message does not get
   every later turn filtered and charged. The web still takes the exchange off the visitor's
-  12 messages, although the server, which counts from that history, would allow one more.
+  12 messages, although the server, which counts from that history, would allow one more. It also uses one of the 36 a
+  day, and when it was the first one, the next message counts as a new conversation.
 - Failures are ProblemDetails with a `code` and no visitor text (ADR 6): 400 `invalid`, 429
   `conversation_limit` or `visitor_limit`, 503 `daily_limit` or `ledger_unavailable`, 502 `provider_failed`, 504 `provider_timeout`
   (after 20 seconds). The browser keeps the history, so "try again" resends the same turn.
