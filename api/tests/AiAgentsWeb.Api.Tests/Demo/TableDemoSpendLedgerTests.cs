@@ -1,6 +1,10 @@
+using System.Net;
+using System.Text;
 using AiAgentsWeb.Api.Demo.Agent;
 using AiAgentsWeb.Api.Demo.Spend;
 using Azure;
+using Azure.Core;
+using Azure.Core.Pipeline;
 using Azure.Data.Tables;
 using Azure.Identity;
 
@@ -48,14 +52,27 @@ public sealed class TableDemoSpendLedgerTests
     }
 
     [Fact]
-    public async Task Row_added_by_another_call_first_is_read_and_added_to()
+    public async Task Reservation_written_by_another_call_while_this_one_creates_the_row_is_kept()
     {
-        var table = new FakeTableClient { FailuresLeft = 1, FailureStatus = 409 };
+        var table = new FakeTableClient();
+        var ledger = new TableDemoSpendLedger(table);
+        table.OnNextUpsert = () => ledger.TryReserveAsync(Day, 6_000, 10_000, CancellationToken);
 
-        await new TableDemoSpendLedger(table).SettleAsync(Day, 0, Usage, 1_000, CancellationToken);
+        Assert.True(await ledger.TryReserveAsync(Day, 4_000, 10_000, CancellationToken));
 
-        Assert.Equal(0, table.FailuresLeft);
-        Assert.Equal(1_000, Assert.Single(table.Rows.Values).GetInt64("CostMicroUsd"));
+        Assert.Equal(10_000, await ledger.GetSpentMicroUsdAsync(Day, CancellationToken));
+    }
+
+    [Fact]
+    public async Task Row_with_no_cost_yet_reads_as_nothing_spent()
+    {
+        var table = new FakeTableClient();
+        var ledger = new TableDemoSpendLedger(table);
+
+        Assert.False(await ledger.TryReserveAsync(Day, 10_001, 10_000, CancellationToken));
+
+        Assert.Equal(0, await ledger.GetSpentMicroUsdAsync(Day, CancellationToken));
+        Assert.True(await ledger.TryReserveAsync(Day, 10_000, 10_000, CancellationToken));
     }
 
     [Fact]
@@ -76,12 +93,12 @@ public sealed class TableDemoSpendLedgerTests
     [Fact]
     public async Task Gives_up_after_the_last_attempt()
     {
-        var table = new FakeTableClient { FailuresLeft = TableDemoSpendLedger.MaxAttempts, FailureStatus = 409 };
+        var table = new FakeTableClient { FailuresLeft = TableDemoSpendLedger.MaxAttempts, FailureStatus = 412 };
 
         var exception = await Assert.ThrowsAsync<DemoLedgerException>(
             () => new TableDemoSpendLedger(table).SettleAsync(Day, 0, Usage, 1_000, CancellationToken));
 
-        Assert.Equal("The spend ledger failed with status 409.", exception.Message);
+        Assert.Equal("The spend ledger failed with status 412.", exception.Message);
         Assert.IsType<RequestFailedException>(exception.InnerException);
     }
 
@@ -169,9 +186,70 @@ public sealed class TableDemoSpendLedgerTests
         Assert.Null(row.GetInt64("Calls"));
     }
 
-    /// <summary>Rows in memory, with ETags, and writes that fail on demand as if another call got there first.</summary>
-    private sealed class FakeTableClient : TableClient
+    // The contact notice emails the owner on InsertEntity, which the Table service runs for a POST. This runs the
+    // real client, so it fails if the ledger or the SDK ever starts inserting.
+    [Fact]
+    public async Task First_reservation_of_the_day_never_sends_the_request_of_an_insert()
     {
+        using var handler = new RecordingTableService();
+        using var http = new HttpClient(handler);
+        var options = new TableClientOptions { Transport = new HttpClientTransport(http) };
+        var ledger = new TableDemoSpendLedger(new TableClient(
+            new Uri("https://account.table.core.windows.net"), "DemoSpend", new FixedCredential(), options));
+
+        Assert.True(await ledger.TryReserveAsync(Day, 1_000, 10_000, CancellationToken));
+
+        // Read, InsertOrMergeEntity (PATCH without If-Match), read, UpdateEntity (PUT with If-Match).
+        Assert.Equal(["GET", "PATCH", "GET", "PUT If-Match"], handler.Requests);
+    }
+
+    private sealed class FixedCredential : TokenCredential
+    {
+        public override AccessToken GetToken(TokenRequestContext requestContext, CancellationToken cancellationToken) =>
+            new("token", DateTimeOffset.MaxValue);
+
+        public override ValueTask<AccessToken> GetTokenAsync(
+            TokenRequestContext requestContext, CancellationToken cancellationToken) =>
+            ValueTask.FromResult(GetToken(requestContext, cancellationToken));
+    }
+
+    private sealed class RecordingTableService : HttpMessageHandler
+    {
+        private bool _rowExists;
+
+        public List<string> Requests { get; } = [];
+
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            var method = request.Method.Method;
+            Requests.Add(request.Headers.Contains("If-Match") ? $"{method} If-Match" : method);
+
+            if (request.Method != HttpMethod.Get)
+            {
+                _rowExists = true;
+                return Task.FromResult(new HttpResponseMessage(HttpStatusCode.NoContent));
+            }
+
+            var response = new HttpResponseMessage(_rowExists ? HttpStatusCode.OK : HttpStatusCode.NotFound)
+            {
+                Content = new StringContent(
+                    _rowExists
+                        ? """{"odata.etag":"W/\"1\"","PartitionKey":"2026-12","RowKey":"2026-12-18"}"""
+                        : """{"odata.error":{"code":"ResourceNotFound","message":{"value":"Missing."}}}""",
+                    Encoding.UTF8,
+                    "application/json"),
+            };
+            return Task.FromResult(response);
+        }
+    }
+
+    /// <summary>Rows in memory, with ETags, and writes that fail on demand as if another call got there first.</summary>
+    internal sealed class FakeTableClient : TableClient
+    {
+        private readonly Lock _gate = new();
+        private readonly TaskCompletionSource _everyoneRead = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        private int _reads;
+
         public Dictionary<(string, string), TableEntity> Rows { get; } = [];
 
         public int FailuresLeft { get; set; }
@@ -184,7 +262,13 @@ public sealed class TableDemoSpendLedgerTests
         /// <summary>Runs once before the next update is checked, as another call writing in between.</summary>
         public Action? OnNextUpdate { get; set; }
 
-        public override Task<NullableResponse<T>> GetEntityIfExistsAsync<T>(
+        /// <summary>No read is answered before this many have looked, as calls running at the same time.</summary>
+        public int ReadsAtOnce { get; init; }
+
+        /// <summary>Runs once before the next upsert is applied, as another call writing in between.</summary>
+        public Func<Task>? OnNextUpsert { get; set; }
+
+        public override async Task<NullableResponse<T>> GetEntityIfExistsAsync<T>(
             string partitionKey, string rowKey, IEnumerable<string>? select = null, CancellationToken cancellationToken = default)
         {
             if (FailWith is not null)
@@ -192,28 +276,50 @@ public sealed class TableDemoSpendLedgerTests
                 throw FailWith;
             }
 
-            NullableResponse<T> response = Rows.TryGetValue((partitionKey, rowKey), out var row)
-                ? Response.FromValue((T)(object)Copy(row), null!)
-                : new MissingRow<T>();
-            return Task.FromResult(response);
-        }
-
-        public override Task<Response> AddEntityAsync<T>(T entity, CancellationToken cancellationToken = default)
-        {
-            var row = (TableEntity)(object)entity;
-            FailIfAsked();
-            if (!Rows.TryAdd((row.PartitionKey, row.RowKey), Stamped(row)))
+            NullableResponse<T> response;
+            lock (_gate)
             {
-                throw new RequestFailedException(409, "Exists.");
+                response = Rows.TryGetValue((partitionKey, rowKey), out var row)
+                    ? Response.FromValue((T)(object)Copy(row), null!)
+                    : new MissingRow<T>();
+                if (++_reads >= ReadsAtOnce)
+                {
+                    _everyoneRead.TrySetResult();
+                }
             }
 
-            return Task.FromResult<Response>(null!);
+            await _everyoneRead.Task.WaitAsync(cancellationToken);
+            return response;
+        }
+
+        public override async Task<Response> UpsertEntityAsync<T>(
+            T entity, TableUpdateMode mode = TableUpdateMode.Merge, CancellationToken cancellationToken = default)
+        {
+            var row = (TableEntity)(object)entity;
+            Assert.Equal(TableUpdateMode.Merge, mode);
+            Assert.Equal(["PartitionKey", "RowKey"], row.Keys.Where(key => key != "odata.etag").Order());
+            var interference = OnNextUpsert;
+            OnNextUpsert = null;
+            if (interference is not null)
+            {
+                await interference();
+            }
+
+            lock (_gate)
+            {
+                // A merge keeps the properties it does not carry, and still gives the row a new ETag.
+                var key = (row.PartitionKey, row.RowKey);
+                Rows[key] = Stamped(Rows.GetValueOrDefault(key) ?? row);
+            }
+
+            return null!;
         }
 
         public override Task<Response> UpdateEntityAsync<T>(
             T entity, ETag ifMatch, TableUpdateMode mode = TableUpdateMode.Merge, CancellationToken cancellationToken = default)
         {
             var row = (TableEntity)(object)entity;
+            using var gate = _gate.EnterScope();
             FailIfAsked();
             var interference = OnNextUpdate;
             OnNextUpdate = null;

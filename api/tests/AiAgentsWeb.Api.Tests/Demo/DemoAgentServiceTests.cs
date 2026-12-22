@@ -13,15 +13,7 @@ public sealed class DemoAgentServiceTests : IDisposable
 
     private readonly InMemoryDemoSpendLedger _ledger = new();
     private readonly FakeDemoChatClient _chat = new();
-    private readonly IOptions<DemoOptions> _options = Options.Create(new DemoOptions
-    {
-        DailyLimitUsd = 0.25m,
-        InputUsdPerMillionTokens = 0.825m,
-        CachedInputUsdPerMillionTokens = 0.0825m,
-        OutputUsdPerMillionTokens = 4.95m,
-        VisitorConversationsPerDay = 1_000,
-        VisitorMessagesPerDay = 10_000,
-    });
+    private readonly IOptions<DemoOptions> _options = Limits(dailyLimitUsd: 0.25m);
 
     private readonly DemoVisitorAllowance _allowance;
 
@@ -30,6 +22,16 @@ public sealed class DemoAgentServiceTests : IDisposable
     private static CancellationToken CancellationToken => TestContext.Current.CancellationToken;
 
     private static DateOnly Today => DateOnly.FromDateTime(DateTime.UtcNow);
+
+    private static IOptions<DemoOptions> Limits(decimal dailyLimitUsd) => Options.Create(new DemoOptions
+    {
+        DailyLimitUsd = dailyLimitUsd,
+        InputUsdPerMillionTokens = 0.825m,
+        CachedInputUsdPerMillionTokens = 0.0825m,
+        OutputUsdPerMillionTokens = 4.95m,
+        VisitorConversationsPerDay = 1_000,
+        VisitorMessagesPerDay = 10_000,
+    });
 
     public void Dispose() => _allowance.Dispose();
 
@@ -85,6 +87,22 @@ public sealed class DemoAgentServiceTests : IDisposable
         Assert.Equal(9 * 3_053, await _ledger.GetSpentMicroUsdAsync(Today, CancellationToken));
     }
 
-    private DemoAgentService Service() => new(
-        _chat, _ledger, new DemoPricing(_options), _allowance, TimeProvider.System, _options, NullLogger<DemoAgentService>.Instance);
+    [Fact]
+    public async Task Of_two_first_calls_of_a_day_only_the_one_that_fits_reaches_the_model()
+    {
+        var table = new TableDemoSpendLedgerTests.FakeTableClient { ReadsAtOnce = 2 };
+        // 29,000 micro-USD fit one held call, and not a second one even after the first settles at 3,053.
+        var service = Service(new TableDemoSpendLedger(table), Limits(dailyLimitUsd: 0.029m));
+
+        var outcomes = await Task.WhenAll(Enumerable.Range(1, 2)
+            .Select(visitor => service.ReplyAsync(DemoRequests.First(), $"10.0.0.{visitor}", CancellationToken)));
+
+        Assert.Single(outcomes, outcome => outcome.Reply is not null);
+        Assert.Single(outcomes, outcome => outcome.Refusal == DemoRefusal.DailyLimit);
+        Assert.Single(_chat.Prompts);
+        Assert.Equal(3_053, Assert.Single(table.Rows.Values).GetInt64("CostMicroUsd"));
+    }
+
+    private DemoAgentService Service(IDemoSpendLedger? ledger = null, IOptions<DemoOptions>? limits = null) => new(
+        _chat, ledger ?? _ledger, new DemoPricing(limits ?? _options), _allowance, TimeProvider.System, _options, NullLogger<DemoAgentService>.Instance);
 }

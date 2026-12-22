@@ -2,6 +2,11 @@
 
 What surprised us here and how to avoid it. Newest first. Rules in `.claude/rules/learning.md`.
 
+## 2026-12: A new row in Table Storage can email the owner a false contact request
+
+The contact notice counts every `InsertEntity` of the storage account. Other stores must not use
+`AddEntityAsync`: create the row with a merge upsert of the keys, then update it with its ETag.
+
 ## 2026-12: Many local requests to the contact API hit the rate limit
 
 Start it with `ASPNETCORE_ENVIRONMENT=Development ContactRateLimit__PermitLimit=100 dotnet run --project
