@@ -121,6 +121,25 @@ export interface MonthlyCostsContent {
   readonly withoutWhatsApp: { readonly question: string; readonly answer: string };
 }
 
+/** What the support plan customer receives each month, an example of it, how to ask for changes and how to cancel. */
+export interface SupportReportContent {
+  readonly heading: string;
+  readonly intro: string;
+  readonly sample: {
+    readonly heading: string;
+    /** Says that the report is an example with made-up numbers. */
+    readonly notice: string;
+    readonly items: readonly { readonly label: string; readonly value: string }[];
+  };
+  readonly privacy: string;
+  readonly adjust: { readonly text: string; readonly label: string };
+  readonly cancel: {
+    readonly heading: string;
+    readonly steps: readonly string[];
+    readonly notice: string;
+  };
+}
+
 export interface ChoiceOption<Value extends string = string> {
   readonly value: Value;
   readonly label: string;
@@ -238,6 +257,7 @@ export interface SiteContent {
   readonly pricing: {
     readonly packages: PackagesContent;
     readonly monthlyCosts: MonthlyCostsContent;
+    readonly supportReport: SupportReportContent;
   };
   readonly contact: ContactContent;
 }
