@@ -69,14 +69,14 @@ describe('PricingPage', () => {
     });
   });
 
-  it('shows includes, delivery, rounds, refund and monthly costs, with exclusions and what to provide folded', () => {
+  it('shows includes, delivery, rounds, payments and monthly costs, with exclusions and what to provide folded', () => {
     PACKAGE_CATALOG.forEach((terms, index) => {
       const card = cards()[index];
       const text = PACKAGE_TEXTS[terms.id];
       expect(factOf(card, labels.includes).textContent).toContain(text.includes[0]);
       expect(factOf(card, labels.delivery).textContent).toContain(`${terms.deliveryBusinessDays}`);
       expect(factOf(card, labels.rounds).textContent).toContain(PACKAGES_CONTENT.roundsShort);
-      expect(factOf(card, labels.refund).textContent).toContain(PACKAGES_CONTENT.refundShort);
+      expect(factOf(card, labels.payments).textContent).toContain(PACKAGES_CONTENT.nonRefundable);
       expect(factOf(card, labels.monthly).textContent).toContain(
         text.usesWhatsApp
           ? PACKAGES_CONTENT.monthlyWithWhatsApp
@@ -95,7 +95,7 @@ describe('PricingPage', () => {
       labels.includes,
       labels.delivery,
       labels.rounds,
-      labels.refund,
+      labels.payments,
       labels.monthly,
       labels.excludes,
       labels.provides,
@@ -105,14 +105,14 @@ describe('PricingPage', () => {
     }
   });
 
-  it('links the refund and the monthly costs to one section each, and the sections exist', () => {
+  it('links the payment terms and the monthly costs to one section each, and the sections exist', () => {
     for (const card of cards()) {
       const links = Array.from(card.querySelectorAll('dd a')).map((link) =>
         link.getAttribute('href'),
       );
       expect(links).toHaveLength(2);
     }
-    expect(element.querySelector('#refund-and-changes h2')?.textContent).toContain(
+    expect(element.querySelector('#payments-and-changes h2')?.textContent).toContain(
       PACKAGES_CONTENT.terms.heading,
     );
     expect(element.querySelector('#monthly-costs')).not.toBeNull();
@@ -120,14 +120,14 @@ describe('PricingPage', () => {
 
   it('keeps the long texts out of the cards and states them once in the page', () => {
     for (const card of cards()) {
-      expect(card.textContent).not.toContain(PACKAGES_CONTENT.terms.refund[2]);
+      expect(card.textContent).not.toContain(PACKAGES_CONTENT.terms.payments[2]);
       expect(card.textContent).not.toContain(PACKAGES_CONTENT.terms.changes[2]);
     }
-    const terms = element.querySelector('#refund-and-changes')?.textContent ?? '';
-    for (const line of [...PACKAGES_CONTENT.terms.refund, ...PACKAGES_CONTENT.terms.changes]) {
+    const terms = element.querySelector('#payments-and-changes')?.textContent ?? '';
+    for (const line of [...PACKAGES_CONTENT.terms.payments, ...PACKAGES_CONTENT.terms.changes]) {
       expect(terms).toContain(line);
     }
-    expect(terms).toContain(PACKAGES_CONTENT.terms.refund[0]);
+    expect(terms).toContain(PACKAGES_CONTENT.terms.payments[0]);
   });
 
   it('shows the support plan once, as the first row of what the customer pays each month', () => {
@@ -138,7 +138,7 @@ describe('PricingPage', () => {
     expect(firstArticle?.textContent).toContain(work.support.price);
   });
 
-  it('states in the card all the refund cases and who is paid each month, per package', () => {
+  it('states in the card that payments are not refundable and who is paid each month, per package', () => {
     const [enquiry, , documents] = cards();
     const enquiryMonthly = factOf(enquiry, labels.monthly).textContent ?? '';
     const documentsMonthly = factOf(documents, labels.monthly).textContent ?? '';
@@ -146,9 +146,12 @@ describe('PricingPage', () => {
     expect(enquiryMonthly).toContain('99');
     expect(documentsMonthly).not.toContain('Meta');
     expect(documentsMonthly).toContain('99');
-    const refund = factOf(enquiry, labels.refund).textContent ?? '';
-    expect(refund).toContain('50%');
-    expect(refund).toContain(PACKAGES_CONTENT.refundShort);
+    expect(factOf(enquiry, labels.payments).textContent).toContain(PACKAGES_CONTENT.nonRefundable);
+  });
+
+  it('promises no refund anywhere in the page', () => {
+    expect(element.textContent?.toLowerCase() ?? '').not.toMatch(/reembolso|refund(?!able)/);
+    expect(element.textContent).toContain(PACKAGES_CONTENT.terms.payments[1]);
   });
 
   it('says that every customer pays the same amount and how BNB customers pay', () => {
@@ -199,7 +202,7 @@ describe('PricingPage requests', () => {
 });
 
 describe('PricingPage sections', () => {
-  it.each(['refund-and-changes', 'monthly-costs'])(
+  it.each(['payments-and-changes', 'monthly-costs'])(
     'moves the focus to the heading of the section %s that a link opens',
     async (fragment) => {
       TestBed.configureTestingModule({

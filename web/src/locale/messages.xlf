@@ -366,11 +366,6 @@
         <source>Tu agente</source>
       </segment>
     </unit>
-    <unit id="2993694689646506011">
-      <segment>
-        <source>Reembolso y cambios</source>
-      </segment>
-    </unit>
     <unit id="299559636654539069">
       <segment>
         <source>Cada número de WhatsApp de tu negocio tiene 1.000 mensajes de servicio gratis al mes. Las respuestas del agente que pasen de ese límite se cobran.</source>
@@ -424,11 +419,6 @@
     <unit id="3286068609979955731">
       <segment>
         <source>Subes una factura o un formulario y el agente devuelve los datos ordenados.</source>
-      </segment>
-    </unit>
-    <unit id="3327568725264106398">
-      <segment>
-        <source>Reembolso</source>
       </segment>
     </unit>
     <unit id="3376424332148222112">
@@ -571,6 +561,11 @@
         <source>Facturas de proveedores</source>
       </segment>
     </unit>
+    <unit id="4230217200361724415">
+      <segment>
+        <source>Los pagos no son reembolsables.</source>
+      </segment>
+    </unit>
     <unit id="42634379676454686">
       <segment>
         <source>Paquetes con precio fijo, desde <ph id="0" equiv="price" disp="price"/>.</source>
@@ -624,6 +619,11 @@
     <unit id="4690874197325770137">
       <segment>
         <source><ph id="0" equiv="INTERPOLATION" disp="{{ content.brandName }}"/>, inicio</source>
+      </segment>
+    </unit>
+    <unit id="4698557836303238343">
+      <segment>
+        <source>Pagos y cambios</source>
       </segment>
     </unit>
     <unit id="4714133398742115269">
@@ -694,6 +694,11 @@
     <unit id="5007148937561258707">
       <segment>
         <source>Pie de página</source>
+      </segment>
+    </unit>
+    <unit id="5009989306865191163">
+      <segment>
+        <source>Los pagos no son reembolsables</source>
       </segment>
     </unit>
     <unit id="5041470004670975073">
@@ -896,11 +901,6 @@
         <source>Mensaje</source>
       </segment>
     </unit>
-    <unit id="6210106829423221911">
-      <segment>
-        <source>Reembolso completo antes de empezar, <ph id="0" equiv="percent" disp="REFUND_AFTER_WORK_STARTS_PERCENT"/>% antes de la primera entrega, ninguno después de aceptarla</source>
-      </segment>
-    </unit>
     <unit id="6219599159605538061">
       <segment>
         <source>Si no avisas, la entrega se da por aceptada.</source>
@@ -966,9 +966,9 @@
         <source>Agente de citas</source>
       </segment>
     </unit>
-    <unit id="6474870131697357009">
+    <unit id="1667823959731449817">
       <segment>
-        <source>Paquetes de agentes de IA con precio cerrado en dólares: qué incluyen, qué no, plazo, cambios y reembolso.</source>
+        <source>Paquetes de agentes de IA con precio cerrado en dólares: qué incluyen, qué no, plazo, cambios y pagos.</source>
       </segment>
     </unit>
     <unit id="6526016840769388209">
@@ -1061,11 +1061,6 @@
         <source>Salida a Google Sheets o Excel en línea</source>
       </segment>
     </unit>
-    <unit id="7210376979963050290">
-      <segment>
-        <source>Sin reembolso después de aceptar la entrega.</source>
-      </segment>
-    </unit>
     <unit id="7229062598645909911">
       <segment>
         <source>Una guía corta para saber si una tarea de tu empresa es buena para automatizar primero.</source>
@@ -1084,11 +1079,6 @@
     <unit id="7332750694780531538">
       <segment>
         <source>Qué pagas cada mes y a quién</source>
-      </segment>
-    </unit>
-    <unit id="7334572012331317793">
-      <segment>
-        <source><ph id="0" equiv="percent" disp="REFUND_AFTER_WORK_STARTS_PERCENT"/>% si cancelas después de empezar y antes de la primera entrega.</source>
       </segment>
     </unit>
     <unit id="7336911312195136147">
@@ -1139,11 +1129,6 @@
     <unit id="7570293990956510368">
       <segment>
         <source>Citas y recordatorios</source>
-      </segment>
-    </unit>
-    <unit id="7591745069474627294">
-      <segment>
-        <source>Reembolso completo hasta que empecemos el trabajo, o si no podemos entregar lo prometido.</source>
       </segment>
     </unit>
     <unit id="7597052589270463317">
@@ -1261,9 +1246,9 @@
         <source>Horas de cambios usadas</source>
       </segment>
     </unit>
-    <unit id="8267951190848620750">
+    <unit id="3531123967308262822">
       <segment>
-        <source>Si no recibimos el formulario de incorporación en <ph id="0" equiv="days" disp="ONBOARDING_FORM_DAYS"/> días, cancelamos el pedido con reembolso completo.</source>
+        <source>Si no recibimos el formulario de incorporación en <ph id="0" equiv="days" disp="ONBOARDING_FORM_DAYS"/> días, cerramos el pedido. El pago no se devuelve.</source>
       </segment>
     </unit>
     <unit id="8280124176344036529">

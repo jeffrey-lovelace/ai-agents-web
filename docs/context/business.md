@@ -27,16 +27,17 @@ All packages: **2 rounds of changes** within the scope, then 7 days to report de
 delivery is accepted. Running costs (Meta, AI) are paid by the customer directly (#10). AI estimate: about
 0.006 per conversation on a small model, so about 3 a month for 500 conversations.
 
-## Refund rule
+## Payment rule
 
-- Full refund until work starts. Work starts when we accept the complete onboarding form.
-- Full refund if we cannot deliver the stated scope.
-- Customer cancels after work starts and before the first delivery: 50% refund. None after acceptance.
-- No onboarding form after 30 days (one reminder at day 3, per #16): the order is cancelled with a full refund.
+- No refunds of any kind, for packages or for monthly support (owner decision, 2026-12-18). Payments are not
+  refundable.
+- Work starts when we accept the complete onboarding form.
+- No onboarding form after 30 days (one reminder at day 3, per #16): the order is closed and the payment is not
+  refunded.
 - Work outside the scope is a new package or "we do not do this", never a custom quote.
 
-Market reference: Webflow packages refund in full before work begins; Fiverr cancels orders without
-requirements after 14 days and gives 3 days to review a delivery.
+Market reference (not followed on refunds): Webflow packages refund in full before work begins; Fiverr cancels
+orders without requirements after 14 days and gives 3 days to review a delivery.
 
 ## Monthly support
 
@@ -81,6 +82,8 @@ resent each turn: about 50,000 input and 2,000 output tokens.
 ## For the owner
 
 - Maximum open orders at a time, so the delivery times hold. Only the owner knows the hours available.
-- Terms of service, refund rule and taxes or invoices in Bolivia: professional advice.
+- Terms of service, payment rule and taxes or invoices in Bolivia: professional advice.
+- The no-refund terms await legal review: consumer law in Bolivia and the customers' countries may require
+  returning money when contracted work is not delivered.
 - Whether to accept clinic customers who handle patient data, after legal advice.
 - AI provider account and key for the demo (ADR first).

@@ -25,7 +25,7 @@ export interface PackageView {
   readonly details: readonly PackageFact[];
 }
 
-export const REFUND_SECTION = 'refund-and-changes';
+export const PAYMENTS_SECTION = 'payments-and-changes';
 export const COSTS_SECTION = 'monthly-costs';
 
 export function formatPrice(amount: number, locale: string): string {
@@ -55,9 +55,9 @@ export function buildPackageView(
       { label: labels.delivery, values: [content.deliveryText(terms.deliveryBusinessDays)] },
       { label: labels.rounds, values: [content.roundsShort] },
       {
-        label: labels.refund,
-        values: [content.refundShort],
-        link: { text: content.refundLink, fragment: REFUND_SECTION },
+        label: labels.payments,
+        values: [content.nonRefundable],
+        link: { text: content.paymentTermsLink, fragment: PAYMENTS_SECTION },
       },
       {
         label: labels.monthly,

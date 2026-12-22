@@ -7,12 +7,10 @@ Work starts when we accept the form as complete. Delivery takes 10 business days
 
 ## What happens if you do not answer
 
-- Until work starts, you can cancel with a full refund. Work starts when we accept the complete form.
-- If we cannot deliver the stated scope, you get a full refund.
+- Work starts when we accept the complete form.
 - Day 3: we send one reminder.
-- Day 30: the order is cancelled and you get a full refund.
-- Once work has started, a cancellation before the first delivery refunds 50%. After you accept the
-  delivery, there is no refund.
+- Day 30: the order is closed. The payment is not refunded.
+- Payments are not refundable.
 
 ## 1. Your business
 
