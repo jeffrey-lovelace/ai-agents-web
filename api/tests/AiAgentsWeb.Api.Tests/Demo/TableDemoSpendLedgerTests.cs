@@ -271,14 +271,13 @@ public sealed class TableDemoSpendLedgerTests
         Assert.Equal(["GET", "GET"], service.Requests);
     }
 
-    /// <summary>The real client with the options the API gives it, over a service in memory.</summary>
+    /// <summary>Built as the API builds it, with the real client, over a service in memory.</summary>
     private static TableDemoSpendLedger LedgerOver(HttpClient http)
     {
-        var options = TableDemoSpendLedger.ClientOptions();
-        options.Transport = new HttpClientTransport(http);
+        var options = new TableClientOptions { Transport = new HttpClientTransport(http) };
         options.Retry.NetworkTimeout = TimeSpan.FromMilliseconds(500);
-        return new TableDemoSpendLedger(new TableClient(
-            new Uri("https://account.table.core.windows.net"), "DemoSpend", new FixedCredential(), options));
+        return new TableDemoSpendLedger(
+            new Uri("https://account.table.core.windows.net"), "DemoSpend", new FixedCredential(), options);
     }
 
     private sealed class FixedCredential : TokenCredential

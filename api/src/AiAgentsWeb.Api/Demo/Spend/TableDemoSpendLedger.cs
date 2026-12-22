@@ -1,6 +1,7 @@
 using System.Globalization;
 using AiAgentsWeb.Api.Demo.Agent;
 using Azure;
+using Azure.Core;
 using Azure.Data.Tables;
 using Azure.Identity;
 
@@ -20,8 +21,11 @@ public sealed class TableDemoSpendLedger(TableClient tableClient) : IDemoSpendLe
     private const string CostMicroUsd = nameof(CostMicroUsd);
     private const string Calls = nameof(Calls);
 
-    /// <summary>What the client of this ledger's table has to be built with.</summary>
-    public static TableClientOptions ClientOptions() => new() { RetryPolicy = new UnrepeatedConditionalWritePolicy() };
+    /// <summary>Builds its own client, which must not repeat a conditional write.</summary>
+    public TableDemoSpendLedger(Uri tableServiceUri, string tableName, TokenCredential credential, TableClientOptions? options = null)
+        : this(new TableClient(tableServiceUri, tableName, credential, WithoutRepeatedWrites(options ?? new TableClientOptions())))
+    {
+    }
 
     public async Task<long> GetSpentMicroUsdAsync(DateOnly day, CancellationToken cancellationToken)
     {
@@ -71,6 +75,12 @@ public sealed class TableDemoSpendLedger(TableClient tableClient) : IDemoSpendLe
             row[CostMicroUsd] = (row.GetInt64(CostMicroUsd) ?? 0) - reservedMicroUsd;
             return true;
         }, cancellationToken);
+    }
+
+    private static TableClientOptions WithoutRepeatedWrites(TableClientOptions options)
+    {
+        options.RetryPolicy = new UnrepeatedConditionalWritePolicy();
+        return options;
     }
 
     public static (string PartitionKey, string RowKey) KeysOf(DateOnly day) =>
