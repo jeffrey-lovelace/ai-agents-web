@@ -39,7 +39,12 @@ browser holds the history and sends it each turn.
 - Request: `language` (`es`, `en`, `pt`), `messages` (role `visitor` or `agent`, at most 12 visitor messages of
   500 characters and 12 agent messages of 1,500), and `freeSlots` (identifiers such as `tue-10:30`, at most 20,
   matched against a strict pattern so they cannot carry instructions).
-- Response 200: `reply`, `bookedSlot` (one of the free slots, or null) and `visitorMessagesLeft`.
+- Response 200: `reply`, `bookedSlot` (one of the free slots, or null), `visitorMessagesLeft` and `filtered`.
+  `filtered` is always present and true when the content filter stopped the prompt or the answer. The browser then
+  shows the exchange but leaves both messages out of the history it sends next, so one filtered message does not get
+  every later turn filtered and charged. The server counts from that history, so the exchange does not use one of the
+  12 messages of the conversation (it does use one of the visitor's 36 a day), and when it was the first one, the next
+  message counts as a new conversation.
 - Failures are ProblemDetails with a `code` and no visitor text (ADR 6): 400 `invalid`, 429
   `conversation_limit` or `visitor_limit`, 503 `daily_limit` or `ledger_unavailable`, 502 `provider_failed`, 504 `provider_timeout`
   (after 20 seconds). The browser keeps the history, so "try again" resends the same turn.
@@ -70,20 +75,22 @@ tests), `IDemoSpendLedger` (Table Storage, in memory in Development) and `TimePr
 3. Per day: the table `DemoSpend` has one row per UTC day with input, cached and output tokens and the cost in
    micro-USD. Before the model runs the service reserves the worst case of one call with an ETag update: the
    reservation succeeds only if the total stays within the limit, so calls at the same time cannot pass it together.
-   The worst case is 30,000 input tokens (one per character of the longest request, instructions included, which a
-   test keeps true) and 400 output tokens, about 0.027 USD. After the call the reservation is replaced by the cost
-   the provider reports, also when the answer cannot be shown. A call that may have produced output without reporting
-   tokens (a timeout, a visitor who leaves, a 408, an unreadable 200) keeps the worst case as spent; a failure in
-   which the provider did no processing gives the reservation back. A prompt the content filter rejects has no
-   output and no token count: it settles one input token per character sent, at the uncached price, never more than
-   the worst-case input. That is about 0.0025 USD for a first message and 0.022 for the longest history, so 36 of
-   them, a visitor's day, cost about 0.20 USD in ordinary conversations and 0.80 with forged histories of the
-   longest size. Azure bills a 400 from the content filter and a
-   408 ([FAQ](https://learn.microsoft.com/azure/foundry-classic/openai/faq), read 2026-12-22). Settling uses no cancellation token, since the
-   model was already paid for. If the table fails before the call, the answer is 503 `ledger_unavailable` and the
-   model is not called; if it fails after, the reply is still sent and the reservation stays, which overstates the
-   spend. The only spend above the limit is the real cost of a call over its reservation, which the token limits
-   rule out. Limits: 1 USD in prod, 0.25 in dev.
+   The worst case is 80,000 input tokens (one per UTF-8 byte of the longest request, instructions included, which a
+   test keeps true) and 400 output tokens, about 0.068 USD. After the call the reservation is replaced by the cost
+   the provider reports, also when the answer cannot be shown. The reservation is given back only when nothing was
+   sent (DNS, connection or TLS failure, no token) or the status shows nothing ran (400, 401, 403, 404, 429). Every
+   other call without token counts keeps the worst case as spent, because the model may have run: a timeout, a
+   visitor who leaves, a dropped connection, a 408 or 5xx, an unreadable 200. A prompt the content filter rejects has
+   no output and no token count: it settles one input token per byte sent, at the uncached price, never more than the
+   worst-case input. That is about 0.0025 USD for a first message, 0.022 for the longest history in plain Latin text
+   and 0.062 in three-byte characters, so a visitor's 36 messages cost about 0.20 USD in ordinary conversations, 0.80
+   with forged histories of the longest size, and reach the daily limit with such histories in three-byte characters.
+   Azure bills a 400 from the content filter and a 408
+   ([FAQ](https://learn.microsoft.com/azure/foundry-classic/openai/faq), read 2026-12-22). Settling uses no
+   cancellation token, since the model was already paid for. If the table fails before the call, the answer is 503
+   `ledger_unavailable` and the model is not called; if it fails after, the reply is still sent and the reservation
+   stays, which overstates the spend. The only spend above the limit is the real cost of a call over its reservation,
+   which the token limits rule out. Limits: 1 USD in prod, 0.25 in dev.
 4. Output: at most 300 tokens per answer.
 
 **No text kept.** The ledger holds counts only. Logs hold the outcome, token counts and duration. Request bodies

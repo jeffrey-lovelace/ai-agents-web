@@ -10,20 +10,12 @@ namespace AiAgentsWeb.Api.Tests.Demo;
 
 public sealed class DemoAgentServiceTests : IDisposable
 {
-    // 30,000 input tokens x 0.825 + 400 output tokens x 4.95, in micro-USD.
-    private const long WorstCaseCall = 26_730;
+    // 80,000 input tokens x 0.825 + 400 output tokens x 4.95, in micro-USD.
+    private const long WorstCaseCall = 67_980;
 
     private readonly InMemoryDemoSpendLedger _ledger = new();
     private readonly FakeDemoChatClient _chat = new();
-    private readonly IOptions<DemoOptions> _options = Options.Create(new DemoOptions
-    {
-        DailyLimitUsd = 0.25m,
-        InputUsdPerMillionTokens = 0.825m,
-        CachedInputUsdPerMillionTokens = 0.0825m,
-        OutputUsdPerMillionTokens = 4.95m,
-        VisitorConversationsPerDay = 1_000,
-        VisitorMessagesPerDay = 10_000,
-    });
+    private readonly IOptions<DemoOptions> _options = OptionsWithDailyLimit(0.25m);
 
     private readonly DemoVisitorAllowance _allowance;
 
@@ -70,7 +62,7 @@ public sealed class DemoAgentServiceTests : IDisposable
     [Fact]
     public async Task Calls_at_the_same_time_cannot_pass_the_daily_limit_together()
     {
-        // The limit is 250,000 micro-USD and a held call is 26,730, so 9 fit and the 10th would not.
+        // The limit is 250,000 micro-USD and a held call is 67,980, so 3 fit and the 4th would not.
         _chat.Answer = async (_, token) =>
         {
             await Task.Delay(100, token);
@@ -81,17 +73,17 @@ public sealed class DemoAgentServiceTests : IDisposable
         var outcomes = await Task.WhenAll(Enumerable.Range(1, 20)
             .Select(visitor => service.ReplyAsync(DemoRequests.First(), $"10.0.0.{visitor}", CancellationToken)));
 
-        Assert.Equal(9, outcomes.Count(outcome => outcome.Reply is not null));
+        Assert.Equal(3, outcomes.Count(outcome => outcome.Reply is not null));
         Assert.All(outcomes.Where(outcome => outcome.Reply is null), outcome => Assert.Same(DemoRefusal.DailyLimit, outcome.Refusal));
-        Assert.Equal(9, _chat.Prompts.Count);
-        Assert.Equal(9 * 3_053, await _ledger.GetSpentMicroUsdAsync(Today, CancellationToken));
+        Assert.Equal(3, _chat.Prompts.Count);
+        Assert.Equal(3 * 3_053, await _ledger.GetSpentMicroUsdAsync(Today, CancellationToken));
     }
 
     // Three full conversations with the longest visitor messages: all one visitor may send in a day.
     [Fact]
     public async Task A_day_of_filtered_prompts_from_one_visitor_stays_well_under_the_prod_limit()
     {
-        var service = Service(FilteringClient());
+        var service = Service(FilteringClient(), OptionsWithDailyLimit(1m));
 
         for (var message = 0; message < 36; message++)
         {
@@ -119,6 +111,16 @@ public sealed class DemoAgentServiceTests : IDisposable
         Assert.InRange(await _ledger.GetSpentMicroUsdAsync(Today, CancellationToken), 1, 250_000);
     }
 
+    private static IOptions<DemoOptions> OptionsWithDailyLimit(decimal usd) => Options.Create(new DemoOptions
+    {
+        DailyLimitUsd = usd,
+        InputUsdPerMillionTokens = 0.825m,
+        CachedInputUsdPerMillionTokens = 0.0825m,
+        OutputUsdPerMillionTokens = 4.95m,
+        VisitorConversationsPerDay = 1_000,
+        VisitorMessagesPerDay = 10_000,
+    });
+
     private static List<DemoChatMessage> LongConversation(int visitorMessages)
     {
         var text = new string('a', DemoMessageRequest.MaxVisitorTextLength);
@@ -136,8 +138,12 @@ public sealed class DemoAgentServiceTests : IDisposable
         return new FoundryDemoChatClient(client, new StaticCredential(), options);
     }
 
-    private DemoAgentService Service(IDemoChatClient? chatClient = null) => new(
-        chatClient ?? _chat, _ledger, new DemoPricing(_options), _allowance, TimeProvider.System, _options, NullLogger<DemoAgentService>.Instance);
+    private DemoAgentService Service(IDemoChatClient? chatClient = null, IOptions<DemoOptions>? options = null)
+    {
+        options ??= _options;
+        return new DemoAgentService(chatClient ?? _chat, _ledger, new DemoPricing(options), _allowance, TimeProvider.System, options,
+            NullLogger<DemoAgentService>.Instance);
+    }
 
     private sealed class ContentFilterHandler : HttpMessageHandler
     {

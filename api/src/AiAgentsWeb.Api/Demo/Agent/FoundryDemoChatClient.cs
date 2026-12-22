@@ -1,6 +1,7 @@
 using System.Net;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
+using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using Azure;
@@ -20,6 +21,16 @@ public sealed class FoundryDemoChatClient(
     IOptions<DemoOptions> options) : IDemoChatClient
 {
     private static readonly string[] Scopes = ["https://cognitiveservices.azure.com/.default"];
+
+    // Statuses that refuse a request before the model runs, so nothing is billed.
+    private static readonly HttpStatusCode[] RejectedUnprocessed =
+    [
+        HttpStatusCode.BadRequest,
+        HttpStatusCode.Unauthorized,
+        HttpStatusCode.Forbidden,
+        HttpStatusCode.NotFound,
+        HttpStatusCode.TooManyRequests,
+    ];
 
     private static readonly JsonObject AnswerSchema = new()
     {
@@ -46,7 +57,7 @@ public sealed class FoundryDemoChatClient(
         };
         request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token.Token);
 
-        using var response = await httpClient.SendAsync(request, cancellationToken);
+        using var response = await SendAsync(request, cancellationToken);
         if (response.StatusCode == HttpStatusCode.BadRequest && await IsContentFilterAsync(response, cancellationToken))
         {
             return DemoCompletion.Filtered(prompt.Language, PromptUpperBound(body, settings.WorstCaseInputTokens));
@@ -54,10 +65,10 @@ public sealed class FoundryDemoChatClient(
 
         if (!response.IsSuccessStatusCode)
         {
-            // The body may quote the prompt, so only the status is kept. A timeout is billed, the rest are not.
+            // The body may quote the prompt, so only the status is kept.
             throw new DemoProviderException($"The provider answered {(int)response.StatusCode}.")
             {
-                ModelMayHaveRun = response.StatusCode == HttpStatusCode.RequestTimeout,
+                ModelMayHaveRun = !RejectedUnprocessed.Contains(response.StatusCode),
             };
         }
 
@@ -73,12 +84,29 @@ public sealed class FoundryDemoChatClient(
         }
     }
 
-    // A rejected prompt is billed but reports no tokens, and the model wrote nothing. One token per character is the
-    // bound behind WorstCaseInputTokens, which also caps it so it never exceeds the reservation.
+    private async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+    {
+        try
+        {
+            return await httpClient.SendAsync(request, cancellationToken);
+        }
+        catch (HttpRequestException exception)
+        {
+            // Only these happen before the request leaves. After that the provider may have run and billed it.
+            throw new DemoProviderException($"The call failed: {exception.HttpRequestError}.", exception)
+            {
+                ModelMayHaveRun = exception.HttpRequestError is not (HttpRequestError.NameResolutionError
+                    or HttpRequestError.ConnectionError or HttpRequestError.SecureConnectionError),
+            };
+        }
+    }
+
+    // A rejected prompt is billed but reports no tokens, and the model wrote nothing. A token is at least one byte,
+    // so the bytes sent bound the input, and the cap keeps it within the reservation.
     private static DemoTokenUsage PromptUpperBound(JsonObject body, int maxInputTokens)
     {
-        var characters = body["messages"]!.AsArray().Sum(message => message!["content"]!.GetValue<string>().Length);
-        return new DemoTokenUsage(Math.Min(characters, maxInputTokens), CachedInputTokens: 0, OutputTokens: 0);
+        var bytes = body["messages"]!.AsArray().Sum(message => Encoding.UTF8.GetByteCount(message!["content"]!.GetValue<string>()));
+        return new DemoTokenUsage(Math.Min(bytes, maxInputTokens), CachedInputTokens: 0, OutputTokens: 0);
     }
 
     // Only the error code is read: the rest of the body can quote the prompt.

@@ -77,6 +77,50 @@ public sealed class FoundryDemoChatClientTests
     }
 
     [Theory]
+    [InlineData(HttpRequestError.NameResolutionError, false)]
+    [InlineData(HttpRequestError.ConnectionError, false)]
+    [InlineData(HttpRequestError.SecureConnectionError, false)]
+    [InlineData(HttpRequestError.ResponseEnded, true)]
+    [InlineData(HttpRequestError.Unknown, true)]
+    public async Task Broken_call_tells_whether_the_model_may_have_run(HttpRequestError error, bool mayHaveRun)
+    {
+        using var handler = new BrokenHandler(error);
+
+        var exception = await Assert.ThrowsAsync<DemoProviderException>(() => Client(handler).CompleteAsync(Prompt, CancellationToken));
+
+        Assert.Equal($"The call failed: {error}.", exception.Message);
+        Assert.Equal(mayHaveRun, exception.ModelMayHaveRun);
+    }
+
+    [Theory]
+    [InlineData("null")]
+    [InlineData("{}")]
+    [InlineData("""{"prompt_tokens":"3000","completion_tokens":60}""")]
+    [InlineData("""{"prompt_tokens":1.5,"completion_tokens":60}""")]
+    public void Malformed_usage_counts_as_none(string usage)
+    {
+        var response = JsonDocument.Parse($$"""{"choices":[{"finish_reason":"content_filter"}],"usage":{{usage}}}""").RootElement;
+
+        var completion = FoundryDemoChatClient.Read(response, "es");
+
+        Assert.True(completion.IsFiltered);
+        Assert.Null(completion.Usage);
+    }
+
+    [Fact]
+    public async Task Filtered_prompt_counts_the_bytes_of_scripts_that_take_more_than_a_token_per_character()
+    {
+        using var handler = new RecordingHandler(HttpStatusCode.BadRequest, Filtered);
+        var latin = DemoPrompt.From(DemoRequests.First("aaaa"), 400);
+        var other = DemoPrompt.From(DemoRequests.First("中中中中"), 400);
+
+        var first = await Client(handler).CompleteAsync(latin, CancellationToken);
+        var second = await Client(handler).CompleteAsync(other, CancellationToken);
+
+        Assert.Equal(first.Usage!.InputTokens + 8, second.Usage!.InputTokens);
+    }
+
+    [Theory]
     [InlineData("es", "Solo puedo ayudarte")]
     [InlineData("en", "I can only help")]
     [InlineData("pt", "Só posso ajudar")]
@@ -106,14 +150,14 @@ public sealed class FoundryDemoChatClientTests
     }
 
     [Fact]
-    public async Task Filtered_prompt_counts_one_input_token_per_character_sent_and_no_output()
+    public async Task Filtered_prompt_counts_one_input_token_per_byte_sent_and_no_output()
     {
         using var handler = new RecordingHandler(HttpStatusCode.BadRequest, Filtered);
 
         var completion = await Client(handler).CompleteAsync(Prompt, CancellationToken);
 
         var sent = FoundryDemoChatClient.Body(Prompt, "demo-agent")["messages"]!.AsArray()
-            .Sum(message => ((string)message!["content"]!).Length);
+            .Sum(message => Encoding.UTF8.GetByteCount((string)message!["content"]!));
         Assert.Equal(new DemoTokenUsage(sent, 0, 0), completion.Usage);
     }
 
@@ -145,6 +189,13 @@ public sealed class FoundryDemoChatClientTests
 
     [Theory]
     [InlineData(HttpStatusCode.RequestTimeout, true)]
+    [InlineData(HttpStatusCode.InternalServerError, true)]
+    [InlineData(HttpStatusCode.BadGateway, true)]
+    [InlineData(HttpStatusCode.ServiceUnavailable, true)]
+    [InlineData(HttpStatusCode.GatewayTimeout, true)]
+    [InlineData(HttpStatusCode.BadRequest, false)]
+    [InlineData(HttpStatusCode.Forbidden, false)]
+    [InlineData(HttpStatusCode.NotFound, false)]
     [InlineData(HttpStatusCode.Unauthorized, false)]
     [InlineData(HttpStatusCode.TooManyRequests, false)]
     public async Task Status_tells_whether_the_model_may_have_run(HttpStatusCode status, bool mayHaveRun)
@@ -249,6 +300,12 @@ public sealed class FoundryDemoChatClientTests
 
         public override ValueTask<AccessToken> GetTokenAsync(TokenRequestContext requestContext, CancellationToken cancellationToken) =>
             ValueTask.FromResult(GetToken(requestContext, cancellationToken));
+    }
+
+    private sealed class BrokenHandler(HttpRequestError error) : HttpMessageHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) =>
+            throw new HttpRequestException(error);
     }
 
     private sealed class RecordingHandler(HttpStatusCode status, string body) : HttpMessageHandler

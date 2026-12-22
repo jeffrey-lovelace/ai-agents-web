@@ -75,7 +75,7 @@ public sealed partial class DemoAgentService(
         // The model may name a slot the visitor never had; only a free one counts as booked.
         var bookedSlot = request.FreeSlots!.Contains(answer.BookedSlot) ? answer.BookedSlot : null;
         return DemoOutcome.Replied(new DemoReply(
-            answer.Reply, bookedSlot, DemoMessageRequest.MaxVisitorMessages - visitorMessages));
+            answer.Reply, bookedSlot, DemoMessageRequest.MaxVisitorMessages - visitorMessages, answer.IsFiltered));
     }
 
     // The model was already paid for, so these never use the request's token: a visitor who leaves must not
@@ -126,11 +126,6 @@ public sealed partial class DemoAgentService(
             // The message names a status or a shape, never what the visitor wrote.
             LogProviderFailed(exception.Message);
             return new Completion(Refusal: DemoRefusal.ProviderFailed, ModelMayHaveRun: exception.ModelMayHaveRun, Usage: exception.Usage);
-        }
-        catch (HttpRequestException exception)
-        {
-            LogProviderFailed(exception.HttpRequestError.ToString());
-            return new Completion(Refusal: DemoRefusal.ProviderFailed);
         }
     }
 

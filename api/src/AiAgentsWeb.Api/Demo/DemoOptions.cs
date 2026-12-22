@@ -28,11 +28,11 @@ public sealed class DemoOptions
     public decimal OutputUsdPerMillionTokens { get; init; }
 
     /// <summary>
-    /// Instructions plus the longest request the API accepts (about 28,000 characters), at one token per character,
-    /// rounded up. A test keeps it above that size.
+    /// Instructions plus the longest request the API accepts, at one token per UTF-8 byte (about 77,000 bytes with
+    /// three-byte characters), rounded up. A test keeps it above that size.
     /// </summary>
     [Range(1, 100_000)]
-    public int WorstCaseInputTokens { get; init; } = 30_000;
+    public int WorstCaseInputTokens { get; init; } = 80_000;
 
     [Range(50, 4_000)]
     public int MaxOutputTokens { get; init; } = 400;

@@ -18,8 +18,8 @@ public sealed class DemoEndpointTests : IDisposable
 
     private static CancellationToken CancellationToken => TestContext.Current.CancellationToken;
 
-    // 30,000 input tokens x 0.825 + 400 output tokens x 4.95, in micro-USD.
-    private const long WorstCaseCall = 26_730;
+    // 80,000 input tokens x 0.825 + 400 output tokens x 4.95, in micro-USD.
+    private const long WorstCaseCall = 67_980;
 
     private static DateOnly Today => DateOnly.FromDateTime(DateTime.UtcNow);
 
@@ -32,7 +32,16 @@ public sealed class DemoEndpointTests : IDisposable
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         var reply = await response.Content.ReadFromJsonAsync<DemoReply>(CancellationToken);
-        Assert.Equal(new DemoReply("Una limpieza cuesta 35 dólares.", null, 11), reply);
+        Assert.Equal(new DemoReply("Una limpieza cuesta 35 dólares.", null, 11, Filtered: false), reply);
+    }
+
+    [Fact]
+    public async Task Reply_of_the_model_says_it_was_not_filtered()
+    {
+        using var response = await PostAsync(DemoRequests.First());
+
+        var reply = await response.Content.ReadFromJsonAsync<JsonElement>(CancellationToken);
+        Assert.False(reply.GetProperty("filtered").GetBoolean());
     }
 
     [Fact]
@@ -171,8 +180,8 @@ public sealed class DemoEndpointTests : IDisposable
     [Fact]
     public async Task Daily_limit_stops_the_calls_before_the_worst_case_could_pass_it()
     {
-        // Limit 250,000 micro-USD in Development; the worst call is 30,000 x 0.825 + 400 x 4.95 = 26,730.
-        await _factory.Ledger.SettleAsync(Today, 0, FakeDemoChatClient.Usage, 223_270, CancellationToken);
+        // Limit 250,000 micro-USD in Development; the worst call is 80,000 x 0.825 + 400 x 4.95 = 67,980.
+        await _factory.Ledger.SettleAsync(Today, 0, FakeDemoChatClient.Usage, 182_020, CancellationToken);
         using var lastAllowed = await PostAsync(DemoRequests.First());
         using var refused = await PostAsync(DemoRequests.First());
 
@@ -203,7 +212,7 @@ public sealed class DemoEndpointTests : IDisposable
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         var reply = await response.Content.ReadFromJsonAsync<DemoReply>(CancellationToken);
-        Assert.Equal(new DemoReply(DemoCompletion.Filtered("en", null).Reply, null, 11), reply);
+        Assert.Equal(new DemoReply(DemoCompletion.Filtered("en", null).Reply, null, 11, Filtered: true), reply);
         Assert.Equal(WorstCaseCall, await _factory.Ledger.GetSpentMicroUsdAsync(Today, CancellationToken));
     }
 
