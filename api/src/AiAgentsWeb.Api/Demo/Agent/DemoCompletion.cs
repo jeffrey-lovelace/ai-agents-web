@@ -1,8 +1,8 @@
 namespace AiAgentsWeb.Api.Demo.Agent;
 
 /// <summary>
-/// The model's answer, as it gave it. The service checks the slot. Usage is null when the provider billed the
-/// turn without saying how much.
+/// The model's answer, as it gave it. The service checks the slot. Usage is an upper bound for a rejected prompt,
+/// and null when the provider billed the turn without saying how much.
 /// </summary>
 public sealed record DemoCompletion(string Reply, string? BookedSlot, DemoTokenUsage? Usage, bool IsFiltered = false)
 {

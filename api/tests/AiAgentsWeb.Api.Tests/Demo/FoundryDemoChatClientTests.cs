@@ -13,6 +13,8 @@ namespace AiAgentsWeb.Api.Tests.Demo;
 
 public sealed class FoundryDemoChatClientTests
 {
+    private const string Filtered = """{"error":{"code":"content_filter"}}""";
+
     private static CancellationToken CancellationToken => TestContext.Current.CancellationToken;
 
     private static DemoPrompt Prompt => DemoPrompt.From(DemoRequests.WithVisitorMessages(2), 400);
@@ -90,7 +92,7 @@ public sealed class FoundryDemoChatClientTests
     }
 
     [Fact]
-    public async Task Filtered_prompt_gives_the_fixed_reply_without_tokens_or_the_body()
+    public async Task Filtered_prompt_gives_the_fixed_reply_without_the_body()
     {
         using var handler = new RecordingHandler(HttpStatusCode.BadRequest,
             """{"error":{"message":"Pregunta 2 was filtered","param":"prompt","code":"content_filter","status":400}}""");
@@ -100,8 +102,29 @@ public sealed class FoundryDemoChatClientTests
         Assert.StartsWith("Solo puedo ayudarte", completion.Reply, StringComparison.Ordinal);
         Assert.DoesNotContain("Pregunta 2", completion.Reply, StringComparison.Ordinal);
         Assert.Null(completion.BookedSlot);
-        Assert.Null(completion.Usage);
         Assert.True(completion.IsFiltered);
+    }
+
+    [Fact]
+    public async Task Filtered_prompt_counts_one_input_token_per_character_sent_and_no_output()
+    {
+        using var handler = new RecordingHandler(HttpStatusCode.BadRequest, Filtered);
+
+        var completion = await Client(handler).CompleteAsync(Prompt, CancellationToken);
+
+        var sent = FoundryDemoChatClient.Body(Prompt, "demo-agent")["messages"]!.AsArray()
+            .Sum(message => ((string)message!["content"]!).Length);
+        Assert.Equal(new DemoTokenUsage(sent, 0, 0), completion.Usage);
+    }
+
+    [Fact]
+    public async Task Filtered_prompt_never_counts_more_than_the_reserved_input()
+    {
+        using var handler = new RecordingHandler(HttpStatusCode.BadRequest, Filtered);
+
+        var completion = await Client(handler, worstCaseInputTokens: 100).CompleteAsync(Prompt, CancellationToken);
+
+        Assert.Equal(new DemoTokenUsage(100, 0, 0), completion.Usage);
     }
 
     [Theory]
@@ -186,12 +209,18 @@ public sealed class FoundryDemoChatClientTests
         Assert.Null(handler.Request);
     }
 
-    private static FoundryDemoChatClient Client(HttpMessageHandler handler, TokenCredential? credential = null) => new(
+    private static FoundryDemoChatClient Client(
+        HttpMessageHandler handler, TokenCredential? credential = null, int worstCaseInputTokens = 30_000) => new(
 #pragma warning disable CA2000 // The client owns nothing that outlives the test; the handler is disposed by the test.
         new HttpClient(handler, disposeHandler: false),
 #pragma warning restore CA2000
         credential ?? new FakeCredential(),
-        Options.Create(new DemoOptions { Endpoint = new Uri("https://ai-test.openai.azure.com/"), Deployment = "demo-agent" }));
+        Options.Create(new DemoOptions
+        {
+            Endpoint = new Uri("https://ai-test.openai.azure.com/"),
+            Deployment = "demo-agent",
+            WorstCaseInputTokens = worstCaseInputTokens,
+        }));
 
     private static JsonElement Response(string content, string finishReason = "stop") =>
         JsonDocument.Parse(ResponseText(content, finishReason)).RootElement;

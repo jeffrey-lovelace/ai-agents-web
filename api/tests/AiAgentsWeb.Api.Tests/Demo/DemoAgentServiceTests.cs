@@ -1,6 +1,8 @@
+using System.Net;
 using AiAgentsWeb.Api.Demo;
 using AiAgentsWeb.Api.Demo.Agent;
 using AiAgentsWeb.Api.Demo.Spend;
+using Azure.Core;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 
@@ -85,6 +87,73 @@ public sealed class DemoAgentServiceTests : IDisposable
         Assert.Equal(9 * 3_053, await _ledger.GetSpentMicroUsdAsync(Today, CancellationToken));
     }
 
-    private DemoAgentService Service() => new(
-        _chat, _ledger, new DemoPricing(_options), _allowance, TimeProvider.System, _options, NullLogger<DemoAgentService>.Instance);
+    // Three full conversations with the longest visitor messages: all one visitor may send in a day.
+    [Fact]
+    public async Task A_day_of_filtered_prompts_from_one_visitor_stays_well_under_the_prod_limit()
+    {
+        var service = Service(FilteringClient());
+
+        for (var message = 0; message < 36; message++)
+        {
+            var request = DemoRequests.First() with { Messages = LongConversation((message % 12) + 1) };
+            Assert.NotNull((await service.ReplyAsync(request, "1.1.1.1", CancellationToken)).Reply);
+        }
+
+        // A quarter of the 1 USD of prod.
+        Assert.InRange(await _ledger.GetSpentMicroUsdAsync(Today, CancellationToken), 1, 250_000);
+    }
+
+    [Fact]
+    public async Task Filtered_prompts_cannot_pass_the_daily_limit()
+    {
+        var service = Service(FilteringClient());
+        var request = DemoRequests.First() with { Messages = LongConversation(12) };
+
+        var outcomes = new List<DemoOutcome>();
+        for (var visitor = 1; visitor <= 60; visitor++)
+        {
+            outcomes.Add(await service.ReplyAsync(request, $"10.0.0.{visitor}", CancellationToken));
+        }
+
+        Assert.Same(DemoRefusal.DailyLimit, outcomes[^1].Refusal);
+        Assert.InRange(await _ledger.GetSpentMicroUsdAsync(Today, CancellationToken), 1, 250_000);
+    }
+
+    private static List<DemoChatMessage> LongConversation(int visitorMessages)
+    {
+        var text = new string('a', DemoMessageRequest.MaxVisitorTextLength);
+        var reply = DemoCompletion.Filtered("es", usage: null).Reply;
+        return [.. DemoRequests.WithVisitorMessages(visitorMessages).Messages!
+            .Select(message => message with { Text = message.IsFromVisitor ? text : reply })];
+    }
+
+    private static FoundryDemoChatClient FilteringClient()
+    {
+#pragma warning disable CA2000 // Lives as long as the test; it holds no resources.
+        var client = new HttpClient(new ContentFilterHandler());
+#pragma warning restore CA2000
+        var options = Options.Create(new DemoOptions { Endpoint = new Uri("https://ai-test.openai.azure.com/") });
+        return new FoundryDemoChatClient(client, new StaticCredential(), options);
+    }
+
+    private DemoAgentService Service(IDemoChatClient? chatClient = null) => new(
+        chatClient ?? _chat, _ledger, new DemoPricing(_options), _allowance, TimeProvider.System, _options, NullLogger<DemoAgentService>.Instance);
+
+    private sealed class ContentFilterHandler : HttpMessageHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) =>
+            Task.FromResult(new HttpResponseMessage(HttpStatusCode.BadRequest)
+            {
+                Content = new StringContent("""{"error":{"code":"content_filter"}}"""),
+            });
+    }
+
+    private sealed class StaticCredential : TokenCredential
+    {
+        public override AccessToken GetToken(TokenRequestContext requestContext, CancellationToken cancellationToken) =>
+            new("token", DateTimeOffset.MaxValue);
+
+        public override ValueTask<AccessToken> GetTokenAsync(TokenRequestContext requestContext, CancellationToken cancellationToken) =>
+            ValueTask.FromResult(GetToken(requestContext, cancellationToken));
+    }
 }

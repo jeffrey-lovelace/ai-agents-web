@@ -195,7 +195,7 @@ public sealed class DemoEndpointTests : IDisposable
     }
 
     [Fact]
-    public async Task Filtered_prompt_is_a_normal_turn_that_keeps_the_worst_case_as_spent()
+    public async Task Filtered_turn_without_tokens_is_normal_and_keeps_the_worst_case_as_spent()
     {
         _factory.ChatClient.Answer = (prompt, _) => Task.FromResult(DemoCompletion.Filtered(prompt.Language, usage: null));
 

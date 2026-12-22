@@ -66,7 +66,7 @@ public sealed partial class DemoAgentService(
 
         var answer = completion.Answer!;
 
-        // A billed turn without token counts, as a filtered prompt, keeps the worst case as spent.
+        // A billed turn without token counts keeps the worst case as spent.
         if (answer.Usage is { } usage)
         {
             await SettleAsync(today, reserved, usage);

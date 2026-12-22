@@ -72,9 +72,13 @@ tests), `IDemoSpendLedger` (Table Storage, in memory in Development) and `TimePr
    reservation succeeds only if the total stays within the limit, so calls at the same time cannot pass it together.
    The worst case is 30,000 input tokens (one per character of the longest request, instructions included, which a
    test keeps true) and 400 output tokens, about 0.027 USD. After the call the reservation is replaced by the cost
-   the provider reports, also when the answer cannot be shown. A call that may have run without reporting tokens (a
-   timeout, a visitor who leaves, a prompt the content filter rejects) keeps the worst case as spent; a failure in
-   which the provider did no processing gives the reservation back. Azure bills a 400 from the content filter and a
+   the provider reports, also when the answer cannot be shown. A call that may have produced output without reporting
+   tokens (a timeout, a visitor who leaves, a 408, an unreadable 200) keeps the worst case as spent; a failure in
+   which the provider did no processing gives the reservation back. A prompt the content filter rejects has no
+   output and no token count: it settles one input token per character sent, at the uncached price, never more than
+   the worst-case input. That is about 0.0025 USD for a first message and 0.022 for the longest history, so 36 of
+   them, a visitor's day, cost about 0.20 USD in ordinary conversations and 0.80 with forged histories of the
+   longest size. Azure bills a 400 from the content filter and a
    408 ([FAQ](https://learn.microsoft.com/azure/foundry-classic/openai/faq), read 2026-12-22). Settling uses no cancellation token, since the
    model was already paid for. If the table fails before the call, the answer is 503 `ledger_unavailable` and the
    model is not called; if it fails after, the reply is still sent and the reservation stays, which overstates the
