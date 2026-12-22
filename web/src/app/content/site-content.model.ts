@@ -216,7 +216,7 @@ export interface SiteContent {
     readonly heading: string;
     readonly text: string;
   };
-  readonly footer: { readonly tagline: string };
+  readonly footer: { readonly tagline: string; readonly privacy: string };
   readonly pages: Readonly<Record<PageKey, PageContent>>;
   readonly languagePicker: { readonly label: string; readonly note: string };
   readonly fitDiagram: {

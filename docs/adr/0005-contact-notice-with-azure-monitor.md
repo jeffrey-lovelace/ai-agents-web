@@ -29,4 +29,5 @@ any. The API does not change: it does not know that the notice exists. The addre
   missed notice unlikely, not impossible, so the table is still worth a look from time to time.
 - The email has the format of an Azure alert, in English. Its description says where to read the request.
 - Azure keeps the history of the alerts that fired. The log of the API says nothing about notices.
-- Any other insert in that storage account would also send an email. Keep other data in another account.
+- Any other insert in that storage account would also send an email. Keep other data in another account, or
+  write it without `InsertEntity` ([ADR 9](0009-anonymous-funnel-counters.md)).

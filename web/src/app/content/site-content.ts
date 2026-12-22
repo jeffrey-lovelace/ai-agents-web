@@ -29,6 +29,7 @@ export const SITE_CONTENT: SiteContent = {
   },
   footer: {
     tagline: $localize`Agentes de IA y automatización a medida para pequeñas y medianas empresas.`,
+    privacy: $localize`Contamos las visitas y los pasos de forma anónima, sin cookies.`,
   },
   pages: {
     home: {

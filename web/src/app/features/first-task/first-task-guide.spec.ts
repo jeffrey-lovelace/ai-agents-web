@@ -3,6 +3,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormGroup } from '@angular/forms';
 import { provideRouter } from '@angular/router';
 import { ContactDraftStore } from '../../core/contact-draft/contact-draft-store';
+import { FunnelCounter } from '../../core/funnel/funnel-counter';
 import { restoreTypedValues, TypedValuesRestorer } from '../../core/forms/restore-typed-values';
 import { FirstTaskGuide } from './first-task-guide';
 
@@ -16,9 +17,14 @@ const PRERENDERED_MARKUP = `
 describe('FirstTaskGuide', () => {
   let fixture: ComponentFixture<FirstTaskGuide>;
   let element: HTMLElement;
+  let counted: unknown[];
 
   beforeEach(async () => {
     TestBed.configureTestingModule({ providers: [provideRouter([{ path: '**', children: [] }])] });
+    counted = [];
+    vi.spyOn(TestBed.inject(FunnelCounter), 'count').mockImplementation((event) => {
+      counted.push(event);
+    });
     fixture = TestBed.createComponent(FirstTaskGuide);
     element = fixture.nativeElement as HTMLElement;
     document.body.append(element);
@@ -54,6 +60,20 @@ describe('FirstTaskGuide', () => {
     find<HTMLButtonElement>('button[type=submit]').click();
     await fixture.whenStable();
   }
+
+  it('counts one start and one finish, however often the answers change', async () => {
+    await submit();
+    expect(counted).toEqual([]);
+
+    for (const hours of ['2', '3']) {
+      fill('#task', 'appointments');
+      fill('#hours', hours);
+      await choose(0, 0);
+      await submit();
+    }
+
+    expect(counted).toEqual(['guideStarted', 'guideFinished']);
+  });
 
   it('groups the options, so the arrow keys move inside each question', () => {
     const names = [...element.querySelectorAll<HTMLInputElement>('input[type=radio]')].map(

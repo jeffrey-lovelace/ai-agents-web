@@ -32,6 +32,11 @@ resource account 'Microsoft.Storage/storageAccounts@2024-01-01' = {
     resource demoSpendTable 'tables' = {
       name: demoSpendTableName
     }
+
+    // Anonymous counters of the site. The API reads the name from FunnelStorage:TableName.
+    resource funnelTable 'tables' = {
+      name: 'FunnelCounts'
+    }
   }
 }
 

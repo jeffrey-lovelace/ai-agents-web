@@ -139,7 +139,27 @@ To read them, open the storage account of the environment in the Azure portal, t
 `ContactSubmissions`. Give yourself the role "Storage Table Data Reader" on that account and
 choose Microsoft Entra authentication, because account keys are turned off.
 
-## 3. Sign commits
+## 3. Read the funnel
+
+The site counts page views and form steps per day, language and source, in the table `FunnelCounts`, with no
+cookie or personal data ([ADR 9](adr/0009-anonymous-funnel-counters.md)). Give yourself the role "Storage Table
+Data Reader" on the storage account, then run, in Cloud Shell or any computer signed in with `az login`:
+
+```bash
+git clone https://github.com/jeffrey-lovelace/ai-agents-web && cd ai-agents-web
+ACCOUNT=$(az storage account list --resource-group rg-aiagents-prod --query '[0].name' -o tsv)
+node scripts/funnel-report.mjs "$ACCOUNT" 2027-01-01 2027-01-31
+```
+
+Days are UTC. Read the numbers as trends: a bot that runs scripts counts, and anyone can send counts, up to 60
+in 10 minutes from one address. A redirect to another language on arrival counts as `direct`.
+
+After the first deployment of the counter, check that it sends no contact notice: open the site without using
+the demo or the form, wait ten minutes, and confirm that no email arrived. In Monitor, Metrics, the table service
+of the storage account, split `Transactions` by `API name`: expect `InsertOrMergeEntity` and `UpdateEntity`, and
+no `InsertEntity` for those minutes.
+
+## 4. Sign commits
 
 Merges made on github.com are already signed by GitHub. To sign your local commits with an SSH key:
 
@@ -154,7 +174,7 @@ Add `id_signing.pub` at https://github.com/settings/ssh/new with the type "Signi
 show as "Verified", you can add the "Require signed commits" rule to the rulesets `develop: checks and history`
 and `main: checks and history`.
 
-## 4. Business decisions
+## 5. Business decisions
 
 - Name: "Agentes a medida" is provisional. `docs/brand/README.md` explains how to change it.
 - Prices: the three plans show "Precio según alcance" until you set them.
@@ -167,7 +187,7 @@ and `main: checks and history`.
 - How long to keep contact requests, and a privacy policy that says so.
 - License: "all rights reserved" for now.
 
-## 5. Live demo agent
+## 6. Live demo agent
 
 [ADR 8](adr/0008-live-demo-agent-on-foundry.md) proposes gpt-5.4-mini (Data Zone Standard, `eastus2`) on Microsoft
 Foundry, reached with the API's managed identity, so there is no key to add. Bicep creates the Foundry resource, the

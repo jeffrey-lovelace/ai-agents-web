@@ -4,6 +4,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormGroup } from '@angular/forms';
 import { ContactDraftStore } from '../../core/contact-draft/contact-draft-store';
+import { FunnelCounter } from '../../core/funnel/funnel-counter';
 import { restoreTypedValues, TypedValuesRestorer } from '../../core/forms/restore-typed-values';
 import { ContactForm } from './contact-form';
 
@@ -20,12 +21,17 @@ describe('ContactForm', () => {
   let fixture: ComponentFixture<ContactForm>;
   let element: HTMLElement;
   let http: HttpTestingController;
+  let counted: unknown[];
 
   beforeEach(async () => {
     TestBed.configureTestingModule({
       providers: [provideHttpClient(), provideHttpClientTesting()],
     });
     http = TestBed.inject(HttpTestingController);
+    counted = [];
+    vi.spyOn(TestBed.inject(FunnelCounter), 'count').mockImplementation((event) => {
+      counted.push(event);
+    });
     await showForm();
   });
 
@@ -63,6 +69,24 @@ describe('ContactForm', () => {
     await submit();
     http.expectOne('/app-config.json').flush({ apiBaseUrl: API_URL });
   }
+
+  it('counts a start at the first input and a send once the API accepts it', async () => {
+    expect(counted).toEqual([]);
+    await submitValidForm();
+    expect(counted).toEqual(['formStarted']);
+
+    http.expectOne(`${API_URL}/api/contact`).flush(null, { status: 202, statusText: 'Accepted' });
+
+    expect(counted).toEqual(['formStarted', 'formSent']);
+  });
+
+  it('counts a send that fails', async () => {
+    await submitValidForm();
+
+    http.expectOne(`${API_URL}/api/contact`).flush(null, { status: 500, statusText: 'Error' });
+
+    expect(counted).toEqual(['formStarted', 'formFailed']);
+  });
 
   it('marks the invalid fields, focuses the first one and sends nothing', async () => {
     await submit();
