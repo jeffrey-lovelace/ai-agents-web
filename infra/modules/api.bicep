@@ -8,6 +8,14 @@ param tableServiceUri string
 param tableName string
 param allowedOrigins string[]
 
+@description('Where the demo agent model is, and how much it may spend a day.')
+param demo {
+  endpoint: string
+  deployment: string
+  spendTableName: string
+  dailyLimitUsd: string
+}
+
 // Built-in role: Storage Table Data Contributor.
 var tableDataContributorRoleId = '0a9a7e1f-b9d0-4cc4-a60d-0319b160aaa3'
 
@@ -69,6 +77,22 @@ resource app 'Microsoft.Web/sites@2024-04-01' = {
             name: 'ContactStorage__TableName'
             value: tableName
           }
+          {
+            name: 'Demo__Endpoint'
+            value: demo.endpoint
+          }
+          {
+            name: 'Demo__Deployment'
+            value: demo.deployment
+          }
+          {
+            name: 'Demo__SpendTableName'
+            value: demo.spendTableName
+          }
+          {
+            name: 'Demo__DailyLimitUsd'
+            value: demo.dailyLimitUsd
+          }
         ],
         corsSettings
       )
@@ -109,4 +133,5 @@ resource tableAccess 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
 }
 
 output name string = app.name
+output principalId string = app.identity.principalId
 output origin string = 'https://${app.properties.defaultHostName}'
