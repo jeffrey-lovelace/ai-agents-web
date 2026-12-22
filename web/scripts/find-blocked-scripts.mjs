@@ -1,8 +1,10 @@
 // Kept apart from check-inline-scripts.mjs so that the check always runs: nothing decides whether it starts.
 const scriptStart = /<script/gi;
 // One attribute as the browser reads it, so that text inside a quoted value is never taken for another one.
-const attribute = /[\s/]*([^\s/>"'=<]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>"'=<`]+)))?/y;
-const tagEnd = /[\s/]*>/y;
+// HTML white space is narrower than `\s`: to a browser, a non-breaking space is part of a name.
+const attribute =
+  /[\t\n\f\r /]*([^\t\n\f\r />"'=<]+)(?:[\t\n\f\r ]*=[\t\n\f\r ]*(?:"([^"]*)"|'([^']*)'|([^\t\n\f\r >"'=<`]+)))?/y;
+const tagEnd = /[\t\n\f\r /]*>/y;
 const inlineHandler = /<[^>]+\son[a-z]+=/g;
 const DATA_TYPES = new Set(['application/json', 'application/ld+json']);
 

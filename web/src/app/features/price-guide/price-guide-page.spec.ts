@@ -5,10 +5,17 @@ import { provideRouter } from '@angular/router';
 import { routes } from '../../app.routes';
 import { PACKAGE_TEXTS } from '../../content/packages-content';
 import { SITE_CONTENT } from '../../content/site-content';
-import { MARKET_BANDS } from '../../core/pricing/market-bands';
+import {
+  GUIDE_REVIEWED_ON,
+  MarketBand,
+  MARKET_BANDS,
+  providerCount,
+  providersStartingBelow,
+} from '../../core/pricing/market-bands';
 import { MONTHLY_SUPPORT, PACKAGE_CATALOG } from '../../core/pricing/package-catalog';
 import { PACKAGE_TERMS, PRODUCTION_BUILD } from '../../core/pricing/package-tokens';
 import { formatPrice } from '../../shared/ui/price-card/package-view';
+import { formatDay } from './price-guide-format';
 import { PriceGuidePage } from './price-guide-page';
 
 describe('PriceGuidePage', () => {
@@ -67,9 +74,10 @@ describe('PriceGuidePage', () => {
     expect(cards).toHaveLength(PACKAGE_CATALOG.length - 1);
   });
 
-  it('says where our prices stand in the market', () => {
+  it('says where our prices stand among the providers found', () => {
     const { element } = render();
     const { heading, text } = SITE_CONTENT.priceGuide.market.placement;
+    const latam = MARKET_BANDS.find((band) => band.id === 'latam') as MarketBand;
     const prices = {
       enquiry: formatPrice(690, 'es'),
       appointment: formatPrice(1090, 'es'),
@@ -77,7 +85,53 @@ describe('PriceGuidePage', () => {
     };
 
     expect(element.textContent).toContain(heading);
-    expect(element.textContent).toContain(text(prices));
+    expect(element.textContent).toContain(
+      text(prices, {
+        providers: providerCount(latam),
+        belowEnquiry: providersStartingBelow(latam, 690),
+        belowAppointment: providersStartingBelow(latam, 1090),
+      }),
+    );
+  });
+
+  it('calls a band a range only with three providers or more', () => {
+    const { element } = render();
+    const { count } = SITE_CONTENT.priceGuide.market;
+    const cards = [...element.querySelectorAll('app-market-comparison article')];
+
+    MARKET_BANDS.forEach((band, index) => {
+      const words = band.id === 'latam' ? count.range : count.few;
+      expect(cards[index].textContent, band.id).toContain(
+        words(band.figures.length, providerCount(band)),
+      );
+    });
+  });
+
+  it('shows the answers, the date of the review and the update date of a source', () => {
+    const { element } = render();
+    const { faq, updatedLabel } = SITE_CONTENT.priceGuide;
+    const answers = [...element.querySelectorAll('.questions p')].map((node) => node.textContent);
+
+    for (const question of faq.others) {
+      expect(answers).toContain(question.answer);
+    }
+    expect(answers).toHaveLength(faq.others.length + 1);
+    expect(element.querySelector('.updated')?.textContent).toBe(
+      updatedLabel(formatDay(GUIDE_REVIEWED_ON, 'es')),
+    );
+    expect(element.querySelector('app-market-comparison')?.textContent).toContain(
+      SITE_CONTENT.priceGuide.market.dateText.updated(formatDay('2026-12-05', 'es')),
+    );
+  });
+
+  it('gives the structured data the address of the page', () => {
+    render();
+    const article = jsonLd()['@graph'].find((node) => node['@type'] === 'Article');
+    const origin = TestBed.inject(DOCUMENT).location.origin;
+
+    expect(article?.['mainEntityOfPage']).toMatchObject({
+      '@id': `${origin}/cuanto-cuesta-agente-ia-whatsapp`,
+    });
   });
 
   it('shows what is paid every month', () => {
@@ -120,7 +174,9 @@ describe('PriceGuidePage', () => {
 
   it('gives every market figure a link to its source and the date of the source', () => {
     const { element } = render();
-    const links = [...element.querySelectorAll<HTMLAnchorElement>('app-market-comparison a')];
+    const links = [
+      ...element.querySelectorAll<HTMLAnchorElement>('app-market-comparison article a'),
+    ];
     const figures = MARKET_BANDS.flatMap((band) => band.figures);
 
     expect(links.map((link) => link.getAttribute('href'))).toEqual(
@@ -130,12 +186,6 @@ describe('PriceGuidePage', () => {
     expect(items).toHaveLength(figures.length);
     for (const item of items) {
       expect(item.textContent).toMatch(/20\d\d/);
-    }
-  });
-
-  it('labels every market figure', () => {
-    for (const figure of MARKET_BANDS.flatMap((band) => band.figures)) {
-      expect(SITE_CONTENT.priceGuide.market.figures[figure.id], figure.id).toBeTruthy();
     }
   });
 

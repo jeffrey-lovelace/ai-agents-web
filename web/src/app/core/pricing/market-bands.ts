@@ -1,44 +1,27 @@
+import { EXCHANGE_RATES } from './exchange-rates';
+import { LATAM_OFFERS } from './latam-offers';
+import { MarketFigure, MarketSource, PriceRange } from './market-figure';
+
+export type { MarketFigure, MarketSource, PriceRange } from './market-figure';
+
 /**
  * What other providers publish for a WhatsApp AI agent, as figures with the source and the date of each one.
  * The price guide reads it, and its spec fails when a figure has no source or no date. It holds no text and no
- * framework code: the words are in `content/price-guide-content.ts`. Amounts are USD.
+ * framework code: the words are in `content/price-guide-content.ts`.
  *
- * Providers change their prices often. Read every source again and update `GUIDE_REVIEWED_ON` each quarter.
+ * Providers change their prices often. Read every source again and update `GUIDE_REVIEWED_ON` and the
+ * exchange rates each quarter.
  */
 
 export type MarketBandId = 'marketplaces' | 'latam' | 'agencies';
-
-/** An exact amount (no `max`), a range, or an amount that the source gives as a starting point (`orMore`). */
-export interface PriceRange {
-  readonly min: number;
-  readonly max?: number;
-  readonly orMore?: boolean;
-}
-
-export interface MarketSource {
-  readonly publisher: string;
-  readonly url: string;
-  /** ISO date (YYYY-MM-DD). */
-  readonly date: string;
-  /** ISO date of the last update that the article states. */
-  readonly updated?: string;
-  /** `published` is the date of the article. `consulted` is the day we read an offer that has no date. */
-  readonly dateKind: 'published' | 'consulted';
-}
-
-export interface MarketFigure {
-  readonly id: string;
-  /** One-time price. */
-  readonly setup: PriceRange;
-  /** Price per month, when the source gives one. */
-  readonly monthly?: PriceRange;
-  readonly source: MarketSource;
-}
 
 export interface MarketBand {
   readonly id: MarketBandId;
   readonly figures: readonly MarketFigure[];
 }
+
+/** With fewer providers than this, the figures of a band are what they publish, not a range of the market. */
+export const PROVIDERS_FOR_A_RANGE = 3;
 
 /** The day the figures below were read and checked against their sources. */
 export const GUIDE_REVIEWED_ON = '2026-12-22';
@@ -56,13 +39,6 @@ const FIVERR_BOOKING_GIG: MarketSource = {
   url: 'https://fiverr.com/hyperbuild/build-an-ai-appointment-booking-system-for-your-business',
   date: '2026-12-22',
   dateKind: 'consulted',
-};
-
-const FALC: MarketSource = {
-  publisher: 'FALC Tecnologias',
-  url: 'https://falctec.com/blog/cuanto-cuesta-agente-ia-whatsapp-2026',
-  date: '2026-07-16',
-  dateKind: 'published',
 };
 
 const HEEYA: MarketSource = {
@@ -87,34 +63,20 @@ export const MARKET_BANDS: readonly MarketBand[] = [
     figures: [
       {
         id: 'fiverrSupport',
+        provider: 'sashanclrp',
         setup: { min: 195 },
         monthly: { min: 50, orMore: true },
         source: FIVERR_WHATSAPP_GIG,
       },
       {
         id: 'fiverrBooking',
+        provider: 'hyperbuild',
         setup: { min: 90 },
         source: FIVERR_BOOKING_GIG,
       },
     ],
   },
-  {
-    id: 'latam',
-    figures: [
-      {
-        id: 'falcBasic',
-        setup: { min: 300, max: 700 },
-        monthly: { min: 80, max: 200 },
-        source: FALC,
-      },
-      {
-        id: 'falcCalendar',
-        setup: { min: 800, max: 2500 },
-        monthly: { min: 250, max: 500 },
-        source: FALC,
-      },
-    ],
-  },
+  { id: 'latam', figures: LATAM_OFFERS },
   {
     id: 'agencies',
     figures: [
@@ -140,6 +102,35 @@ export const MARKET_BANDS: readonly MarketBand[] = [
   },
 ];
 
+/** The amounts of a figure in USD, rounded, whatever currency the provider publishes. */
+export function inUsd(figure: MarketFigure): Pick<MarketFigure, 'setup' | 'monthly'> {
+  const rate = figure.currency ? EXCHANGE_RATES[figure.currency] : 1;
+  const convert = ({ min, max, orMore }: PriceRange): PriceRange => ({
+    min: Math.round(min / rate),
+    max: max === undefined ? undefined : Math.round(max / rate),
+    orMore,
+  });
+  return {
+    setup: convert(figure.setup),
+    monthly: figure.monthly && convert(figure.monthly),
+  };
+}
+
+function providerOf(figure: MarketFigure): string {
+  return figure.provider ?? figure.source.publisher;
+}
+
+export function providerCount(band: MarketBand): number {
+  return new Set(band.figures.map(providerOf)).size;
+}
+
+/** How many providers of a band publish an installation that starts below an amount. */
+export function providersStartingBelow(band: MarketBand, amount: number): number {
+  const cheaper = band.figures.filter((figure) => inUsd(figure).setup.min < amount);
+  return new Set(cheaper.map(providerOf)).size;
+}
+
+/** The lowest and highest known amounts. `orMore` says that a source goes higher without saying how much. */
 function bounds(ranges: readonly PriceRange[]): PriceRange | null {
   if (ranges.length === 0) {
     return null;
@@ -151,12 +142,17 @@ function bounds(ranges: readonly PriceRange[]): PriceRange | null {
 
 /** The lowest and the highest one-time price among the figures of a band. */
 export function setupBounds(band: MarketBand): PriceRange {
-  return bounds(band.figures.map((figure) => figure.setup)) as PriceRange;
+  return bounds(band.figures.map((figure) => inUsd(figure).setup)) as PriceRange;
 }
 
 /** The lowest and the highest monthly price among the figures of a band that state one, or null. */
 export function monthlyBounds(band: MarketBand): PriceRange | null {
-  return bounds(band.figures.flatMap((figure) => (figure.monthly ? [figure.monthly] : [])));
+  return bounds(
+    band.figures.flatMap((figure) => {
+      const { monthly } = inUsd(figure);
+      return monthly ? [monthly] : [];
+    }),
+  );
 }
 
 export function isWithin(amount: number, range: PriceRange): boolean {

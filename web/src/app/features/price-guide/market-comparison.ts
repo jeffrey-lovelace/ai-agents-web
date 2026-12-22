@@ -1,12 +1,17 @@
 import { Component, inject, LOCALE_ID } from '@angular/core';
 import { SITE_CONTENT } from '../../content/site-content';
 import {
+  inUsd,
   MARKET_BANDS,
   MarketBand,
+  MarketFigure,
   MarketSource,
   monthlyBounds,
+  providerCount,
+  PROVIDERS_FOR_A_RANGE,
   setupBounds,
 } from '../../core/pricing/market-bands';
+import { EXCHANGE_RATE_SOURCE } from '../../core/pricing/exchange-rates';
 import { formatDay, formatRange } from './price-guide-format';
 
 interface FigureView {
@@ -16,12 +21,15 @@ interface FigureView {
   readonly monthly: string | null;
   readonly source: MarketSource;
   readonly sourceDate: string;
+  readonly currency: string | null;
 }
 
 interface BandView {
   readonly id: string;
   readonly name: string;
   readonly summary: string;
+  readonly count: string;
+  readonly offers: string;
   readonly setup: string;
   readonly monthly: string | null;
   readonly figures: readonly FigureView[];
@@ -36,6 +44,7 @@ interface BandView {
         <article class="card">
           <h3>{{ band.name }}</h3>
           <p class="summary">{{ band.summary }}</p>
+          <p class="count">{{ band.count }}</p>
           <dl class="range">
             <dt>{{ content.labels.setup }}</dt>
             <dd>{{ band.setup }}</dd>
@@ -44,29 +53,40 @@ interface BandView {
               <dd>{{ band.monthly }}</dd>
             }
           </dl>
-          <ul class="figures">
-            @for (figure of band.figures; track figure.id) {
-              <li>
-                <p class="label">{{ figure.label }}</p>
-                <dl>
-                  <dt>{{ content.labels.setup }}</dt>
-                  <dd>{{ figure.setup }}</dd>
-                  @if (figure.monthly) {
-                    <dt>{{ content.labels.monthly }}</dt>
-                    <dd>{{ figure.monthly }}</dd>
-                  }
-                  <dt>{{ content.labels.source }}</dt>
-                  <dd>
-                    <a [href]="figure.source.url">{{ figure.source.publisher }}</a>,
-                    {{ figure.sourceDate }}
-                  </dd>
-                </dl>
-              </li>
-            }
-          </ul>
+          <details>
+            <summary>{{ band.offers }}</summary>
+            <ul class="figures">
+              @for (figure of band.figures; track figure.id) {
+                <li>
+                  <p class="label">{{ figure.label }}</p>
+                  <dl>
+                    <dt>{{ content.labels.setup }}</dt>
+                    <dd>{{ figure.setup }}</dd>
+                    @if (figure.monthly) {
+                      <dt>{{ content.labels.monthly }}</dt>
+                      <dd>{{ figure.monthly }}</dd>
+                    }
+                    @if (figure.currency) {
+                      <dt>{{ content.labels.originalCurrency }}</dt>
+                      <dd>{{ figure.currency }}</dd>
+                    }
+                    <dt>{{ content.labels.source }}</dt>
+                    <dd>
+                      <a [href]="figure.source.url">{{ figure.source.publisher }}</a>,
+                      {{ figure.sourceDate }}
+                    </dd>
+                  </dl>
+                </li>
+              }
+            </ul>
+          </details>
         </article>
       }
     </div>
+    <p class="exchange">
+      {{ exchangeNote }}
+      <a [href]="exchange.url">{{ exchange.publisher }}</a>
+    </p>
   `,
   styles: `
     .bands {
@@ -110,6 +130,22 @@ interface BandView {
       font-weight: 680;
     }
 
+    summary {
+      min-height: 2.75rem;
+      align-content: center;
+      cursor: pointer;
+      font-weight: 620;
+    }
+
+    .count,
+    .exchange {
+      color: var(--text-muted);
+    }
+
+    .exchange {
+      margin-top: var(--space-4);
+    }
+
     .figures {
       display: grid;
       gap: var(--space-4);
@@ -130,26 +166,50 @@ interface BandView {
 export class MarketComparison {
   private readonly locale = inject(LOCALE_ID);
   protected readonly content = SITE_CONTENT.priceGuide.market;
+  protected readonly exchange = EXCHANGE_RATE_SOURCE;
+  protected readonly exchangeNote = this.content.exchangeNote(
+    formatDay(EXCHANGE_RATE_SOURCE.date, this.locale),
+  );
   protected readonly bands: readonly BandView[] = MARKET_BANDS.map((band) => this.viewOf(band));
 
   private viewOf(band: MarketBand): BandView {
-    const words = this.content.range;
     const monthly = monthlyBounds(band);
+    const providers = providerCount(band);
+    const count =
+      providers < PROVIDERS_FOR_A_RANGE ? this.content.count.few : this.content.count.range;
     return {
       id: band.id,
       name: this.content.bands[band.id].name,
       summary: this.content.bands[band.id].summary,
-      setup: formatRange(setupBounds(band), this.locale, words),
-      monthly: monthly ? formatRange(monthly, this.locale, words) : null,
-      figures: band.figures.map((figure) => ({
-        id: figure.id,
-        label: this.content.figures[figure.id],
-        setup: formatRange(figure.setup, this.locale, words),
-        monthly: figure.monthly ? formatRange(figure.monthly, this.locale, words) : null,
-        source: figure.source,
-        sourceDate: this.dateText(figure.source),
-      })),
+      count: count(band.figures.length, providers),
+      offers: this.content.labels.offers(band.figures.length),
+      setup: formatRange(setupBounds(band), this.locale, this.content.range),
+      monthly: monthly ? formatRange(monthly, this.locale, this.content.range) : null,
+      figures: band.figures.map((figure) => this.figureView(figure)),
     };
+  }
+
+  private figureView(figure: MarketFigure): FigureView {
+    const words = this.content.range;
+    const { setup, monthly } = inUsd(figure);
+    return {
+      id: figure.id,
+      label: this.content.figures[figure.id] ?? this.providerLabel(figure),
+      setup: formatRange(setup, this.locale, words),
+      monthly: monthly ? formatRange(monthly, this.locale, words) : null,
+      source: figure.source,
+      sourceDate: this.dateText(figure.source),
+      currency: figure.currency ?? null,
+    };
+  }
+
+  /** The provider and its country, which need no translation of ours. */
+  private providerLabel({ source, country }: MarketFigure): string {
+    if (!country) {
+      return source.publisher;
+    }
+    const countries = new Intl.DisplayNames(this.locale, { type: 'region' });
+    return `${source.publisher} (${countries.of(country)})`;
   }
 
   private dateText({ date, dateKind, updated }: MarketSource): string {

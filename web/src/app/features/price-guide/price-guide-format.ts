@@ -9,13 +9,11 @@ export function formatRange(
   words: PriceGuideContent['market']['range'],
 ): string {
   const from = formatPrice(range.min, locale);
-  if (range.orMore) {
-    return words.orMore(from);
-  }
   if (range.max === undefined || range.max === range.min) {
-    return from;
+    return range.orMore ? words.orMore(from) : from;
   }
-  return words.between(from, formatPrice(range.max, locale));
+  const to = formatPrice(range.max, locale);
+  return range.orMore ? words.betweenOrMore(from, to) : words.between(from, to);
 }
 
 /** A day written out in the language of the page, such as "18 de diciembre de 2026". */

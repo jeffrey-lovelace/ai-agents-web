@@ -91,19 +91,9 @@
         <source>Qué aportas tú</source>
       </segment>
     </unit>
-    <unit id="1396520622016100964">
-      <segment>
-        <source>Agente con memoria, CRM y calendario</source>
-      </segment>
-    </unit>
     <unit id="1401185116169039352">
       <segment>
         <source>Paquete propio de SuperDupr: chatbot o agenda de citas</source>
-      </segment>
-    </unit>
-    <unit id="1441869666896917689">
-      <segment>
-        <source>Bot básico: preguntas frecuentes y calificación simple</source>
       </segment>
     </unit>
     <unit id="1448595369074913320">
@@ -206,6 +196,11 @@
         <source>Cada mes</source>
       </segment>
     </unit>
+    <unit id="1876896399130531098">
+      <segment>
+        <source>Los precios publicados en otras monedas están convertidos a dólares con el tipo de cambio del <ph id="0" equiv="date" disp="date"/>, de</source>
+      </segment>
+    </unit>
     <unit id="1892449914881207646">
       <segment>
         <source>Respondemos por correo en <ph id="0" equiv="answerTime" disp="ANSWER_TIME"/> como máximo.</source>
@@ -224,11 +219,6 @@
     <unit id="2014804034347076656">
       <segment>
         <source>Quiero pedir el paquete «<ph id="0" equiv="name" disp="packageName"/>».</source>
-      </segment>
-    </unit>
-    <unit id="2044615518521603508">
-      <segment>
-        <source>Nuestros paquetes de chat cuestan <ph id="0" equiv="enquiry" disp="enquiry"/> y <ph id="1" equiv="appointment" disp="appointment"/>, y el soporte <ph id="2" equiv="support" disp="support"/> al mes. Los tres precios están dentro de lo que cobran los proveedores pequeños de América Latina.</source>
       </segment>
     </unit>
     <unit id="2061766161112519422">
@@ -271,6 +261,11 @@
         <source>Mensajes de WhatsApp</source>
       </segment>
     </unit>
+    <unit id="2291346178506631620">
+      <segment>
+        <source>Empresas que instalan el agente por ti. Algunas no cobran la instalación y solo cobran una cuota cada mes.</source>
+      </segment>
+    </unit>
     <unit id="2330141591340916467">
       <segment>
         <source>Hoy les toma al año</source>
@@ -289,6 +284,11 @@
     <unit id="2430821295238308800">
       <segment>
         <source>Una persona que vende un servicio cerrado, con entrega en pocos días.</source>
+      </segment>
+    </unit>
+    <unit id="2450606579578204236">
+      <segment>
+        <source>Rango de <ph id="0" equiv="offers" disp="offers"/> ofertas de <ph id="1" equiv="providers" disp="providers"/> proveedores.</source>
       </segment>
     </unit>
     <unit id="2461918959752752253">
@@ -501,6 +501,11 @@
         <source>Otra tarea</source>
       </segment>
     </unit>
+    <unit id="3545735070049899164">
+      <segment>
+        <source>Ver las <ph id="0" equiv="count" disp="count"/> ofertas y sus fuentes</source>
+      </segment>
+    </unit>
     <unit id="3551243618626158824">
       <segment>
         <source>Elige una tarea</source>
@@ -514,6 +519,11 @@
     <unit id="3600823402131674206">
       <segment>
         <source>Lo que llega</source>
+      </segment>
+    </unit>
+    <unit id="3642608126239776422">
+      <segment>
+        <source>Solo lo que publican los <ph id="0" equiv="providers" disp="providers"/> proveedores que encontramos (<ph id="1" equiv="offers" disp="offers"/> ofertas). No es un rango del mercado.</source>
       </segment>
     </unit>
     <unit id="3658918493963331526">
@@ -544,6 +554,11 @@
     <unit id="3874929694375063776">
       <segment>
         <source>actualizado el <ph id="0" equiv="date" disp="date"/></source>
+      </segment>
+    </unit>
+    <unit id="3906799264172934363">
+      <segment>
+        <source>Son precios que otras empresas publican, no los nuestros. De cada proveedor de América Latina tomamos el plan más barato con un agente de IA que ellos instalan, así que sus planes superiores quedan fuera. Tampoco contamos las plataformas de autoservicio, los proveedores que no dicen cuánto cuesta instalar, las implementaciones medianas, la lectura de documentos ni un asistente de reservas de PeoplePerHour, porque no pudimos confirmar su precio en dólares. Cada cifra tiene su fuente y la fecha en que se publicó o en que la leímos. Algunos precios no incluyen impuestos. Revisamos esta página cada trimestre.</source>
       </segment>
     </unit>
     <unit id="3964194227078158174">
@@ -794,11 +809,6 @@
     <unit id="5379940469963166325">
       <segment>
         <source>Conectan el agente con tu agenda, tu correo, tus planillas o tu sistema de gestión.</source>
-      </segment>
-    </unit>
-    <unit id="5411040752599692257">
-      <segment>
-        <source>Son precios que otras empresas publican, no los nuestros. Elegimos ofertas parecidas a nuestros paquetes de chat. Quedan fuera los agentes con pagos o varios canales, las implementaciones medianas, las plataformas y los productos por suscripción, la lectura de documentos y un asistente de reservas de PeoplePerHour, porque no pudimos confirmar su precio en dólares. Cada cifra tiene su fuente y la fecha en que se publicó o en que la leímos. Los precios cambian, y revisamos esta página cada trimestre.</source>
       </segment>
     </unit>
     <unit id="5447297917740266271">
@@ -1081,6 +1091,11 @@
         <source>Facturación</source>
       </segment>
     </unit>
+    <unit id="6912851212784146746">
+      <segment>
+        <source>Nuestros paquetes de chat cuestan <ph id="0" equiv="enquiry" disp="enquiry"/> y <ph id="1" equiv="appointment" disp="appointment"/>, y el soporte <ph id="2" equiv="support" disp="support"/> al mes. De los <ph id="3" equiv="providers" disp="providers"/> proveedores de América Latina que encontramos, <ph id="4" equiv="belowEnquiry" disp="belowEnquiry"/> publican una instalación desde menos de <ph id="5" equiv="enquiry" disp="enquiry"/> y <ph id="6" equiv="belowAppointment" disp="belowAppointment"/> desde menos de <ph id="7" equiv="appointment" disp="appointment"/>. No todos incluyen lo mismo.</source>
+      </segment>
+    </unit>
     <unit id="6915077982987220786">
       <segment>
         <source>Actualización de la información de tu negocio</source>
@@ -1291,6 +1306,11 @@
         <source>Qué cubre</source>
       </segment>
     </unit>
+    <unit id="7762311268137893031">
+      <segment>
+        <source>Moneda original</source>
+      </segment>
+    </unit>
     <unit id="7762431820267813507">
       <segment>
         <source>Desde el 1 de octubre de 2026, los mensajes de utilidad dentro de la ventana de 24 horas también se cobran.</source>
@@ -1344,11 +1364,6 @@
     <unit id="8028245636970784825">
       <segment>
         <source>Hasta <ph id="0" equiv="hours" disp="hours"/> horas de cambios al mes</source>
-      </segment>
-    </unit>
-    <unit id="8070339724966329058">
-      <segment>
-        <source>Proyectos a medida con un equipo, que suelen cobrar una cuota mensual.</source>
       </segment>
     </unit>
     <unit id="8123908071404477280">
@@ -1466,6 +1481,11 @@
         <source>Precio de un agente de IA para WhatsApp en una pyme: nuestros paquetes, lo que cobran Meta y la IA cada mes, y los precios del mercado con su fuente y fecha.</source>
       </segment>
     </unit>
+    <unit id="8691012300137428912">
+      <segment>
+        <source>entre <ph id="0" equiv="from" disp="from"/> y <ph id="1" equiv="to" disp="to"/>, o más</source>
+      </segment>
+    </unit>
     <unit id="8722981513047696373">
       <segment>
         <source>Qué lo cambia</source>
@@ -1541,11 +1561,6 @@
         <source>¿Por qué los precios del mercado son tan distintos?</source>
       </segment>
     </unit>
-    <unit id="904392773696411087">
-      <segment>
-        <source>Empresas que instalan el agente y cobran un mantenimiento cada mes.</source>
-      </segment>
-    </unit>
     <unit id="9090265985558106617">
       <segment>
         <source>Pagas por lo que tu empresa necesita</source>
@@ -1554,6 +1569,11 @@
     <unit id="9099993930768675455">
       <segment>
         <source>Escribe las horas con un número, entre 0,1 y 168.</source>
+      </segment>
+    </unit>
+    <unit id="9106293946519669391">
+      <segment>
+        <source>Proyectos a medida hechos por un equipo.</source>
       </segment>
     </unit>
     <unit id="9118182512024382838">

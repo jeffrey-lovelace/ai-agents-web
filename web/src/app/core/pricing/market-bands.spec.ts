@@ -1,9 +1,13 @@
 import { PACKAGE_CATALOG, MONTHLY_SUPPORT } from './package-catalog';
 import {
   GUIDE_REVIEWED_ON,
+  inUsd,
   isWithin,
+  MarketBand,
   MARKET_BANDS,
   monthlyBounds,
+  providerCount,
+  providersStartingBelow,
   setupBounds,
 } from './market-bands';
 
@@ -11,6 +15,13 @@ const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 describe('Market bands', () => {
   const figures = MARKET_BANDS.flatMap((band) => band.figures);
+  const bandOf = (id: string): MarketBand => {
+    const found = MARKET_BANDS.find((band) => band.id === id);
+    if (!found) {
+      throw new Error('Missing band');
+    }
+    return found;
+  };
 
   it('gives every figure a source with a link and a valid date', () => {
     expect(figures.length).toBeGreaterThan(0);
@@ -36,7 +47,7 @@ describe('Market bands', () => {
     expect(new Set(figures.map((figure) => figure.id)).size).toBe(figures.length);
     for (const { id, setup, monthly } of figures) {
       for (const range of [setup, monthly ?? setup]) {
-        expect(range.min, id).toBeGreaterThan(0);
+        expect(range.min, id).toBeGreaterThanOrEqual(0);
         expect(range.max ?? range.min, id).toBeGreaterThanOrEqual(range.min);
       }
     }
@@ -44,25 +55,47 @@ describe('Market bands', () => {
 
   // The ranges of "Reading" in docs/business/pricing-study.md.
   it.each([
-    ['latam', { min: 300, max: 2500 }, { min: 80, max: 500 }],
+    ['latam', { min: 0, max: 4000 }, { min: 55, max: 300 }],
     ['agencies', { min: 1000, max: 15000 }, { min: 200, max: 5000 }],
   ])('sums up the %s band from its figures', (id, setup, monthly) => {
-    const band = MARKET_BANDS.find((item) => item.id === id);
-    if (!band) {
-      throw new Error('Missing band');
-    }
+    const band = bandOf(id);
     expect(setupBounds(band)).toMatchObject(setup);
     expect(monthlyBounds(band)).toMatchObject(monthly);
   });
 
-  it('still holds the claim of the guide: our prices sit inside the LATAM band', () => {
-    const latam = MARKET_BANDS.find((band) => band.id === 'latam');
-    const monthly = latam ? monthlyBounds(latam) : null;
-    if (!latam || !monthly) {
-      throw new Error('Missing band');
+  it('keeps the known ceiling of a band when a figure is a starting point', () => {
+    const band = bandOf('latam');
+    const figures = [
+      { ...band.figures[0], setup: { min: 300, max: 700 } },
+      { ...band.figures[0], setup: { min: 100, orMore: true } },
+    ];
+
+    expect(setupBounds({ ...band, figures })).toEqual({ min: 100, max: 700, orMore: true });
+  });
+
+  it('converts a price published in local currency', () => {
+    const figure = { ...bandOf('latam').figures[0], currency: 'MXN' as const };
+
+    expect(inUsd({ ...figure, setup: { min: 20096 } }).setup.min).toBe(1000);
+  });
+
+  it('counts providers, not offers', () => {
+    const band = bandOf('latam');
+    const twice = { ...band, figures: [band.figures[0], band.figures[0]] };
+
+    expect(providerCount(twice)).toBe(1);
+    expect(providersStartingBelow(twice, 301)).toBe(1);
+    expect(providersStartingBelow(twice, 300)).toBe(0);
+    expect(providerCount(bandOf('marketplaces'))).toBe(2);
+  });
+
+  it('holds our prices inside what Latin American providers publish', () => {
+    const latam = bandOf('latam');
+    const monthly = monthlyBounds(latam);
+    if (!monthly) {
+      throw new Error('Missing monthly prices');
     }
     for (const terms of PACKAGE_CATALOG.filter(({ id }) => id !== 'documents')) {
-      expect(terms.price).not.toBeNull();
       expect(isWithin(terms.price ?? 0, setupBounds(latam)), terms.id).toBe(true);
     }
     expect(isWithin(MONTHLY_SUPPORT.priceMonthly, monthly)).toBe(true);

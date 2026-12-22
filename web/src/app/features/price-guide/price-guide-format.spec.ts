@@ -11,6 +11,9 @@ describe('Price guide formats', () => {
       words.between('USD 300', 'USD 2,500'),
     );
     expect(formatRange({ min: 50, orMore: true }, 'en', words)).toBe(words.orMore('USD 50'));
+    expect(formatRange({ min: 50, max: 90, orMore: true }, 'en', words)).toBe(
+      words.betweenOrMore('USD 50', 'USD 90'),
+    );
   });
 
   it('writes the day in the language of the page, whatever the time zone', () => {

@@ -218,6 +218,13 @@ export interface GuidePrices {
   readonly support: string;
 }
 
+/** How many providers of Latin America publish an installation below each chat package. */
+export interface EntryComparison {
+  readonly providers: number;
+  readonly belowEnquiry: number;
+  readonly belowAppointment: number;
+}
+
 /** The page "how much a WhatsApp AI agent costs". The amounts it compares are in `core/pricing/`. */
 export interface PriceGuideContent {
   readonly updatedLabel: (date: string) => string;
@@ -232,16 +239,26 @@ export interface PriceGuideContent {
     readonly bands: Readonly<
       Record<MarketBandId, { readonly name: string; readonly summary: string }>
     >;
-    /** What each figure of `MARKET_BANDS` describes, by its id. */
+    /** Said under each band: how many offers of how many providers its figures come from. */
+    readonly count: {
+      readonly range: (offers: number, providers: number) => string;
+      /** For a band with too few providers to stand for the market. */
+      readonly few: (offers: number, providers: number) => string;
+    };
+    readonly exchangeNote: (date: string) => string;
+    /** What a figure of `MARKET_BANDS` describes, by its id. One without a text shows its provider. */
     readonly figures: Readonly<Record<string, string>>;
     readonly labels: {
       readonly setup: string;
       readonly monthly: string;
       readonly source: string;
+      readonly originalCurrency: string;
+      readonly offers: (count: number) => string;
     };
     readonly range: {
       readonly between: (from: string, to: string) => string;
       readonly orMore: (from: string) => string;
+      readonly betweenOrMore: (from: string, to: string) => string;
     };
     readonly dateText: {
       readonly published: (date: string) => string;
@@ -250,7 +267,7 @@ export interface PriceGuideContent {
     };
     readonly placement: {
       readonly heading: string;
-      readonly text: (prices: GuidePrices) => string;
+      readonly text: (prices: GuidePrices, comparison: EntryComparison) => string;
     };
   };
   readonly faq: {

@@ -20,4 +20,4 @@ row. At two, run the `retrospective` skill.
 | A CSS token used in components was never defined, so price cards had no padding and no check failed | web | 1 | 2026-12-18 | Resolved: `--space-5` defined |
 | The font swap changed line breaks on narrow screens, so the Portuguese hero shifted (CLS 0.112) | web | 1 | 2026-12-18 | Resolved: width-matched fallback fonts and stable hero rows |
 | A new required request field would have broken requests from the web still live during the deploy | api | 1 | 2026-12-18 | Resolved: `Language` optional for one release, rule in the system map |
-| A market comparison left out or mixed in offers against the rule the page states, which skewed its ranges | web | 1 | 2026-12-22 | Resolved: spec holds the ranges of the pricing study |
+| A market comparison left out or mixed in offers against the rule the page states, which skewed its ranges | web | 2 | 2026-12-22 | Fixed again: every provider found, counts shown; retrospective due |

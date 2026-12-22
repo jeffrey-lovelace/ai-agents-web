@@ -6,7 +6,13 @@ import { FrequentQuestion, GuidePrices } from '../../content/site-content.model'
 import { LANGUAGE } from '../../core/i18n/language';
 import { PageLinkPipe } from '../../core/i18n/page-link';
 import { addressOf } from '../../core/i18n/site-addresses';
-import { GUIDE_PUBLISHED_ON, GUIDE_REVIEWED_ON } from '../../core/pricing/market-bands';
+import {
+  GUIDE_PUBLISHED_ON,
+  GUIDE_REVIEWED_ON,
+  MARKET_BANDS,
+  providerCount,
+  providersStartingBelow,
+} from '../../core/pricing/market-bands';
 import { MONTHLY_SUPPORT, PackageId, publishedPackages } from '../../core/pricing/package-catalog';
 import { PACKAGE_TERMS, PRODUCTION_BUILD } from '../../core/pricing/package-tokens';
 import { SiteOrigin } from '../../core/seo/site-origin';
@@ -179,9 +185,7 @@ export class PriceGuidePage {
   protected readonly supportNote = this.content.ours.supportNote(this.supportPrice());
   protected readonly questions = this.buildQuestions();
   protected readonly packages: readonly OurPackage[] = this.buildPackages();
-  protected readonly placement = this.chatPrices
-    ? this.content.market.placement.text(this.chatPrices)
-    : null;
+  protected readonly placement = this.buildPlacement();
 
   constructor() {
     const structuredData = inject(StructuredData);
@@ -200,6 +204,10 @@ export class PriceGuidePage {
     inject(DestroyRef).onDestroy(() => structuredData.clear());
   }
 
+  private priceOf(id: PackageId): number | null {
+    return this.terms.find((terms) => terms.id === id)?.price ?? null;
+  }
+
   private priceText(price: number): string {
     return formatPrice(price, this.locale);
   }
@@ -209,9 +217,8 @@ export class PriceGuidePage {
   }
 
   private buildChatPrices(): GuidePrices | null {
-    const priceOf = (id: PackageId) => this.terms.find((terms) => terms.id === id)?.price ?? null;
-    const enquiry = priceOf('enquiry');
-    const appointment = priceOf('appointment');
+    const enquiry = this.priceOf('enquiry');
+    const appointment = this.priceOf('appointment');
     if (enquiry === null || appointment === null) {
       return null;
     }
@@ -220,6 +227,20 @@ export class PriceGuidePage {
       appointment: this.priceText(appointment),
       support: this.supportPrice(),
     };
+  }
+
+  private buildPlacement(): string | null {
+    const latam = MARKET_BANDS.find((band) => band.id === 'latam');
+    const enquiry = this.priceOf('enquiry');
+    const appointment = this.priceOf('appointment');
+    if (!latam || !this.chatPrices || enquiry === null || appointment === null) {
+      return null;
+    }
+    return this.content.market.placement.text(this.chatPrices, {
+      providers: providerCount(latam),
+      belowEnquiry: providersStartingBelow(latam, enquiry),
+      belowAppointment: providersStartingBelow(latam, appointment),
+    });
   }
 
   private buildQuestions(): readonly FrequentQuestion[] {

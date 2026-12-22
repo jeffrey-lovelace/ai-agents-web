@@ -46,3 +46,8 @@ test('blocks a tag that it cannot read to the end, or with an empty src', () => 
   assert.equal(findBlockedScripts('<script src>x()</script>').length, 1);
   assert.equal(findBlockedScripts('<SCRIPT>x()</SCRIPT>').length, 1);
 });
+
+test('takes a non-breaking space for part of a name, as the browser does', () => {
+  const html = '<script x\u00a0type="application/json">x()</script>';
+  assert.equal(findBlockedScripts(html).length, 1);
+});
