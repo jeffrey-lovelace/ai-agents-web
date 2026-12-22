@@ -33,9 +33,11 @@ public sealed partial class DemoAgentService(
 
         var today = DateOnly.FromDateTime(timeProvider.GetUtcNow().UtcDateTime);
 
-        // The worst case is held before the model runs, so calls running at the same time cannot pass the limit
+        var prompt = DemoPrompt.From(request, options.Value.MaxOutputTokens);
+
+        // The most this call can cost is held before the model runs, so calls running at the same time cannot pass the limit
         // together. What stays held after a timeout or a cancellation is charged as spent: the model may have run.
-        var reserved = pricing.WorstCaseCallMicroUsd();
+        var reserved = pricing.ReservationMicroUsd(prompt);
         try
         {
             if (!await ledger.TryReserveAsync(today, reserved, pricing.DailyLimitMicroUsd(), cancellationToken))
@@ -49,7 +51,7 @@ public sealed partial class DemoAgentService(
             return Refuse(DemoRefusal.LedgerUnavailable);
         }
 
-        var completion = await CompleteAsync(request, cancellationToken);
+        var completion = await CompleteAsync(prompt, cancellationToken);
         if (completion.Refusal is { } refusal)
         {
             if (completion.Usage is { } failedUsage)
@@ -66,7 +68,7 @@ public sealed partial class DemoAgentService(
 
         var answer = completion.Answer!;
 
-        // A billed turn without token counts keeps the worst case as spent.
+        // A billed turn without token counts keeps the reservation as spent.
         if (answer.Usage is { } usage)
         {
             await SettleAsync(today, reserved, usage);
@@ -104,7 +106,7 @@ public sealed partial class DemoAgentService(
         }
     }
 
-    private async Task<Completion> CompleteAsync(DemoMessageRequest request, CancellationToken cancellationToken)
+    private async Task<Completion> CompleteAsync(DemoPrompt prompt, CancellationToken cancellationToken)
     {
         using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
         timeout.CancelAfter(TimeSpan.FromSeconds(options.Value.TimeoutSeconds));
@@ -112,7 +114,7 @@ public sealed partial class DemoAgentService(
 
         try
         {
-            var answer = await chatClient.CompleteAsync(DemoPrompt.From(request, options.Value.MaxOutputTokens), timeout.Token);
+            var answer = await chatClient.CompleteAsync(prompt, timeout.Token);
             LogReplied(DemoClinicInstructions.Version, answer.IsFiltered, answer.Usage?.InputTokens, answer.Usage?.CachedInputTokens,
                 answer.Usage?.OutputTokens, Stopwatch.GetElapsedTime(started).TotalMilliseconds);
             return new Completion(answer);

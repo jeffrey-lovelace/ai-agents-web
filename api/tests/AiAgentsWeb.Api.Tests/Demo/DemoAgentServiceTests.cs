@@ -10,9 +10,6 @@ namespace AiAgentsWeb.Api.Tests.Demo;
 
 public sealed class DemoAgentServiceTests : IDisposable
 {
-    // 80,000 input tokens x 0.825 + 400 output tokens x 4.95, in micro-USD.
-    private const long WorstCaseCall = 67_980;
-
     private readonly InMemoryDemoSpendLedger _ledger = new();
     private readonly FakeDemoChatClient _chat = new();
     private readonly IOptions<DemoOptions> _options = OptionsWithDailyLimit(0.25m);
@@ -28,7 +25,7 @@ public sealed class DemoAgentServiceTests : IDisposable
     public void Dispose() => _allowance.Dispose();
 
     [Fact]
-    public async Task Visitor_who_leaves_while_the_model_answers_is_still_charged_the_worst_case()
+    public async Task Visitor_who_leaves_while_the_model_answers_is_still_charged_the_reservation()
     {
         using var left = new CancellationTokenSource();
         _chat.Answer = async (_, token) =>
@@ -41,7 +38,7 @@ public sealed class DemoAgentServiceTests : IDisposable
         await Assert.ThrowsAnyAsync<OperationCanceledException>(
             () => Service().ReplyAsync(DemoRequests.First(), "1.1.1.1", left.Token));
 
-        Assert.Equal(WorstCaseCall, await _ledger.GetSpentMicroUsdAsync(Today, CancellationToken));
+        Assert.Equal(Reserved(DemoRequests.First()), await _ledger.GetSpentMicroUsdAsync(Today, CancellationToken));
     }
 
     [Fact]
@@ -62,7 +59,8 @@ public sealed class DemoAgentServiceTests : IDisposable
     [Fact]
     public async Task Calls_at_the_same_time_cannot_pass_the_daily_limit_together()
     {
-        // The limit is 250,000 micro-USD and a held call is 67,980, so 3 fit and the 4th would not.
+        // Nothing settles until every call has reserved, so what fits is what runs at the same time.
+        var fit = (int)(250_000 / Reserved(DemoRequests.First()));
         _chat.Answer = async (_, token) =>
         {
             await Task.Delay(100, token);
@@ -70,13 +68,15 @@ public sealed class DemoAgentServiceTests : IDisposable
         };
         var service = Service();
 
-        var outcomes = await Task.WhenAll(Enumerable.Range(1, 20)
+        // An ordinary first message holds under half a cent, so dev takes about fifty at once.
+        Assert.InRange(fit, 45, 60);
+        var outcomes = await Task.WhenAll(Enumerable.Range(1, 100)
             .Select(visitor => service.ReplyAsync(DemoRequests.First(), $"10.0.0.{visitor}", CancellationToken)));
 
-        Assert.Equal(3, outcomes.Count(outcome => outcome.Reply is not null));
+        Assert.Equal(fit, outcomes.Count(outcome => outcome.Reply is not null));
         Assert.All(outcomes.Where(outcome => outcome.Reply is null), outcome => Assert.Same(DemoRefusal.DailyLimit, outcome.Refusal));
-        Assert.Equal(3, _chat.Prompts.Count);
-        Assert.Equal(3 * 3_053, await _ledger.GetSpentMicroUsdAsync(Today, CancellationToken));
+        Assert.Equal(fit, _chat.Prompts.Count);
+        Assert.Equal(fit * 3_053, await _ledger.GetSpentMicroUsdAsync(Today, CancellationToken));
     }
 
     // Three full conversations with the longest visitor messages: all one visitor may send in a day.
@@ -110,6 +110,9 @@ public sealed class DemoAgentServiceTests : IDisposable
         Assert.Same(DemoRefusal.DailyLimit, outcomes[^1].Refusal);
         Assert.InRange(await _ledger.GetSpentMicroUsdAsync(Today, CancellationToken), 1, 250_000);
     }
+
+    private long Reserved(DemoMessageRequest request) =>
+        new DemoPricing(_options).ReservationMicroUsd(DemoPrompt.From(request, 400));
 
     private static IOptions<DemoOptions> OptionsWithDailyLimit(decimal usd) => Options.Create(new DemoOptions
     {

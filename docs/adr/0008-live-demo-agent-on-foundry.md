@@ -73,17 +73,19 @@ tests), `IDemoSpendLedger` (Table Storage, in memory in Development) and `TimePr
    history only starts a new conversation, which limit 1 counts as above. The demo endpoint accepts a body of 64 KB;
    the rest of the API keeps 32 KB.
 3. Per day: the table `DemoSpend` has one row per UTC day with input, cached and output tokens and the cost in
-   micro-USD. Before the model runs the service reserves the worst case of one call with an ETag update: the
+   micro-USD. Before the model runs the service reserves the most that call can cost with an ETag update: the
    reservation succeeds only if the total stays within the limit, so calls at the same time cannot pass it together.
-   The worst case is 80,000 input tokens (one per UTF-8 byte of the longest request, instructions included, which a
-   test keeps true) and 400 output tokens, about 0.068 USD. After the call the reservation is replaced by the cost
+   It is one input token per UTF-8 byte of the instructions, conversation and context actually sent, plus a margin
+   for message framing and the answer schema, all uncached, and 400 output tokens. That is about 0.005 USD for a
+   first message (about 50 calls at once in dev, 200 in prod), 0.025 for the longest history in plain Latin text and
+   0.064 in three-byte characters. After the call the reservation is replaced by the cost
    the provider reports, also when the answer cannot be shown. The reservation is given back only when nothing was
    sent (DNS, connection or TLS failure, no token) or the status shows nothing ran (400, 401, 403, 404, 429). Every
-   other call without token counts keeps the worst case as spent, because the model may have run: a timeout, a
+   other call without token counts keeps the reservation as spent, because the model may have run: a timeout, a
    visitor who leaves, a dropped connection, a 408 or 5xx, an unreadable 200. A prompt the content filter rejects has
-   no output and no token count: it settles one input token per byte sent, at the uncached price, never more than the
-   worst-case input. That is about 0.0025 USD for a first message, 0.022 for the longest history in plain Latin text
-   and 0.062 in three-byte characters, so a visitor's 36 messages cost about 0.20 USD in ordinary conversations, 0.80
+   no output and no token count: it settles that input bound at the uncached price, with no output, so never more than the
+   reservation. That is about 0.003 USD for a first message, 0.023 for the longest history in plain Latin text and
+   0.062 in three-byte characters, so a visitor's 36 messages cost about 0.22 USD in ordinary conversations, 0.82
    with forged histories of the longest size, and reach the daily limit with such histories in three-byte characters.
    Azure bills a 400 from the content filter and a 408
    ([FAQ](https://learn.microsoft.com/azure/foundry-classic/openai/faq), read 2026-12-22). Settling uses no

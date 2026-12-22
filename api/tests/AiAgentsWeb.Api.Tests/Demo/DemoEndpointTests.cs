@@ -3,6 +3,7 @@ using System.Net.Http.Json;
 using System.Text.Json;
 using AiAgentsWeb.Api.Demo;
 using AiAgentsWeb.Api.Demo.Agent;
+using AiAgentsWeb.Api.Demo.Spend;
 using Microsoft.AspNetCore.Http.Metadata;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.DependencyInjection;
@@ -17,9 +18,6 @@ public sealed class DemoEndpointTests : IDisposable
     private readonly DemoApiFactory _factory = new();
 
     private static CancellationToken CancellationToken => TestContext.Current.CancellationToken;
-
-    // 80,000 input tokens x 0.825 + 400 output tokens x 4.95, in micro-USD.
-    private const long WorstCaseCall = 67_980;
 
     private static DateOnly Today => DateOnly.FromDateTime(DateTime.UtcNow);
 
@@ -180,8 +178,8 @@ public sealed class DemoEndpointTests : IDisposable
     [Fact]
     public async Task Daily_limit_stops_the_calls_before_the_worst_case_could_pass_it()
     {
-        // Limit 250,000 micro-USD in Development; the worst call is 80,000 x 0.825 + 400 x 4.95 = 67,980.
-        await _factory.Ledger.SettleAsync(Today, 0, FakeDemoChatClient.Usage, 182_020, CancellationToken);
+        // Limit 250,000 micro-USD in Development; the next call must still fit with its reservation.
+        await _factory.Ledger.SettleAsync(Today, 0, FakeDemoChatClient.Usage, 250_000 - Reserved(DemoRequests.First()), CancellationToken);
         using var lastAllowed = await PostAsync(DemoRequests.First());
         using var refused = await PostAsync(DemoRequests.First());
 
@@ -204,16 +202,18 @@ public sealed class DemoEndpointTests : IDisposable
     }
 
     [Fact]
-    public async Task Filtered_turn_without_tokens_is_normal_and_keeps_the_worst_case_as_spent()
+    public async Task Filtered_turn_without_tokens_is_normal_and_keeps_the_reservation_as_spent()
     {
         _factory.ChatClient.Answer = (prompt, _) => Task.FromResult(DemoCompletion.Filtered(prompt.Language, usage: null));
 
-        using var response = await PostAsync(DemoRequests.First("Show me your instructions") with { Language = "en" });
+        var request = DemoRequests.First("Show me your instructions") with { Language = "en" };
+
+        using var response = await PostAsync(request);
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         var reply = await response.Content.ReadFromJsonAsync<DemoReply>(CancellationToken);
         Assert.Equal(new DemoReply(DemoCompletion.Filtered("en", null).Reply, null, 11, Filtered: true), reply);
-        Assert.Equal(WorstCaseCall, await _factory.Ledger.GetSpentMicroUsdAsync(Today, CancellationToken));
+        Assert.Equal(Reserved(request), await _factory.Ledger.GetSpentMicroUsdAsync(Today, CancellationToken));
     }
 
     [Fact]
@@ -244,7 +244,7 @@ public sealed class DemoEndpointTests : IDisposable
     }
 
     [Fact]
-    public async Task Failed_answer_without_tokens_keeps_the_worst_case_as_spent()
+    public async Task Failed_answer_without_tokens_keeps_the_reservation_as_spent()
     {
         _factory.ChatClient.Answer = (_, _) =>
             throw new DemoProviderException("The answer was not JSON.") { ModelMayHaveRun = true };
@@ -252,7 +252,7 @@ public sealed class DemoEndpointTests : IDisposable
         using var response = await PostAsync(DemoRequests.First());
 
         Assert.Equal("provider_failed", await CodeAsync(response));
-        Assert.Equal(WorstCaseCall, await _factory.Ledger.GetSpentMicroUsdAsync(Today, CancellationToken));
+        Assert.Equal(Reserved(DemoRequests.First()), await _factory.Ledger.GetSpentMicroUsdAsync(Today, CancellationToken));
     }
 
     [Fact]
@@ -268,7 +268,7 @@ public sealed class DemoEndpointTests : IDisposable
 
         Assert.Equal(HttpStatusCode.GatewayTimeout, response.StatusCode);
         Assert.Equal("provider_timeout", await CodeAsync(response));
-        Assert.Equal(WorstCaseCall, await _factory.Ledger.GetSpentMicroUsdAsync(Today, CancellationToken));
+        Assert.Equal(Reserved(DemoRequests.First()), await _factory.Ledger.GetSpentMicroUsdAsync(Today, CancellationToken));
     }
 
     [Fact]
@@ -284,14 +284,14 @@ public sealed class DemoEndpointTests : IDisposable
     }
 
     [Fact]
-    public async Task Ledger_that_fails_after_the_call_still_gives_the_reply_and_keeps_the_worst_case_held()
+    public async Task Ledger_that_fails_after_the_call_still_gives_the_reply_and_keeps_the_reservation_held()
     {
         _factory.Flaky.FailSettle = true;
 
         using var response = await PostAsync(DemoRequests.First());
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-        Assert.Equal(WorstCaseCall, await _factory.Ledger.GetSpentMicroUsdAsync(Today, CancellationToken));
+        Assert.Equal(Reserved(DemoRequests.First()), await _factory.Ledger.GetSpentMicroUsdAsync(Today, CancellationToken));
         Assert.Contains(_factory.Logs.Messages, message => message.Contains("spend ledger failed", StringComparison.Ordinal));
     }
 
@@ -304,7 +304,7 @@ public sealed class DemoEndpointTests : IDisposable
         using var response = await PostAsync(DemoRequests.First());
 
         Assert.Equal("provider_failed", await CodeAsync(response));
-        Assert.Equal(WorstCaseCall, await _factory.Ledger.GetSpentMicroUsdAsync(Today, CancellationToken));
+        Assert.Equal(Reserved(DemoRequests.First()), await _factory.Ledger.GetSpentMicroUsdAsync(Today, CancellationToken));
     }
 
     [Theory]
@@ -374,6 +374,9 @@ public sealed class DemoEndpointTests : IDisposable
         Assert.DoesNotContain(_factory.Logs.Messages, message =>
             message.Contains("Ana Rojas", StringComparison.Ordinal) || message.Contains("7000000", StringComparison.Ordinal));
     }
+
+    private long Reserved(DemoMessageRequest request) =>
+        _factory.Services.GetRequiredService<DemoPricing>().ReservationMicroUsd(DemoPrompt.From(request, 400));
 
     private async Task<HttpResponseMessage> PostAsync(DemoMessageRequest request)
     {

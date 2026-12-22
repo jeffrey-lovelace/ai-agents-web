@@ -1,7 +1,6 @@
 using System.Net;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
-using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using Azure;
@@ -50,17 +49,17 @@ public sealed class FoundryDemoChatClient(
         var settings = options.Value;
         var token = await TokenAsync(cancellationToken);
 
-        var body = Body(prompt, settings.Deployment);
         using var request = new HttpRequestMessage(HttpMethod.Post, new Uri(settings.Endpoint!, "openai/v1/chat/completions"))
         {
-            Content = JsonContent.Create(body),
+            Content = JsonContent.Create(Body(prompt, settings.Deployment)),
         };
         request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token.Token);
 
         using var response = await SendAsync(request, cancellationToken);
         if (response.StatusCode == HttpStatusCode.BadRequest && await IsContentFilterAsync(response, cancellationToken))
         {
-            return DemoCompletion.Filtered(prompt.Language, PromptUpperBound(body, settings.WorstCaseInputTokens));
+            // Billed, but no tokens are reported and the model wrote nothing: the input is counted at its bound.
+            return DemoCompletion.Filtered(prompt.Language, new DemoTokenUsage(prompt.InputTokenUpperBound, 0, 0));
         }
 
         if (!response.IsSuccessStatusCode)
@@ -99,14 +98,6 @@ public sealed class FoundryDemoChatClient(
                     or HttpRequestError.ConnectionError or HttpRequestError.SecureConnectionError),
             };
         }
-    }
-
-    // A rejected prompt is billed but reports no tokens, and the model wrote nothing. A token is at least one byte,
-    // so the bytes sent bound the input, and the cap keeps it within the reservation.
-    private static DemoTokenUsage PromptUpperBound(JsonObject body, int maxInputTokens)
-    {
-        var bytes = body["messages"]!.AsArray().Sum(message => Encoding.UTF8.GetByteCount(message!["content"]!.GetValue<string>()));
-        return new DemoTokenUsage(Math.Min(bytes, maxInputTokens), CachedInputTokens: 0, OutputTokens: 0);
     }
 
     // Only the error code is read: the rest of the body can quote the prompt.

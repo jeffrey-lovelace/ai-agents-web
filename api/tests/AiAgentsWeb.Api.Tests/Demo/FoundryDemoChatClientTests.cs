@@ -150,25 +150,13 @@ public sealed class FoundryDemoChatClientTests
     }
 
     [Fact]
-    public async Task Filtered_prompt_counts_one_input_token_per_byte_sent_and_no_output()
+    public async Task Filtered_prompt_counts_the_input_bound_and_no_output()
     {
         using var handler = new RecordingHandler(HttpStatusCode.BadRequest, Filtered);
 
         var completion = await Client(handler).CompleteAsync(Prompt, CancellationToken);
 
-        var sent = FoundryDemoChatClient.Body(Prompt, "demo-agent")["messages"]!.AsArray()
-            .Sum(message => Encoding.UTF8.GetByteCount((string)message!["content"]!));
-        Assert.Equal(new DemoTokenUsage(sent, 0, 0), completion.Usage);
-    }
-
-    [Fact]
-    public async Task Filtered_prompt_never_counts_more_than_the_reserved_input()
-    {
-        using var handler = new RecordingHandler(HttpStatusCode.BadRequest, Filtered);
-
-        var completion = await Client(handler, worstCaseInputTokens: 100).CompleteAsync(Prompt, CancellationToken);
-
-        Assert.Equal(new DemoTokenUsage(100, 0, 0), completion.Usage);
+        Assert.Equal(new DemoTokenUsage(Prompt.InputTokenUpperBound, 0, 0), completion.Usage);
     }
 
     [Theory]
@@ -260,18 +248,12 @@ public sealed class FoundryDemoChatClientTests
         Assert.Null(handler.Request);
     }
 
-    private static FoundryDemoChatClient Client(
-        HttpMessageHandler handler, TokenCredential? credential = null, int worstCaseInputTokens = 30_000) => new(
+    private static FoundryDemoChatClient Client(HttpMessageHandler handler, TokenCredential? credential = null) => new(
 #pragma warning disable CA2000 // The client owns nothing that outlives the test; the handler is disposed by the test.
         new HttpClient(handler, disposeHandler: false),
 #pragma warning restore CA2000
         credential ?? new FakeCredential(),
-        Options.Create(new DemoOptions
-        {
-            Endpoint = new Uri("https://ai-test.openai.azure.com/"),
-            Deployment = "demo-agent",
-            WorstCaseInputTokens = worstCaseInputTokens,
-        }));
+        Options.Create(new DemoOptions { Endpoint = new Uri("https://ai-test.openai.azure.com/"), Deployment = "demo-agent" }));
 
     private static JsonElement Response(string content, string finishReason = "stop") =>
         JsonDocument.Parse(ResponseText(content, finishReason)).RootElement;
