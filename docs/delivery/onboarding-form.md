@@ -7,12 +7,10 @@ Work starts when we accept the form as complete. Delivery takes 10 business days
 
 ## What happens if you do not answer
 
-- Until work starts, you can cancel with a full refund. Work starts when we accept the complete form.
-- If we cannot deliver the stated scope, you get a full refund.
+- Work starts when we accept the complete form.
 - Day 3: we send one reminder.
-- Day 30: the order is cancelled and you get a full refund.
-- Once work has started, a cancellation before the first delivery refunds 50%. After you accept the
-  delivery, there is no refund.
+- Day 30: the order is closed. The payment is not refunded.
+- Payments are not refundable.
 
 ## 1. Your business
 
@@ -32,7 +30,8 @@ Work starts when we accept the form as complete. Delivery takes 10 business days
 
 ## 3. Accounts, in your name
 
-8. WhatsApp: a phone number that is not already used in WhatsApp, and that can receive a code by SMS or call.
+8. WhatsApp: a phone number of your own that can receive a code by SMS or voice. Is it in the WhatsApp Business
+   app now? If so, it can stay there.
    Meta must verify your business, which can take days. Delivery days count from a complete form, not from the
    verification.
 9. Meta Business account: we guide you to create it, and you stay the owner.

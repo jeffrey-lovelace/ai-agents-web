@@ -66,6 +66,11 @@
         <source>¿Qué tarea tienes en mente?</source>
       </segment>
     </unit>
+    <unit id="1308636740175640915">
+      <segment>
+        <source>Qué recibes cada mes con el soporte</source>
+      </segment>
+    </unit>
     <unit id="1327014071392145948">
       <segment>
         <source>¿Cómo pido ayuda con mi agente?</source>
@@ -231,6 +236,11 @@
         <source>El agente está escribiendo…</source>
       </segment>
     </unit>
+    <unit id="1977541917686375857">
+      <segment>
+        <source>20 documentos de muestra reales del tipo que quieres leer, sin datos que no puedas compartir</source>
+      </segment>
+    </unit>
     <unit id="2001581185922854771">
       <segment>
         <source>Automatización de procesos</source>
@@ -351,6 +361,11 @@
         <source>Agendar citas</source>
       </segment>
     </unit>
+    <unit id="265274248243206581">
+      <segment>
+        <source>Ejemplo de informe</source>
+      </segment>
+    </unit>
     <unit id="2659246854568709736">
       <segment>
         <source>Una factura en PDF</source>
@@ -421,11 +436,6 @@
         <source>Semana inventada de la clínica.</source>
       </segment>
     </unit>
-    <unit id="2993694689646506011">
-      <segment>
-        <source>Reembolso y cambios</source>
-      </segment>
-    </unit>
     <unit id="299559636654539069">
       <segment>
         <source>Cada número de WhatsApp de tu negocio tiene 1.000 mensajes de servicio gratis al mes. Las respuestas del agente que pasen de ese límite se cobran.</source>
@@ -444,6 +454,11 @@
     <unit id="3012612663162685794">
       <segment>
         <source><ph id="0" equiv="rounds" disp="CHANGE_ROUNDS"/> rondas de cambios</source>
+      </segment>
+    </unit>
+    <unit id="3014772051262055739">
+      <segment>
+        <source>Horarios en feriados y precio de un servicio nuevo</source>
       </segment>
     </unit>
     <unit id="3034133202174050830">
@@ -486,11 +501,6 @@
         <source>Subes una factura o un formulario y el agente devuelve los datos ordenados.</source>
       </segment>
     </unit>
-    <unit id="3327568725264106398">
-      <segment>
-        <source>Reembolso</source>
-      </segment>
-    </unit>
     <unit id="3376424332148222112">
       <segment>
         <source>Listo, tu cita quedó agendada para mañana a las 16:30.</source>
@@ -519,6 +529,11 @@
     <unit id="343259861482902097">
       <segment>
         <source>¿No sabes por dónde empezar?</source>
+      </segment>
+    </unit>
+    <unit id="3486334576385696438">
+      <segment>
+        <source>0,5 de <ph id="0" equiv="hours" disp="MONTHLY_SUPPORT.includedChangeHours"/> h</source>
       </segment>
     </unit>
     <unit id="3488243300249783376">
@@ -569,6 +584,11 @@
     <unit id="3609640459999171084">
       <segment>
         <source>Listo: limpieza el miércoles a las 9:00. Recuerda que es una demostración y no se reservó nada de verdad.</source>
+      </segment>
+    </unit>
+    <unit id="3635922280616429452">
+      <segment>
+        <source>Cobrar a tus clientes por el chat</source>
       </segment>
     </unit>
     <unit id="3658918493963331526">
@@ -666,6 +686,11 @@
         <source>No pudimos enviar ese mensaje. Empieza otra conversación.</source>
       </segment>
     </unit>
+    <unit id="4230217200361724415">
+      <segment>
+        <source>Los pagos no son reembolsables.</source>
+      </segment>
+    </unit>
     <unit id="42634379676454686">
       <segment>
         <source>Paquetes con precio fijo, desde <ph id="0" equiv="price" disp="price"/>.</source>
@@ -701,14 +726,19 @@
         <source>Me duele una muela, ¿qué tomo?</source>
       </segment>
     </unit>
-    <unit id="4585749483057432995">
+    <unit id="453890699654389717">
       <segment>
-        <source>Un método de pago en Meta y en el proveedor de IA</source>
+        <source>Conversaciones atendidas</source>
       </segment>
     </unit>
     <unit id="4612780073711333550">
       <segment>
         <source>Esta tarea reúne lo que buscamos para empezar.</source>
+      </segment>
+    </unit>
+    <unit id="4616598394408783336">
+      <segment>
+        <source>Mejora sugerida</source>
       </segment>
     </unit>
     <unit id="4632073830314362526">
@@ -719,6 +749,11 @@
     <unit id="4690874197325770137">
       <segment>
         <source><ph id="0" equiv="INTERPOLATION" disp="{{ content.brandName }}"/>, inicio</source>
+      </segment>
+    </unit>
+    <unit id="4698557836303238343">
+      <segment>
+        <source>Pagos y cambios</source>
       </segment>
     </unit>
     <unit id="4714133398742115269">
@@ -786,9 +821,19 @@
         <source>Toma menos de una hora a la semana, así que hay poco que ganar.</source>
       </segment>
     </unit>
+    <unit id="4998787707708783209">
+      <segment>
+        <source>Puedes cancelar cuando quieras: escríbenos con el formulario de contacto, con el motivo «Ayuda con mi agente».</source>
+      </segment>
+    </unit>
     <unit id="5007148937561258707">
       <segment>
         <source>Pie de página</source>
+      </segment>
+    </unit>
+    <unit id="5009989306865191163">
+      <segment>
+        <source>Los pagos no son reembolsables</source>
       </segment>
     </unit>
     <unit id="5041470004670975073">
@@ -876,11 +921,6 @@
         <source>Si la cuenta no tiene método de pago, Meta deja de entregar los mensajes de servicio una vez usados los gratuitos.</source>
       </segment>
     </unit>
-    <unit id="5465577048036019877">
-      <segment>
-        <source>Un número disponible para WhatsApp</source>
-      </segment>
-    </unit>
     <unit id="5467367289821227995">
       <segment>
         <source>Otros canales</source>
@@ -956,6 +996,11 @@
         <source>Datos en tu sistema</source>
       </segment>
     </unit>
+    <unit id="5979310834386903837">
+      <segment>
+        <source>Si quieres que el informe incluya otra cosa o que omita algo, pídelo por escrito.</source>
+      </segment>
+    </unit>
     <unit id="5981626156746799181">
       <segment>
         <source>Avisos internos</source>
@@ -991,6 +1036,11 @@
         <source>Miércoles</source>
       </segment>
     </unit>
+    <unit id="6156335771414283474">
+      <segment>
+        <source>Actualizamos el horario de verano</source>
+      </segment>
+    </unit>
     <unit id="6173678464979217295">
       <segment>
         <source>Integraciones</source>
@@ -999,11 +1049,6 @@
     <unit id="6181392829528060012">
       <segment>
         <source>Mensaje</source>
-      </segment>
-    </unit>
-    <unit id="6210106829423221911">
-      <segment>
-        <source>Reembolso completo antes de empezar, <ph id="0" equiv="percent" disp="REFUND_AFTER_WORK_STARTS_PERCENT"/>% antes de la primera entrega, ninguno después de aceptarla</source>
       </segment>
     </unit>
     <unit id="6219599159605538061">
@@ -1036,9 +1081,19 @@
         <source>Principal</source>
       </segment>
     </unit>
+    <unit id="634465272143580651">
+      <segment>
+        <source>El informe solo tiene números y temas resumidos. Nunca guarda ni muestra el texto de las conversaciones de tus clientes ni sus datos.</source>
+      </segment>
+    </unit>
     <unit id="6372121399047465754">
       <segment>
         <source>Un mensaje de un cliente</source>
+      </segment>
+    </unit>
+    <unit id="6375374799648324970">
+      <segment>
+        <source>Cada mes te enviamos por escrito un informe corto de lo que hizo el soporte: cuántas conversaciones atendió el agente, qué preguntas no supo responder, qué cambios hicimos y cuántas horas de cambios usaste, y una mejora que te sugerimos.</source>
       </segment>
     </unit>
     <unit id="6378086829561524059">
@@ -1066,9 +1121,14 @@
         <source>Agente de citas</source>
       </segment>
     </unit>
-    <unit id="6474870131697357009">
+    <unit id="1665074008962536412">
       <segment>
-        <source>Paquetes de agentes de IA con precio cerrado en dólares: qué incluyen, qué no, plazo, cambios y reembolso.</source>
+        <source>Cambios hechos</source>
+      </segment>
+    </unit>
+    <unit id="1667823959731449817">
+      <segment>
+        <source>Paquetes de agentes de IA con precio cerrado en dólares: qué incluyen, qué no, plazo, cambios y pagos.</source>
       </segment>
     </unit>
     <unit id="6526016840769388209">
@@ -1079,6 +1139,11 @@
     <unit id="654042746123468429">
       <segment>
         <source>Podemos conectar agendas, correo, planillas y sistemas con API. Dinos cuáles usas y te confirmamos si se puede.</source>
+      </segment>
+    </unit>
+    <unit id="657141827453247920">
+      <segment>
+        <source>El soporte se paga por mes adelantado y no es reembolsable. El mes ya pagado corre hasta su fin, y ahí el agente deja de funcionar. Te confirmamos la fecha por correo.</source>
       </segment>
     </unit>
     <unit id="65806099342243534">
@@ -1166,6 +1231,11 @@
         <source>Mensajes que te quedan en esta conversación: <ph id="0" equiv="count" disp="count"/></source>
       </segment>
     </unit>
+    <unit id="7156746102901236405">
+      <segment>
+        <source>Un método de pago en Meta y en el proveedor de IA: Meta cobra algunos mensajes según sus tarifas vigentes</source>
+      </segment>
+    </unit>
     <unit id="7159039767307257021">
       <segment>
         <source>Salida a Google Sheets o Excel en línea</source>
@@ -1174,11 +1244,6 @@
     <unit id="7200234637731717983">
       <segment>
         <source>Reservada en esta demo</source>
-      </segment>
-    </unit>
-    <unit id="7210376979963050290">
-      <segment>
-        <source>Sin reembolso después de aceptar la entrega.</source>
       </segment>
     </unit>
     <unit id="7229062598645909911">
@@ -1199,11 +1264,6 @@
     <unit id="7332750694780531538">
       <segment>
         <source>Qué pagas cada mes y a quién</source>
-      </segment>
-    </unit>
-    <unit id="7334572012331317793">
-      <segment>
-        <source><ph id="0" equiv="percent" disp="REFUND_AFTER_WORK_STARTS_PERCENT"/>% si cancelas después de empezar y antes de la primera entrega.</source>
       </segment>
     </unit>
     <unit id="7336911312195136147">
@@ -1256,6 +1316,11 @@
         <source>¿Qué automatizo primero?</source>
       </segment>
     </unit>
+    <unit id="7538489008768747751">
+      <segment>
+        <source>El calendario que ya usas (Google u Outlook), con acceso por invitación</source>
+      </segment>
+    </unit>
     <unit id="7544005586832612256">
       <segment>
         <source>Cliente</source>
@@ -1279,11 +1344,6 @@
     <unit id="7570293990956510368">
       <segment>
         <source>Citas y recordatorios</source>
-      </segment>
-    </unit>
-    <unit id="7591745069474627294">
-      <segment>
-        <source>Reembolso completo hasta que empecemos el trabajo, o si no podemos entregar lo prometido.</source>
       </segment>
     </unit>
     <unit id="7597052589270463317">
@@ -1346,9 +1406,9 @@
         <source>Ver el resultado</source>
       </segment>
     </unit>
-    <unit id="785551270148662387">
+    <unit id="7777280473610110684">
       <segment>
-        <source>Un solo precio en dólares (USD) para todos los clientes. Si pagas por BNB, pagas el mismo monto en bolivianos al tipo de cambio oficial del BCB del día del pago.</source>
+        <source>Cómo cancelar el soporte</source>
       </segment>
     </unit>
     <unit id="7864762326462991523">
@@ -1366,11 +1426,6 @@
         <source>¿Cuánto cuesta un agente?</source>
       </segment>
     </unit>
-    <unit id="8017385808671141923">
-      <segment>
-        <source>Acceso a tu calendario por invitación</source>
-      </segment>
-    </unit>
     <unit id="8028245636970784825">
       <segment>
         <source>Hasta <ph id="0" equiv="hours" disp="hours"/> horas de cambios al mes</source>
@@ -1379,6 +1434,11 @@
     <unit id="8123908071404477280">
       <segment>
         <source>Un canal: WhatsApp o chat en tu sitio web</source>
+      </segment>
+    </unit>
+    <unit id="8130669884981424328">
+      <segment>
+        <source>Los datos de tu negocio para crear contigo tu cuenta de Meta Business, a tu nombre: Meta puede pedir verificarlos, lo que puede tardar días</source>
       </segment>
     </unit>
     <unit id="8182634170800383872">
@@ -1391,9 +1451,14 @@
         <source>Información de tu negocio de hasta 20 páginas</source>
       </segment>
     </unit>
-    <unit id="8267951190848620750">
+    <unit id="3531123967308262822">
       <segment>
-        <source>Si no recibimos el formulario de incorporación en <ph id="0" equiv="days" disp="ONBOARDING_FORM_DAYS"/> días, cancelamos el pedido con reembolso completo.</source>
+        <source>Si no recibimos el formulario de incorporación en <ph id="0" equiv="days" disp="ONBOARDING_FORM_DAYS"/> días, cerramos el pedido. El pago no se devuelve.</source>
+      </segment>
+    </unit>
+    <unit id="8238290768499092076">
+      <segment>
+        <source>Horas de cambios usadas</source>
       </segment>
     </unit>
     <unit id="8280124176344036529">
@@ -1411,6 +1476,11 @@
         <source>Qué no incluye y qué aportas tú</source>
       </segment>
     </unit>
+    <unit id="8333078247564197520">
+      <segment>
+        <source>Es un ejemplo con cifras inventadas. No es de ningún cliente.</source>
+      </segment>
+    </unit>
     <unit id="8395542535891348294">
       <segment>
         <source>Tu negocio</source>
@@ -1421,9 +1491,9 @@
         <source>Planillas</source>
       </segment>
     </unit>
-    <unit id="841654195831557751">
+    <unit id="8416814062025781671">
       <segment>
-        <source>20 documentos de muestra</source>
+        <source>El primer mes viene incluido en cada paquete. Si no sigues con el soporte, el agente deja de funcionar al terminar el mes incluido. Te avisamos <ph id="0" equiv="days" disp="MONTHLY_SUPPORT.stopNoticeDays"/> días antes.</source>
       </segment>
     </unit>
     <unit id="8433768950518578342">
@@ -1439,6 +1509,11 @@
     <unit id="8569976324408723311">
       <segment>
         <source>Cómo trabajamos</source>
+      </segment>
+    </unit>
+    <unit id="8577250963792694837">
+      <segment>
+        <source>Pedir un ajuste al informe</source>
       </segment>
     </unit>
     <unit id="8580473611239060419">
@@ -1511,6 +1586,11 @@
         <source>El agente deja de funcionar al terminar el mes incluido. Te avisamos <ph id="0" equiv="days" disp="MONTHLY_SUPPORT.stopNoticeDays"/> días antes.</source>
       </segment>
     </unit>
+    <unit id="8892206513629474385">
+      <segment>
+        <source>Preguntas que el agente no supo responder</source>
+      </segment>
+    </unit>
     <unit id="8928918080037635275">
       <segment>
         <source>Pregunta antes de comprar</source>
@@ -1531,9 +1611,24 @@
         <source>Nosotros. El paquete se paga una sola vez. El soporte mensual es un plan aparte: el primer mes viene incluido en cada paquete y puedes cancelarlo cuando quieras. No incluimos ni revendemos los otros dos costos.</source>
       </segment>
     </unit>
+    <unit id="8980597983558299873">
+      <segment>
+        <source>Un solo precio en dólares (USD) para todos los clientes, desde cualquier país. Te decimos cómo pagar al confirmar tu pedido.</source>
+      </segment>
+    </unit>
     <unit id="8988995352274164771">
       <segment>
         <source>Ver precios</source>
+      </segment>
+    </unit>
+    <unit id="9004799950954044975">
+      <segment>
+        <source>Agregar a la información del agente los precios de los servicios nuevos</source>
+      </segment>
+    </unit>
+    <unit id="9020669730499474187">
+      <segment>
+        <source>Un número propio que pueda recibir un código de verificación por SMS o mensaje de voz</source>
       </segment>
     </unit>
     <unit id="9090265985558106617">

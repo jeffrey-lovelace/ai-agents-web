@@ -25,6 +25,7 @@ Done with the customer, in writing. Copy to the customer's folder outside the re
 
 - [ ] Two rounds of changes within the scope.
 - [ ] 7 days to report defects. With no report, the delivery is accepted.
+- [ ] Payments are not refundable, and support is paid monthly in advance.
 - [ ] Anything outside the scope is another package or "we do not do this".
 
 ## After
