@@ -1,6 +1,7 @@
 using AiAgentsWeb.Api.Demo;
 using AiAgentsWeb.Api.Demo.Agent;
 using AiAgentsWeb.Api.Demo.Spend;
+using Azure;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 
@@ -101,6 +102,24 @@ public sealed class DemoAgentServiceTests : IDisposable
         Assert.Single(outcomes, outcome => outcome.Refusal == DemoRefusal.DailyLimit);
         Assert.Single(_chat.Prompts);
         Assert.Equal(3_053, Assert.Single(table.Rows.Values).GetInt64("CostMicroUsd"));
+    }
+
+    [Theory]
+    [InlineData(503, false)]
+    [InlineData(null, true)]
+    public async Task First_call_of_a_day_whose_row_cannot_be_created_never_reaches_the_model(int? upsertStatus, bool loseUpserts)
+    {
+        var table = new TableDemoSpendLedgerTests.FakeTableClient
+        {
+            FailUpsertWith = upsertStatus is { } status ? new RequestFailedException(status, "Simulated.") : null,
+            LoseUpserts = loseUpserts,
+        };
+
+        var outcome = await Service(new TableDemoSpendLedger(table))
+            .ReplyAsync(DemoRequests.First(), "1.1.1.1", CancellationToken);
+
+        Assert.Same(DemoRefusal.LedgerUnavailable, outcome.Refusal);
+        Assert.Empty(_chat.Prompts);
     }
 
     private DemoAgentService Service(IDemoSpendLedger? ledger = null, IOptions<DemoOptions>? limits = null) => new(

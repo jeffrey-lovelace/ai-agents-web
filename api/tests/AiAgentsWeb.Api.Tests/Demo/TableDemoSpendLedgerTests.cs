@@ -1,5 +1,6 @@
 using System.Net;
 using System.Text;
+using System.Text.Json.Nodes;
 using AiAgentsWeb.Api.Demo.Agent;
 using AiAgentsWeb.Api.Demo.Spend;
 using Azure;
@@ -191,16 +192,93 @@ public sealed class TableDemoSpendLedgerTests
     [Fact]
     public async Task First_reservation_of_the_day_never_sends_the_request_of_an_insert()
     {
-        using var handler = new RecordingTableService();
-        using var http = new HttpClient(handler);
-        var options = new TableClientOptions { Transport = new HttpClientTransport(http) };
-        var ledger = new TableDemoSpendLedger(new TableClient(
-            new Uri("https://account.table.core.windows.net"), "DemoSpend", new FixedCredential(), options));
+        using var service = new RecordingTableService();
+        using var http = new HttpClient(service);
+        var ledger = LedgerOver(http);
 
         Assert.True(await ledger.TryReserveAsync(Day, 1_000, 10_000, CancellationToken));
 
         // Read, InsertOrMergeEntity (PATCH without If-Match), read, UpdateEntity (PUT with If-Match).
-        Assert.Equal(["GET", "PATCH", "GET", "PUT If-Match"], handler.Requests);
+        Assert.Equal(["GET", "PATCH", "GET", "PUT If-Match"], service.Requests);
+    }
+
+    public enum LostAnswer
+    {
+        ServiceUnavailable,
+        ConnectionDropped,
+        TimedOut,
+    }
+
+    [Theory]
+    [InlineData(LostAnswer.ServiceUnavailable)]
+    [InlineData(LostAnswer.ConnectionDropped)]
+    [InlineData(LostAnswer.TimedOut)]
+    public async Task Reservation_that_was_written_but_not_confirmed_fails_and_is_held_once(LostAnswer lost)
+    {
+        using var service = new RecordingTableService();
+        using var http = new HttpClient(service);
+        var ledger = LedgerOver(http);
+        await ledger.TryReserveAsync(Day, 6_000, 10_000, CancellationToken);
+
+        service.LoseNextWrite = lost;
+        await Assert.ThrowsAsync<DemoLedgerException>(() => ledger.TryReserveAsync(Day, 2_000, 10_000, CancellationToken));
+
+        Assert.Equal(8_000, await ledger.GetSpentMicroUsdAsync(Day, CancellationToken));
+    }
+
+    [Theory]
+    [InlineData(LostAnswer.ServiceUnavailable)]
+    [InlineData(LostAnswer.ConnectionDropped)]
+    [InlineData(LostAnswer.TimedOut)]
+    public async Task Settlement_that_was_written_but_not_confirmed_is_applied_once(LostAnswer lost)
+    {
+        using var service = new RecordingTableService();
+        using var http = new HttpClient(service);
+        var ledger = LedgerOver(http);
+        await ledger.TryReserveAsync(Day, 6_000, 10_000, CancellationToken);
+
+        service.LoseNextWrite = lost;
+        await Assert.ThrowsAsync<DemoLedgerException>(() => ledger.SettleAsync(Day, 4_000, Usage, 1_000, CancellationToken));
+
+        Assert.Equal(3_000, await ledger.GetSpentMicroUsdAsync(Day, CancellationToken));
+    }
+
+    [Theory]
+    [InlineData(LostAnswer.ServiceUnavailable)]
+    [InlineData(LostAnswer.ConnectionDropped)]
+    [InlineData(LostAnswer.TimedOut)]
+    public async Task Release_that_was_written_but_not_confirmed_is_applied_once(LostAnswer lost)
+    {
+        using var service = new RecordingTableService();
+        using var http = new HttpClient(service);
+        var ledger = LedgerOver(http);
+        await ledger.TryReserveAsync(Day, 6_000, 10_000, CancellationToken);
+
+        service.LoseNextWrite = lost;
+        await Assert.ThrowsAsync<DemoLedgerException>(() => ledger.ReleaseAsync(Day, 4_000, CancellationToken));
+
+        Assert.Equal(2_000, await ledger.GetSpentMicroUsdAsync(Day, CancellationToken));
+    }
+
+    [Fact]
+    public async Task Reads_are_still_retried_by_the_client()
+    {
+        using var service = new RecordingTableService { UnavailableReads = 1 };
+        using var http = new HttpClient(service);
+
+        Assert.Equal(0, await LedgerOver(http).GetSpentMicroUsdAsync(Day, CancellationToken));
+
+        Assert.Equal(["GET", "GET"], service.Requests);
+    }
+
+    /// <summary>The real client with the options the API gives it, over a service in memory.</summary>
+    private static TableDemoSpendLedger LedgerOver(HttpClient http)
+    {
+        var options = TableDemoSpendLedger.ClientOptions();
+        options.Transport = new HttpClientTransport(http);
+        options.Retry.NetworkTimeout = TimeSpan.FromMilliseconds(500);
+        return new TableDemoSpendLedger(new TableClient(
+            new Uri("https://account.table.core.windows.net"), "DemoSpend", new FixedCredential(), options));
     }
 
     private sealed class FixedCredential : TokenCredential
@@ -213,34 +291,79 @@ public sealed class TableDemoSpendLedgerTests
             ValueTask.FromResult(GetToken(requestContext, cancellationToken));
     }
 
+    /// <summary>One row behind the wire, with its ETag, so a write sent twice is answered as the service would.</summary>
     private sealed class RecordingTableService : HttpMessageHandler
     {
-        private bool _rowExists;
+        private JsonObject? _row;
+        private int _version;
 
         public List<string> Requests { get; } = [];
 
-        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        public int UnavailableReads { get; set; }
+
+        /// <summary>The next conditional update is committed, and its answer never reaches the client.</summary>
+        public LostAnswer? LoseNextWrite { get; set; }
+
+        protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
             var method = request.Method.Method;
-            Requests.Add(request.Headers.Contains("If-Match") ? $"{method} If-Match" : method);
+            var conditional = request.Headers.TryGetValues("If-Match", out var ifMatch);
+            Requests.Add(conditional ? $"{method} If-Match" : method);
 
-            if (request.Method != HttpMethod.Get)
+            if (request.Method == HttpMethod.Get)
             {
-                _rowExists = true;
-                return Task.FromResult(new HttpResponseMessage(HttpStatusCode.NoContent));
+                return Read();
             }
 
-            var response = new HttpResponseMessage(_rowExists ? HttpStatusCode.OK : HttpStatusCode.NotFound)
+            if (conditional && ifMatch!.Single() != ETagOfRow())
             {
-                Content = new StringContent(
-                    _rowExists
-                        ? """{"odata.etag":"W/\"1\"","PartitionKey":"2026-12","RowKey":"2026-12-18"}"""
-                        : """{"odata.error":{"code":"ResourceNotFound","message":{"value":"Missing."}}}""",
-                    Encoding.UTF8,
-                    "application/json"),
-            };
-            return Task.FromResult(response);
+                return Json(HttpStatusCode.PreconditionFailed, """{"odata.error":{"code":"UpdateConditionNotSatisfied"}}""");
+            }
+
+            // The merge upsert carries only the keys, so it leaves an existing row's values alone.
+            var body = JsonNode.Parse(await request.Content!.ReadAsStringAsync(cancellationToken))!.AsObject();
+            _row = conditional ? body : _row ?? body;
+            _version++;
+
+            var lost = conditional ? LoseNextWrite : null;
+            if (lost is null)
+            {
+                return new HttpResponseMessage(HttpStatusCode.NoContent);
+            }
+
+            LoseNextWrite = null;
+            if (lost == LostAnswer.TimedOut)
+            {
+                await Task.Delay(Timeout.InfiniteTimeSpan, cancellationToken);
+            }
+
+            return lost == LostAnswer.ConnectionDropped
+                ? throw new HttpRequestException("The connection was closed.")
+                : new HttpResponseMessage(HttpStatusCode.ServiceUnavailable);
         }
+
+        private HttpResponseMessage Read()
+        {
+            if (UnavailableReads > 0)
+            {
+                UnavailableReads--;
+                return new HttpResponseMessage(HttpStatusCode.ServiceUnavailable);
+            }
+
+            if (_row is null)
+            {
+                return Json(HttpStatusCode.NotFound, """{"odata.error":{"code":"ResourceNotFound"}}""");
+            }
+
+            var row = _row.DeepClone();
+            row["odata.etag"] = ETagOfRow();
+            return Json(HttpStatusCode.OK, row.ToJsonString());
+        }
+
+        private string ETagOfRow() => $"W/\"{_version}\"";
+
+        private static HttpResponseMessage Json(HttpStatusCode status, string body) =>
+            new(status) { Content = new StringContent(body, Encoding.UTF8, "application/json") };
     }
 
     /// <summary>Rows in memory, with ETags, and writes that fail on demand as if another call got there first.</summary>
@@ -267,6 +390,11 @@ public sealed class TableDemoSpendLedgerTests
 
         /// <summary>Runs once before the next upsert is applied, as another call writing in between.</summary>
         public Func<Task>? OnNextUpsert { get; set; }
+
+        public Exception? FailUpsertWith { get; set; }
+
+        /// <summary>The upsert answers, and the row is still not there to read.</summary>
+        public bool LoseUpserts { get; set; }
 
         public override async Task<NullableResponse<T>> GetEntityIfExistsAsync<T>(
             string partitionKey, string rowKey, IEnumerable<string>? select = null, CancellationToken cancellationToken = default)
@@ -303,6 +431,16 @@ public sealed class TableDemoSpendLedgerTests
             if (interference is not null)
             {
                 await interference();
+            }
+
+            if (FailUpsertWith is not null)
+            {
+                throw FailUpsertWith;
+            }
+
+            if (LoseUpserts)
+            {
+                return null!;
             }
 
             lock (_gate)

@@ -69,7 +69,8 @@ public static class DemoServiceCollectionExtensions
 
         if (tableServiceUri is not null && !string.IsNullOrWhiteSpace(options.SpendTableName))
         {
-            var tableClient = new TableClient(tableServiceUri, options.SpendTableName, new DefaultAzureCredential());
+            var tableClient = new TableClient(
+                tableServiceUri, options.SpendTableName, new DefaultAzureCredential(), TableDemoSpendLedger.ClientOptions());
             return services.AddSingleton<IDemoSpendLedger>(new TableDemoSpendLedger(tableClient));
         }
 

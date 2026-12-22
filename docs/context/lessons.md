@@ -2,6 +2,11 @@
 
 What surprised us here and how to avoid it. Newest first. Rules in `.claude/rules/learning.md`.
 
+## 2026-12: The Azure SDK repeats a conditional write that may already be committed
+
+After a 503 or a lost answer its retry gets 412, which looks like another writer, and a read-and-add loop adds
+twice. A client that adds to a row must not let the SDK retry `If-Match` requests (`UnrepeatedConditionalWritePolicy`).
+
 ## 2026-12: A new row in Table Storage can email the owner a false contact request
 
 The contact notice counts every `InsertEntity` of the storage account. Other stores must not use

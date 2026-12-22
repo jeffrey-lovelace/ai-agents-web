@@ -20,6 +20,9 @@ public sealed class TableDemoSpendLedger(TableClient tableClient) : IDemoSpendLe
     private const string CostMicroUsd = nameof(CostMicroUsd);
     private const string Calls = nameof(Calls);
 
+    /// <summary>What the client of this ledger's table has to be built with.</summary>
+    public static TableClientOptions ClientOptions() => new() { RetryPolicy = new UnrepeatedConditionalWritePolicy() };
+
     public async Task<long> GetSpentMicroUsdAsync(DateOnly day, CancellationToken cancellationToken)
     {
         try
@@ -27,7 +30,7 @@ public sealed class TableDemoSpendLedger(TableClient tableClient) : IDemoSpendLe
             var row = await ReadAsync(day, cancellationToken);
             return row?.GetInt64(CostMicroUsd) ?? 0;
         }
-        catch (Exception exception) when (IsStoreFailure(exception))
+        catch (Exception exception) when (IsStoreFailure(exception, cancellationToken))
         {
             throw Failure(exception);
         }
@@ -73,7 +76,7 @@ public sealed class TableDemoSpendLedger(TableClient tableClient) : IDemoSpendLe
     public static (string PartitionKey, string RowKey) KeysOf(DateOnly day) =>
         (day.ToString("yyyy-MM", CultureInfo.InvariantCulture), day.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture));
 
-    /// <summary>Applies the change to the day's row; false from the change means nothing is written.</summary>
+    /// <summary>Applies the change to the day's row; false from the change means the change is not written.</summary>
     private async Task<bool> UpdateAsync(DateOnly day, Func<TableEntity, bool> change, CancellationToken cancellationToken)
     {
         try
@@ -92,7 +95,7 @@ public sealed class TableDemoSpendLedger(TableClient tableClient) : IDemoSpendLe
                 }
             }
         }
-        catch (Exception exception) when (IsStoreFailure(exception))
+        catch (Exception exception) when (IsStoreFailure(exception, cancellationToken))
         {
             throw Failure(exception);
         }
@@ -128,7 +131,11 @@ public sealed class TableDemoSpendLedger(TableClient tableClient) : IDemoSpendLe
         return response.HasValue ? response.Value : null;
     }
 
-    private static bool IsStoreFailure(Exception exception) => exception is RequestFailedException or AuthenticationFailedException;
+    // Besides an answer with an error status: exhausted retries throw AggregateException, a body cut short
+    // IOException, and a network timeout a cancellation the caller did not ask for.
+    private static bool IsStoreFailure(Exception exception, CancellationToken cancellationToken) =>
+        exception is RequestFailedException or AuthenticationFailedException or AggregateException or IOException
+        || (exception is OperationCanceledException && !cancellationToken.IsCancellationRequested);
 
     // Only the status: the exception text of a failed request can quote the row.
     private static DemoLedgerException Failure(Exception exception) => new(
