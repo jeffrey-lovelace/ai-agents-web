@@ -91,6 +91,9 @@ gh secret set CONTACT_NOTICE_EMAIL --env prod
 
 Set it in `dev` too if you want notices of test requests.
 
+After the first deployment with it, Azure emails that address "Action required: Verify your email for Azure Monitor action
+group". Until you open its link, no notice arrives.
+
 ### 1.4 First deployment
 
 In the settings of the repository, under Environments, check the branches that can deploy: only `develop` in `dev`, and
