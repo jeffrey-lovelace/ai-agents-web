@@ -42,7 +42,7 @@ settings must allow it.
   `ContactDraftStore`, in memory only.
 - One build serves every environment. `configure-deployment.mjs` writes the API origin in
   `app-config.json` and in the CSP, and the site origin in pages, sitemap and `robots.txt`, at deploy time.
-- The price guide compares our catalog with `core/pricing/market-bands.ts` (reread quarterly)
+- The price guide compares totals (`core/pricing/total-cost.ts`, `market-bands.ts`; reread quarterly)
   and writes JSON-LD (`core/seo/structured-data.ts`).
 - `/contacto` is the only support channel, always in writing. `ANSWER_TIME` in the content is the answer time the site
   promises. `written-only.spec.ts` fails if a page or a translation offers a call.

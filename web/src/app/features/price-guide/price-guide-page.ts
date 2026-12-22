@@ -6,13 +6,7 @@ import { FrequentQuestion, GuidePrices } from '../../content/site-content.model'
 import { LANGUAGE } from '../../core/i18n/language';
 import { PageLinkPipe } from '../../core/i18n/page-link';
 import { addressOf } from '../../core/i18n/site-addresses';
-import {
-  GUIDE_PUBLISHED_ON,
-  GUIDE_REVIEWED_ON,
-  MARKET_BANDS,
-  providerCount,
-  providersStartingBelow,
-} from '../../core/pricing/market-bands';
+import { GUIDE_PUBLISHED_ON, GUIDE_REVIEWED_ON } from '../../core/pricing/market-bands';
 import { MONTHLY_SUPPORT, PackageId, publishedPackages } from '../../core/pricing/package-catalog';
 import { PACKAGE_TERMS, PRODUCTION_BUILD } from '../../core/pricing/package-tokens';
 import { SiteOrigin } from '../../core/seo/site-origin';
@@ -27,6 +21,7 @@ import { MonthlyCosts } from '../pricing/monthly-costs';
 import { MarketComparison } from './market-comparison';
 import { formatDay } from './price-guide-format';
 import { buildPriceGuideSchema } from './price-guide-schema';
+import { ComparedPackage, TotalComparison } from './total-comparison';
 
 interface OurPackage {
   readonly id: PackageId;
@@ -48,11 +43,22 @@ interface OurPackage {
     PageLinkPipe,
     RouterLink,
     SectionHeading,
+    TotalComparison,
   ],
   template: `
     <app-page-header [heading]="page.heading" [intro]="page.intro" />
     <div class="section container">
       <p class="updated">{{ updated }}</p>
+      @if (compared.length) {
+        <app-section-heading [heading]="content.totals.heading" [intro]="method" />
+        <div class="totals">
+          @for (item of compared; track item.name) {
+            <app-total-comparison [item]="item" />
+          }
+        </div>
+      }
+    </div>
+    <div class="section container">
       <app-section-heading [heading]="content.ours.heading" [intro]="content.ours.intro" />
       <div class="packages">
         @for (item of packages; track item.id) {
@@ -77,12 +83,6 @@ interface OurPackage {
     <div class="section container">
       <app-section-heading [heading]="content.market.heading" [intro]="content.market.intro" />
       <app-market-comparison />
-      @if (placement) {
-        <aside>
-          <h3>{{ content.market.placement.heading }}</h3>
-          <p>{{ placement }}</p>
-        </aside>
-      }
     </div>
     <div class="section container">
       <app-section-heading [heading]="content.faq.heading" />
@@ -110,6 +110,12 @@ interface OurPackage {
     .updated {
       margin-bottom: var(--space-6);
       color: var(--text-muted);
+    }
+
+    .totals {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
+      gap: var(--space-8);
     }
 
     .packages,
@@ -185,7 +191,8 @@ export class PriceGuidePage {
   protected readonly supportNote = this.content.ours.supportNote(this.supportPrice());
   protected readonly questions = this.buildQuestions();
   protected readonly packages: readonly OurPackage[] = this.buildPackages();
-  protected readonly placement = this.buildPlacement();
+  protected readonly compared = this.buildCompared();
+  protected readonly method = this.content.totals.method(MONTHLY_SUPPORT.includedMonths + 1);
 
   constructor() {
     const structuredData = inject(StructuredData);
@@ -229,17 +236,14 @@ export class PriceGuidePage {
     };
   }
 
-  private buildPlacement(): string | null {
-    const latam = MARKET_BANDS.find((band) => band.id === 'latam');
-    const enquiry = this.priceOf('enquiry');
-    const appointment = this.priceOf('appointment');
-    if (!latam || !this.chatPrices || enquiry === null || appointment === null) {
-      return null;
-    }
-    return this.content.market.placement.text(this.chatPrices, {
-      providers: providerCount(latam),
-      belowEnquiry: providersStartingBelow(latam, enquiry),
-      belowAppointment: providersStartingBelow(latam, appointment),
+  private buildCompared(): readonly ComparedPackage[] {
+    const chat = [
+      { id: 'enquiry', booking: false },
+      { id: 'appointment', booking: true },
+    ] as const;
+    return chat.flatMap(({ id, booking }) => {
+      const price = this.priceOf(id);
+      return price === null ? [] : [{ name: PACKAGE_TEXTS[id].name, price, booking }];
     });
   }
 

@@ -16,6 +16,11 @@
         <source>Registro de pedidos</source>
       </segment>
     </unit>
+    <unit id="1016974993447975231">
+      <segment>
+        <source>Proveedor</source>
+      </segment>
+    </unit>
     <unit id="1020711894658765557">
       <segment>
         <source>No pudimos enviar tu mensaje. Tus datos siguen aquí: intenta otra vez en un momento.</source>
@@ -36,6 +41,11 @@
         <source>Agenda por WhatsApp</source>
       </segment>
     </unit>
+    <unit id="1053577006368396287">
+      <segment>
+        <source>El soporte mensual es un plan aparte: <ph id="0" equiv="support" disp="support"/> al mes.</source>
+      </segment>
+    </unit>
     <unit id="1060214334427062339">
       <segment>
         <source>Lo que cobra el mercado</source>
@@ -44,6 +54,11 @@
     <unit id="1106459723941260003">
       <segment>
         <source>Sí, tengo estos horarios libres mañana. ¿Cuál te queda mejor?</source>
+      </segment>
+    </unit>
+    <unit id="1123355208671014481">
+      <segment>
+        <source>IA incluida en la cuota.</source>
       </segment>
     </unit>
     <unit id="1143281550296279111">
@@ -96,6 +111,11 @@
         <source>Paquete propio de SuperDupr: chatbot o agenda de citas</source>
       </segment>
     </unit>
+    <unit id="1447431730870826909">
+      <segment>
+        <source>Publicado: <ph id="0" equiv="amounts" disp="amounts"/></source>
+      </segment>
+    </unit>
     <unit id="1448595369074913320">
       <segment>
         <source>Son tres costos separados. Nosotros cobramos nuestro trabajo. Meta y el proveedor de IA cobran directamente a tu cuenta, sin pasar por nosotros.</source>
@@ -136,6 +156,11 @@
         <source>Los pasos cambian cada vez: primero hay que ordenar cómo se hace.</source>
       </segment>
     </unit>
+    <unit id="1659978874068800712">
+      <segment>
+        <source>Instalar con nosotros cuesta más que con la mayoría: <ph id="0" equiv="below" disp="below"/> de <ph id="1" equiv="providers" disp="providers"/> proveedores publican una instalación desde menos de <ph id="2" equiv="price" disp="price"/>.</source>
+      </segment>
+    </unit>
     <unit id="1660243517658382117">
       <segment>
         <source>Te respondemos al correo que nos dejaste, en <ph id="0" equiv="answerTime" disp="ANSWER_TIME"/> como máximo.</source>
@@ -171,6 +196,11 @@
         <source>Un pedido de cita</source>
       </segment>
     </unit>
+    <unit id="1796823179556803705">
+      <segment>
+        <source><ph id="0" equiv="months" disp="months"/> meses</source>
+      </segment>
+    </unit>
     <unit id="1805851470634162477">
       <segment>
         <source>Todavía no conviene automatizarla</source>
@@ -199,6 +229,11 @@
     <unit id="1876896399130531098">
       <segment>
         <source>Los precios publicados en otras monedas están convertidos a dólares con el tipo de cambio del <ph id="0" equiv="date" disp="date"/>, de</source>
+      </segment>
+    </unit>
+    <unit id="1885722777307180537">
+      <segment>
+        <source>Lo que pagas en total, comparado</source>
       </segment>
     </unit>
     <unit id="1892449914881207646">
@@ -256,14 +291,19 @@
         <source>Información digital</source>
       </segment>
     </unit>
+    <unit id="2241182115934926509">
+      <segment>
+        <source>A los <ph id="0" equiv="months" disp="months"/> meses pagas <ph id="1" equiv="ours" disp="ours"/> con nosotros. De <ph id="2" equiv="providers" disp="providers"/> proveedores, <ph id="3" equiv="cheaper" disp="cheaper"/> cuestan menos y <ph id="4" equiv="dearer" disp="dearer"/> cuestan más.</source>
+      </segment>
+    </unit>
     <unit id="2268118916326564641">
       <segment>
         <source>Mensajes de WhatsApp</source>
       </segment>
     </unit>
-    <unit id="2291346178506631620">
+    <unit id="8431471671272602583">
       <segment>
-        <source>Empresas que instalan el agente por ti. Algunas no cobran la instalación y solo cobran una cuota cada mes.</source>
+        <source>Empresas que instalan el agente por ti. Algunas no cobran la instalación y otras no cobran una cuota cada mes.</source>
       </segment>
     </unit>
     <unit id="2330141591340916467">
@@ -349,6 +389,11 @@
     <unit id="2724837417524192509">
       <segment>
         <source>Responde las preguntas frecuentes con la información de tu negocio.</source>
+      </segment>
+    </unit>
+    <unit id="2788734379528035201">
+      <segment>
+        <source>Su página no dice si se pagan las dos cifras, así que no calculamos el total.</source>
       </segment>
     </unit>
     <unit id="2842130197275916050">
@@ -481,6 +526,11 @@
         <source>¿No sabes por dónde empezar?</source>
       </segment>
     </unit>
+    <unit id="3480945603039493420">
+      <segment>
+        <source>Nosotros</source>
+      </segment>
+    </unit>
     <unit id="3488243300249783376">
       <segment>
         <source>Pedir este paquete</source>
@@ -556,9 +606,14 @@
         <source>actualizado el <ph id="0" equiv="date" disp="date"/></source>
       </segment>
     </unit>
-    <unit id="3906799264172934363">
+    <unit id="3888496910748739817">
       <segment>
-        <source>Son precios que otras empresas publican, no los nuestros. De cada proveedor de América Latina tomamos el plan más barato con un agente de IA que ellos instalan, así que sus planes superiores quedan fuera. Tampoco contamos las plataformas de autoservicio, los proveedores que no dicen cuánto cuesta instalar, las implementaciones medianas, la lectura de documentos ni un asistente de reservas de PeoplePerHour, porque no pudimos confirmar su precio en dólares. Cada cifra tiene su fuente y la fecha en que se publicó o en que la leímos. Algunos precios no incluyen impuestos. Revisamos esta página cada trimestre.</source>
+        <source>La cuota mensual es opcional y no está en los totales.</source>
+      </segment>
+    </unit>
+    <unit id="256049475242685057">
+      <segment>
+        <source>Son precios que otras empresas publican, no los nuestros. De cada proveedor de América Latina tomamos el plan más barato con un agente de IA que ellos instalan y el más barato que agenda citas. No contamos las plataformas de autoservicio, los proveedores que no dicen cuánto cuesta instalar o en qué país están, los precios que mezclan lo propio con lo que cobra el mercado, las implementaciones medianas, la lectura de documentos ni un asistente de reservas de PeoplePerHour, porque no pudimos confirmar su precio en dólares. Cada cifra tiene su fuente y la fecha en que se publicó o en que la leímos. Algunos precios no incluyen impuestos. Revisamos esta página cada trimestre.</source>
       </segment>
     </unit>
     <unit id="3964194227078158174">
@@ -614,6 +669,11 @@
     <unit id="4216978727216167320">
       <segment>
         <source>Facturas de proveedores</source>
+      </segment>
+    </unit>
+    <unit id="4227423966388880374">
+      <segment>
+        <source>No dice quién paga la IA.</source>
       </segment>
     </unit>
     <unit id="42634379676454686">
@@ -759,6 +819,16 @@
     <unit id="5105885659597636654">
       <segment>
         <source>Algún dato no es válido. Revisa los campos y vuelve a enviar.</source>
+      </segment>
+    </unit>
+    <unit id="5115420346927637584">
+      <segment>
+        <source><ph id="0" equiv="name" disp="packageName"/>: total en USD según los meses de uso, ordenado por el de 12 meses</source>
+      </segment>
+    </unit>
+    <unit id="5131675363578801732">
+      <segment>
+        <source>Pagas una sola vez por el paquete.</source>
       </segment>
     </unit>
     <unit id="5150678187672476907">
@@ -1071,6 +1141,11 @@
         <source>Pagos</source>
       </segment>
     </unit>
+    <unit id="6704166948742887409">
+      <segment>
+        <source>El pago único es el anticipo, y la cuota mensual termina a los <ph id="0" equiv="months" disp="months"/> meses.</source>
+      </segment>
+    </unit>
     <unit id="6728313150947160892">
       <segment>
         <source>Te decimos por correo si conviene automatizarla y por dónde empezar, en <ph id="0" equiv="answerTime" disp="ANSWER_TIME"/> como máximo.</source>
@@ -1089,11 +1164,6 @@
     <unit id="6890281063616148402">
       <segment>
         <source>Facturación</source>
-      </segment>
-    </unit>
-    <unit id="6912851212784146746">
-      <segment>
-        <source>Nuestros paquetes de chat cuestan <ph id="0" equiv="enquiry" disp="enquiry"/> y <ph id="1" equiv="appointment" disp="appointment"/>, y el soporte <ph id="2" equiv="support" disp="support"/> al mes. De los <ph id="3" equiv="providers" disp="providers"/> proveedores de América Latina que encontramos, <ph id="4" equiv="belowEnquiry" disp="belowEnquiry"/> publican una instalación desde menos de <ph id="5" equiv="enquiry" disp="enquiry"/> y <ph id="6" equiv="belowAppointment" disp="belowAppointment"/> desde menos de <ph id="7" equiv="appointment" disp="appointment"/>. No todos incluyen lo mismo.</source>
       </segment>
     </unit>
     <unit id="6915077982987220786">
@@ -1134,6 +1204,16 @@
     <unit id="7159039767307257021">
       <segment>
         <source>Salida a Google Sheets o Excel en línea</source>
+      </segment>
+    </unit>
+    <unit id="7170049955916119672">
+      <segment>
+        <source>IA aparte.</source>
+      </segment>
+    </unit>
+    <unit id="7175569707416087491">
+      <segment>
+        <source>Sin cuota mensual los primeros <ph id="0" equiv="months" disp="months"/> meses.</source>
       </segment>
     </unit>
     <unit id="7201053455100480821">
@@ -1181,11 +1261,6 @@
         <source>¿Tu tarea no encaja en un paquete?</source>
       </segment>
     </unit>
-    <unit id="7354788863375255580">
-      <segment>
-        <source>Pagas una sola vez por el paquete. El precio es cerrado y es el mismo para todos los clientes.</source>
-      </segment>
-    </unit>
     <unit id="7360191471587363741">
       <segment>
         <source>Elige un motivo de la lista.</source>
@@ -1194,6 +1269,11 @@
     <unit id="736135609726314262">
       <segment>
         <source>Precio del soporte</source>
+      </segment>
+    </unit>
+    <unit id="7417200579168485447">
+      <segment>
+        <source><ph id="0" equiv="below" disp="below"/> de <ph id="1" equiv="providers" disp="providers"/> proveedores publican una instalación desde menos de <ph id="2" equiv="price" disp="price"/>.</source>
       </segment>
     </unit>
     <unit id="7440971573024418708">
@@ -1266,11 +1346,6 @@
         <source>Usamos estos datos solo para responder tu consulta.</source>
       </segment>
     </unit>
-    <unit id="7699084197014795944">
-      <segment>
-        <source>Dónde quedan nuestros precios</source>
-      </segment>
-    </unit>
     <unit id="7702176831012511923">
       <segment>
         <source>Si no sabes cuál te conviene, empieza por la guía de qué automatizar primero o escríbenos.</source>
@@ -1306,11 +1381,6 @@
         <source>Qué cubre</source>
       </segment>
     </unit>
-    <unit id="7762311268137893031">
-      <segment>
-        <source>Moneda original</source>
-      </segment>
-    </unit>
     <unit id="7762431820267813507">
       <segment>
         <source>Desde el 1 de octubre de 2026, los mensajes de utilidad dentro de la ventana de 24 horas también se cobran.</source>
@@ -1329,11 +1399,6 @@
     <unit id="7864762326462991523">
       <segment>
         <source>Con este mismo formulario: elige el motivo «Ayuda con mi agente» y cuéntanos qué pasó y cuándo. Respondemos por correo en <ph id="0" equiv="answerTime" disp="ANSWER_TIME"/> como máximo.</source>
-      </segment>
-    </unit>
-    <unit id="787973327183551937">
-      <segment>
-        <source>El soporte mensual es un plan aparte: <ph id="0" equiv="support" disp="support"/> al mes, y el primer mes viene incluido en cada paquete.</source>
       </segment>
     </unit>
     <unit id="7961498605916776824">
@@ -1491,9 +1556,9 @@
         <source>Qué lo cambia</source>
       </segment>
     </unit>
-    <unit id="8748783776636068966">
+    <unit id="909044036498046959">
       <segment>
-        <source>Nuestro agente de consultas cuesta <ph id="0" equiv="enquiry" disp="enquiry"/> y el de citas <ph id="1" equiv="appointment" disp="appointment"/>, en un solo pago. Después, Meta cobra a tu cuenta los mensajes que pasen del límite gratuito y el proveedor de IA cobra lo que uses. Nuestro soporte mensual cuesta <ph id="2" equiv="support" disp="support"/> al mes, y el primer mes viene incluido.</source>
+        <source>Nuestro agente de consultas cuesta <ph id="0" equiv="enquiry" disp="enquiry"/> y el de citas <ph id="1" equiv="appointment" disp="appointment"/>, en un solo pago. Después, Meta cobra a tu cuenta los mensajes que pasen del límite gratuito y el proveedor de IA cobra lo que uses. Nuestro soporte mensual cuesta <ph id="2" equiv="support" disp="support"/> al mes.</source>
       </segment>
     </unit>
     <unit id="8757536177028910400">
@@ -1524,6 +1589,11 @@
     <unit id="8871734164121549542">
       <segment>
         <source>El agente deja de funcionar al terminar el mes incluido. Te avisamos <ph id="0" equiv="days" disp="MONTHLY_SUPPORT.stopNoticeDays"/> días antes.</source>
+      </segment>
+    </unit>
+    <unit id="6033981255797742476">
+      <segment>
+        <source>Sumamos el precio de instalación publicado más bajo y la cuota más baja de cada mes en que se paga. En nuestro caso sumamos el paquete y el soporte mensual desde el mes <ph id="0" equiv="month" disp="supportFromMonth"/>. Los cargos de Meta quedan fuera para todos, y también el uso de IA que se paga aparte. Cuando una cuota ya incluye la IA, no se puede separar. El agente de citas solo se compara con ofertas cuya página incluye agendar citas. Solo aparecen los proveedores de América Latina que publican lo necesario para calcularlo, y no todas las ofertas incluyen lo mismo. Para contar quién cuesta menos o más, cada proveedor cuenta una vez, por su oferta más barata en cada plazo.</source>
       </segment>
     </unit>
     <unit id="8928918080037635275">

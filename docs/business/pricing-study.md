@@ -23,47 +23,71 @@ No public prices from large Bolivian vendors were found, for example
 
 #### Providers' own pages (read 2026-12-22)
 
-Rule for the price guide: the cheapest plan with an AI agent on WhatsApp that the provider installs, and both
-ways of paying when it sells it with and without a monthly fee. Amounts as published, "+" means "from". Taxes
-as each page states them. The country comes from the page's address, phone or domain.
+Rule for the price guide: from each provider, the cheapest plan with an AI agent on WhatsApp that it installs,
+the cheapest one whose page includes booking appointments, and both ways of paying when it sells them. Amounts as
+published, "+" means "from". Taxes and AI charges as each page states them. The country comes from the page's
+address, phone, domain or own statement. Read through a fetch tool that summarizes pages: check by eye before
+publishing.
 
-| Provider (country)                                                                               | One time             | Monthly       |
-| ------------------------------------------------------------------------------------------------ | -------------------- | ------------- |
-| [FALC](https://falctec.com/blog/cuanto-cuesta-agente-ia-whatsapp-2026) (VE), its own and market  | 300-700              | 80-200        |
-| [Duotach](https://duotach.com/chatbots) (AR)                                                     | 0                    | 200+          |
-| [UmanoAI](https://umanoai.com.ar/) (AR)                                                          | 0 (setup included)   | 80            |
-| [Wise IA](https://www.wisebotia.com/agentes-de-ia/atencion-whatsapp/) (AR)                       | 350                  | 250           |
-| [cria.chat](https://cria.chat/planos) (BR)                                                       | BRL 3,500+           | BRL 889       |
-| [ChatSIA](https://chatsia.com.br/blog/quanto-custa-agente-de-ia-whatsapp) (BR), managed plan     | 0 (setup included)   | BRL 1,197     |
-| [Assistente Smart](https://assistentesmart.com.br/planos) (BR)                                   | BRL 599              | BRL 597+      |
-| [Sova](https://sova.cl/blog/cuanto-cuesta-agente-ia-whatsapp-chile) (CL)                         | CLP 390,000+         | CLP 200,000+  |
-| [AsistChat](https://asistchat.com/precios) (CO)                                                  | 149                  | 59            |
-| [Mentora Colombia](https://mentoracolombia.com/agente-ia-whatsapp-empresas-precio-colombia) (CO) | COP 4,890,000+       | COP 190,000+  |
-| [Orion AI](https://orionai.com.co/servicios/automatizacion/agente-ia-whatsapp/) (CO), managed    | COP 390,000+         | COP 349,000+  |
-| Orion AI, one payment                                                                            | COP 1,490,000+       | -             |
-| [Simphony](https://simphony.com.co/agentes-de-ia/cuanto-cuesta/) (CO), launch price              | 1,500                | 299           |
-| [TecnoWeb2](https://tecnoweb2.com/chatbot-whatsapp-business-colombia) (CO)                       | COP 1,980,000        | COP 360,000   |
-| [Ventiva.ia](https://ventivaia.com/cuanto-cuesta-chatbot-whatsapp-colombia/) (CO)                | COP 420,000          | COP 390,000   |
-| [Kosmo](https://kosmo.com.mx/) (MX)                                                              | 0 (setup included)   | MXN 4,497     |
-| [Sinerg-IA](https://sinerg-ia.mx/servicios/agentes-de-ia) (MX), project                          | MXN 20,000-60,000    | -             |
-| Sinerg-IA, partner plan                                                                          | MXN 70,000+          | MXN 5,250+    |
-| [Wizard AI](https://www.wizard-ai.mx/agente-whatsapp) (MX)                                       | MXN 34,500+          | by volume     |
-| [Latech](https://latech.lat/productos/agente-ia-whatsapp) (PE)                                   | 4,000                | 300, optional |
-| [Lirotweb](https://lirotweb.com/) (PE)                                                           | PEN 750              | PEN 450       |
-| [DevsArg](https://www.devsarg.com/)                                                              | 1,200+               | -             |
-| [SyncManager](https://www.sync-manager.com/chatbot-whatsapp.php)                                 | 0 (setup included)   | 120+          |
+Totals are the lowest one-time price plus the lowest monthly fee for each month it is due, in USD, over 3, 12
+and 24 months (`web/src/app/core/pricing/total-cost.ts`). Meta is left out for everybody, and so is AI paid
+apart; a fee that includes AI cannot be split. Optional monthly fees are not added.
+
+| Provider (country) and plan                                                                   | One time          | Monthly       | AI       | Books | Note                   |
+| --------------------------------------------------------------------------------------------- | ----------------- | ------------- | -------- | ----- | ---------------------- |
+| [Duotach](https://duotach.com/chatbots) (AR)                                                  | 0                 | 200+          | included |       |                        |
+| [UmanoAI](https://umanoai.com.ar/) (AR)                                                       | 0                 | 80            | not said |       |                        |
+| [DevsArg](https://www.devsarg.com/) (AR)                                                      | 1,200+            | -             | apart    |       | no total               |
+| [cria.chat](https://cria.chat/planos) (BR)                                                    | BRL 3,500+        | BRL 889       | not said |       |                        |
+| [ChatSIA](https://chatsia.com.br/blog/quanto-custa-agente-de-ia-whatsapp) (BR), managed       | 0                 | BRL 1,197     | not said |       |                        |
+| [Assistente Smart](https://assistentesmart.com.br/planos) (BR)                                | BRL 599           | BRL 597+      | included |       | calendar is a module   |
+| [Sova](https://sova.cl/blog/cuanto-cuesta-agente-ia-whatsapp-chile) (CL)                      | CLP 390,000+      | CLP 200,000+  | not said |       |                        |
+| [AsistChat](https://asistchat.com/precios) (CO)                                               | 149               | 59            | not said |       |                        |
+| AsistChat, booking                                                                            | 249               | 89            | not said | yes   |                        |
+| [Mentora](https://mentoracolombia.com/agente-ia-whatsapp-empresas-precio-colombia) (CO), Pro  | COP 4,890,000+    | COP 290,000+  | apart    |       | 190,000 plan has no AI |
+| [Orion AI](https://orionai.com.co/servicios/automatizacion/agente-ia-whatsapp/) (CO), managed | COP 390,000+      | COP 349,000+  | included |       |                        |
+| Orion AI, one payment                                                                         | COP 1,490,000+    | 0             | not said |       |                        |
+| [Simphony](https://simphony.com.co/agentes-de-ia/cuanto-cuesta/) (CO), launch price           | 1,500             | 299           | included |       | first 90 days free     |
+| [TecnoWeb2](https://tecnoweb2.com/chatbot-whatsapp-business-colombia) (CO), Starter           | COP 1,980,000     | COP 360,000   | included |       | no total (1)           |
+| TecnoWeb2, Pro                                                                                | COP 3,200,000     | COP 680,000   | included | yes   | no total (1)           |
+| [Ventiva.ia](https://ventivaia.com/cuanto-cuesta-chatbot-whatsapp-colombia/) (CO), Esencial   | COP 420,000       | COP 390,000   | not said |       |                        |
+| Ventiva.ia, Growth                                                                            | COP 700,000       | COP 690,000   | not said | yes   |                        |
+| [Ingeniak](https://ingeniak.mx/blog/cuanto-cuesta-agente-ia-whatsapp-mexico/) (MX)            | 497+              | -             | apart    |       | no total (2)           |
+| [Kosmo](https://kosmo.com.mx/) (MX)                                                           | 0                 | 265           | not said |       | also sold as MXN 4,497 |
+| [Sinerg-IA](https://sinerg-ia.mx/servicios/agentes-de-ia) (MX), project                       | MXN 20,000-60,000 | 0             | not said | yes   |                        |
+| Sinerg-IA, partner plan                                                                       | MXN 7,000+        | MXN 5,250+    | not said | yes   | 12 months (3)          |
+| [Wizard AI](https://www.wizard-ai.mx/agente-whatsapp) (MX)                                    | MXN 34,500+       | by volume     | not said | yes   | no total               |
+| [Latech](https://latech.lat/productos/agente-ia-whatsapp) (PE)                                | 4,000             | 300, optional | apart    | yes   |                        |
+| [Lirotweb](https://lirotweb.com/) (PE)                                                        | PEN 750           | PEN 450       | included | yes   |                        |
+
+1. The page does not say that both amounts are paid, and is not consistent about which plan books.
+2. "Projects from USD 497" counts as a price to start, like DevsArg's; it does not say if anything is monthly.
+3. Published as "from MXN 70,000: 10% down and 12 fees from MXN 5,250", which adds up to the 70,000.
 
 Converted with [ExchangeRate-API](https://www.exchangerate-api.com) rates of 2026-12-21 (per USD: BRL 5.68,
-CLP 1,014.85, COP 3,458.92, MXN 20.10, PEN 3.48): **21 providers, one time 0 to 4,000, monthly 55 to 300 or
-more.** 15 publish an installation starting below 690 and 16 below 1,090; 5 offers charge nothing to install.
+CLP 1,014.85, COP 3,458.92, MXN 20.10, PEN 3.48): **19 providers, one time 0 to 4,000, monthly 0 to 299 or
+more.** 14 publish an installation starting below 690, and 14 below 1,090. With booking: 7 providers, 4 below
+690 and 5 below 1,090.
+
+Total paid, our package plus support from month 2 against each provider's cheapest computable offer:
+
+| Months | Enquiry agent, ours | Cheaper / dearer (15 providers) | Appointment agent, ours | Cheaper / dearer (5 providers) |
+| ------ | ------------------- | ------------------------------- | ----------------------- | ------------------------------ |
+| 3      | 888                 | 9 / 6                           | 1,288                   | 4 / 1                          |
+| 12     | 1,779               | 7 / 8                           | 2,179                   | 3 / 2                          |
+| 24     | 2,967               | 6 / 9                           | 3,367                   | 3 / 2                          |
 
 Read and not counted:
 
 - No installation price stated: [Oviwool](https://www.oviwool.com/) (BO, Bs 199-799 a month, setup help in 24
   hours), [NeoStaff](https://www.neostaff.tech/noticias/cuanto-cuesta-agente-ia-whatsapp-bolivia) (BO, 49 a
-  month), [Ingeniak](https://ingeniak.mx/blog/cuanto-cuesta-agente-ia-whatsapp-mexico/) (MX, "projects from
-  497"), [Herihe](https://herihe.digital/cuanto-cuesta-chatbot-whatsapp-chile/) (CL, on quote),
+  month), [Herihe](https://herihe.digital/cuanto-cuesta-chatbot-whatsapp-chile/) (CL, on quote),
   [Eupresa](https://eupresa.ia.br/perguntas/quanto-custa-agente-de-ia/) (BR, an ambiguous BRL 497 session).
+- [FALC](https://falctec.com/blog/cuanto-cuesta-agente-ia-whatsapp-2026) mixes its own rates with market ones and
+  never states one as only its own.
+- [Wise IA](https://www.wisebotia.com/agentes-de-ia/atencion-whatsapp/) (350 and 250): its terms name a company
+  in the United States.
+- [SyncManager](https://www.sync-manager.com/chatbot-whatsapp.php) (0 and 120+): its pages state no country.
 - The customer sets it up: [AnswerForMe](https://answerforme.io/es/soluciones/la-paz) (usage packs),
   [Zavora](https://zavorai.com/guias/cuanto-cuesta-un-agente-de-ia-whatsapp) (message packs), ChatSIA and
   cria.chat self-service plans.
@@ -93,10 +117,10 @@ Axtra reports Duotach at 500 one time; Duotach's own page says installing is fre
 | Document processing, market range             | 1,000-8,000    | 200-2,000                               | same                                                                                                    |
 | SuperDupr's own chatbot or scheduling package | 5,000-10,000   | 200-2,000; support 300-1,500            | same                                                                                                    |
 
-**Reading.** Marketplaces (30-330, one or two revisions, days); LATAM entry plans (0-4,000 to install, 55-300
-a month, 21 providers); US/EU agencies (1,000-15,000, 200-5,000 a month, two sources). Our 690 and 1,090 are
-inside the LATAM range but above the installation price of most providers found, so the offer has to show what
-it includes. **Review the package prices against this.**
+**Reading.** Marketplaces (30-330, one or two revisions, days); LATAM entry plans (0-4,000 to install, 0-299
+a month, 19 providers); US/EU agencies (1,000-15,000, 200-5,000 a month, two sources). Our 690 and 1,090 are
+above the installation price of most providers found. Over 12 months the enquiry agent is in the middle (7 of
+15 cost less) and the appointment agent above most (3 of 5). **Review the package prices against this.**
 
 ### Refunds and rounds of changes
 

@@ -1,59 +1,47 @@
-import { MarketFigure } from './market-figure';
+import { MarketFigure, MarketSource } from './market-figure';
 
 /**
  * Providers in Latin America that publish what installing a WhatsApp agent costs, or that installing is free.
- * One rule for all of them: the cheapest plan with an AI agent that the provider installs, and both ways of
- * paying when it sells it with and without a monthly fee. The plans that were left out, and why, are in
- * `docs/business/pricing-study.md`.
+ * One rule for all of them: the cheapest plan with an AI agent that the provider installs, the cheapest one
+ * that books appointments, and both ways of paying when it sells one with and without a monthly fee. A monthly
+ * price of 0 means that the page sells a one-time payment. No `monthly` means that the page gives no amount.
+ * What was left out, and why, is in `docs/business/pricing-study.md`.
  */
-export const LATAM_OFFERS: readonly MarketFigure[] = [
-  {
-    id: 'falcBasic',
-    country: 'VE',
-    setup: { min: 300, max: 700 },
-    monthly: { min: 80, max: 200 },
-    source: {
-      publisher: 'FALC Tecnologias',
-      url: 'https://falctec.com/blog/cuanto-cuesta-agente-ia-whatsapp-2026',
-      date: '2026-07-16',
-      dateKind: 'published',
-    },
-  },
+export interface LatamOffer extends MarketFigure {
+  /** Whether the AI usage is part of the fees, paid apart, or the page does not say. */
+  readonly ai: 'included' | 'separate' | 'unstated';
+  /** The page lists appointment booking in this plan. */
+  readonly booking?: boolean;
+}
+
+/** The provider's own page, read on the day of the last review. */
+function page(publisher: string, url: string): MarketSource {
+  return { publisher, url, date: '2026-12-22', dateKind: 'consulted' };
+}
+
+export const LATAM_OFFERS: readonly LatamOffer[] = [
   {
     id: 'duotach',
     country: 'AR',
     setup: { min: 0 },
     monthly: { min: 200, orMore: true },
-    source: {
-      publisher: 'Duotach',
-      url: 'https://duotach.com/chatbots',
-      date: '2026-12-22',
-      dateKind: 'consulted',
-    },
+    ai: 'included',
+    source: page('Duotach', 'https://duotach.com/chatbots'),
   },
   {
     id: 'umanoAi',
     country: 'AR',
     setup: { min: 0 },
     monthly: { min: 80 },
-    source: {
-      publisher: 'UmanoAI',
-      url: 'https://umanoai.com.ar/',
-      date: '2026-12-22',
-      dateKind: 'consulted',
-    },
+    ai: 'unstated',
+    source: page('UmanoAI', 'https://umanoai.com.ar/'),
   },
   {
-    id: 'wiseIa',
+    id: 'devsArg',
     country: 'AR',
-    setup: { min: 350 },
-    monthly: { min: 250 },
-    source: {
-      publisher: 'Wise IA',
-      url: 'https://www.wisebotia.com/agentes-de-ia/atencion-whatsapp/',
-      date: '2026-12-22',
-      dateKind: 'consulted',
-    },
+    setup: { min: 1200, orMore: true },
+    ai: 'separate',
+    source: page('DevsArg', 'https://www.devsarg.com/'),
   },
   {
     id: 'criaChat',
@@ -61,12 +49,8 @@ export const LATAM_OFFERS: readonly MarketFigure[] = [
     currency: 'BRL',
     setup: { min: 3500, orMore: true },
     monthly: { min: 889 },
-    source: {
-      publisher: 'cria.chat',
-      url: 'https://cria.chat/planos',
-      date: '2026-12-22',
-      dateKind: 'consulted',
-    },
+    ai: 'unstated',
+    source: page('cria.chat', 'https://cria.chat/planos'),
   },
   {
     id: 'chatSia',
@@ -74,12 +58,8 @@ export const LATAM_OFFERS: readonly MarketFigure[] = [
     currency: 'BRL',
     setup: { min: 0 },
     monthly: { min: 1197 },
-    source: {
-      publisher: 'ChatSIA',
-      url: 'https://chatsia.com.br/blog/quanto-custa-agente-de-ia-whatsapp',
-      date: '2026-12-22',
-      dateKind: 'consulted',
-    },
+    ai: 'unstated',
+    source: page('ChatSIA', 'https://chatsia.com.br/blog/quanto-custa-agente-de-ia-whatsapp'),
   },
   {
     id: 'assistenteSmart',
@@ -87,12 +67,8 @@ export const LATAM_OFFERS: readonly MarketFigure[] = [
     currency: 'BRL',
     setup: { min: 599 },
     monthly: { min: 597, orMore: true },
-    source: {
-      publisher: 'Assistente Smart',
-      url: 'https://assistentesmart.com.br/planos',
-      date: '2026-12-22',
-      dateKind: 'consulted',
-    },
+    ai: 'included',
+    source: page('Assistente Smart', 'https://assistentesmart.com.br/planos'),
   },
   {
     id: 'sova',
@@ -100,37 +76,37 @@ export const LATAM_OFFERS: readonly MarketFigure[] = [
     currency: 'CLP',
     setup: { min: 390000, orMore: true },
     monthly: { min: 200000, orMore: true },
-    source: {
-      publisher: 'Sova',
-      url: 'https://sova.cl/blog/cuanto-cuesta-agente-ia-whatsapp-chile',
-      date: '2026-12-22',
-      dateKind: 'consulted',
-    },
+    ai: 'unstated',
+    source: page('Sova', 'https://sova.cl/blog/cuanto-cuesta-agente-ia-whatsapp-chile'),
   },
   {
     id: 'asistChat',
     country: 'CO',
     setup: { min: 149 },
     monthly: { min: 59 },
-    source: {
-      publisher: 'AsistChat',
-      url: 'https://asistchat.com/precios',
-      date: '2026-12-22',
-      dateKind: 'consulted',
-    },
+    ai: 'unstated',
+    source: page('AsistChat', 'https://asistchat.com/precios'),
+  },
+  {
+    id: 'asistChatBooking',
+    country: 'CO',
+    setup: { min: 249 },
+    monthly: { min: 89 },
+    ai: 'unstated',
+    booking: true,
+    source: page('AsistChat', 'https://asistchat.com/precios'),
   },
   {
     id: 'mentora',
     country: 'CO',
     currency: 'COP',
     setup: { min: 4890000, orMore: true },
-    monthly: { min: 190000, orMore: true },
-    source: {
-      publisher: 'Mentora Colombia',
-      url: 'https://mentoracolombia.com/agente-ia-whatsapp-empresas-precio-colombia',
-      date: '2026-12-22',
-      dateKind: 'consulted',
-    },
+    monthly: { min: 290000, orMore: true },
+    ai: 'separate',
+    source: page(
+      'Mentora Colombia',
+      'https://mentoracolombia.com/agente-ia-whatsapp-empresas-precio-colombia',
+    ),
   },
   {
     id: 'orionManaged',
@@ -138,36 +114,26 @@ export const LATAM_OFFERS: readonly MarketFigure[] = [
     currency: 'COP',
     setup: { min: 390000, orMore: true },
     monthly: { min: 349000, orMore: true },
-    source: {
-      publisher: 'Orion AI',
-      url: 'https://orionai.com.co/servicios/automatizacion/agente-ia-whatsapp/',
-      date: '2026-12-22',
-      dateKind: 'consulted',
-    },
+    ai: 'included',
+    source: page('Orion AI', 'https://orionai.com.co/servicios/automatizacion/agente-ia-whatsapp/'),
   },
   {
     id: 'orionOneTime',
     country: 'CO',
     currency: 'COP',
     setup: { min: 1490000, orMore: true },
-    source: {
-      publisher: 'Orion AI',
-      url: 'https://orionai.com.co/servicios/automatizacion/agente-ia-whatsapp/',
-      date: '2026-12-22',
-      dateKind: 'consulted',
-    },
+    monthly: { min: 0 },
+    ai: 'unstated',
+    source: page('Orion AI', 'https://orionai.com.co/servicios/automatizacion/agente-ia-whatsapp/'),
   },
   {
     id: 'simphony',
     country: 'CO',
     setup: { min: 1500 },
     monthly: { min: 299 },
-    source: {
-      publisher: 'Simphony',
-      url: 'https://simphony.com.co/agentes-de-ia/cuanto-cuesta/',
-      date: '2026-12-22',
-      dateKind: 'consulted',
-    },
+    ai: 'included',
+    freeMonths: 3,
+    source: page('Simphony', 'https://simphony.com.co/agentes-de-ia/cuanto-cuesta/'),
   },
   {
     id: 'tecnoWeb',
@@ -175,12 +141,20 @@ export const LATAM_OFFERS: readonly MarketFigure[] = [
     currency: 'COP',
     setup: { min: 1980000 },
     monthly: { min: 360000 },
-    source: {
-      publisher: 'TecnoWeb2',
-      url: 'https://tecnoweb2.com/chatbot-whatsapp-business-colombia',
-      date: '2026-12-22',
-      dateKind: 'consulted',
-    },
+    ai: 'included',
+    totalUnclear: true,
+    source: page('TecnoWeb2', 'https://tecnoweb2.com/chatbot-whatsapp-business-colombia'),
+  },
+  {
+    id: 'tecnoWebBooking',
+    country: 'CO',
+    currency: 'COP',
+    setup: { min: 3200000 },
+    monthly: { min: 680000 },
+    ai: 'included',
+    booking: true,
+    totalUnclear: true,
+    source: page('TecnoWeb2', 'https://tecnoweb2.com/chatbot-whatsapp-business-colombia'),
   },
   {
     id: 'ventiva',
@@ -188,74 +162,73 @@ export const LATAM_OFFERS: readonly MarketFigure[] = [
     currency: 'COP',
     setup: { min: 420000 },
     monthly: { min: 390000 },
-    source: {
-      publisher: 'Ventiva.ia',
-      url: 'https://ventivaia.com/cuanto-cuesta-chatbot-whatsapp-colombia/',
-      date: '2026-12-22',
-      dateKind: 'consulted',
-    },
+    ai: 'unstated',
+    source: page('Ventiva.ia', 'https://ventivaia.com/cuanto-cuesta-chatbot-whatsapp-colombia/'),
+  },
+  {
+    id: 'ventivaBooking',
+    country: 'CO',
+    currency: 'COP',
+    setup: { min: 700000 },
+    monthly: { min: 690000 },
+    ai: 'unstated',
+    booking: true,
+    source: page('Ventiva.ia', 'https://ventivaia.com/cuanto-cuesta-chatbot-whatsapp-colombia/'),
+  },
+  {
+    id: 'ingeniak',
+    country: 'MX',
+    setup: { min: 497, orMore: true },
+    ai: 'separate',
+    source: page('Ingeniak', 'https://ingeniak.mx/blog/cuanto-cuesta-agente-ia-whatsapp-mexico/'),
   },
   {
     id: 'kosmo',
     country: 'MX',
-    currency: 'MXN',
     setup: { min: 0 },
-    monthly: { min: 4497 },
-    source: {
-      publisher: 'Kosmo',
-      url: 'https://kosmo.com.mx/',
-      date: '2026-12-22',
-      dateKind: 'consulted',
-    },
+    monthly: { min: 265 },
+    ai: 'unstated',
+    source: page('Kosmo', 'https://kosmo.com.mx/'),
   },
   {
     id: 'sinergProject',
     country: 'MX',
     currency: 'MXN',
     setup: { min: 20000, max: 60000 },
-    source: {
-      publisher: 'Sinerg-IA',
-      url: 'https://sinerg-ia.mx/servicios/agentes-de-ia',
-      date: '2026-12-22',
-      dateKind: 'consulted',
-    },
+    monthly: { min: 0 },
+    ai: 'unstated',
+    booking: true,
+    source: page('Sinerg-IA', 'https://sinerg-ia.mx/servicios/agentes-de-ia'),
   },
   {
     id: 'sinergPartner',
     country: 'MX',
     currency: 'MXN',
-    setup: { min: 70000, orMore: true },
+    setup: { min: 7000, orMore: true },
     monthly: { min: 5250, orMore: true },
-    source: {
-      publisher: 'Sinerg-IA',
-      url: 'https://sinerg-ia.mx/servicios/agentes-de-ia',
-      date: '2026-12-22',
-      dateKind: 'consulted',
-    },
+    ai: 'unstated',
+    booking: true,
+    monthlyTermMonths: 12,
+    source: page('Sinerg-IA', 'https://sinerg-ia.mx/servicios/agentes-de-ia'),
   },
   {
     id: 'wizardAi',
     country: 'MX',
     currency: 'MXN',
     setup: { min: 34500, orMore: true },
-    source: {
-      publisher: 'Wizard AI',
-      url: 'https://www.wizard-ai.mx/agente-whatsapp',
-      date: '2026-12-22',
-      dateKind: 'consulted',
-    },
+    ai: 'unstated',
+    booking: true,
+    source: page('Wizard AI', 'https://www.wizard-ai.mx/agente-whatsapp'),
   },
   {
     id: 'latech',
     country: 'PE',
     setup: { min: 4000 },
     monthly: { min: 300 },
-    source: {
-      publisher: 'Latech',
-      url: 'https://latech.lat/productos/agente-ia-whatsapp',
-      date: '2026-12-22',
-      dateKind: 'consulted',
-    },
+    ai: 'separate',
+    booking: true,
+    monthlyOptional: true,
+    source: page('Latech', 'https://latech.lat/productos/agente-ia-whatsapp'),
   },
   {
     id: 'lirotweb',
@@ -263,32 +236,8 @@ export const LATAM_OFFERS: readonly MarketFigure[] = [
     currency: 'PEN',
     setup: { min: 750 },
     monthly: { min: 450 },
-    source: {
-      publisher: 'Lirotweb',
-      url: 'https://lirotweb.com/',
-      date: '2026-12-22',
-      dateKind: 'consulted',
-    },
-  },
-  {
-    id: 'devsArg',
-    setup: { min: 1200, orMore: true },
-    source: {
-      publisher: 'DevsArg',
-      url: 'https://www.devsarg.com/',
-      date: '2026-12-22',
-      dateKind: 'consulted',
-    },
-  },
-  {
-    id: 'syncManager',
-    setup: { min: 0 },
-    monthly: { min: 120, orMore: true },
-    source: {
-      publisher: 'SyncManager',
-      url: 'https://www.sync-manager.com/chatbot-whatsapp.php',
-      date: '2026-12-22',
-      dateKind: 'consulted',
-    },
+    ai: 'included',
+    booking: true,
+    source: page('Lirotweb', 'https://lirotweb.com/'),
   },
 ];

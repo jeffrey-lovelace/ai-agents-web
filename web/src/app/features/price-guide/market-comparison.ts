@@ -7,11 +7,13 @@ import {
   MarketFigure,
   MarketSource,
   monthlyBounds,
+  PriceRange,
   providerCount,
   PROVIDERS_FOR_A_RANGE,
   setupBounds,
 } from '../../core/pricing/market-bands';
 import { EXCHANGE_RATE_SOURCE } from '../../core/pricing/exchange-rates';
+import { offerNotes } from './offer-notes';
 import { formatDay, formatRange } from './price-guide-format';
 
 interface FigureView {
@@ -19,9 +21,12 @@ interface FigureView {
   readonly label: string;
   readonly setup: string;
   readonly monthly: string | null;
+  /** The amounts as published, for an offer converted from another currency. */
+  readonly publishedSetup: string | null;
+  readonly publishedMonthly: string | null;
+  readonly notes: readonly string[];
   readonly source: MarketSource;
   readonly sourceDate: string;
-  readonly currency: string | null;
 }
 
 interface BandView {
@@ -61,14 +66,20 @@ interface BandView {
                   <p class="label">{{ figure.label }}</p>
                   <dl>
                     <dt>{{ content.labels.setup }}</dt>
-                    <dd>{{ figure.setup }}</dd>
+                    <dd>
+                      {{ figure.setup }}
+                      @if (figure.publishedSetup) {
+                        <span class="published">{{ figure.publishedSetup }}</span>
+                      }
+                    </dd>
                     @if (figure.monthly) {
                       <dt>{{ content.labels.monthly }}</dt>
-                      <dd>{{ figure.monthly }}</dd>
-                    }
-                    @if (figure.currency) {
-                      <dt>{{ content.labels.originalCurrency }}</dt>
-                      <dd>{{ figure.currency }}</dd>
+                      <dd>
+                        {{ figure.monthly }}
+                        @if (figure.publishedMonthly) {
+                          <span class="published">{{ figure.publishedMonthly }}</span>
+                        }
+                      </dd>
                     }
                     <dt>{{ content.labels.source }}</dt>
                     <dd>
@@ -76,6 +87,9 @@ interface BandView {
                       {{ figure.sourceDate }}
                     </dd>
                   </dl>
+                  @for (note of figure.notes; track note) {
+                    <p class="notes">{{ note }}</p>
+                  }
                 </li>
               }
             </ul>
@@ -137,7 +151,12 @@ interface BandView {
       font-weight: 620;
     }
 
+    .published {
+      display: block;
+    }
+
     .count,
+    .notes,
     .exchange {
       color: var(--text-muted);
     }
@@ -192,14 +211,20 @@ export class MarketComparison {
   private figureView(figure: MarketFigure): FigureView {
     const words = this.content.range;
     const { setup, monthly } = inUsd(figure);
+    const published = (range: PriceRange | undefined) =>
+      figure.currency && range
+        ? this.content.published(formatRange(range, this.locale, words, figure.currency))
+        : null;
     return {
       id: figure.id,
       label: this.content.figures[figure.id] ?? this.providerLabel(figure),
       setup: formatRange(setup, this.locale, words),
       monthly: monthly ? formatRange(monthly, this.locale, words) : null,
+      publishedSetup: published(figure.setup),
+      publishedMonthly: published(figure.monthly),
+      notes: offerNotes(figure, this.content.notes),
       source: figure.source,
       sourceDate: this.dateText(figure.source),
-      currency: figure.currency ?? null,
     };
   }
 

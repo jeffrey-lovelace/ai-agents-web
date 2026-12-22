@@ -5,13 +5,13 @@ export const PRICE_GUIDE_CONTENT: PriceGuideContent = {
   updatedLabel: (date) => $localize`Actualizado el ${date}:date:`,
   ours: {
     heading: $localize`Lo que cobramos nosotros`,
-    intro: $localize`Pagas una sola vez por el paquete. El precio es cerrado y es el mismo para todos los clientes.`,
+    intro: $localize`Pagas una sola vez por el paquete.`,
     supportNote: (support) =>
-      $localize`El soporte mensual es un plan aparte: ${support}:support: al mes, y el primer mes viene incluido en cada paquete.`,
+      $localize`El soporte mensual es un plan aparte: ${support}:support: al mes.`,
   },
   market: {
     heading: $localize`Lo que cobra el mercado`,
-    intro: $localize`Son precios que otras empresas publican, no los nuestros. De cada proveedor de América Latina tomamos el plan más barato con un agente de IA que ellos instalan, así que sus planes superiores quedan fuera. Tampoco contamos las plataformas de autoservicio, los proveedores que no dicen cuánto cuesta instalar, las implementaciones medianas, la lectura de documentos ni un asistente de reservas de PeoplePerHour, porque no pudimos confirmar su precio en dólares. Cada cifra tiene su fuente y la fecha en que se publicó o en que la leímos. Algunos precios no incluyen impuestos. Revisamos esta página cada trimestre.`,
+    intro: $localize`Son precios que otras empresas publican, no los nuestros. De cada proveedor de América Latina tomamos el plan más barato con un agente de IA que ellos instalan y el más barato que agenda citas. No contamos las plataformas de autoservicio, los proveedores que no dicen cuánto cuesta instalar o en qué país están, los precios que mezclan lo propio con lo que cobra el mercado, las implementaciones medianas, la lectura de documentos ni un asistente de reservas de PeoplePerHour, porque no pudimos confirmar su precio en dólares. Cada cifra tiene su fuente y la fecha en que se publicó o en que la leímos. Algunos precios no incluyen impuestos. Revisamos esta página cada trimestre.`,
     bands: {
       marketplaces: {
         name: $localize`Plataformas de freelancers`,
@@ -19,7 +19,7 @@ export const PRICE_GUIDE_CONTENT: PriceGuideContent = {
       },
       latam: {
         name: $localize`Proveedores pequeños de América Latina`,
-        summary: $localize`Empresas que instalan el agente por ti. Algunas no cobran la instalación y solo cobran una cuota cada mes.`,
+        summary: $localize`Empresas que instalan el agente por ti. Algunas no cobran la instalación y otras no cobran una cuota cada mes.`,
       },
       agencies: {
         name: $localize`Agencias de EE. UU. y Europa`,
@@ -45,7 +45,6 @@ export const PRICE_GUIDE_CONTENT: PriceGuideContent = {
       setup: $localize`Pago único`,
       monthly: $localize`Cada mes`,
       source: $localize`Fuente`,
-      originalCurrency: $localize`Moneda original`,
       offers: (count) => $localize`Ver las ${count}:count: ofertas y sus fuentes`,
     },
     range: {
@@ -58,17 +57,41 @@ export const PRICE_GUIDE_CONTENT: PriceGuideContent = {
       consulted: (date) => $localize`leído el ${date}:date:`,
       updated: (date) => $localize`actualizado el ${date}:date:`,
     },
-    placement: {
-      heading: $localize`Dónde quedan nuestros precios`,
-      text: ({ enquiry, appointment, support }, { providers, belowEnquiry, belowAppointment }) =>
-        $localize`Nuestros paquetes de chat cuestan ${enquiry}:enquiry: y ${appointment}:appointment:, y el soporte ${support}:support: al mes. De los ${providers}:providers: proveedores de América Latina que encontramos, ${belowEnquiry}:belowEnquiry: publican una instalación desde menos de ${enquiry}:enquiry: y ${belowAppointment}:belowAppointment: desde menos de ${appointment}:appointment:. No todos incluyen lo mismo.`,
+    published: (amounts) => $localize`Publicado: ${amounts}:amounts:`,
+    notes: {
+      optional: $localize`La cuota mensual es opcional y no está en los totales.`,
+      freeMonths: (months) => $localize`Sin cuota mensual los primeros ${months}:months: meses.`,
+      term: (months) =>
+        $localize`El pago único es el anticipo, y la cuota mensual termina a los ${months}:months: meses.`,
+      totalUnclear: $localize`Su página no dice si se pagan las dos cifras, así que no calculamos el total.`,
     },
+  },
+  totals: {
+    heading: $localize`Lo que pagas en total, comparado`,
+    method: (supportFromMonth) =>
+      $localize`Sumamos el precio de instalación publicado más bajo y la cuota más baja de cada mes en que se paga. En nuestro caso sumamos el paquete y el soporte mensual desde el mes ${supportFromMonth}:month:. Los cargos de Meta quedan fuera para todos, y también el uso de IA que se paga aparte. Cuando una cuota ya incluye la IA, no se puede separar. El agente de citas solo se compara con ofertas cuya página incluye agendar citas. Solo aparecen los proveedores de América Latina que publican lo necesario para calcularlo, y no todas las ofertas incluyen lo mismo. Para contar quién cuesta menos o más, cada proveedor cuenta una vez, por su oferta más barata en cada plazo.`,
+    us: $localize`Nosotros`,
+    provider: $localize`Proveedor`,
+    caption: (packageName) =>
+      $localize`${packageName}:name:: total en USD según los meses de uso, ordenado por el de 12 meses`,
+    months: (months) => $localize`${months}:months: meses`,
+    ai: {
+      included: $localize`IA incluida en la cuota.`,
+      separate: $localize`IA aparte.`,
+      unstated: $localize`No dice quién paga la IA.`,
+    },
+    installDearer: (providers, below, price) =>
+      $localize`Instalar con nosotros cuesta más que con la mayoría: ${below}:below: de ${providers}:providers: proveedores publican una instalación desde menos de ${price}:price:.`,
+    installOther: (providers, below, price) =>
+      $localize`${below}:below: de ${providers}:providers: proveedores publican una instalación desde menos de ${price}:price:.`,
+    summary: (months, ours, { providers, cheaper, dearer }) =>
+      $localize`A los ${months}:months: meses pagas ${ours}:ours: con nosotros. De ${providers}:providers: proveedores, ${cheaper}:cheaper: cuestan menos y ${dearer}:dearer: cuestan más.`,
   },
   faq: {
     heading: $localize`Preguntas frecuentes`,
     price: ({ enquiry, appointment, support }) => ({
       question: $localize`¿Cuánto cuesta un agente de IA para WhatsApp?`,
-      answer: $localize`Nuestro agente de consultas cuesta ${enquiry}:enquiry: y el de citas ${appointment}:appointment:, en un solo pago. Después, Meta cobra a tu cuenta los mensajes que pasen del límite gratuito y el proveedor de IA cobra lo que uses. Nuestro soporte mensual cuesta ${support}:support: al mes, y el primer mes viene incluido.`,
+      answer: $localize`Nuestro agente de consultas cuesta ${enquiry}:enquiry: y el de citas ${appointment}:appointment:, en un solo pago. Después, Meta cobra a tu cuenta los mensajes que pasen del límite gratuito y el proveedor de IA cobra lo que uses. Nuestro soporte mensual cuesta ${support}:support: al mes.`,
     }),
     others: [
       {

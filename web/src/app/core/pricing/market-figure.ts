@@ -30,5 +30,13 @@ export interface MarketFigure {
   readonly setup: PriceRange;
   /** Price per month, when the source gives one. */
   readonly monthly?: PriceRange;
+  /** The agent keeps working without the monthly fee, so it is not part of what must be paid. */
+  readonly monthlyOptional?: boolean;
+  /** Months at the start without the monthly fee. */
+  readonly freeMonths?: number;
+  /** The monthly fee stops after this many months. */
+  readonly monthlyTermMonths?: number;
+  /** The page does not say that the one-time and the monthly price are both paid, so no total is computed. */
+  readonly totalUnclear?: boolean;
   readonly source: MarketSource;
 }

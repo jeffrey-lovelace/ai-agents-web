@@ -218,13 +218,6 @@ export interface GuidePrices {
   readonly support: string;
 }
 
-/** How many providers of Latin America publish an installation below each chat package. */
-export interface EntryComparison {
-  readonly providers: number;
-  readonly belowEnquiry: number;
-  readonly belowAppointment: number;
-}
-
 /** The page "how much a WhatsApp AI agent costs". The amounts it compares are in `core/pricing/`. */
 export interface PriceGuideContent {
   readonly updatedLabel: (date: string) => string;
@@ -252,7 +245,6 @@ export interface PriceGuideContent {
       readonly setup: string;
       readonly monthly: string;
       readonly source: string;
-      readonly originalCurrency: string;
       readonly offers: (count: number) => string;
     };
     readonly range: {
@@ -265,10 +257,32 @@ export interface PriceGuideContent {
       readonly consulted: (date: string) => string;
       readonly updated: (date: string) => string;
     };
-    readonly placement: {
-      readonly heading: string;
-      readonly text: (prices: GuidePrices, comparison: EntryComparison) => string;
+    /** The amounts of an offer as its provider publishes them, in another currency. */
+    readonly published: (amounts: string) => string;
+    readonly notes: {
+      readonly optional: string;
+      readonly freeMonths: (months: number) => string;
+      readonly term: (months: number) => string;
+      readonly totalUnclear: string;
     };
+  };
+  /** What a customer pays in all, with us and with each provider of Latin America. */
+  readonly totals: {
+    readonly heading: string;
+    readonly method: (supportFromMonth: number) => string;
+    readonly us: string;
+    readonly provider: string;
+    readonly caption: (packageName: string) => string;
+    readonly months: (months: number) => string;
+    readonly ai: Readonly<Record<'included' | 'separate' | 'unstated', string>>;
+    /** When most providers start below our price. */
+    readonly installDearer: (providers: number, below: number, price: string) => string;
+    readonly installOther: (providers: number, below: number, price: string) => string;
+    readonly summary: (
+      months: number,
+      ours: string,
+      counts: { readonly providers: number; readonly cheaper: number; readonly dearer: number },
+    ) => string;
   };
   readonly faq: {
     readonly heading: string;

@@ -26,6 +26,8 @@ export const REFUND_AFTER_WORK_STARTS_PERCENT = 50;
 /** A separate plan: it is not part of a package price. The first month is included in every package. */
 export const MONTHLY_SUPPORT = {
   priceMonthly: 99,
+  /** Months at the start that the package price already covers. */
+  includedMonths: 1,
   includedChangeHours: 1,
   stopNoticeDays: 15,
 } as const;

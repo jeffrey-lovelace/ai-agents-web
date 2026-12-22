@@ -7,15 +7,26 @@ import { PACKAGE_TEXTS } from '../../content/packages-content';
 import { SITE_CONTENT } from '../../content/site-content';
 import {
   GUIDE_REVIEWED_ON,
-  MarketBand,
+  inUsd,
   MARKET_BANDS,
+  monthlyBounds,
+  PriceRange,
   providerCount,
   providersStartingBelow,
+  setupBounds,
 } from '../../core/pricing/market-bands';
 import { MONTHLY_SUPPORT, PACKAGE_CATALOG } from '../../core/pricing/package-catalog';
+import { LATAM_OFFERS } from '../../core/pricing/latam-offers';
+import { EXCHANGE_RATE_SOURCE } from '../../core/pricing/exchange-rates';
+import {
+  compareTotals,
+  COMPARED_MONTHS,
+  offerTotal,
+  ownTotal,
+} from '../../core/pricing/total-cost';
 import { PACKAGE_TERMS, PRODUCTION_BUILD } from '../../core/pricing/package-tokens';
 import { formatPrice } from '../../shared/ui/price-card/package-view';
-import { formatDay } from './price-guide-format';
+import { formatDay, formatRange } from './price-guide-format';
 import { PriceGuidePage } from './price-guide-page';
 
 describe('PriceGuidePage', () => {
@@ -74,24 +85,118 @@ describe('PriceGuidePage', () => {
     expect(cards).toHaveLength(PACKAGE_CATALOG.length - 1);
   });
 
-  it('says where our prices stand among the providers found', () => {
-    const { element } = render();
-    const { heading, text } = SITE_CONTENT.priceGuide.market.placement;
-    const latam = MARKET_BANDS.find((band) => band.id === 'latam') as MarketBand;
-    const prices = {
-      enquiry: formatPrice(690, 'es'),
-      appointment: formatPrice(1090, 'es'),
-      support: formatPrice(MONTHLY_SUPPORT.priceMonthly, 'es'),
-    };
+  const comparisons = (element: HTMLElement) => [
+    ...element.querySelectorAll('app-total-comparison'),
+  ];
 
-    expect(element.textContent).toContain(heading);
+  it('leads with what a customer pays in all, before our prices', () => {
+    const { element } = render();
+    const headings = [...element.querySelectorAll('h2')].map((node) => node.textContent?.trim());
+
+    expect(headings[0]).toBe(SITE_CONTENT.priceGuide.totals.heading);
     expect(element.textContent).toContain(
-      text(prices, {
-        providers: providerCount(latam),
-        belowEnquiry: providersStartingBelow(latam, 690),
-        belowAppointment: providersStartingBelow(latam, 1090),
-      }),
+      SITE_CONTENT.priceGuide.totals.method(MONTHLY_SUPPORT.includedMonths + 1),
     );
+  });
+
+  it('counts the providers that cost less and more than each package at each term', () => {
+    const { element } = render();
+    const words = SITE_CONTENT.priceGuide.totals;
+
+    comparisons(element).forEach((comparison, index) => {
+      const price = [690, 1090][index];
+      const offers = LATAM_OFFERS.filter((offer) => index === 0 || offer.booking);
+      for (const months of COMPARED_MONTHS) {
+        const ours = ownTotal(price, months);
+        expect(comparison.textContent).toContain(
+          words.summary(months, formatPrice(ours, 'es'), compareTotals(offers, ours, months)),
+        );
+      }
+      const providers = providerCount({ figures: offers });
+      const below = providersStartingBelow({ figures: offers }, price);
+      const install = below * 2 > providers ? words.installDearer : words.installOther;
+      expect(comparison.textContent).toContain(install(providers, below, formatPrice(price, 'es')));
+    });
+  });
+
+  it('lists every offer with a total beside ours, and only booking offers for appointments', () => {
+    const { element } = render();
+    const [enquiry, appointment] = comparisons(element).map((comparison) =>
+      [...comparison.querySelectorAll('tbody tr')].map((row) => ({
+        link: row.querySelector('a')?.getAttribute('href') ?? null,
+        totals: [...row.querySelectorAll('td')].map((cell) => cell.textContent?.trim()),
+      })),
+    );
+    const computed = LATAM_OFFERS.filter((offer) => offerTotal(offer, 12) !== null);
+
+    expect(enquiry).toHaveLength(computed.length + 1);
+    expect(appointment).toHaveLength(computed.filter((offer) => offer.booking).length + 1);
+    expect(enquiry.find((row) => row.link === null)?.totals).toEqual(['888', '1.779', '2.967']);
+    const simphony = enquiry.find((row) => row.link?.includes('simphony'));
+    expect(simphony?.totals).toEqual(['1.500', '4.191', '7.779']);
+  });
+
+  it('says in each row who pays the AI', () => {
+    const { element } = render();
+    const { ai } = SITE_CONTENT.priceGuide.totals;
+
+    for (const row of element.querySelectorAll('app-total-comparison tbody tr:not(.ours)')) {
+      expect(Object.values(ai).some((text) => row.textContent?.includes(text))).toBe(true);
+    }
+  });
+
+  it('shows the range, the summary and the exchange rate of the market', () => {
+    const { element } = render();
+    const { bands, exchangeNote, range } = SITE_CONTENT.priceGuide.market;
+    const cards = [...element.querySelectorAll('app-market-comparison article')];
+
+    MARKET_BANDS.forEach((band, index) => {
+      const headline = cards[index].querySelector('.range')?.textContent;
+      expect(headline).toContain(formatRange(setupBounds(band), 'es', range));
+      expect(headline).toContain(formatRange(monthlyBounds(band) as PriceRange, 'es', range));
+      expect(cards[index].textContent).toContain(bands[band.id].summary);
+    });
+    const exchange = element.querySelector('app-market-comparison .exchange');
+    expect(exchange?.textContent).toContain(
+      exchangeNote(formatDay(EXCHANGE_RATE_SOURCE.date, 'es')),
+    );
+    expect(exchange?.querySelector('a')?.getAttribute('href')).toBe(EXCHANGE_RATE_SOURCE.url);
+  });
+
+  it('shows the country, the monthly price and the published amounts of each offer', () => {
+    const { element } = render();
+    const { range, published } = SITE_CONTENT.priceGuide.market;
+    const items = [...element.querySelectorAll('app-market-comparison article:nth-of-type(2) li')];
+    const countries = new Intl.DisplayNames('es', { type: 'region' });
+
+    expect(items).toHaveLength(LATAM_OFFERS.length);
+    LATAM_OFFERS.forEach((offer, index) => {
+      const text = items[index].textContent?.replace(/\s+/g, ' ');
+      const tidy = (value: string) => value.replace(/\s+/g, ' ');
+      expect(text, offer.id).toContain(`(${countries.of(offer.country ?? '')})`);
+      const { monthly } = inUsd(offer);
+      if (monthly) {
+        expect(text, offer.id).toContain(tidy(formatRange(monthly, 'es', range)));
+      }
+      if (offer.currency) {
+        for (const amounts of [offer.setup, offer.monthly]) {
+          if (amounts) {
+            const original = formatRange(amounts, 'es', range, offer.currency);
+            expect(text, offer.id).toContain(tidy(published(original)));
+          }
+        }
+      }
+    });
+  });
+
+  it('does not ask for a monthly fee that the provider calls optional', () => {
+    const { element } = render();
+    const { optional } = SITE_CONTENT.priceGuide.market.notes;
+    const latech = [...element.querySelectorAll('app-market-comparison li')].find((item) =>
+      item.textContent?.includes('Latech'),
+    );
+
+    expect(latech?.textContent).toContain(optional);
   });
 
   it('calls a band a range only with three providers or more', () => {
@@ -157,8 +262,8 @@ describe('PriceGuidePage', () => {
     fixture.detectChanges();
     const element = fixture.nativeElement as HTMLElement;
 
-    const { faq, market } = SITE_CONTENT.priceGuide;
-    expect(element.textContent).not.toContain(market.placement.heading);
+    const { faq } = SITE_CONTENT.priceGuide;
+    expect(comparisons(element)).toHaveLength(1);
     const names = jsonLd()['@graph'].find((node) => node['@type'] === 'FAQPage')?.['mainEntity'];
     expect((names as { name: string }[]).map((question) => question.name)).toEqual(
       faq.others.map((question) => question.question),

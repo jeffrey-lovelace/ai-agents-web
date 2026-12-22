@@ -120,12 +120,12 @@ function providerOf(figure: MarketFigure): string {
   return figure.provider ?? figure.source.publisher;
 }
 
-export function providerCount(band: MarketBand): number {
+export function providerCount(band: Pick<MarketBand, 'figures'>): number {
   return new Set(band.figures.map(providerOf)).size;
 }
 
 /** How many providers of a band publish an installation that starts below an amount. */
-export function providersStartingBelow(band: MarketBand, amount: number): number {
+export function providersStartingBelow(band: Pick<MarketBand, 'figures'>, amount: number): number {
   const cheaper = band.figures.filter((figure) => inUsd(figure).setup.min < amount);
   return new Set(cheaper.map(providerOf)).size;
 }
@@ -145,11 +145,11 @@ export function setupBounds(band: MarketBand): PriceRange {
   return bounds(band.figures.map((figure) => inUsd(figure).setup)) as PriceRange;
 }
 
-/** The lowest and the highest monthly price among the figures of a band that state one, or null. */
+/** The lowest and the highest monthly price that the figures of a band ask for, or null. */
 export function monthlyBounds(band: MarketBand): PriceRange | null {
   return bounds(
     band.figures.flatMap((figure) => {
-      const { monthly } = inUsd(figure);
+      const { monthly } = figure.monthlyOptional ? {} : inUsd(figure);
       return monthly ? [monthly] : [];
     }),
   );
