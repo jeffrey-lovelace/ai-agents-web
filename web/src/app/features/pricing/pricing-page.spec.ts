@@ -154,7 +154,7 @@ describe('PricingPage', () => {
     expect(element.textContent).toContain(PACKAGES_CONTENT.terms.payments[1]);
   });
 
-  it('says that every customer pays the same amount and how BNB customers pay', () => {
+  it('says that every customer pays the same amount, from any country', () => {
     expect(element.textContent).toContain(PACKAGES_CONTENT.payment);
   });
 

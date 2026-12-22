@@ -14,7 +14,7 @@ export interface PackageTerms {
   readonly deliveryBusinessDays: number;
 }
 
-/** Every customer sees the same amount. A customer who pays through BNB pays it in bolivianos at the BCB rate of the payment day. */
+/** Every customer sees the same amount, wherever they pay from. How payment works (including a bolivianos option) is in `docs/context/business.md`. */
 export const PRICE_CURRENCY = 'USD';
 
 /** Rounds of changes within the scope, the same for every package. */
