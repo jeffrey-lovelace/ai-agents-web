@@ -34,9 +34,11 @@ Change hours used: `<hours>` of `<included hours>`
 Suggested improvement: `<one sentence>`
 
 If you want the report to include something else or leave something out, reply to this email. You can cancel
-any time with the contact form and the reason "Help with my agent"; support is paid monthly in advance and is not refundable, the month already paid runs to its end, and we confirm the end date by email. The first
-month is included in every package: if you do not continue with support, the agent stops when the included
-month ends, and we tell you 15 days before.
+any time with the contact form and the reason "Help with my agent". Support is paid monthly in advance and is
+not refundable. The month already paid runs to its end, and then the agent stops. We confirm the date by email.
+
+Only in the report of the included first month, add: "This month was included in your package. If you do not
+continue with support, the agent stops when it ends, and we tell you 15 days before."
 
 The 1 hour and the 15 days come from `MONTHLY_SUPPORT` in `web/src/app/core/pricing/package-catalog.ts`: change
 this text with them.

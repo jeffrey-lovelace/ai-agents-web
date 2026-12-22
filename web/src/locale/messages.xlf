@@ -491,6 +491,11 @@
         <source>Lo que llega</source>
       </segment>
     </unit>
+    <unit id="3635922280616429452">
+      <segment>
+        <source>Cobrar a tus clientes por el chat</source>
+      </segment>
+    </unit>
     <unit id="3658918493963331526">
       <segment>
         <source>Los mensajes que escribe tu cliente son gratis.</source>
@@ -796,11 +801,6 @@
         <source>Uso de IA</source>
       </segment>
     </unit>
-    <unit id="5662999609624586980">
-      <segment>
-        <source>El soporte se paga por mes adelantado y no es reembolsable. El mes ya pagado corre hasta su fin. Te confirmamos por correo la fecha en que termina.</source>
-      </segment>
-    </unit>
     <unit id="5703789394938798274">
       <segment>
         <source>Aparte del pago único: soporte de <ph id="0" equiv="price" disp="SUPPORT_PRICE"/> USD al mes, a nosotros, con el primer mes incluido. WhatsApp se paga a Meta y la IA a tu proveedor, desde tu cuenta.</source>
@@ -974,6 +974,11 @@
     <unit id="654042746123468429">
       <segment>
         <source>Podemos conectar agendas, correo, planillas y sistemas con API. Dinos cuáles usas y te confirmamos si se puede.</source>
+      </segment>
+    </unit>
+    <unit id="657141827453247920">
+      <segment>
+        <source>El soporte se paga por mes adelantado y no es reembolsable. El mes ya pagado corre hasta su fin, y ahí el agente deja de funcionar. Te confirmamos la fecha por correo.</source>
       </segment>
     </unit>
     <unit id="65806099342243534">
@@ -1226,6 +1231,11 @@
         <source>Un canal: WhatsApp o chat en tu sitio web</source>
       </segment>
     </unit>
+    <unit id="8130669884981424328">
+      <segment>
+        <source>Los datos de tu negocio para crear contigo tu cuenta de Meta Business, a tu nombre: Meta puede pedir verificarlos, lo que puede tardar días</source>
+      </segment>
+    </unit>
     <unit id="8182634170800383872">
       <segment>
         <source>Sistemas de contabilidad</source>
@@ -1284,11 +1294,6 @@
     <unit id="8433768950518578342">
       <segment>
         <source>Contacto</source>
-      </segment>
-    </unit>
-    <unit id="8444357030817068113">
-      <segment>
-        <source>Una cuenta de Meta Business a tu nombre: te guiamos para crearla y Meta puede pedir verificar tu negocio, lo que puede tardar días</source>
       </segment>
     </unit>
     <unit id="8448234009614856650">

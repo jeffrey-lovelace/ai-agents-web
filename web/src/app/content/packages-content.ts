@@ -12,7 +12,7 @@ const SUPPORT_PRICE = MONTHLY_SUPPORT.priceMonthly;
 /** The words of each package. Its numbers are in `package-catalog.ts`. */
 // Shared by both WhatsApp packages. Sources for each claim are in docs/context/business.md.
 const WHATSAPP_NUMBER = $localize`Un número propio que pueda recibir un código de verificación por SMS o mensaje de voz`;
-const META_BUSINESS_ACCOUNT = $localize`Una cuenta de Meta Business a tu nombre: te guiamos para crearla y Meta puede pedir verificar tu negocio, lo que puede tardar días`;
+const META_BUSINESS_ACCOUNT = $localize`Los datos de tu negocio para crear contigo tu cuenta de Meta Business, a tu nombre: Meta puede pedir verificarlos, lo que puede tardar días`;
 const RUNNING_COSTS_PAYMENT = $localize`Un método de pago en Meta y en el proveedor de IA: Meta cobra algunos mensajes según sus tarifas vigentes`;
 
 export const PACKAGE_TEXTS: Readonly<Record<PackageId, PackageText>> = {
@@ -25,7 +25,7 @@ export const PACKAGE_TEXTS: Readonly<Record<PackageId, PackageText>> = {
       $localize`Traspaso a una persona cuando el agente no sabe`,
     ],
     excludes: [
-      $localize`Pagos`,
+      $localize`Cobrar a tus clientes por el chat`,
       $localize`Conexión con sistemas de ventas`,
       $localize`Otros canales`,
       $localize`Otros idiomas`,
@@ -47,7 +47,7 @@ export const PACKAGE_TEXTS: Readonly<Record<PackageId, PackageText>> = {
       $localize`Hasta 5 servicios`,
     ],
     excludes: [
-      $localize`Pagos`,
+      $localize`Cobrar a tus clientes por el chat`,
       $localize`Campañas de recordatorios`,
       $localize`Varios calendarios o sucursales`,
     ],

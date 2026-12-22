@@ -588,6 +588,12 @@
         <target>What comes in</target>
       </segment>
     </unit>
+    <unit id="3635922280616429452">
+      <segment state="translated">
+        <source>Cobrar a tus clientes por el chat</source>
+        <target>Charging your customers through the chat</target>
+      </segment>
+    </unit>
     <unit id="3658918493963331526">
       <segment state="translated">
         <source>Los mensajes que escribe tu cliente son gratis.</source>
@@ -954,12 +960,6 @@
         <target>AI usage</target>
       </segment>
     </unit>
-    <unit id="5662999609624586980">
-      <segment state="translated">
-        <source>El soporte se paga por mes adelantado y no es reembolsable. El mes ya pagado corre hasta su fin. Te confirmamos por correo la fecha en que termina.</source>
-        <target>Support is paid monthly in advance and is not refundable. The month you have paid for runs to its end. We confirm by email the date on which it ends.</target>
-      </segment>
-    </unit>
     <unit id="5703789394938798274">
       <segment state="translated">
         <source>Aparte del pago único: soporte de <ph id="0" equiv="price" disp="SUPPORT_PRICE"/> USD al mes, a nosotros, con el primer mes incluido. WhatsApp se paga a Meta y la IA a tu proveedor, desde tu cuenta.</source>
@@ -1168,6 +1168,12 @@
       <segment state="translated">
         <source>Podemos conectar agendas, correo, planillas y sistemas con API. Dinos cuáles usas y te confirmamos si se puede.</source>
         <target>We can connect calendars, email, spreadsheets and systems with an API. Tell us which ones you use and we will confirm whether it is possible.</target>
+      </segment>
+    </unit>
+    <unit id="657141827453247920">
+      <segment state="translated">
+        <source>El soporte se paga por mes adelantado y no es reembolsable. El mes ya pagado corre hasta su fin, y ahí el agente deja de funcionar. Te confirmamos la fecha por correo.</source>
+        <target>Support is paid monthly in advance and is not refundable. The month already paid runs to its end, and then the agent stops working. We confirm the date by email.</target>
       </segment>
     </unit>
     <unit id="65806099342243534">
@@ -1470,6 +1476,12 @@
         <target>One channel: WhatsApp or chat on your website</target>
       </segment>
     </unit>
+    <unit id="8130669884981424328">
+      <segment state="translated">
+        <source>Los datos de tu negocio para crear contigo tu cuenta de Meta Business, a tu nombre: Meta puede pedir verificarlos, lo que puede tardar días</source>
+        <target>Your business details, so that we create your Meta Business account with you, in your name: Meta may ask to verify them, which can take days</target>
+      </segment>
+    </unit>
     <unit id="8182634170800383872">
       <segment state="translated">
         <source>Sistemas de contabilidad</source>
@@ -1540,12 +1552,6 @@
       <segment state="translated">
         <source>Contacto</source>
         <target>Contact</target>
-      </segment>
-    </unit>
-    <unit id="8444357030817068113">
-      <segment state="translated">
-        <source>Una cuenta de Meta Business a tu nombre: te guiamos para crearla y Meta puede pedir verificar tu negocio, lo que puede tardar días</source>
-        <target>A Meta Business account in your name: we guide you to create it, and Meta may ask to verify your business, which can take days</target>
       </segment>
     </unit>
     <unit id="8448234009614856650">

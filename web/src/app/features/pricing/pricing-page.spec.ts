@@ -150,8 +150,17 @@ describe('PricingPage', () => {
   });
 
   it('promises no refund anywhere in the page', () => {
-    expect(element.textContent?.toLowerCase() ?? '').not.toMatch(/reembolso|refund(?!able)/);
+    const text = (element.textContent ?? '').replaceAll('El pago no se devuelve', '');
+    expect(text).not.toMatch(/reembols(?!ables?\b)|devolv|devuelv|devoluci/i);
     expect(element.textContent).toContain(PACKAGES_CONTENT.terms.payments[1]);
+  });
+
+  it('shows the sample support report and how to cancel support', () => {
+    const report = element.querySelector('app-support-report')?.textContent ?? '';
+    const { heading, sample, cancel } = SITE_CONTENT.pricing.supportReport;
+    for (const text of [heading, sample.notice, cancel.heading, ...cancel.steps, cancel.notice]) {
+      expect(report).toContain(text);
+    }
   });
 
   it('says that every customer pays the same amount, from any country', () => {
