@@ -110,7 +110,8 @@ page of that run in GitHub Actions.
 ### 1.5 Previews of pull requests
 
 They need their own identity, because they run before the review. It can read the dev group and publish to the
-dev site, and nothing else. Do this after the first deployment, when the site exists, and in the same Cloud
+dev site, and nothing else. Contributor is scoped to the site alone: Website Contributor covers `Microsoft.Web/sites`, not
+`staticSites`, and cannot read the deployment token. Do this after the first deployment, when the site exists, and in the same Cloud
 Shell session, or run the first blocks of 1.1 and 1.2 again for the variables and the function.
 
 ```bash
@@ -120,7 +121,7 @@ SITE_ID=$(az staticwebapp list --resource-group rg-aiagents-dev --query '[0].id'
 az role assignment create --assignee-object-id "$SP_ID" --assignee-principal-type ServicePrincipal \
   --role Reader --scope "/subscriptions/$SUBSCRIPTION_ID/resourceGroups/rg-aiagents-dev"
 az role assignment create --assignee-object-id "$SP_ID" --assignee-principal-type ServicePrincipal \
-  --role 'Website Contributor' --scope "$SITE_ID"
+  --role Contributor --scope "$SITE_ID"
 echo "preview: AZURE_CLIENT_ID=$APP_ID"
 ```
 
