@@ -53,7 +53,8 @@ describe('ContactForm', () => {
       throw new Error(`Missing field: ${id}`);
     }
     control.value = value;
-    control.dispatchEvent(new Event(control instanceof HTMLSelectElement ? 'change' : 'input'));
+    const type = control instanceof HTMLSelectElement ? 'change' : 'input';
+    control.dispatchEvent(new Event(type, { bubbles: true }));
   }
 
   async function submit(): Promise<void> {
@@ -78,6 +79,12 @@ describe('ContactForm', () => {
     http.expectOne(`${API_URL}/api/contact`).flush(null, { status: 202, statusText: 'Accepted' });
 
     expect(counted).toEqual(['formStarted', 'formSent']);
+  });
+
+  it('counts a start before anything is sent', () => {
+    fill('name', 'A');
+
+    expect(counted).toEqual(['formStarted']);
   });
 
   it('counts a send that fails', async () => {

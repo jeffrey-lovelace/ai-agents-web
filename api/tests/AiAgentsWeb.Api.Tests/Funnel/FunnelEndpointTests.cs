@@ -4,6 +4,8 @@ using System.Text;
 using AiAgentsWeb.Api.Funnel;
 using AiAgentsWeb.Api.Funnel.Storage;
 using Azure;
+using Azure.Core.Pipeline;
+using Azure.Data.Tables;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
@@ -95,6 +97,49 @@ public sealed class FunnelEndpointTests : IDisposable
         using var response = await client.PostAsJsonAsync(Endpoint, request, CancellationToken);
 
         Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
+    }
+
+    // The real client, because the exception it throws after its retries is not the one of a refused request.
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task Table_that_cannot_be_reached_still_answers_the_visitor(bool hangs)
+    {
+        using var handler = new UnreachableTable(hangs);
+        using var http = new HttpClient(handler);
+        var options = new TableClientOptions { Transport = new HttpClientTransport(http) };
+        options.Retry.MaxRetries = 1;
+        options.Retry.Delay = TimeSpan.Zero;
+        options.Retry.NetworkTimeout = TimeSpan.FromMilliseconds(100);
+        using var store = new TableFunnelCounterStore(new TableClient(
+            new Uri("https://account.table.core.windows.net"), "FunnelCounts", new FixedCredential(), options));
+        using var client = _factory
+            .WithWebHostBuilder(host => host.ConfigureTestServices(services =>
+                services.AddSingleton<IFunnelCounterStore>(store)))
+            .CreateClient();
+        var request = new FunnelEventRequest { Event = "formSent", Language = "en", Source = "other" };
+
+        using var response = await client.PostAsJsonAsync(Endpoint, request, CancellationToken);
+
+        Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
+        Assert.Equal(2, handler.Attempts);
+    }
+
+    private sealed class UnreachableTable(bool hangs) : HttpMessageHandler
+    {
+        public int Attempts { get; private set; }
+
+        protected override async Task<HttpResponseMessage> SendAsync(
+            HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            Attempts++;
+            if (hangs)
+            {
+                await Task.Delay(Timeout.Infinite, cancellationToken);
+            }
+
+            throw new HttpRequestException("Connection refused.");
+        }
     }
 
     private sealed class FailingStore : IFunnelCounterStore

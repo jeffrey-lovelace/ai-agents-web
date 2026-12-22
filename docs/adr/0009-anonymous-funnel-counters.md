@@ -33,7 +33,6 @@ Azure sign-in; the API has no way to read them.
 ## Consequences
 
 - Anyone can send counts within the rate limit, so they show trends, not exact numbers.
-- A count is lost when the table fails, or after 8 conflicts with another instance.
-- Any new writer to this account must avoid `InsertEntity` too. The spend ledger of the demo
-  ([ADR 8](0008-live-demo-agent-on-foundry.md)) still adds the row of each day with it, so it can send one false
-  notice a day until it changes.
+- A count is lost when the table fails, when it waits over 2 seconds for its turn, or after 8 conflicts with
+  another instance.
+- Any new writer to this account must avoid `InsertEntity` too.

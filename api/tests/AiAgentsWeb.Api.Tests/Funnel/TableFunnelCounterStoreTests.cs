@@ -3,7 +3,6 @@ using System.Text;
 using AiAgentsWeb.Api.Funnel;
 using AiAgentsWeb.Api.Funnel.Storage;
 using Azure;
-using Azure.Core;
 using Azure.Core.Pipeline;
 using Azure.Data.Tables;
 
@@ -75,6 +74,23 @@ public sealed class TableFunnelCounterStoreTests
         Assert.Equal(0, table.StaleUpdates);
     }
 
+    [Fact]
+    public async Task Count_that_waits_too_long_for_its_turn_is_dropped()
+    {
+        var table = new FakeTableClient();
+        using var store = new TableFunnelCounterStore(table, TimeSpan.FromMilliseconds(20));
+        await store.IncrementAsync(Day, Sent, CancellationToken);
+        var release = new TaskCompletionSource();
+        table.BeforeNextUpdate = () => release.Task;
+        var slow = store.IncrementAsync(Day, Sent, CancellationToken);
+
+        await Assert.ThrowsAsync<TimeoutException>(() => store.IncrementAsync(Day, Sent, CancellationToken));
+        release.SetResult();
+        await slow;
+
+        Assert.Equal(2, Assert.Single(table.Rows.Values).GetInt64("formSent"));
+    }
+
     // The contact notice emails the owner on InsertEntity, which the Table service runs for a POST. This runs the
     // real client, so it fails if the store or the SDK ever starts inserting.
     [Fact]
@@ -90,16 +106,6 @@ public sealed class TableFunnelCounterStoreTests
 
         // Read, InsertOrMergeEntity (PATCH without If-Match), read, UpdateEntity (PUT with If-Match).
         Assert.Equal(["GET", "PATCH", "GET", "PUT If-Match"], handler.Requests);
-    }
-
-    private sealed class FixedCredential : TokenCredential
-    {
-        public override AccessToken GetToken(TokenRequestContext requestContext, CancellationToken cancellationToken) =>
-            new("token", DateTimeOffset.MaxValue);
-
-        public override ValueTask<AccessToken> GetTokenAsync(
-            TokenRequestContext requestContext, CancellationToken cancellationToken) =>
-            ValueTask.FromResult(GetToken(requestContext, cancellationToken));
     }
 
     private sealed class RecordingTableService : HttpMessageHandler

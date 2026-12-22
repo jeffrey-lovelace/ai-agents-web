@@ -9,19 +9,27 @@ namespace AiAgentsWeb.Api.Funnel.Storage;
 /// day. Rows are never inserted: the contact notice emails the owner on every InsertEntity of the storage
 /// account (ADR 9), so this store only uses InsertOrMergeEntity and UpdateEntity.
 /// </summary>
-public sealed class TableFunnelCounterStore(TableClient tableClient) : IFunnelCounterStore, IDisposable
+public sealed class TableFunnelCounterStore(TableClient tableClient, TimeSpan? longestWait = null)
+    : IFunnelCounterStore, IDisposable
 {
     public const int MaxAttempts = 8;
 
     // Calls of this instance take turns, so only another instance can make the ETag stale.
     private readonly SemaphoreSlim _turn = new(1, 1);
 
+    // Bounded, so requests do not line up behind a slow table.
+    private readonly TimeSpan _longestWait = longestWait ?? TimeSpan.FromSeconds(2);
+
     public async Task IncrementAsync(DateOnly day, FunnelEventRequest counted, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(counted);
         var (partitionKey, rowKey) = KeysOf(day, counted);
 
-        await _turn.WaitAsync(cancellationToken);
+        if (!await _turn.WaitAsync(_longestWait, cancellationToken))
+        {
+            throw new TimeoutException("The counter was busy for too long.");
+        }
+
         try
         {
             for (var attempt = 1; ; attempt++)

@@ -46,7 +46,8 @@ describe('FirstTaskGuide', () => {
   function fill(selector: string, value: string): void {
     const control = find<HTMLInputElement>(selector);
     control.value = value;
-    control.dispatchEvent(new Event(control.tagName === 'SELECT' ? 'change' : 'input'));
+    const type = control.tagName === 'SELECT' ? 'change' : 'input';
+    control.dispatchEvent(new Event(type, { bubbles: true }));
   }
 
   async function choose(steps: number, information: number): Promise<void> {
@@ -73,6 +74,12 @@ describe('FirstTaskGuide', () => {
     }
 
     expect(counted).toEqual(['guideStarted', 'guideFinished']);
+  });
+
+  it('counts a start before the result is asked for', () => {
+    fill('#hours', '2');
+
+    expect(counted).toEqual(['guideStarted']);
   });
 
   it('groups the options, so the arrow keys move inside each question', () => {

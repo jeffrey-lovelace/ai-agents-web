@@ -28,7 +28,9 @@ public static partial class FunnelEndpoints
         {
             await store.IncrementAsync(day, request, cancellationToken);
         }
-        catch (Exception exception) when (exception is RequestFailedException or AuthenticationFailedException)
+        // After its retries, the client throws AggregateException for a timeout or a refused connection.
+        catch (Exception exception) when (exception is RequestFailedException or AuthenticationFailedException
+            or AggregateException or TimeoutException)
         {
             // A lost count is not the visitor's problem. Only the status: the exception text can quote the row.
             LogCountLost(loggers.CreateLogger(typeof(FunnelEndpoints)), (exception as RequestFailedException)?.Status ?? 0);
