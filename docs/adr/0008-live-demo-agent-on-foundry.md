@@ -42,9 +42,8 @@ browser holds the history and sends it each turn.
 - Response 200: `reply`, `bookedSlot` (one of the free slots, or null), `visitorMessagesLeft` and `filtered`.
   `filtered` is always present and true when the content filter stopped the prompt or the answer. The browser then
   shows the exchange but leaves both messages out of the history it sends next, so one filtered message does not get
-  every later turn filtered and charged. The server counts from that history, so the exchange does not use one of the
-  12 messages of the conversation (it does use one of the visitor's 36 a day), and when it was the first one, the next
-  message counts as a new conversation.
+  every later turn filtered and charged. The web still takes the exchange off the visitor's
+  12 messages, although the server, which counts from that history, would allow one more.
 - Failures are ProblemDetails with a `code` and no visitor text (ADR 6): 400 `invalid`, 429
   `conversation_limit` or `visitor_limit`, 503 `daily_limit` or `ledger_unavailable`, 502 `provider_failed`, 504 `provider_timeout`
   (after 20 seconds). The browser keeps the history, so "try again" resends the same turn.
@@ -110,7 +109,8 @@ page language, which says what the agent can help with and books nothing. The in
 Portuguese, and `language` only when the visitor's messages do not show one of them. Clinic facts are written once; the model translates them.
 
 **Daily limit reached.** The web shows the recorded example conversation from its content, labeled as recorded,
-then the package and the restart action. No provider call, so it costs nothing.
+then the package. It offers no restart, because a new conversation would meet the same limit. No provider call, so
+it costs nothing.
 
 **Tests before each release.** About 12 fixed conversations in the API test project, tagged `LiveDemo`, cover each
 acceptance criterion: covered question in each language, booking, taken slot, out of scope, medical question,
