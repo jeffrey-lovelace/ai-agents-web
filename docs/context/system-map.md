@@ -54,7 +54,7 @@ settings must allow it.
 - `POST /api/contact`: 202 accepted, 400 invalid, 429 too many. `GET /health`.
 - `POST /api/demo/messages` ([ADR 8](../adr/0008-live-demo-agent-on-foundry.md)): the browser sends the whole
   conversation; refusals are ProblemDetails with a `code`. Order: validation, 12 visitor messages, visitor allowance
-  per IP in memory, `DemoSpend` daily limit (reserve the worst case, settle after), model. Prices, limits and timeout in `Demo` settings; the clinic and
+  per IP in memory, `DemoSpend` daily limit (reserve what the call can cost, settle after), model. Prices, limits and timeout in `Demo` settings; the clinic and
   rules in `DemoClinicInstructions` (raise its `Version`). Development uses `ScriptedDemoChatClient`, no Azure.
 - Order: CORS, rate limit per IP (5 every 10 minutes), validation, `ISpamRule` checks, store.
 - A message needs a `ContactReason`. Rows stored before it existed have `Phone`, `PreferredDate` and `PreferredTime` instead.

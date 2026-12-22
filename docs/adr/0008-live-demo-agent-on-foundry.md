@@ -93,7 +93,7 @@ tests), `IDemoSpendLedger` (Table Storage, in memory in Development) and `TimePr
    `ledger_unavailable` and the model is not called; if it fails after, the reply is still sent and the reservation
    stays, which overstates the spend. The only spend above the limit is the real cost of a call over its reservation,
    which the token limits rule out. Limits: 1 USD in prod, 0.25 in dev.
-4. Output: at most 300 tokens per answer.
+4. Output: at most 400 tokens per answer.
 
 **No text kept.** The ledger holds counts only. Logs hold the outcome, token counts and duration. Request bodies
 are never logged, and validation errors do not echo input. The page says that it is an AI, that the clinic is
