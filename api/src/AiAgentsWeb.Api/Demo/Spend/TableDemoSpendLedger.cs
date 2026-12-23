@@ -1,6 +1,7 @@
 using System.Globalization;
 using AiAgentsWeb.Api.Demo.Agent;
 using Azure;
+using Azure.Core;
 using Azure.Data.Tables;
 using Azure.Identity;
 
@@ -20,6 +21,12 @@ public sealed class TableDemoSpendLedger(TableClient tableClient) : IDemoSpendLe
     private const string CostMicroUsd = nameof(CostMicroUsd);
     private const string Calls = nameof(Calls);
 
+    /// <summary>Builds its own client, which must not repeat a conditional write.</summary>
+    public TableDemoSpendLedger(Uri tableServiceUri, string tableName, TokenCredential credential, TableClientOptions? options = null)
+        : this(new TableClient(tableServiceUri, tableName, credential, WithoutRepeatedWrites(options ?? new TableClientOptions())))
+    {
+    }
+
     public async Task<long> GetSpentMicroUsdAsync(DateOnly day, CancellationToken cancellationToken)
     {
         try
@@ -27,7 +34,7 @@ public sealed class TableDemoSpendLedger(TableClient tableClient) : IDemoSpendLe
             var row = await ReadAsync(day, cancellationToken);
             return row?.GetInt64(CostMicroUsd) ?? 0;
         }
-        catch (Exception exception) when (IsStoreFailure(exception))
+        catch (Exception exception) when (IsStoreFailure(exception, cancellationToken))
         {
             throw Failure(exception);
         }
@@ -70,10 +77,16 @@ public sealed class TableDemoSpendLedger(TableClient tableClient) : IDemoSpendLe
         }, cancellationToken);
     }
 
+    private static TableClientOptions WithoutRepeatedWrites(TableClientOptions options)
+    {
+        options.RetryPolicy = new UnrepeatedConditionalWritePolicy();
+        return options;
+    }
+
     public static (string PartitionKey, string RowKey) KeysOf(DateOnly day) =>
         (day.ToString("yyyy-MM", CultureInfo.InvariantCulture), day.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture));
 
-    /// <summary>Applies the change to the day's row; false from the change means nothing is written.</summary>
+    /// <summary>Applies the change to the day's row; false from the change means the change is not written.</summary>
     private async Task<bool> UpdateAsync(DateOnly day, Func<TableEntity, bool> change, CancellationToken cancellationToken)
     {
         try
@@ -92,7 +105,7 @@ public sealed class TableDemoSpendLedger(TableClient tableClient) : IDemoSpendLe
                 }
             }
         }
-        catch (Exception exception) when (IsStoreFailure(exception))
+        catch (Exception exception) when (IsStoreFailure(exception, cancellationToken))
         {
             throw Failure(exception);
         }
@@ -100,20 +113,7 @@ public sealed class TableDemoSpendLedger(TableClient tableClient) : IDemoSpendLe
 
     private async Task<bool> WriteAsync(DateOnly day, Func<TableEntity, bool> change, CancellationToken cancellationToken)
     {
-        var row = await ReadAsync(day, cancellationToken);
-        if (row is null)
-        {
-            var (partitionKey, rowKey) = KeysOf(day);
-            row = new TableEntity(partitionKey, rowKey);
-            if (!change(row))
-            {
-                return false;
-            }
-
-            await tableClient.AddEntityAsync(row, cancellationToken);
-            return true;
-        }
-
+        var row = await ReadAsync(day, cancellationToken) ?? await CreateAsync(day, cancellationToken);
         if (!change(row))
         {
             return false;
@@ -121,6 +121,16 @@ public sealed class TableDemoSpendLedger(TableClient tableClient) : IDemoSpendLe
 
         await tableClient.UpdateEntityAsync(row, row.ETag, TableUpdateMode.Replace, cancellationToken);
         return true;
+    }
+
+    // Never an insert: the contact notice emails the owner on every InsertEntity of the storage account. Merging
+    // only the keys creates the row, and keeps what another call wrote if it created the row first.
+    private async Task<TableEntity> CreateAsync(DateOnly day, CancellationToken cancellationToken)
+    {
+        var (partitionKey, rowKey) = KeysOf(day);
+        await tableClient.UpsertEntityAsync(new TableEntity(partitionKey, rowKey), TableUpdateMode.Merge, cancellationToken);
+        return await ReadAsync(day, cancellationToken)
+            ?? throw new RequestFailedException(StatusCodes.Status404NotFound, "The day's row is missing.");
     }
 
     private async Task<TableEntity?> ReadAsync(DateOnly day, CancellationToken cancellationToken)
@@ -131,13 +141,17 @@ public sealed class TableDemoSpendLedger(TableClient tableClient) : IDemoSpendLe
         return response.HasValue ? response.Value : null;
     }
 
-    private static bool IsStoreFailure(Exception exception) => exception is RequestFailedException or AuthenticationFailedException;
+    // Besides an answer with an error status: exhausted retries throw AggregateException, a body cut short
+    // IOException, and a network timeout a cancellation the caller did not ask for.
+    private static bool IsStoreFailure(Exception exception, CancellationToken cancellationToken) =>
+        exception is RequestFailedException or AuthenticationFailedException or AggregateException or IOException
+        || (exception is OperationCanceledException && !cancellationToken.IsCancellationRequested);
 
     // Only the status: the exception text of a failed request can quote the row.
     private static DemoLedgerException Failure(Exception exception) => new(
         $"The spend ledger failed with status {(exception as RequestFailedException)?.Status ?? 0}.", exception);
 
-    // 409: another call added the day's row first. 412: another call updated it since we read it.
+    // Another call wrote the row since we read it.
     private static bool IsLostRace(RequestFailedException exception) =>
-        exception.Status is StatusCodes.Status409Conflict or StatusCodes.Status412PreconditionFailed;
+        exception.Status == StatusCodes.Status412PreconditionFailed;
 }

@@ -3,7 +3,6 @@ using AiAgentsWeb.Api.Demo;
 using AiAgentsWeb.Api.Demo.Agent;
 using AiAgentsWeb.Api.Demo.Spend;
 using Azure.Core;
-using Azure.Data.Tables;
 using Azure.Identity;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 
@@ -69,8 +68,8 @@ public static class DemoServiceCollectionExtensions
 
         if (tableServiceUri is not null && !string.IsNullOrWhiteSpace(options.SpendTableName))
         {
-            var tableClient = new TableClient(tableServiceUri, options.SpendTableName, new DefaultAzureCredential());
-            return services.AddSingleton<IDemoSpendLedger>(new TableDemoSpendLedger(tableClient));
+            return services.AddSingleton<IDemoSpendLedger>(
+                new TableDemoSpendLedger(tableServiceUri, options.SpendTableName, new DefaultAzureCredential()));
         }
 
         RequireDevelopment(environment, nameof(DemoOptions.SpendTableName));
