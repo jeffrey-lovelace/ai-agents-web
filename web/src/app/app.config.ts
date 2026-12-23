@@ -1,6 +1,11 @@
 import { LocationStrategy } from '@angular/common';
 import { provideHttpClient, withFetch } from '@angular/common/http';
-import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import {
+  ApplicationConfig,
+  inject,
+  provideBrowserGlobalErrorListeners,
+  provideEnvironmentInitializer,
+} from '@angular/core';
 import {
   provideClientHydration,
   withI18nSupport,
@@ -8,6 +13,7 @@ import {
 } from '@angular/platform-browser';
 import { provideRouter, TitleStrategy, withInMemoryScrolling } from '@angular/router';
 import { routes } from './app.routes';
+import { PageViewCounter } from './core/funnel/page-view-counter';
 import { SiteLocationStrategy } from './core/routing/site-location-strategy';
 import { PageMetadataStrategy } from './core/seo/page-metadata-strategy';
 
@@ -24,5 +30,6 @@ export const appConfig: ApplicationConfig = {
     // components with i18n texts are drawn twice.
     provideClientHydration(withNoIncrementalHydration(), withI18nSupport()),
     { provide: TitleStrategy, useExisting: PageMetadataStrategy },
+    provideEnvironmentInitializer(() => inject(PageViewCounter).start()),
   ],
 };

@@ -2,6 +2,7 @@ import { afterNextRender, Component, ElementRef, Injector, LOCALE_ID, inject } f
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ContactDraftStore } from '../../core/contact-draft/contact-draft-store';
+import { FunnelCounter } from '../../core/funnel/funnel-counter';
 import { PageLinkPipe } from '../../core/i18n/page-link';
 import { PACKAGE_TERMS, PRODUCTION_BUILD } from '../../core/pricing/package-tokens';
 import { PACKAGE_TEXTS } from '../../content/packages-content';
@@ -123,6 +124,7 @@ import { SupportReport } from './support-report';
 export class PricingPage {
   private readonly draftStore = inject(ContactDraftStore);
   private readonly shownAt = Date.now();
+  private readonly funnel = inject(FunnelCounter);
   protected readonly page = SITE_CONTENT.pages.pricing;
   protected readonly pricing = SITE_CONTENT.pricing;
   protected readonly packages = SITE_CONTENT.pricing.packages;
@@ -154,6 +156,7 @@ export class PricingPage {
 
   /** Leaves a message for the contact form, which the visitor can edit. */
   protected requestPackage(view: PackageView): void {
+    this.funnel.count('packageSelected');
     const line = this.packages.request.message(view.name);
     const draft = this.draftStore.read();
     if (!draft) {
