@@ -14,7 +14,7 @@ row. At two, run the `retrospective` skill.
 | Contact alert could stay silent on the first request after a quiet day                                        | infra  | 1     | 2026-12-16 | Resolved: five minute window                                               |
 | Agent instructions contradicted each other between lead and approver                                          | agents | 1     | 2026-12-16 | Resolved in both files                                                     |
 | An owner decision given with the requirement was left out of the visitor text                                 | web    | 1     | 2026-12-17 | Resolved: spec checks the account setup text                               |
-| A component called new behavior that no test covered, so removing the call kept every test green              | web    | 1     | 2026-12-17 | Resolved: component tests through an injected service                      |
+| A component called new behavior that no test covered, so removing the call kept every test green              | web    | 2     | 2026-12-22 | Resolved: component tests; the page spec checks the support report          |
 | Machine translations could reach prod visitors with no fluent review                                          | web    | 1     | 2026-12-17 | Resolved: `check-languages --release` in the prod deployment               |
 | Home links and the router used `/en/` and `/pt/`, which Static Web Apps redirects                             | web    | 1     | 2026-12-17 | Resolved: `SiteLocationStrategy`, checked in `check-languages`             |
 | A CSS token used in components was never defined, so price cards had no padding and no check failed | web | 1 | 2026-12-18 | Resolved: `--space-5` defined |
