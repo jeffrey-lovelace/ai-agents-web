@@ -19,6 +19,7 @@ requests from forks to the owner, without a label. Check each point yourself, an
 1. `gh pr checks <number>`: every required check passed, including CodeQL and dependency review. Pending is
    not passed. There are no merge conflicts.
 2. If behavior changes, review and QA reports exist for this commit, with no open blocker or important finding.
+   Read them with `node scripts/owner-comments.mjs <number> --agents`.
    If it does not, such as in a copy or docs change, confirm that in the diff instead.
 3. `gh pr diff <number>`: the change does what the requirement says, nothing more, and follows the rules.
 4. No secrets or personal data, no weaker check, CSP, permission or test.
