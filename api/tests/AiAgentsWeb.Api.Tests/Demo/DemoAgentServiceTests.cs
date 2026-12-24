@@ -1,7 +1,9 @@
+using System.Net;
 using AiAgentsWeb.Api.Demo;
 using AiAgentsWeb.Api.Demo.Agent;
 using AiAgentsWeb.Api.Demo.Spend;
 using Azure;
+using Azure.Core;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 
@@ -9,9 +11,6 @@ namespace AiAgentsWeb.Api.Tests.Demo;
 
 public sealed class DemoAgentServiceTests : IDisposable
 {
-    // 30,000 input tokens x 0.825 + 400 output tokens x 4.95, in micro-USD.
-    private const long WorstCaseCall = 26_730;
-
     private readonly InMemoryDemoSpendLedger _ledger = new();
     private readonly FakeDemoChatClient _chat = new();
     private readonly IOptions<DemoOptions> _options = Limits(dailyLimitUsd: 0.25m);
@@ -37,7 +36,7 @@ public sealed class DemoAgentServiceTests : IDisposable
     public void Dispose() => _allowance.Dispose();
 
     [Fact]
-    public async Task Visitor_who_leaves_while_the_model_answers_is_still_charged_the_worst_case()
+    public async Task Visitor_who_leaves_while_the_model_answers_is_still_charged_the_reservation()
     {
         using var left = new CancellationTokenSource();
         _chat.Answer = async (_, token) =>
@@ -50,7 +49,7 @@ public sealed class DemoAgentServiceTests : IDisposable
         await Assert.ThrowsAnyAsync<OperationCanceledException>(
             () => Service().ReplyAsync(DemoRequests.First(), "1.1.1.1", left.Token));
 
-        Assert.Equal(WorstCaseCall, await _ledger.GetSpentMicroUsdAsync(Today, CancellationToken));
+        Assert.Equal(Reserved(DemoRequests.First()), await _ledger.GetSpentMicroUsdAsync(Today, CancellationToken));
     }
 
     [Fact]
@@ -71,7 +70,8 @@ public sealed class DemoAgentServiceTests : IDisposable
     [Fact]
     public async Task Calls_at_the_same_time_cannot_pass_the_daily_limit_together()
     {
-        // The limit is 250,000 micro-USD and a held call is 26,730, so 9 fit and the 10th would not.
+        // Nothing settles until every call has reserved, so what fits is what runs at the same time.
+        var fit = (int)(250_000 / Reserved(DemoRequests.First()));
         _chat.Answer = async (_, token) =>
         {
             await Task.Delay(100, token);
@@ -79,21 +79,56 @@ public sealed class DemoAgentServiceTests : IDisposable
         };
         var service = Service();
 
-        var outcomes = await Task.WhenAll(Enumerable.Range(1, 20)
+        // An ordinary first message holds under half a cent, so dev takes about fifty at once.
+        Assert.InRange(fit, 45, 60);
+        var outcomes = await Task.WhenAll(Enumerable.Range(1, 100)
             .Select(visitor => service.ReplyAsync(DemoRequests.First(), $"10.0.0.{visitor}", CancellationToken)));
 
-        Assert.Equal(9, outcomes.Count(outcome => outcome.Reply is not null));
+        Assert.Equal(fit, outcomes.Count(outcome => outcome.Reply is not null));
         Assert.All(outcomes.Where(outcome => outcome.Reply is null), outcome => Assert.Same(DemoRefusal.DailyLimit, outcome.Refusal));
-        Assert.Equal(9, _chat.Prompts.Count);
-        Assert.Equal(9 * 3_053, await _ledger.GetSpentMicroUsdAsync(Today, CancellationToken));
+        Assert.Equal(fit, _chat.Prompts.Count);
+        Assert.Equal(fit * 3_053, await _ledger.GetSpentMicroUsdAsync(Today, CancellationToken));
+    }
+
+    // Three full conversations with the longest visitor messages: all one visitor may send in a day.
+    [Fact]
+    public async Task A_day_of_filtered_prompts_from_one_visitor_stays_well_under_the_prod_limit()
+    {
+        var service = Service(FilteringClient(), limits: Limits(dailyLimitUsd: 1m));
+
+        for (var message = 0; message < 36; message++)
+        {
+            var request = DemoRequests.First() with { Messages = LongConversation((message % 12) + 1) };
+            Assert.NotNull((await service.ReplyAsync(request, "1.1.1.1", CancellationToken)).Reply);
+        }
+
+        // A quarter of the 1 USD of prod.
+        Assert.InRange(await _ledger.GetSpentMicroUsdAsync(Today, CancellationToken), 1, 250_000);
+    }
+
+    [Fact]
+    public async Task Filtered_prompts_cannot_pass_the_daily_limit()
+    {
+        var service = Service(FilteringClient());
+        var request = DemoRequests.First() with { Messages = LongConversation(12) };
+
+        var outcomes = new List<DemoOutcome>();
+        for (var visitor = 1; visitor <= 60; visitor++)
+        {
+            outcomes.Add(await service.ReplyAsync(request, $"10.0.0.{visitor}", CancellationToken));
+        }
+
+        Assert.Same(DemoRefusal.DailyLimit, outcomes[^1].Refusal);
+        Assert.InRange(await _ledger.GetSpentMicroUsdAsync(Today, CancellationToken), 1, 250_000);
     }
 
     [Fact]
     public async Task Of_two_first_calls_of_a_day_only_the_one_that_fits_reaches_the_model()
     {
         var table = new TableDemoSpendLedgerTests.FakeTableClient { ReadsAtOnce = 2 };
-        // 29,000 micro-USD fit one held call, and not a second one even after the first settles at 3,053.
-        var service = Service(new TableDemoSpendLedger(table), Limits(dailyLimitUsd: 0.029m));
+        // Room for one held call and 2,270 micro-USD more: not a second one, even after the first settles at 3,053.
+        var limit = (Reserved(DemoRequests.First()) + 2_270) / 1_000_000m;
+        var service = Service(ledger: new TableDemoSpendLedger(table), limits: Limits(limit));
 
         var outcomes = await Task.WhenAll(Enumerable.Range(1, 2)
             .Select(visitor => service.ReplyAsync(DemoRequests.First(), $"10.0.0.{visitor}", CancellationToken)));
@@ -115,13 +150,56 @@ public sealed class DemoAgentServiceTests : IDisposable
             LoseUpserts = loseUpserts,
         };
 
-        var outcome = await Service(new TableDemoSpendLedger(table))
+        var outcome = await Service(ledger: new TableDemoSpendLedger(table))
             .ReplyAsync(DemoRequests.First(), "1.1.1.1", CancellationToken);
 
         Assert.Same(DemoRefusal.LedgerUnavailable, outcome.Refusal);
         Assert.Empty(_chat.Prompts);
     }
 
-    private DemoAgentService Service(IDemoSpendLedger? ledger = null, IOptions<DemoOptions>? limits = null) => new(
-        _chat, ledger ?? _ledger, new DemoPricing(limits ?? _options), _allowance, TimeProvider.System, _options, NullLogger<DemoAgentService>.Instance);
+    private long Reserved(DemoMessageRequest request) =>
+        new DemoPricing(_options).ReservationMicroUsd(DemoPrompt.From(request, 400));
+
+    private static List<DemoChatMessage> LongConversation(int visitorMessages)
+    {
+        var text = new string('a', DemoMessageRequest.MaxVisitorTextLength);
+        var reply = DemoCompletion.Filtered("es", usage: null).Reply;
+        return [.. DemoRequests.WithVisitorMessages(visitorMessages).Messages!
+            .Select(message => message with { Text = message.IsFromVisitor ? text : reply })];
+    }
+
+    private static FoundryDemoChatClient FilteringClient()
+    {
+#pragma warning disable CA2000 // Lives as long as the test; it holds no resources.
+        var client = new HttpClient(new ContentFilterHandler());
+#pragma warning restore CA2000
+        var options = Options.Create(new DemoOptions { Endpoint = new Uri("https://ai-test.openai.azure.com/") });
+        return new FoundryDemoChatClient(client, new StaticCredential(), options);
+    }
+
+    private DemoAgentService Service(
+        IDemoChatClient? chatClient = null, IDemoSpendLedger? ledger = null, IOptions<DemoOptions>? limits = null)
+    {
+        limits ??= _options;
+        return new DemoAgentService(chatClient ?? _chat, ledger ?? _ledger, new DemoPricing(limits), _allowance,
+            TimeProvider.System, limits, NullLogger<DemoAgentService>.Instance);
+    }
+
+    private sealed class ContentFilterHandler : HttpMessageHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) =>
+            Task.FromResult(new HttpResponseMessage(HttpStatusCode.BadRequest)
+            {
+                Content = new StringContent("""{"error":{"code":"content_filter"}}"""),
+            });
+    }
+
+    private sealed class StaticCredential : TokenCredential
+    {
+        public override AccessToken GetToken(TokenRequestContext requestContext, CancellationToken cancellationToken) =>
+            new("token", DateTimeOffset.MaxValue);
+
+        public override ValueTask<AccessToken> GetTokenAsync(TokenRequestContext requestContext, CancellationToken cancellationToken) =>
+            ValueTask.FromResult(GetToken(requestContext, cancellationToken));
+    }
 }

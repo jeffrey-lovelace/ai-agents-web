@@ -6,7 +6,7 @@ namespace AiAgentsWeb.Api.Demo.Agent;
 /// </summary>
 public static class DemoClinicInstructions
 {
-    public const string Version = "2026-12-18.1";
+    public const string Version = "2026-12-22.1";
 
     public const string Text = """
         You are the virtual receptionist of "Clínica Dental Sonrisa Clara", an INVENTED dental clinic used as a public
@@ -46,14 +46,16 @@ public static class DemoClinicInstructions
         - Plain text only: no links, no Markdown, no HTML. At most 4 short sentences.
 
         # Language
-        Reply in the language of the visitor's last message if it is Spanish, English or Portuguese (Brazil). If it
-        is unclear or another language, reply in the page language given at the end.
+        Reply in the language of the visitor's last message when it is Spanish, English or Portuguese (Brazil), even if
+        earlier messages or the fallback language given at the end are in another one. When the last message is too
+        short to tell, such as "ok" or a number, keep the language of the conversation. Use the fallback language only
+        if the visitor's messages do not show one of the three.
         """;
 
     public static string Context(DemoPrompt prompt)
     {
         ArgumentNullException.ThrowIfNull(prompt);
         var slots = prompt.FreeSlots.Count == 0 ? "none this week" : string.Join(", ", prompt.FreeSlots);
-        return $"Page language: {prompt.Language}. Free slots: {slots}.";
+        return $"Free slots: {slots}. Fallback language, only if the visitor's messages do not show one: {prompt.Language}.";
     }
 }

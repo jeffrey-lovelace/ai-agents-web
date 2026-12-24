@@ -39,7 +39,12 @@ browser holds the history and sends it each turn.
 - Request: `language` (`es`, `en`, `pt`), `messages` (role `visitor` or `agent`, at most 12 visitor messages of
   500 characters and 12 agent messages of 1,500), and `freeSlots` (identifiers such as `tue-10:30`, at most 20,
   matched against a strict pattern so they cannot carry instructions).
-- Response 200: `reply`, `bookedSlot` (one of the free slots, or null) and `visitorMessagesLeft`.
+- Response 200: `reply`, `bookedSlot` (one of the free slots, or null), `visitorMessagesLeft` and `filtered`.
+  `filtered` is always present and true when the content filter stopped the prompt or the answer. The browser then
+  shows the exchange but leaves both messages out of the history it sends next, so one filtered message does not get
+  every later turn filtered and charged. The web still takes the exchange off the visitor's
+  12 messages, although the server, which counts from that history, would allow one more. It also uses one of the 36 a
+  day, and when it was the first one, the next message counts as a new conversation.
 - Failures are ProblemDetails with a `code` and no visitor text (ADR 6): 400 `invalid`, 429
   `conversation_limit` or `visitor_limit`, 503 `daily_limit` or `ledger_unavailable`, 502 `provider_failed`, 504 `provider_timeout`
   (after 20 seconds). The browser keeps the history, so "try again" resends the same turn.
@@ -68,17 +73,27 @@ tests), `IDemoSpendLedger` (Table Storage, in memory in Development) and `TimePr
    history only starts a new conversation, which limit 1 counts as above. The demo endpoint accepts a body of 64 KB;
    the rest of the API keeps 32 KB.
 3. Per day: the table `DemoSpend` has one row per UTC day with input, cached and output tokens and the cost in
-   micro-USD. Before the model runs the service reserves the worst case of one call with an ETag update: the
+   micro-USD. Before the model runs the service reserves the most that call can cost with an ETag update: the
    reservation succeeds only if the total stays within the limit, so calls at the same time cannot pass it together.
-   The worst case is 30,000 input tokens (one per character of the longest request, instructions included, which a
-   test keeps true) and 400 output tokens, about 0.027 USD. After the call the reservation is replaced by the cost
-   the provider reports. A call that times out or whose visitor leaves keeps the worst case as spent, because the
-   model may have run; a provider failure gives the reservation back. Settling uses no cancellation token, since the
-   model was already paid for. If the table fails before the call, the answer is 503 `ledger_unavailable` and the
-   model is not called; if it fails after, the reply is still sent and the reservation stays, which overstates the
-   spend. The only spend above the limit is the real cost of a call over its reservation, which the token limits
-   rule out. Limits: 1 USD in prod, 0.25 in dev.
-4. Output: at most 300 tokens per answer.
+   It is one input token per UTF-8 byte of the instructions, conversation and context actually sent, plus a margin
+   for message framing and the answer schema, all uncached, and 400 output tokens. That is about 0.005 USD for a
+   first message (about 50 calls at once in dev, 200 in prod), 0.025 for the longest history in plain Latin text and
+   0.064 in three-byte characters. After the call the reservation is replaced by the cost
+   the provider reports, also when the answer cannot be shown. The reservation is given back only when nothing was
+   sent (DNS, connection or TLS failure, no token) or the status shows nothing ran (400, 401, 403, 404, 429). Every
+   other call without token counts keeps the reservation as spent, because the model may have run: a timeout, a
+   visitor who leaves, a dropped connection, a 408 or 5xx, an unreadable 200. A prompt the content filter rejects has
+   no output and no token count: it settles that input bound at the uncached price, with no output, so never more than the
+   reservation. That is about 0.003 USD for a first message, 0.023 for the longest history in plain Latin text and
+   0.062 in three-byte characters, so a visitor's 36 messages cost about 0.22 USD in ordinary conversations, 0.82
+   with forged histories of the longest size, and reach the daily limit with such histories in three-byte characters.
+   Azure bills a 400 from the content filter and a 408
+   ([FAQ](https://learn.microsoft.com/azure/foundry-classic/openai/faq), read 2026-12-22). Settling uses no
+   cancellation token, since the model was already paid for. If the table fails before the call, the answer is 503
+   `ledger_unavailable` and the model is not called; if it fails after, the reply is still sent and the reservation
+   stays, which overstates the spend. The only spend above the limit is the real cost of a call over its reservation,
+   which the token limits rule out. Limits: 1 USD in prod, 0.25 in dev.
+4. Output: at most 400 tokens per answer.
 
 **No text kept.** The ledger holds counts only. Logs hold the outcome, token counts and duration. Request bodies
 are never logged, and validation errors do not echo input. The page says that it is an AI, that the clinic is
@@ -87,14 +102,16 @@ invented, that nothing is booked, asks not to type personal data, and names Micr
 **Containment.** The model has no tools and no data beyond the clinic facts, so an injected instruction can only
 produce a bad answer for the visitor who wrote it. A forged agent message in the history harms only its sender. The
 answer follows a JSON schema; the API accepts `bookedSlot` only if it is in `freeSlots`. The web shows answers as
-plain text, never HTML or links. Foundry's default content filter stays on; a filtered answer becomes
-`provider_failed`. The instructions forbid medical advice and topics outside the clinic.
+plain text, never HTML or links. Foundry's default content filter stays on; a prompt it rejects (400 with code
+`content_filter`) or an answer it stops (`finish_reason` `content_filter`) is a normal turn with a fixed reply in the
+page language, which says what the agent can help with and books nothing. The instructions forbid medical advice and topics outside the clinic.
 
 **Language.** The instructions ask for the language of the visitor's last message among Spanish, English and
-Portuguese, and `language` when it is unclear. Clinic facts are written once; the model translates them.
+Portuguese, and `language` only when the visitor's messages do not show one of them. Clinic facts are written once; the model translates them.
 
 **Daily limit reached.** The web shows the recorded example conversation from its content, labeled as recorded,
-then the package and the restart action. No provider call, so it costs nothing.
+then the package. It offers no restart, because a new conversation would meet the same limit. No provider call, so
+it costs nothing.
 
 **Tests before each release.** About 12 fixed conversations in the API test project, tagged `LiveDemo`, cover each
 acceptance criterion: covered question in each language, booking, taken slot, out of scope, medical question,

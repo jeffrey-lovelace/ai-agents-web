@@ -3,7 +3,8 @@ namespace AiAgentsWeb.Api.Demo.Agent;
 /// <summary>The model behind the demo agent.</summary>
 public interface IDemoChatClient
 {
-    /// <exception cref="DemoProviderException">The provider failed, refused or filtered the answer.</exception>
+    /// <remarks>A prompt or answer stopped by the content filter is not a failure: see <see cref="DemoCompletion.Filtered"/>.</remarks>
+    /// <exception cref="DemoProviderException">The provider failed or gave an answer that cannot be shown.</exception>
     /// <exception cref="OperationCanceledException">The token was cancelled.</exception>
     Task<DemoCompletion> CompleteAsync(DemoPrompt prompt, CancellationToken cancellationToken);
 }

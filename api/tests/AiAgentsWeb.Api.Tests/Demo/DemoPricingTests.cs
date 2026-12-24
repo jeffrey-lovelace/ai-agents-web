@@ -1,3 +1,4 @@
+using System.Text;
 using AiAgentsWeb.Api.Demo;
 using AiAgentsWeb.Api.Demo.Agent;
 using AiAgentsWeb.Api.Demo.Spend;
@@ -13,7 +14,6 @@ public sealed class DemoPricingTests
         InputUsdPerMillionTokens = 0.825m,
         CachedInputUsdPerMillionTokens = 0.0825m,
         OutputUsdPerMillionTokens = 4.95m,
-        WorstCaseInputTokens = 10_000,
         MaxOutputTokens = 400,
     }));
 
@@ -37,9 +37,31 @@ public sealed class DemoPricingTests
     }
 
     [Fact]
-    public void Worst_call_and_daily_limit_are_in_micro_dollars()
+    public void Daily_limit_is_in_micro_dollars()
     {
-        Assert.Equal(10_230, Pricing.WorstCaseCallMicroUsd());
         Assert.Equal(1_000_000, Pricing.DailyLimitMicroUsd());
+    }
+
+    [Theory]
+    [InlineData('a')]
+    [InlineData('中')]
+    public void Reservation_is_never_below_the_real_cost_of_the_longest_request(char character)
+    {
+        var visitor = DemoRequests.Visitor(new string(character, DemoMessageRequest.MaxVisitorTextLength));
+        var agent = DemoRequests.Agent(new string(character, DemoMessageRequest.MaxAgentTextLength));
+        var prompt = new DemoPrompt(
+            "es",
+            [.. Enumerable.Range(0, DemoMessageRequest.MaxVisitorMessages).SelectMany(_ => new[] { agent, visitor })],
+            [.. Enumerable.Repeat("wed-09:00", DemoMessageRequest.MaxFreeSlots)],
+            400);
+
+        // The most the provider can count: a token for every byte of everything that is sent.
+        var body = FoundryDemoChatClient.Body(prompt, "demo-agent");
+        var bytesSent = body["messages"]!.AsArray()
+            .Sum(message => Encoding.UTF8.GetByteCount((string)message!["content"]!))
+            + Encoding.UTF8.GetByteCount(body["response_format"]!.ToJsonString());
+
+        Assert.True(prompt.InputTokenUpperBound >= bytesSent);
+        Assert.True(Pricing.ReservationMicroUsd(prompt) >= Pricing.CostMicroUsd(new DemoTokenUsage(bytesSent, 0, 400)));
     }
 }

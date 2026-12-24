@@ -12,8 +12,14 @@ public sealed class DemoProviderException : Exception
     {
     }
 
-    public DemoProviderException(string message, Exception innerException)
+    public DemoProviderException(string message, Exception? innerException)
         : base(message, innerException)
     {
     }
+
+    /// <summary>Whether the call may be billed. False when the provider did no processing.</summary>
+    public bool ModelMayHaveRun { get; init; }
+
+    /// <summary>Tokens of the failed call, when the provider reported them.</summary>
+    public DemoTokenUsage? Usage { get; init; }
 }
