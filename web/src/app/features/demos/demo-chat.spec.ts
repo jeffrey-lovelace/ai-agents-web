@@ -347,20 +347,23 @@ describe('DemoChat', () => {
       ['invalid', 400, true],
       ['visitor_limit', 429, false],
       ['daily_limit', 503, false],
-    ])('%s moves it to the way forward, and a restart back to the field', async (code, status, hasRestart) => {
-      await write('Hola');
-      await reach({ code }, status);
+    ])(
+      '%s moves it to the way forward, and a restart back to the field',
+      async (code, status, hasRestart) => {
+        await write('Hola');
+        await reach({ code }, status);
 
-      const target = element.querySelector(hasRestart ? '.next-step button' : '.outcome');
-      expect(target).not.toBeNull();
-      expect(document.activeElement).toBe(target);
+        const target = element.querySelector(hasRestart ? '.next-step button' : '.outcome');
+        expect(target).not.toBeNull();
+        expect(document.activeElement).toBe(target);
 
-      if (hasRestart) {
-        (target as HTMLButtonElement).click();
-        await fixture.whenStable();
-        expect(document.activeElement).toBe(element.querySelector('#demo-message'));
-      }
-    });
+        if (hasRestart) {
+          (target as HTMLButtonElement).click();
+          await fixture.whenStable();
+          expect(document.activeElement).toBe(element.querySelector('#demo-message'));
+        }
+      },
+    );
 
     it('moves it to the restart button when the last allowed answer arrives', async () => {
       await write('Hola');
