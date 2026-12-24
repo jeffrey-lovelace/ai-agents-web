@@ -237,6 +237,19 @@ describe('DemoChat', () => {
     expect(document.activeElement).toBe(element.querySelector('#demo-message'));
   });
 
+  it.each([
+    ['conversation_limit', 429],
+    ['invalid', 400],
+  ])('moves the keyboard to the field after a restart from %s', async (code, status) => {
+    await write('Hola');
+    await reach({ code }, status);
+
+    element.querySelector<HTMLButtonElement>('.next-step button')?.click();
+    await fixture.whenStable();
+
+    expect(document.activeElement).toBe(element.querySelector('#demo-message'));
+  });
+
   it('does not offer a retry for an invalid turn and offers a new conversation', async () => {
     await write('Hola');
     await reach({ code: 'invalid' }, 400);

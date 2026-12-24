@@ -94,7 +94,7 @@ export class DemoChat {
     this.pending?.unsubscribe();
     this.conversation.set(DemoConversation.start());
     this.draft.set('');
-    this.field()?.nativeElement.focus();
+    this.keepFocus();
   }
 
   protected updateDraft(event: Event): void {
