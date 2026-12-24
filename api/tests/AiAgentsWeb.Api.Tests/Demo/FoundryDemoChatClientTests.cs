@@ -13,6 +13,8 @@ namespace AiAgentsWeb.Api.Tests.Demo;
 
 public sealed class FoundryDemoChatClientTests
 {
+    private const string Filtered = """{"error":{"code":"content_filter"}}""";
+
     private static CancellationToken CancellationToken => TestContext.Current.CancellationToken;
 
     private static DemoPrompt Prompt => DemoPrompt.From(DemoRequests.WithVisitorMessages(2), 400);
@@ -26,7 +28,7 @@ public sealed class FoundryDemoChatClientTests
         Assert.Equal(["system", "user", "assistant", "user", "system"], messages.Select(message => message.Role));
         Assert.Equal(DemoClinicInstructions.Text, messages[0].Text);
         Assert.Equal("Pregunta 2", messages[3].Text);
-        Assert.Equal("Page language: es. Free slots: tue-10:30, tue-16:00, wed-09:00.", messages[4].Text);
+        Assert.Equal("Free slots: tue-10:30, tue-16:00, wed-09:00. Fallback language, only if the visitor's messages do not show one: es.", messages[4].Text);
         Assert.Equal("demo-agent", (string)body["model"]!);
         Assert.Equal(400, (int)body["max_completion_tokens"]!);
         Assert.Equal("none", (string)body["reasoning_effort"]!);
@@ -36,7 +38,7 @@ public sealed class FoundryDemoChatClientTests
     [Fact]
     public void Answer_gives_the_reply_the_slot_and_the_tokens()
     {
-        var completion = FoundryDemoChatClient.Read(Response("""{"reply":" Listo, martes 10:30. ","bookedSlot":"tue-10:30"}"""));
+        var completion = FoundryDemoChatClient.Read(Response("""{"reply":" Listo, martes 10:30. ","bookedSlot":"tue-10:30"}"""), "es");
 
         Assert.Equal(new DemoCompletion("Listo, martes 10:30.", "tue-10:30", new DemoTokenUsage(3_000, 2_048, 60)), completion);
     }
@@ -44,20 +46,153 @@ public sealed class FoundryDemoChatClientTests
     [Fact]
     public void Answer_without_a_slot_books_nothing()
     {
-        var completion = FoundryDemoChatClient.Read(Response("""{"reply":"Hola","bookedSlot":null}"""));
+        var completion = FoundryDemoChatClient.Read(Response("""{"reply":"Hola","bookedSlot":null}"""), "es");
 
         Assert.Null(completion.BookedSlot);
     }
 
     [Theory]
-    [InlineData("content_filter", """{"reply":"x","bookedSlot":null}""")]
     [InlineData("length", """{"reply":"x","booked""")]
     [InlineData("stop", "not json")]
     [InlineData("stop", """{"reply":"  ","bookedSlot":null}""")]
     [InlineData("stop", """{"bookedSlot":null}""")]
     public void Answer_that_cannot_be_shown_is_a_provider_failure(string finishReason, string content)
     {
-        Assert.Throws<DemoProviderException>(() => FoundryDemoChatClient.Read(Response(content, finishReason)));
+        var exception = Assert.Throws<DemoProviderException>(
+            () => FoundryDemoChatClient.Read(Response(content, finishReason), "es"));
+
+        Assert.True(exception.ModelMayHaveRun);
+        Assert.Equal(new DemoTokenUsage(3_000, 2_048, 60), exception.Usage);
+    }
+
+    [Fact]
+    public void Answer_without_usage_that_cannot_be_shown_reports_none()
+    {
+        var response = JsonDocument.Parse("""{"choices":[{"finish_reason":"length"}]}""").RootElement;
+
+        var exception = Assert.Throws<DemoProviderException>(() => FoundryDemoChatClient.Read(response, "es"));
+
+        Assert.True(exception.ModelMayHaveRun);
+        Assert.Null(exception.Usage);
+    }
+
+    [Theory]
+    [InlineData(HttpRequestError.NameResolutionError, false)]
+    [InlineData(HttpRequestError.ConnectionError, false)]
+    [InlineData(HttpRequestError.SecureConnectionError, false)]
+    [InlineData(HttpRequestError.ResponseEnded, true)]
+    [InlineData(HttpRequestError.Unknown, true)]
+    public async Task Broken_call_tells_whether_the_model_may_have_run(HttpRequestError error, bool mayHaveRun)
+    {
+        using var handler = new BrokenHandler(error);
+
+        var exception = await Assert.ThrowsAsync<DemoProviderException>(() => Client(handler).CompleteAsync(Prompt, CancellationToken));
+
+        Assert.Equal($"The call failed: {error}.", exception.Message);
+        Assert.Equal(mayHaveRun, exception.ModelMayHaveRun);
+    }
+
+    [Theory]
+    [InlineData("null")]
+    [InlineData("{}")]
+    [InlineData("""{"prompt_tokens":"3000","completion_tokens":60}""")]
+    [InlineData("""{"prompt_tokens":1.5,"completion_tokens":60}""")]
+    public void Malformed_usage_counts_as_none(string usage)
+    {
+        var response = JsonDocument.Parse($$"""{"choices":[{"finish_reason":"content_filter"}],"usage":{{usage}}}""").RootElement;
+
+        var completion = FoundryDemoChatClient.Read(response, "es");
+
+        Assert.True(completion.IsFiltered);
+        Assert.Null(completion.Usage);
+    }
+
+    [Fact]
+    public async Task Filtered_prompt_counts_the_bytes_of_scripts_that_take_more_than_a_token_per_character()
+    {
+        using var handler = new RecordingHandler(HttpStatusCode.BadRequest, Filtered);
+        var latin = DemoPrompt.From(DemoRequests.First("aaaa"), 400);
+        var other = DemoPrompt.From(DemoRequests.First("中中中中"), 400);
+
+        var first = await Client(handler).CompleteAsync(latin, CancellationToken);
+        var second = await Client(handler).CompleteAsync(other, CancellationToken);
+
+        Assert.Equal(first.Usage!.InputTokens + 8, second.Usage!.InputTokens);
+    }
+
+    [Theory]
+    [InlineData("es", "Solo puedo ayudarte")]
+    [InlineData("en", "I can only help")]
+    [InlineData("pt", "Só posso ajudar")]
+    public void Filtered_answer_gives_the_fixed_reply_in_the_page_language_and_the_tokens(string language, string start)
+    {
+        var completion = FoundryDemoChatClient.Read(
+            Response("""{"reply":"partial text","bookedSlot":"tue-10:30"}""", "content_filter"), language);
+
+        Assert.StartsWith(start, completion.Reply, StringComparison.Ordinal);
+        Assert.Null(completion.BookedSlot);
+        Assert.True(completion.IsFiltered);
+        Assert.Equal(new DemoTokenUsage(3_000, 2_048, 60), completion.Usage);
+    }
+
+    [Fact]
+    public async Task Filtered_prompt_gives_the_fixed_reply_without_the_body()
+    {
+        using var handler = new RecordingHandler(HttpStatusCode.BadRequest,
+            """{"error":{"message":"Pregunta 2 was filtered","param":"prompt","code":"content_filter","status":400}}""");
+
+        var completion = await Client(handler).CompleteAsync(Prompt, CancellationToken);
+
+        Assert.StartsWith("Solo puedo ayudarte", completion.Reply, StringComparison.Ordinal);
+        Assert.DoesNotContain("Pregunta 2", completion.Reply, StringComparison.Ordinal);
+        Assert.Null(completion.BookedSlot);
+        Assert.True(completion.IsFiltered);
+    }
+
+    [Fact]
+    public async Task Filtered_prompt_counts_the_input_bound_and_no_output()
+    {
+        using var handler = new RecordingHandler(HttpStatusCode.BadRequest, Filtered);
+
+        var completion = await Client(handler).CompleteAsync(Prompt, CancellationToken);
+
+        Assert.Equal(new DemoTokenUsage(Prompt.InputTokenUpperBound, 0, 0), completion.Usage);
+    }
+
+    [Theory]
+    [InlineData("""{"error":{"code":"invalid_request_error"}}""")]
+    [InlineData("""{"error":{"code":400}}""")]
+    [InlineData("""{"error":"content_filter"}""")]
+    [InlineData("""["content_filter"]""")]
+    [InlineData("<html>content_filter</html>")]
+    public async Task Other_bad_request_is_a_failure_that_cost_nothing(string body)
+    {
+        using var handler = new RecordingHandler(HttpStatusCode.BadRequest, body);
+
+        var exception = await Assert.ThrowsAsync<DemoProviderException>(() => Client(handler).CompleteAsync(Prompt, CancellationToken));
+
+        Assert.Equal("The provider answered 400.", exception.Message);
+        Assert.False(exception.ModelMayHaveRun);
+    }
+
+    [Theory]
+    [InlineData(HttpStatusCode.RequestTimeout, true)]
+    [InlineData(HttpStatusCode.InternalServerError, true)]
+    [InlineData(HttpStatusCode.BadGateway, true)]
+    [InlineData(HttpStatusCode.ServiceUnavailable, true)]
+    [InlineData(HttpStatusCode.GatewayTimeout, true)]
+    [InlineData(HttpStatusCode.BadRequest, false)]
+    [InlineData(HttpStatusCode.Forbidden, false)]
+    [InlineData(HttpStatusCode.NotFound, false)]
+    [InlineData(HttpStatusCode.Unauthorized, false)]
+    [InlineData(HttpStatusCode.TooManyRequests, false)]
+    public async Task Status_tells_whether_the_model_may_have_run(HttpStatusCode status, bool mayHaveRun)
+    {
+        using var handler = new RecordingHandler(status, "{}");
+
+        var exception = await Assert.ThrowsAsync<DemoProviderException>(() => Client(handler).CompleteAsync(Prompt, CancellationToken));
+
+        Assert.Equal(mayHaveRun, exception.ModelMayHaveRun);
     }
 
     [Fact]
@@ -92,7 +227,9 @@ public sealed class FoundryDemoChatClientTests
     {
         using var handler = new RecordingHandler(HttpStatusCode.OK, "<html>gateway</html>");
 
-        await Assert.ThrowsAsync<DemoProviderException>(() => Client(handler).CompleteAsync(Prompt, CancellationToken));
+        var exception = await Assert.ThrowsAsync<DemoProviderException>(() => Client(handler).CompleteAsync(Prompt, CancellationToken));
+
+        Assert.True(exception.ModelMayHaveRun);
     }
 
     [Theory]
@@ -145,6 +282,12 @@ public sealed class FoundryDemoChatClientTests
 
         public override ValueTask<AccessToken> GetTokenAsync(TokenRequestContext requestContext, CancellationToken cancellationToken) =>
             ValueTask.FromResult(GetToken(requestContext, cancellationToken));
+    }
+
+    private sealed class BrokenHandler(HttpRequestError error) : HttpMessageHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) =>
+            throw new HttpRequestException(error);
     }
 
     private sealed class RecordingHandler(HttpStatusCode status, string body) : HttpMessageHandler

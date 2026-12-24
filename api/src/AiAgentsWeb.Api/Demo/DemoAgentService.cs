@@ -33,9 +33,11 @@ public sealed partial class DemoAgentService(
 
         var today = DateOnly.FromDateTime(timeProvider.GetUtcNow().UtcDateTime);
 
-        // The worst case is held before the model runs, so calls running at the same time cannot pass the limit
+        var prompt = DemoPrompt.From(request, options.Value.MaxOutputTokens);
+
+        // The most this call can cost is held before the model runs, so calls running at the same time cannot pass the limit
         // together. What stays held after a timeout or a cancellation is charged as spent: the model may have run.
-        var reserved = pricing.WorstCaseCallMicroUsd();
+        var reserved = pricing.ReservationMicroUsd(prompt);
         try
         {
             if (!await ledger.TryReserveAsync(today, reserved, pricing.DailyLimitMicroUsd(), cancellationToken))
@@ -49,10 +51,14 @@ public sealed partial class DemoAgentService(
             return Refuse(DemoRefusal.LedgerUnavailable);
         }
 
-        var completion = await CompleteAsync(request, cancellationToken);
+        var completion = await CompleteAsync(prompt, cancellationToken);
         if (completion.Refusal is { } refusal)
         {
-            if (refusal == DemoRefusal.ProviderFailed)
+            if (completion.Usage is { } failedUsage)
+            {
+                await SettleAsync(today, reserved, failedUsage);
+            }
+            else if (!completion.ModelMayHaveRun)
             {
                 await ReleaseAsync(today, reserved);
             }
@@ -61,12 +67,17 @@ public sealed partial class DemoAgentService(
         }
 
         var answer = completion.Answer!;
-        await SettleAsync(today, reserved, answer.Usage);
+
+        // A billed turn without token counts keeps the reservation as spent.
+        if (answer.Usage is { } usage)
+        {
+            await SettleAsync(today, reserved, usage);
+        }
 
         // The model may name a slot the visitor never had; only a free one counts as booked.
         var bookedSlot = request.FreeSlots!.Contains(answer.BookedSlot) ? answer.BookedSlot : null;
         return DemoOutcome.Replied(new DemoReply(
-            answer.Reply, bookedSlot, DemoMessageRequest.MaxVisitorMessages - visitorMessages));
+            answer.Reply, bookedSlot, DemoMessageRequest.MaxVisitorMessages - visitorMessages, answer.IsFiltered));
     }
 
     // The model was already paid for, so these never use the request's token: a visitor who leaves must not
@@ -95,8 +106,7 @@ public sealed partial class DemoAgentService(
         }
     }
 
-    private async Task<(DemoCompletion? Answer, DemoRefusal? Refusal)> CompleteAsync(
-        DemoMessageRequest request, CancellationToken cancellationToken)
+    private async Task<Completion> CompleteAsync(DemoPrompt prompt, CancellationToken cancellationToken)
     {
         using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
         timeout.CancelAfter(TimeSpan.FromSeconds(options.Value.TimeoutSeconds));
@@ -104,25 +114,20 @@ public sealed partial class DemoAgentService(
 
         try
         {
-            var answer = await chatClient.CompleteAsync(DemoPrompt.From(request, options.Value.MaxOutputTokens), timeout.Token);
-            LogReplied(DemoClinicInstructions.Version, answer.Usage.InputTokens, answer.Usage.CachedInputTokens,
-                answer.Usage.OutputTokens, Stopwatch.GetElapsedTime(started).TotalMilliseconds);
-            return (answer, null);
+            var answer = await chatClient.CompleteAsync(prompt, timeout.Token);
+            LogReplied(DemoClinicInstructions.Version, answer.IsFiltered, answer.Usage?.InputTokens, answer.Usage?.CachedInputTokens,
+                answer.Usage?.OutputTokens, Stopwatch.GetElapsedTime(started).TotalMilliseconds);
+            return new Completion(answer);
         }
         catch (OperationCanceledException) when (timeout.IsCancellationRequested && !cancellationToken.IsCancellationRequested)
         {
-            return (null, DemoRefusal.ProviderTimeout);
+            return new Completion(Refusal: DemoRefusal.ProviderTimeout, ModelMayHaveRun: true);
         }
         catch (DemoProviderException exception)
         {
             // The message names a status or a shape, never what the visitor wrote.
             LogProviderFailed(exception.Message);
-            return (null, DemoRefusal.ProviderFailed);
-        }
-        catch (HttpRequestException exception)
-        {
-            LogProviderFailed(exception.HttpRequestError.ToString());
-            return (null, DemoRefusal.ProviderFailed);
+            return new Completion(Refusal: DemoRefusal.ProviderFailed, ModelMayHaveRun: exception.ModelMayHaveRun, Usage: exception.Usage);
         }
     }
 
@@ -133,8 +138,8 @@ public sealed partial class DemoAgentService(
     }
 
     // Outcome, token counts and time only: conversation text is never logged (issue 15).
-    [LoggerMessage(LogLevel.Information, "Demo agent replied with instructions {Version}: {InputTokens} input tokens ({CachedInputTokens} cached), {OutputTokens} output tokens, {ElapsedMilliseconds} ms.")]
-    private partial void LogReplied(string version, int inputTokens, int cachedInputTokens, int outputTokens, double elapsedMilliseconds);
+    [LoggerMessage(LogLevel.Information, "Demo agent replied with instructions {Version} (filtered: {Filtered}): {InputTokens} input tokens ({CachedInputTokens} cached), {OutputTokens} output tokens, {ElapsedMilliseconds} ms.")]
+    private partial void LogReplied(string version, bool filtered, int? inputTokens, int? cachedInputTokens, int? outputTokens, double elapsedMilliseconds);
 
     [LoggerMessage(LogLevel.Information, "Demo agent refused: {Code}.")]
     private partial void LogRefused(string code);
@@ -144,4 +149,8 @@ public sealed partial class DemoAgentService(
 
     [LoggerMessage(LogLevel.Warning, "Demo agent provider failed: {Reason}")]
     private partial void LogProviderFailed(string reason);
+
+    /// <summary>What the call to the model gave: an answer, or why there is none and what it may have cost.</summary>
+    private sealed record Completion(
+        DemoCompletion? Answer = null, DemoRefusal? Refusal = null, bool ModelMayHaveRun = false, DemoTokenUsage? Usage = null);
 }
