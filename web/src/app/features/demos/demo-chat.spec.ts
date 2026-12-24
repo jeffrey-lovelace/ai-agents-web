@@ -351,9 +351,7 @@ describe('DemoChat', () => {
       await write('Hola');
       await reach({ code }, status);
 
-      const target = hasRestart
-        ? element.querySelector('.next-step button')
-        : element.querySelector('.outcome');
+      const target = element.querySelector(hasRestart ? '.next-step button' : '.outcome');
       expect(target).not.toBeNull();
       expect(document.activeElement).toBe(target);
 
