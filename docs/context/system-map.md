@@ -22,14 +22,14 @@ The browser calls the API on another origin: the site CSP (`connect-src`) and th
 | `src/locale/`        | `messages.xlf` (extracted) and its translations `messages.en.xlf`, `messages.pt.xlf`                                                       |
 | `src/app/core/`      | Header, footer, language picker, addresses, page metadata, runtime configuration, contact draft, restoring what was typed before hydration |
 | `src/app/shared/ui/` | Button, icon, alert, page header, section heading, package card (`price-card`), call to action, guide invitation                           |
-| `src/app/features/`  | One folder per page: home, services, demos, pricing, contact, first-task, not-found                                                        |
+| `src/app/features/`  | One folder per page: home, services, demos, pricing, contact, first-task, price-guide, not-found                                           |
 | `src/styles/`        | Tokens, base and global component styles                                                                                                   |
 | `public/`            | Logos, icon sprite, `language.js`, `robots.txt`, `app-config.json`, `staticwebapp.config.json` (headers and 404)                           |
 | `scripts/`           | Icon sprite, CSP and language checks, sitemap and post-build step, deployment configuration, and their tests                               |
 
-- Live demo chat on `/demos` (`features/demos/`): `DemoConversation` is the immutable state of one conversation, kept in browser memory only; `DemoApi` posts it to `/api/demo/messages` each turn, without the exchanges the content filter blocked, and maps the API's error codes to a `DemoFailure`. The sample week is `demo-week.ts`; texts and the recorded example conversation are in `content/demo-chat-content.ts`.
+- Live demo chat on `/demos` (`features/demos/`): `DemoConversation` is the immutable state, in browser memory only; `DemoApi` posts it to `/api/demo/messages` each turn, without the exchanges the content filter blocked, and maps the API's error codes to a `DemoFailure`. Texts and the recorded example: `content/demo-chat-content.ts`.
 - Three languages, one build ([ADR 6](../adr/0006-three-languages.md)): Spanish at `/`, English at `/en`,
-  Portuguese at `/pt`. Six pages each, with the addresses of `site-addresses.ts`, plus `/no-encontrada`, the one
+  Portuguese at `/pt`. Seven pages each, with the addresses of `site-addresses.ts`, plus `/no-encontrada`, the one
   404 page, in the three languages. `npm run build` runs `finish-build.mjs`: it removes the copied config files
   under `/en` and `/pt`, writes `sitemap.xml` and preloads the main font in every page.
 - `/language.js` sends a first visit to `/` to `/en` or `/pt` by the picker choice in `localStorage`, else the
@@ -42,6 +42,8 @@ The browser calls the API on another origin: the site CSP (`connect-src`) and th
   `ContactDraftStore`, in memory only.
 - One build serves every environment. `configure-deployment.mjs` writes the API origin in
   `app-config.json` and in the CSP, and the site origin in pages, sitemap and `robots.txt`, at deploy time.
+- The price guide compares totals (`core/pricing/total-cost.ts`, `market-bands.ts`; reread quarterly)
+  and writes JSON-LD (`core/seo/structured-data.ts`).
 - `core/funnel/` counts views and steps. Report: `scripts/funnel-report.mjs`.
 - `/contacto` is the only support channel, always in writing. `ANSWER_TIME` in the content is the answer time the site
   promises. `written-only.spec.ts` fails if a page or a translation offers a call.

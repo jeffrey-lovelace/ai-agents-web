@@ -108,6 +108,7 @@ export const PACKAGES_CONTENT: PackagesContent = {
     message: (packageName) => $localize`Quiero pedir el paquete «${packageName}:name:».`,
   },
   payment: $localize`Un solo precio en dólares (USD) para todos los clientes, desde cualquier país. Te decimos cómo pagar al confirmar tu pedido.`,
+  marketGuideLink: $localize`Compara con los precios del mercado`,
   unavailable: $localize`Precio por definir`,
   terms: {
     heading: $localize`Pagos y cambios`,

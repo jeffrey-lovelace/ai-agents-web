@@ -16,6 +16,11 @@
         <source>Registro de pedidos</source>
       </segment>
     </unit>
+    <unit id="1016974993447975231">
+      <segment>
+        <source>Proveedor</source>
+      </segment>
+    </unit>
     <unit id="1020711894658765557">
       <segment>
         <source>No pudimos enviar tu mensaje. Tus datos siguen aquí: intenta otra vez en un momento.</source>
@@ -31,6 +36,16 @@
         <source>Otros idiomas</source>
       </segment>
     </unit>
+    <unit id="1053577006368396287">
+      <segment>
+        <source>El soporte mensual es un plan aparte: <ph id="0" equiv="support" disp="support"/> al mes.</source>
+      </segment>
+    </unit>
+    <unit id="1060214334427062339">
+      <segment>
+        <source>Lo que cobra el mercado</source>
+      </segment>
+    </unit>
     <unit id="1093208260144183904">
       <segment>
         <source>Es una demostración con inteligencia artificial: puede equivocarse. La clínica no existe y no se reserva nada de verdad. No escribas datos personales. Microsoft procesa lo que escribes para generar la respuesta y nosotros no guardamos la conversación.</source>
@@ -39,6 +54,11 @@
     <unit id="1106459723941260003">
       <segment>
         <source>Sí, tengo estos horarios libres mañana. ¿Cuál te queda mejor?</source>
+      </segment>
+    </unit>
+    <unit id="1123355208671014481">
+      <segment>
+        <source>IA incluida en la cuota.</source>
       </segment>
     </unit>
     <unit id="1140270431584700899">
@@ -101,6 +121,16 @@
         <source>Qué aportas tú</source>
       </segment>
     </unit>
+    <unit id="1401185116169039352">
+      <segment>
+        <source>Paquete propio de SuperDupr: chatbot o agenda de citas</source>
+      </segment>
+    </unit>
+    <unit id="1447431730870826909">
+      <segment>
+        <source>Publicado: <ph id="0" equiv="amounts" disp="amounts"/></source>
+      </segment>
+    </unit>
     <unit id="1448595369074913320">
       <segment>
         <source>Son tres costos separados. Nosotros cobramos nuestro trabajo. Meta y el proveedor de IA cobran directamente a tu cuenta, sin pasar por nosotros.</source>
@@ -126,6 +156,11 @@
         <source>Plazo de entrega</source>
       </segment>
     </unit>
+    <unit id="1576846122090957874">
+      <segment>
+        <source>La instalación se paga con un anticipo y <ph id="0" equiv="months" disp="months"/> cuotas mensuales, que terminan ahí.</source>
+      </segment>
+    </unit>
     <unit id="1588890066546304055">
       <segment>
         <source>Este agente es parte del paquete «Agente de citas»: responde por WhatsApp con los datos y la agenda de tu negocio.</source>
@@ -149,6 +184,11 @@
     <unit id="1655533675812257443">
       <segment>
         <source>Tengo libres el martes a las 10:30, el miércoles a las 9:00 y el viernes a las 8:30. ¿Cuál prefieres?</source>
+      </segment>
+    </unit>
+    <unit id="1659978874068800712">
+      <segment>
+        <source>Instalar con nosotros cuesta más que con la mayoría: <ph id="0" equiv="below" disp="below"/> de <ph id="1" equiv="providers" disp="providers"/> proveedores publican una instalación desde menos de <ph id="2" equiv="price" disp="price"/>.</source>
       </segment>
     </unit>
     <unit id="1660243517658382117">
@@ -191,6 +231,11 @@
         <source>Un pedido de cita</source>
       </segment>
     </unit>
+    <unit id="1796823179556803705">
+      <segment>
+        <source><ph id="0" equiv="months" disp="months"/> meses</source>
+      </segment>
+    </unit>
     <unit id="1805851470634162477">
       <segment>
         <source>Todavía no conviene automatizarla</source>
@@ -214,6 +259,16 @@
     <unit id="1869786485469210142">
       <segment>
         <source>Cada mes</source>
+      </segment>
+    </unit>
+    <unit id="1876896399130531098">
+      <segment>
+        <source>Los precios publicados en otras monedas están convertidos a dólares con el tipo de cambio del <ph id="0" equiv="date" disp="date"/>, de</source>
+      </segment>
+    </unit>
+    <unit id="1885722777307180537">
+      <segment>
+        <source>Lo que pagas en total, comparado</source>
       </segment>
     </unit>
     <unit id="1892449914881207646">
@@ -246,6 +301,11 @@
         <source>Automatización de procesos</source>
       </segment>
     </unit>
+    <unit id="2003447078558159009">
+      <segment>
+        <source>Actualizado el <ph id="0" equiv="date" disp="date"/></source>
+      </segment>
+    </unit>
     <unit id="2014804034347076656">
       <segment>
         <source>Quiero pedir el paquete «<ph id="0" equiv="name" disp="packageName"/>».</source>
@@ -264,6 +324,11 @@
     <unit id="2111817419218912545">
       <segment>
         <source>Qué automatizar primero</source>
+      </segment>
+    </unit>
+    <unit id="2120515285226677040">
+      <segment>
+        <source>Proveedores pequeños de América Latina</source>
       </segment>
     </unit>
     <unit id="2172607415773368692">
@@ -291,6 +356,11 @@
         <source>Hola, ¿cuánto cuesta una limpieza?</source>
       </segment>
     </unit>
+    <unit id="8431471671272602583">
+      <segment>
+        <source>Empresas que instalan el agente por ti. Algunas no cobran la instalación y otras no cobran una cuota cada mes.</source>
+      </segment>
+    </unit>
     <unit id="2330141591340916467">
       <segment>
         <source>Hoy les toma al año</source>
@@ -301,14 +371,19 @@
         <source>Todo lo del agente de consultas</source>
       </segment>
     </unit>
-    <unit id="2368534391694153075">
-      <segment>
-        <source>Jueves</source>
-      </segment>
-    </unit>
     <unit id="2424381464835504062">
       <segment>
         <source>Cambios</source>
+      </segment>
+    </unit>
+    <unit id="2430821295238308800">
+      <segment>
+        <source>Una persona que vende un servicio cerrado, con entrega en pocos días.</source>
+      </segment>
+    </unit>
+    <unit id="2450606579578204236">
+      <segment>
+        <source>Rango de <ph id="0" equiv="offers" disp="offers"/> ofertas de <ph id="1" equiv="providers" disp="providers"/> proveedores.</source>
       </segment>
     </unit>
     <unit id="2461918959752752253">
@@ -386,6 +461,11 @@
         <source>Responde las preguntas frecuentes con la información de tu negocio.</source>
       </segment>
     </unit>
+    <unit id="2788734379528035201">
+      <segment>
+        <source>Su página no dice si se pagan las dos cifras, así que no calculamos el total.</source>
+      </segment>
+    </unit>
     <unit id="2842130197275916050">
       <segment>
         <source>Nuestro trabajo: el soporte mensual</source>
@@ -404,6 +484,11 @@
     <unit id="2882871296416565310">
       <segment>
         <source>Descubre qué automatizar primero</source>
+      </segment>
+    </unit>
+    <unit id="2883864039964395141">
+      <segment>
+        <source>Agente de soporte por WhatsApp. Lo mensual es el alojamiento.</source>
       </segment>
     </unit>
     <unit id="2885404249774973560">
@@ -531,6 +616,11 @@
         <source>¿No sabes por dónde empezar?</source>
       </segment>
     </unit>
+    <unit id="3480945603039493420">
+      <segment>
+        <source>Nosotros</source>
+      </segment>
+    </unit>
     <unit id="3486334576385696438">
       <segment>
         <source>0,5 de <ph id="0" equiv="hours" disp="MONTHLY_SUPPORT.includedChangeHours"/> h</source>
@@ -559,6 +649,11 @@
     <unit id="3535367636291624505">
       <segment>
         <source>Otra tarea</source>
+      </segment>
+    </unit>
+    <unit id="3545735070049899164">
+      <segment>
+        <source>Ver las <ph id="0" equiv="count" disp="count"/> ofertas y sus fuentes</source>
       </segment>
     </unit>
     <unit id="3551243618626158824">
@@ -591,6 +686,11 @@
         <source>Cobrar a tus clientes por el chat</source>
       </segment>
     </unit>
+    <unit id="3642608126239776422">
+      <segment>
+        <source>Solo lo que publican los <ph id="0" equiv="providers" disp="providers"/> proveedores que encontramos (<ph id="1" equiv="offers" disp="offers"/> ofertas). No es un rango del mercado.</source>
+      </segment>
+    </unit>
     <unit id="3658918493963331526">
       <segment>
         <source>Los mensajes que escribe tu cliente son gratis.</source>
@@ -606,6 +706,11 @@
         <source>¿La información que usan ya es digital?</source>
       </segment>
     </unit>
+    <unit id="3794286939641125313">
+      <segment>
+        <source>desde <ph id="0" equiv="from" disp="from"/></source>
+      </segment>
+    </unit>
     <unit id="380958080870334267">
       <segment>
         <source>El agente entra a trabajar y acompañamos el arranque.</source>
@@ -614,6 +719,21 @@
     <unit id="3853796394400474449">
       <segment>
         <source>Prueba un agente en vivo, sin registrarte. La siguiente demo está en preparación.</source>
+      </segment>
+    </unit>
+    <unit id="3874929694375063776">
+      <segment>
+        <source>actualizado el <ph id="0" equiv="date" disp="date"/></source>
+      </segment>
+    </unit>
+    <unit id="3888496910748739817">
+      <segment>
+        <source>La cuota mensual es opcional y no está en los totales.</source>
+      </segment>
+    </unit>
+    <unit id="7644829834794065876">
+      <segment>
+        <source>Son precios que otras empresas publican, no los nuestros. De cada proveedor de América Latina tomamos el plan más barato con un agente de IA que ellos instalan y el más barato que agenda citas. No contamos las plataformas de autoservicio, los proveedores que no dicen cuánto cuesta instalar o en qué país están, los precios que mezclan lo propio con lo que cobra el mercado, la lectura de documentos ni un asistente de reservas de PeoplePerHour, porque no pudimos confirmar su precio en dólares. Cada cifra tiene su fuente y la fecha en que se publicó o en que la leímos. La muestra sale de búsquedas en la web: no están todos los proveedores. Revisamos esta página cada trimestre.</source>
       </segment>
     </unit>
     <unit id="3937062669465434797">
@@ -681,6 +801,11 @@
         <source>Facturas de proveedores</source>
       </segment>
     </unit>
+    <unit id="4227423966388880374">
+      <segment>
+        <source>No dice quién paga la IA.</source>
+      </segment>
+    </unit>
     <unit id="4229462875103270631">
       <segment>
         <source>No pudimos enviar ese mensaje. Empieza otra conversación.</source>
@@ -689,6 +814,11 @@
     <unit id="4230217200361724415">
       <segment>
         <source>Los pagos no son reembolsables.</source>
+      </segment>
+    </unit>
+    <unit id="4251524482498859848">
+      <segment>
+        <source>desde <ph id="0" equiv="amount" disp="amount"/></source>
       </segment>
     </unit>
     <unit id="42634379676454686">
@@ -719,6 +849,11 @@
     <unit id="4437579530529163411">
       <segment>
         <source>un día hábil</source>
+      </segment>
+    </unit>
+    <unit id="4510328962648814156">
+      <segment>
+        <source>leído el <ph id="0" equiv="date" disp="date"/></source>
       </segment>
     </unit>
     <unit id="4536263140353672645">
@@ -786,6 +921,11 @@
         <source>Si preguntas por escrito, llevamos tus respuestas al formulario. Puedes cambiarlas antes de enviar.</source>
       </segment>
     </unit>
+    <unit id="4865848136482063272">
+      <segment>
+        <source>Fuente</source>
+      </segment>
+    </unit>
     <unit id="4882317594238460412">
       <segment>
         <source>Consulta respondida</source>
@@ -814,6 +954,11 @@
     <unit id="4953816498018236278">
       <segment>
         <source>¿Los pasos son siempre los mismos?</source>
+      </segment>
+    </unit>
+    <unit id="4967737920633139822">
+      <segment>
+        <source>Bot de reservas de citas con IA</source>
       </segment>
     </unit>
     <unit id="4984245304390588542">
@@ -856,6 +1001,21 @@
         <source>Algún dato no es válido. Revisa los campos y vuelve a enviar.</source>
       </segment>
     </unit>
+    <unit id="5110700992340045584">
+      <segment>
+        <source>Mensajes que te quedan en esta conversación: <ph id="0" equiv="count" disp="count"/></source>
+      </segment>
+    </unit>
+    <unit id="5115420346927637584">
+      <segment>
+        <source><ph id="0" equiv="name" disp="packageName"/>: total en USD según los meses de uso, ordenado por el de 12 meses</source>
+      </segment>
+    </unit>
+    <unit id="5131675363578801732">
+      <segment>
+        <source>Pagas una sola vez por el paquete.</source>
+      </segment>
+    </unit>
     <unit id="5150678187672476907">
       <segment>
         <source>Logo de Agentes a medida y el título «Agentes de IA a la medida de tu empresa», en blanco sobre un fondo verde oscuro con una línea de medida y un círculo amarillo.</source>
@@ -884,6 +1044,11 @@
     <unit id="5273250343351581408">
       <segment>
         <source>El plazo de entrega cuenta desde que recibimos tu formulario de incorporación completo.</source>
+      </segment>
+    </unit>
+    <unit id="5330889073281205039">
+      <segment>
+        <source>Plataformas de freelancers</source>
       </segment>
     </unit>
     <unit id="5334248649571870553">
@@ -974,6 +1139,16 @@
     <unit id="5778977088491422788">
       <segment>
         <source>Quiero automatizar</source>
+      </segment>
+    </unit>
+    <unit id="5796705328652124933">
+      <segment>
+        <source>Chatbot a medida, según el rango de mercado que publica SuperDupr</source>
+      </segment>
+    </unit>
+    <unit id="581391949723657178">
+      <segment>
+        <source>Sí. El agente de consultas también funciona como chat en tu sitio web. Entonces no hay costo de WhatsApp: pagas nuestro trabajo y el uso de IA.</source>
       </segment>
     </unit>
     <unit id="5833200508907133541">
@@ -1086,6 +1261,11 @@
         <source>Principal</source>
       </segment>
     </unit>
+    <unit id="633973828557936300">
+      <segment>
+        <source>Chatbot hecho por una agencia</source>
+      </segment>
+    </unit>
     <unit id="634465272143580651">
       <segment>
         <source>El informe solo tiene números y temas resumidos. Nunca guarda ni muestra el texto de las conversaciones de tus clientes ni sus datos.</source>
@@ -1106,6 +1286,11 @@
         <source>Guardamos tu elección en este navegador.</source>
       </segment>
     </unit>
+    <unit id="6406705881173728586">
+      <segment>
+        <source>Lo que cobramos nosotros</source>
+      </segment>
+    </unit>
     <unit id="6411639783448214132">
       <segment>
         <source>Meta, desde tu cuenta de WhatsApp Business, con tu método de pago.</source>
@@ -1124,6 +1309,11 @@
     <unit id="6440532434290390617">
       <segment>
         <source>Agente de citas</source>
+      </segment>
+    </unit>
+    <unit id="6470241440206758356">
+      <segment>
+        <source>¿Cuánto cuesta un agente de IA para WhatsApp?</source>
       </segment>
     </unit>
     <unit id="1665074008962536412">
@@ -1154,6 +1344,11 @@
     <unit id="65806099342243534">
       <segment>
         <source>Menú</source>
+      </segment>
+    </unit>
+    <unit id="6589259190072546154">
+      <segment>
+        <source>Elige un paquete o cuéntanos tu caso</source>
       </segment>
     </unit>
     <unit id="65917712830014106">
@@ -1221,6 +1416,16 @@
         <source>La planilla de destino</source>
       </segment>
     </unit>
+    <unit id="1198116645341957156">
+      <segment>
+        <source>entre <ph id="0" equiv="from" disp="from"/> y <ph id="1" equiv="to" disp="to"/></source>
+      </segment>
+    </unit>
+    <unit id="6998684462912987572">
+      <segment>
+        <source>Pago único</source>
+      </segment>
+    </unit>
     <unit id="7035715790225339832">
       <segment>
         <source>Agenda y correo</source>
@@ -1231,9 +1436,9 @@
         <source>Agentes de IA y automatización a medida para pequeñas y medianas empresas.</source>
       </segment>
     </unit>
-    <unit id="5110700992340045584">
+    <unit id="7105823905178391615">
       <segment>
-        <source>Mensajes que te quedan en esta conversación: <ph id="0" equiv="count" disp="count"/></source>
+        <source>Agencias de EE. UU. y Europa</source>
       </segment>
     </unit>
     <unit id="7156746102901236405">
@@ -1246,14 +1451,34 @@
         <source>Salida a Google Sheets o Excel en línea</source>
       </segment>
     </unit>
+    <unit id="7170049955916119672">
+      <segment>
+        <source>IA aparte.</source>
+      </segment>
+    </unit>
+    <unit id="7175569707416087491">
+      <segment>
+        <source>Sin cuota mensual los primeros <ph id="0" equiv="months" disp="months"/> meses.</source>
+      </segment>
+    </unit>
     <unit id="7200234637731717983">
       <segment>
         <source>Reservada en esta demo</source>
       </segment>
     </unit>
+    <unit id="7201053455100480821">
+      <segment>
+        <source>publicado el <ph id="0" equiv="date" disp="date"/></source>
+      </segment>
+    </unit>
     <unit id="7229062598645909911">
       <segment>
         <source>Una guía corta para saber si una tarea de tu empresa es buena para automatizar primero.</source>
+      </segment>
+    </unit>
+    <unit id="7248898424628874441">
+      <segment>
+        <source>Cuánto cuesta un agente de IA para WhatsApp</source>
       </segment>
     </unit>
     <unit id="7251165615028280900">
@@ -1296,6 +1521,11 @@
         <source>Tu mensaje</source>
       </segment>
     </unit>
+    <unit id="7417200579168485447">
+      <segment>
+        <source><ph id="0" equiv="below" disp="below"/> de <ph id="1" equiv="providers" disp="providers"/> proveedores publican una instalación desde menos de <ph id="2" equiv="price" disp="price"/>.</source>
+      </segment>
+    </unit>
     <unit id="7440971573024418708">
       <segment>
         <source>Envíanos un mensaje</source>
@@ -1336,6 +1566,11 @@
         <source>Hasta 15 campos por documento</source>
       </segment>
     </unit>
+    <unit id="7552686337318553308">
+      <segment>
+        <source>Cada mes hay tres costos: nuestro soporte mensual, los mensajes de WhatsApp y el uso de IA. Los dos últimos se pagan a Meta y a tu proveedor de IA, directamente desde tu cuenta. Los detalles y la fuente de Meta están en la sección de costos de cada mes, más arriba.</source>
+      </segment>
+    </unit>
     <unit id="7555155269295080251">
       <segment>
         <source>Agenda de ejemplo</source>
@@ -1366,9 +1601,24 @@
         <source>Ver detalle</source>
       </segment>
     </unit>
+    <unit id="7646218820860279418">
+      <segment>
+        <source>¿Cuánto cuesta un agente de IA para WhatsApp?</source>
+      </segment>
+    </unit>
     <unit id="7666909286662104523">
       <segment>
         <source>Usamos estos datos solo para responder tu consulta.</source>
+      </segment>
+    </unit>
+    <unit id="7702176831012511923">
+      <segment>
+        <source>Si no sabes cuál te conviene, empieza por la guía de qué automatizar primero o escríbenos.</source>
+      </segment>
+    </unit>
+    <unit id="7709143463672745848">
+      <segment>
+        <source>Porque cada oferta incluye cosas distintas: cuántos canales, cuánta información, si agenda citas o se conecta a un CRM, cuántos cambios y si cobra soporte cada mes. Antes de comparar, pregunta qué incluye cada precio.</source>
       </segment>
     </unit>
     <unit id="7717599673781965128">
@@ -1429,6 +1679,11 @@
     <unit id="7983857361358584429">
       <segment>
         <source>¿Cuánto cuesta un agente?</source>
+      </segment>
+    </unit>
+    <unit id="80121841502401949">
+      <segment>
+        <source>Los precios de nuestros paquetes, los costos de cada mes y lo que cobra el mercado, con fuentes y fechas, para que decidas sin pedir una cotización.</source>
       </segment>
     </unit>
     <unit id="8028245636970784825">
@@ -1506,6 +1761,11 @@
         <source>Contacto</source>
       </segment>
     </unit>
+    <unit id="8508686170389163100">
+      <segment>
+        <source>Ver los paquetes</source>
+      </segment>
+    </unit>
     <unit id="8525246683057448108">
       <segment>
         <source>Un método de pago en el proveedor de IA</source>
@@ -1536,6 +1796,11 @@
         <source>Respuesta</source>
       </segment>
     </unit>
+    <unit id="8607530004033900725">
+      <segment>
+        <source>A los <ph id="0" equiv="months" disp="months"/> meses pagas <ph id="1" equiv="ours" disp="ours"/> con nosotros. De <ph id="2" equiv="providers" disp="providers"/> proveedores, <ph id="3" equiv="cheaper" disp="cheaper"/> cuestan menos, <ph id="4" equiv="startingCheaper" disp="startingCheaper"/> empiezan por menos pero pueden costar más y <ph id="5" equiv="dearer" disp="dearer"/> cuestan más.</source>
+      </segment>
+    </unit>
     <unit id="8643680036781781676">
       <segment>
         <source>El proveedor de IA que elijas, directamente a tu cuenta.</source>
@@ -1556,9 +1821,24 @@
         <source>Lo que queda hecho</source>
       </segment>
     </unit>
+    <unit id="8682982545691269217">
+      <segment>
+        <source>Precio de un agente de IA para WhatsApp en una pyme: nuestros paquetes, lo que cobran Meta y la IA cada mes, y los precios del mercado con su fuente y fecha.</source>
+      </segment>
+    </unit>
+    <unit id="8691012300137428912">
+      <segment>
+        <source>entre <ph id="0" equiv="from" disp="from"/> y <ph id="1" equiv="to" disp="to"/>, o más</source>
+      </segment>
+    </unit>
     <unit id="8722981513047696373">
       <segment>
         <source>Qué lo cambia</source>
+      </segment>
+    </unit>
+    <unit id="909044036498046959">
+      <segment>
+        <source>Nuestro agente de consultas cuesta <ph id="0" equiv="enquiry" disp="enquiry"/> y el de citas <ph id="1" equiv="appointment" disp="appointment"/>, en un solo pago. Después, Meta cobra a tu cuenta los mensajes que pasen del límite gratuito y el proveedor de IA cobra lo que uses. Nuestro soporte mensual cuesta <ph id="2" equiv="support" disp="support"/> al mes.</source>
       </segment>
     </unit>
     <unit id="8757536177028910400">
@@ -1596,6 +1876,16 @@
         <source>Preguntas que el agente no supo responder</source>
       </segment>
     </unit>
+    <unit id="2335519645684470633">
+      <segment>
+        <source>Sumamos lo que se paga al empezar y la cuota más baja de cada mes en que se paga. Un total que dice «desde» parte de un precio publicado como mínimo o como rango, así que puede costar más. En nuestro caso sumamos el paquete y el soporte mensual desde el mes <ph id="0" equiv="month" disp="supportFromMonth"/>. Los cargos de Meta quedan fuera para todos, y también el uso de IA que se paga aparte. Cuando una cuota ya incluye la IA, no se puede separar. El agente de citas solo se compara con ofertas cuya página incluye agendar citas. Solo aparecen los proveedores de América Latina que publican lo necesario para calcularlo, y no todas las ofertas incluyen lo mismo. No sumamos impuestos: algunos proveedores publican sus precios sin IVA o IGV y habría que agregarlos. Para contar quién cuesta menos o más, cada proveedor cuenta una vez, por su oferta más barata en cada plazo.</source>
+      </segment>
+    </unit>
+    <unit id="2368534391694153075">
+      <segment>
+        <source>Jueves</source>
+      </segment>
+    </unit>
     <unit id="8928918080037635275">
       <segment>
         <source>Pregunta antes de comprar</source>
@@ -1614,6 +1904,11 @@
     <unit id="8954792707480990555">
       <segment>
         <source>Nosotros. El paquete se paga una sola vez. El soporte mensual es un plan aparte: el primer mes viene incluido en cada paquete y puedes cancelarlo cuando quieras. No incluimos ni revendemos los otros dos costos.</source>
+      </segment>
+    </unit>
+    <unit id="8961578970591024693">
+      <segment>
+        <source>Compara con los precios del mercado</source>
       </segment>
     </unit>
     <unit id="8980597983558299873">
@@ -1636,6 +1931,11 @@
         <source>Un número propio que pueda recibir un código de verificación por SMS o mensaje de voz</source>
       </segment>
     </unit>
+    <unit id="9024481976464811508">
+      <segment>
+        <source>¿Por qué los precios del mercado son tan distintos?</source>
+      </segment>
+    </unit>
     <unit id="9090265985558106617">
       <segment>
         <source>Pagas por lo que tu empresa necesita</source>
@@ -1646,6 +1946,11 @@
         <source>Escribe las horas con un número, entre 0,1 y 168.</source>
       </segment>
     </unit>
+    <unit id="9106293946519669391">
+      <segment>
+        <source>Proyectos a medida hechos por un equipo.</source>
+      </segment>
+    </unit>
     <unit id="9118182512024382838">
       <segment>
         <source>¿Y si no uso WhatsApp?</source>
@@ -1654,6 +1959,16 @@
     <unit id="9122357352708324257">
       <segment>
         <source>Cargando el formulario. El botón se activa en un momento.</source>
+      </segment>
+    </unit>
+    <unit id="9123841924563127068">
+      <segment>
+        <source>¿Puedo tener el agente sin WhatsApp?</source>
+      </segment>
+    </unit>
+    <unit id="9169377365999463453">
+      <segment>
+        <source>¿Qué pago además del paquete?</source>
       </segment>
     </unit>
     <unit id="9186089630098666751">

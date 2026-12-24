@@ -28,14 +28,15 @@ translations before launch, above all prices and legal texts.
 
 **Addresses.** One build makes three sites in one folder: Spanish at the root, then `/en` and `/pt`.
 
-| Spanish            | English                | Portuguese              |
-| ------------------ | ---------------------- | ----------------------- |
-| `/`                | `/en`                  | `/pt`                   |
-| `/servicios`       | `/en/services`         | `/pt/servicos`          |
-| `/demos`           | `/en/demos`            | `/pt/demos`             |
-| `/precios`         | `/en/pricing`          | `/pt/precos`            |
-| `/contacto`        | `/en/contact`          | `/pt/contato`           |
-| `/que-automatizar` | `/en/what-to-automate` | `/pt/o-que-automatizar` |
+| Spanish                             | English                      | Portuguese                            |
+| ----------------------------------- | ---------------------------- | ------------------------------------- |
+| `/`                                 | `/en`                        | `/pt`                                 |
+| `/servicios`                        | `/en/services`               | `/pt/servicos`                        |
+| `/demos`                            | `/en/demos`                  | `/pt/demos`                           |
+| `/precios`                          | `/en/pricing`                | `/pt/precos`                          |
+| `/contacto`                         | `/en/contact`                | `/pt/contato`                         |
+| `/que-automatizar`                  | `/en/what-to-automate`       | `/pt/o-que-automatizar`               |
+| `/cuanto-cuesta-agente-ia-whatsapp` | `/en/whatsapp-ai-agent-cost` | `/pt/quanto-custa-agente-ia-whatsapp` |
 
 One typed table holds them, and routes, links, picker, `hreflang` and sitemap read it. It is data and not
 `$localize`, because each page needs its address in the other languages too.
