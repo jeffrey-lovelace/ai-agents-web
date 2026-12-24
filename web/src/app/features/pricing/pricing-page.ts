@@ -35,8 +35,39 @@ import { SupportReport } from './support-report';
     SupportReport,
   ],
   template: `
-    <app-page-header [heading]="page.heading" [intro]="page.intro" />
-    <div class="section container">
+    <app-page-header [heading]="page.heading" [intro]="page.intro">
+      <nav [attr.aria-label]="sectionsLabel">
+        <ul class="sections">
+          <li>
+            <a
+              class="standalone-link"
+              [routerLink]="'pricing' | pageLink"
+              [fragment]="costsSection"
+              >{{ pricing.monthlyCosts.heading }}</a
+            >
+          </li>
+          <li>
+            <a
+              class="standalone-link"
+              [routerLink]="'pricing' | pageLink"
+              [fragment]="paymentsSection"
+              >{{ packages.terms.heading }}</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </app-page-header>
+    <div class="offer container">
+      <ul class="price-index">
+        @for (view of views; track view.id) {
+          <li>
+            <a [routerLink]="'pricing' | pageLink" [fragment]="'package-' + view.id">
+              <span>{{ view.name }}</span>
+              <strong>{{ view.price }}</strong>
+            </a>
+          </li>
+        }
+      </ul>
       <div class="packages">
         @for (view of views; track view.id) {
           <app-price-card
@@ -48,10 +79,18 @@ import { SupportReport } from './support-report';
           />
         }
       </div>
-      <p class="note">{{ packages.payment }}</p>
+      <div class="shared">
+        <h2>{{ packages.sharedHeading }}</h2>
+        <ul>
+          <li>{{ packages.roundsShort }}</li>
+          <li>{{ packages.payment }}</li>
+        </ul>
+      </div>
     </div>
-    <div class="section container" [id]="costsSection">
-      <app-monthly-costs [costs]="pricing.monthlyCosts" />
+    <div class="section section--muted">
+      <div class="container" [id]="costsSection">
+        <app-monthly-costs [costs]="pricing.monthlyCosts" />
+      </div>
     </div>
     <div class="section container">
       <app-support-report [report]="pricing.supportReport" />
@@ -77,47 +116,108 @@ import { SupportReport } from './support-report';
         </section>
       </div>
     </div>
-    <div class="section container">
-      <app-section-heading
-        [heading]="packages.outsideScope.heading"
-        [intro]="packages.outsideScope.text"
-      />
-      <a appButton variant="secondary" [routerLink]="'contact' | pageLink">{{
-        packages.outsideScope.label
-      }}</a>
+    <div class="section section--muted">
+      <div class="container outside">
+        <app-section-heading
+          [heading]="packages.outsideScope.heading"
+          [intro]="packages.outsideScope.text"
+        />
+        <a appButton variant="secondary" [routerLink]="'contact' | pageLink">{{
+          packages.outsideScope.label
+        }}</a>
+      </div>
     </div>
     <app-call-to-action />
   `,
   styles: `
+    .sections {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 var(--space-8);
+    }
+
+    .offer {
+      padding-block: var(--space-8) var(--space-section);
+    }
+
+    /* The hairlines between the columns are the background showing through a 1px gap. */
     .packages {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-      gap: var(--space-6);
+      gap: 1px;
+      border: 1px solid var(--color-line);
+      background: var(--color-line);
     }
 
-    .note {
-      margin-top: var(--space-6);
-      color: var(--text-muted);
+    .price-index {
+      margin-bottom: var(--space-8);
+      border-top: 3px solid var(--color-ink);
     }
 
-    .terms {
+    .price-index a {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 var(--space-4);
+      align-items: center;
+      justify-content: space-between;
+      min-height: 3.25rem;
+      border-bottom: 1px solid var(--color-line);
+    }
+
+    .price-index strong {
+      color: var(--color-ink);
+      font-size: var(--text-lg);
+      font-stretch: var(--width-display);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Side by side the columns already compare: the short list is for a narrow screen. */
+    @media (min-width: 60rem) {
+      .price-index {
+        display: none;
+      }
+    }
+
+    /* What no column repeats. */
+    .shared {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-      gap: var(--space-6);
-      overflow-wrap: anywhere;
+      gap: var(--space-3);
+      padding: var(--space-6);
+      background: var(--color-pine-100);
     }
 
-    h3 {
-      margin-bottom: var(--space-3);
-      font-size: var(--text-xl);
+    .shared h2 {
+      font-size: var(--text-lg);
     }
 
-    ul {
+    .shared ul {
       display: grid;
       gap: var(--space-2);
       padding-left: var(--space-5);
       list-style: disc;
-      color: var(--text-muted);
+    }
+
+    .terms {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+      gap: var(--space-8) var(--space-12);
+      overflow-wrap: anywhere;
+    }
+
+    h3 {
+      padding-bottom: var(--space-3);
+      border-bottom: 3px solid var(--color-ink);
+      font-size: var(--text-xl);
+    }
+
+    .terms li {
+      padding-block: var(--space-4);
+      border-bottom: 1px solid var(--color-line);
+    }
+
+    .outside app-section-heading {
+      margin-bottom: var(--space-8);
     }
   `,
 })
@@ -128,6 +228,7 @@ export class PricingPage {
   protected readonly page = SITE_CONTENT.pages.pricing;
   protected readonly pricing = SITE_CONTENT.pricing;
   protected readonly packages = SITE_CONTENT.pricing.packages;
+  protected readonly sectionsLabel = $localize`En esta página`;
   protected readonly costsSection = COSTS_SECTION;
   protected readonly paymentsSection = PAYMENTS_SECTION;
   protected readonly views: readonly PackageView[] = this.buildViews();
@@ -149,7 +250,8 @@ export class PricingPage {
     const section = Array.from(this.host.nativeElement.querySelectorAll<HTMLElement>('[id]')).find(
       (element) => element.id === fragment,
     );
-    const heading = section?.querySelector<HTMLElement>('h2');
+    // A package link leads to the name of its card, which is the heading itself.
+    const heading = section?.matches('h2') ? section : section?.querySelector<HTMLElement>('h2');
     heading?.setAttribute('tabindex', '-1');
     heading?.focus();
   }

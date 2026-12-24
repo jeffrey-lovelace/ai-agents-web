@@ -59,6 +59,10 @@
   background: var(--color-tape-300);
 }
 
+.button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
 .button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
@@ -137,4 +141,28 @@
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+/*
+ * The dimension line of the logo: two end stops and the line between them. It marks only what is measured
+ * or fitted. `--share` (0 to 1) makes its length a value, such as a delivery time against the longest one.
+ */
+.dimension {
+  display: block;
+  width: calc(var(--share, 1) * 100%);
+  height: 0.875rem;
+  background:
+    linear-gradient(currentColor 0 0) left / 3px 100%,
+    linear-gradient(currentColor 0 0) right / 3px 100%,
+    linear-gradient(currentColor 0 0) center / 100% 3px;
+  background-repeat: no-repeat;
+  color: var(--color-pine-700);
+}
+
+/* A link on its own line still gives a thumb enough room. */
+.standalone-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 620;
 }

@@ -37,6 +37,37 @@ describe('PricingPage', () => {
     element = render();
   });
 
+  it('states the rounds of changes once, for every package', () => {
+    const shared = element.querySelector('.shared')?.textContent ?? '';
+    expect(shared).toContain(PACKAGES_CONTENT.roundsShort);
+    expect(shared).toContain(PACKAGES_CONTENT.payment);
+    for (const card of cards()) {
+      expect(card.textContent).not.toContain(PACKAGES_CONTENT.roundsShort);
+    }
+  });
+
+  it('puts what is paid before the request button, with payments not refundable', () => {
+    for (const card of element.querySelectorAll('app-price-card')) {
+      const button = card.querySelector('a[appbutton]') as Element;
+      const price = card.querySelector('.price-line') as Element;
+      const refund = Array.from(card.querySelectorAll('dd')).find((item) =>
+        item.textContent?.includes(PACKAGES_CONTENT.nonRefundable),
+      ) as Element;
+      expect(price.compareDocumentPosition(refund)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+      expect(refund.compareDocumentPosition(button)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+      expect(refund.closest('details')).toBeNull();
+    }
+  });
+
+  it('lists every package with its price before the cards, linked to its card', () => {
+    const rows = Array.from(element.querySelectorAll('.price-index a'));
+    expect(rows).toHaveLength(PACKAGE_CATALOG.length);
+    rows.forEach((row, index) => {
+      expect(row.textContent).toContain(formatPrice(PACKAGE_CATALOG[index].price ?? 0, 'es'));
+      expect(row.getAttribute('href')).toContain(`#package-${PACKAGE_CATALOG[index].id}`);
+    });
+  });
+
   it('counts the choice of a package', () => {
     const count = vi
       .spyOn(TestBed.inject(FunnelCounter), 'count')
@@ -81,13 +112,12 @@ describe('PricingPage', () => {
     });
   });
 
-  it('shows includes, delivery, rounds, payments and monthly costs, with exclusions and what to provide folded', () => {
+  it('shows includes, delivery, payments and monthly costs, with exclusions and what to provide folded', () => {
     PACKAGE_CATALOG.forEach((terms, index) => {
       const card = cards()[index];
       const text = PACKAGE_TEXTS[terms.id];
       expect(factOf(card, labels.includes).textContent).toContain(text.includes[0]);
       expect(factOf(card, labels.delivery).textContent).toContain(`${terms.deliveryBusinessDays}`);
-      expect(factOf(card, labels.rounds).textContent).toContain(PACKAGES_CONTENT.roundsShort);
       expect(factOf(card, labels.payments).textContent).toContain(PACKAGES_CONTENT.nonRefundable);
       expect(factOf(card, labels.monthly).textContent).toContain(
         text.usesWhatsApp
@@ -104,11 +134,10 @@ describe('PricingPage', () => {
   it('shows the same facts in the same order in every package', () => {
     const [first, ...others] = cards().map(labelsOf);
     expect(first).toEqual([
-      labels.includes,
-      labels.delivery,
-      labels.rounds,
       labels.payments,
       labels.monthly,
+      labels.delivery,
+      labels.includes,
       labels.excludes,
       labels.provides,
     ]);
@@ -236,6 +265,15 @@ describe('PricingPage sections', () => {
       expect(document.activeElement).toBe(heading);
     },
   );
+
+  it('moves the focus to the name of the package that the price list opens', async () => {
+    TestBed.configureTestingModule({
+      providers: [provideRouter([{ path: '', component: PricingPage }])],
+    });
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl('/#package-documents', PricingPage);
+    expect(document.activeElement).toBe(document.querySelector('#package-documents'));
+  });
 
   it('ignores a fragment that is not a section, even one that is not a valid selector', async () => {
     // Errors in render callbacks go to the ErrorHandler instead of failing the navigation.

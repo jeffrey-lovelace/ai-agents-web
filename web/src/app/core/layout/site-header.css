@@ -8,7 +8,17 @@ header {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  min-height: 5rem;
+  min-height: 4.5rem;
+}
+
+img {
+  width: auto;
+  height: 2rem;
+}
+
+/* On a phone the languages live in the menu, so the header is one line. */
+.wide-only {
+  display: none;
 }
 
 .menu-button {
@@ -52,8 +62,17 @@ li a.active {
 }
 
 @media (min-width: 56rem) {
-  .menu-button {
+  .menu-button,
+  .narrow-only {
     display: none;
+  }
+
+  .wide-only {
+    display: flex;
+  }
+
+  img {
+    height: 2.5rem;
   }
 
   nav,

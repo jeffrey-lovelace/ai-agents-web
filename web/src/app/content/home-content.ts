@@ -8,23 +8,18 @@ export const HOME_CONTENT = {
     pricesLine: (price: string) => $localize`Paquetes con precio fijo, desde ${price}:price:.`,
     answerNote: $localize`Respondemos por correo en ${ANSWER_TIME}:answerTime: como máximo.`,
   },
-  /** An invented conversation: no real business, name or customer. */
-  chat: {
-    label: $localize`Ejemplo de una conversación entre un cliente y un agente de citas`,
-    badge: $localize`Ejemplo`,
-    business: $localize`Tu negocio`,
-    customerLabel: $localize`Cliente`,
-    agentLabel: $localize`Agente`,
-    customerAsks: $localize`Hola, ¿tienen una cita libre para mañana?`,
-    agentOffers: $localize`Sí, tengo estos horarios libres mañana. ¿Cuál te queda mejor?`,
-    firstSlot: $localize`10:00`,
-    secondSlot: $localize`16:30`,
-    customerChooses: $localize`A las 16:30, gracias.`,
-    agentConfirms: $localize`Listo, tu cita quedó agendada para mañana a las 16:30.`,
+  /** The recorded demo, shown on the home page. Its conversation is in `demo-chat-content.ts`. */
+  preview: {
+    business: $localize`Sonrisa Clara, clínica dental inventada`,
+    tryHeading: $localize`Pregúntale algo`,
+    tryLink: $localize`Probar el agente en vivo`,
+    tryNote: $localize`La pregunta queda escrita y la envías tú. Sin registrarte.`,
   },
   packages: {
     heading: $localize`Paquetes con precio fijo`,
     intro: $localize`Cada paquete tiene su precio, su alcance y su plazo por escrito, antes de que nos escribas.`,
     detailsLink: $localize`Ver detalle`,
+    monthlyNote: $localize`Aparte del pago único, hay costos cada mes.`,
+    monthlyLink: $localize`Ver qué pagas cada mes`,
   },
 };

@@ -50,7 +50,6 @@ export interface PackagesContent {
     readonly price: string;
     readonly includes: string;
     readonly delivery: string;
-    readonly rounds: string;
     readonly payments: string;
     readonly monthly: string;
     readonly excludes: string;
@@ -59,6 +58,7 @@ export interface PackagesContent {
   readonly oneTime: string;
   readonly detailsSummary: string;
   readonly deliveryText: (days: number) => string;
+  readonly sharedHeading: string;
   readonly roundsShort: string;
   readonly nonRefundable: string;
   readonly paymentTermsLink: string;

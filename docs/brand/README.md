@@ -72,9 +72,9 @@ for headings and 100% for text. It is served from our own site, so no visitor da
 
 | Token         | Size       | Use                                              |
 | ------------- | ---------- | ------------------------------------------------ |
-| `--text-4xl`  | 40 to 76px | Home and page titles, weight 680                 |
-| `--text-3xl`  | 36 to 60px | Large titles inside content, weight 680          |
-| `--text-2xl`  | 28 to 38px | Section title, weight 680                        |
+| `--text-4xl`  | 44 to 84px | Home title, weight 680                           |
+| `--text-3xl`  | 32 to 52px | Page and section titles, prices, weight 680      |
+| `--text-2xl`  | 28 to 38px | Titles of the content of inner pages, weight 680 |
 | `--text-xl`   | 24px       | Card title                                       |
 | `--text-lg`   | 20px       | Introductions and subtitles                      |
 | `--text-base` | 17px       | Text, weight 400; buttons and labels, weight 620 |
@@ -88,20 +88,22 @@ Sentence case everywhere. Lines of text stay under 65 characters.
 - Corners use `--radius` (6px). Only the agent is a circle.
 - No shadows or gradients. Background and thin lines separate areas. The one pattern is the hairline grid
   (`.grid-paper`, tokens `--grid-*`), like graph paper: behind page titles and the home hero only.
-- Cards (`.card`) have a thin border and a 3px pine top edge; `.icon-tile` holds an icon in pine 100. Use them
-  for parallel items such as services and packages, not for single paragraphs.
-- The home hero is pine 900 with a yellow action; its secondary button is outlined in pine 100. Beside the text
-  it shows `app-sample-chat`: an invented chat built in HTML, marked "Ejemplo", with no real names and no
-  third-party logos. Use the same style for any other product example.
-- `--radius-bubble` is for chat bubbles only. A note under a group of cards is an `aside` with a pine 500 left
-  edge, full width, not a fourth card.
+- Separate with rules and space before boxes. A 3px ink rule opens a list that is compared (home packages,
+  price sheet, monthly costs, terms), and 1px lines part its rows. Packages are columns of one sheet on the
+  pricing page and rows on the home, never separate cards. `.card` and `.icon-tile` stay on inner pages.
+- The home hero is pine 900 with a yellow action; its secondary button is outlined in pine 100. Beside the text,
+  `app-demo-preview` shows the end of the recorded demo conversation, labelled as recorded, and the agenda it
+  changed, with the booked slot in yellow. Its questions open the demo with the text written, never sent.
+  Show any other product example the same way: from the real demo, labelled, with no real names.
+- `--radius-bubble` is for chat bubbles and question chips. A note under a group is an `aside` on pine 100.
 - Fonts: Archivo is self-hosted, preloaded and `font-display: swap`. Until it arrives, text is set in Arial
   scaled to the same width (`Archivo Fallback` for text and buttons, `Archivo Display Fallback` for titles, in `base.css`), so lines do not
   move. If the type scale or the font changes, measure the two factors again.
 - Social card: `web/public/brand/social-share-{es,en,pt}.png` (1200x630) is made from
   `docs/brand/social-share-template.html`; change its text and screenshot it at 1200x630 for each language.
-- The dimension line appears in the logo, the home diagram and the steps of the process. Use it only where
-  something is measured, fitted or in sequence.
+- The dimension line (`.dimension` in `components.css`) marks only what is measured, fitted or in sequence: the
+  logo, the agent fitted between what comes in and what gets done (home), delivery times drawn to scale with
+  `--share` against the longest one (packages), and the steps of the process.
 
 ## Icons
 
@@ -121,17 +123,17 @@ Icons are decorative and hidden from screen readers. Put the meaning in the text
 
 In `web/src/app/shared/ui/`. Field and button styles are in `web/src/styles/components.css`.
 
-| Component        | Example                                                                                                            | Use                                                                                     |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------- |
-| Button           | `<a appButton variant="secondary" routerLink="/servicios">`                                                        | `primary` once per area, `secondary` next to it, `accent` on dark                       |
-| Icon             | `<app-icon name="check" />`                                                                                        | Size with `--icon-size`                                                                 |
-| Alert            | `<app-alert tone="error">`                                                                                         | `success` or `error`, announced by screen readers                                       |
-| Page header      | `<app-page-header [heading]="..." [intro]="..." />`                                                                | Top of every inner page                                                                 |
-| Section heading  | `<app-section-heading [heading]="..." />`                                                                          | Title and optional introduction                                                         |
-| Price card       | `<app-price-card [view]="..." [priceLabel]="..." [detailsSummary]="..." [requestLabel]="..." (requested)="..." />` | One package: price under the name, short facts, folded details; rows align across cards |
-| Call to action   | `<app-call-to-action />`                                                                                           | End of every page except contact and the guide                                          |
-| Guide invitation | `<app-guide-invitation />`                                                                                         | Leads undecided visitors to the guide                                                   |
-| Field            | `.field`, `.field__label`, `.field__control`, `.field__error`                                                      | Label above, error below, linked with `aria-describedby`                                |
+| Component        | Example                                                                                                            | Use                                                                                 |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------- |
+| Button           | `<a appButton variant="secondary" routerLink="/servicios">`                                                        | `primary` once per area, `secondary` next to it, `accent` on dark                   |
+| Icon             | `<app-icon name="check" />`                                                                                        | Size with `--icon-size`                                                             |
+| Alert            | `<app-alert tone="error">`                                                                                         | `success` or `error`, announced by screen readers                                   |
+| Page header      | `<app-page-header [heading]="..." [intro]="..." />`                                                                | Top of every inner page                                                             |
+| Section heading  | `<app-section-heading [heading]="..." />`                                                                          | Title and optional introduction                                                     |
+| Price card       | `<app-price-card [view]="..." [priceLabel]="..." [detailsSummary]="..." [requestLabel]="..." (requested)="..." />` | One column of the price sheet: price, money facts, button, scope; rows align across |
+| Call to action   | `<app-call-to-action />`                                                                                           | End of every page except contact and the guide                                      |
+| Guide invitation | `<app-guide-invitation />`                                                                                         | Leads undecided visitors to the guide                                               |
+| Field            | `.field`, `.field__label`, `.field__control`, `.field__error`                                                      | Label above, error below, linked with `aria-describedby`                            |
 
 ## Voice
 

@@ -10,22 +10,27 @@ import { Button } from '../../shared/ui/button/button';
 import { CallToAction } from '../../shared/ui/call-to-action/call-to-action';
 import { GuideInvitation } from '../../shared/ui/guide-invitation/guide-invitation';
 import { Icon } from '../../shared/ui/icon/icon';
-import { formatPrice, PackageView, publishedViews } from '../../shared/ui/price-card/package-view';
+import {
+  COSTS_SECTION,
+  formatPrice,
+  PackageView,
+  publishedViews,
+} from '../../shared/ui/price-card/package-view';
 import { SectionHeading } from '../../shared/ui/section-heading/section-heading';
+import { DemoPreview } from './demo-preview';
 import { FitDiagram } from './fit-diagram';
-import { SampleChat } from './sample-chat';
 
 @Component({
   selector: 'app-home-page',
   imports: [
     Button,
     CallToAction,
+    DemoPreview,
     FitDiagram,
     GuideInvitation,
     Icon,
     PageLinkPipe,
     RouterLink,
-    SampleChat,
     SectionHeading,
   ],
   templateUrl: './home-page.html',
@@ -34,6 +39,7 @@ import { SampleChat } from './sample-chat';
 export class HomePage {
   protected readonly content = SITE_CONTENT;
   protected readonly home = HOME_CONTENT;
+  protected readonly costsSection = COSTS_SECTION;
   private readonly locale = inject(LOCALE_ID);
   private readonly terms = inject(PACKAGE_TERMS);
   protected readonly views: readonly PackageView[] = publishedViews(

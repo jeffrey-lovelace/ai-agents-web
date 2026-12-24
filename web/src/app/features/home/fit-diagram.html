@@ -1,21 +1,15 @@
-<div class="side">
+<div class="row heads">
   <h2>{{ content.incomingLabel }}</h2>
-  <ul>
-    @for (item of content.incoming; track item) {
-      <li>{{ item }}</li>
-    }
-  </ul>
-</div>
-
-<div class="measure">
   <p class="agent">{{ content.agentLabel }}</p>
+  <h2>{{ content.outcomeLabel }}</h2>
 </div>
 
-<div class="side">
-  <h2>{{ content.outcomeLabel }}</h2>
-  <ul>
-    @for (item of content.outcomes; track item) {
-      <li>{{ item }}</li>
-    }
-  </ul>
-</div>
+<ul>
+  @for (item of content.incoming; track item; let index = $index) {
+    <li class="row">
+      <span>{{ item }}</span>
+      <span class="gauge dimension" aria-hidden="true"></span>
+      <strong>{{ content.outcomes[index] }}</strong>
+    </li>
+  }
+</ul>

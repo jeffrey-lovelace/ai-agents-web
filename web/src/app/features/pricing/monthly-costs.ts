@@ -66,35 +66,27 @@ import { SectionHeading } from '../../shared/ui/section-heading/section-heading'
     </aside>
   `,
   styles: `
+    /* A ledger: one full-width row for each cost, with its name on the left. */
     .costs {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-      gap: var(--space-6);
+      border-top: 3px solid var(--color-ink);
     }
 
     article {
       display: grid;
-      align-content: start;
-      gap: var(--space-3);
-      padding: var(--space-6);
-      border: 1px solid var(--color-line);
-      border-top: 3px solid var(--color-pine-700);
-      border-radius: var(--radius);
+      gap: var(--space-4) var(--space-12);
+      padding-block: var(--space-8);
+      border-bottom: 1px solid var(--color-line);
       overflow-wrap: anywhere;
     }
 
-    /* A note about the three costs above, not a fourth cost: it runs the full width. */
+    /* A note about the three costs above, not a fourth cost. */
     aside {
       display: grid;
       gap: var(--space-2);
-      margin-top: var(--space-6);
-      padding: var(--space-4) var(--space-6);
-      border-left: 3px solid var(--color-pine-500);
-      background: var(--surface-muted);
-    }
-
-    aside p {
-      color: var(--text-muted);
+      margin-top: var(--space-8);
+      padding: var(--space-6);
+      border-radius: var(--radius);
+      background: var(--color-pine-100);
     }
 
     h3 {
@@ -103,7 +95,8 @@ import { SectionHeading } from '../../shared/ui/section-heading/section-heading'
 
     dl {
       display: grid;
-      gap: var(--space-2);
+      align-content: start;
+      gap: var(--space-1);
     }
 
     dt {
@@ -111,12 +104,26 @@ import { SectionHeading } from '../../shared/ui/section-heading/section-heading'
     }
 
     dd {
-      margin: 0 0 var(--space-2);
+      margin: 0 0 var(--space-3);
       color: var(--text-muted);
     }
 
     dd:last-child {
       margin-bottom: 0;
+    }
+
+    dl + dl {
+      padding: var(--space-6);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    dl + dl > dd:first-of-type {
+      color: var(--color-ink);
+      font-size: var(--text-3xl);
+      font-stretch: var(--width-display);
+      font-weight: 680;
+      line-height: 1.1;
     }
 
     ul {
@@ -130,6 +137,28 @@ import { SectionHeading } from '../../shared/ui/section-heading/section-heading'
 
     .checked {
       color: var(--text-muted);
+      font-size: var(--text-sm);
+    }
+
+    @media (min-width: 60rem) {
+      /* No row gap: the rows that only the name spans would otherwise leave space behind. */
+      article {
+        grid-template-columns: 1fr 2fr;
+        row-gap: 0;
+        align-content: start;
+      }
+
+      article > h3 {
+        grid-row: span 6;
+      }
+
+      article > :not(h3) {
+        grid-column: 2;
+      }
+
+      article > :not(h3, :last-child) {
+        margin-bottom: var(--space-4);
+      }
     }
   `,
 })

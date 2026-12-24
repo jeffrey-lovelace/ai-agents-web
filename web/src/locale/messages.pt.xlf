@@ -42,12 +42,6 @@
         <target>Esta é uma demonstração com inteligência artificial: pode errar. A clínica não existe e nada é reservado de verdade. Não escreva dados pessoais. A Microsoft processa o que você escreve para gerar a resposta e nós não guardamos a conversa.</target>
       </segment>
     </unit>
-    <unit id="1106459723941260003">
-      <segment state="translated">
-        <source>Sí, tengo estos horarios libres mañana. ¿Cuál te queda mejor?</source>
-        <target>Sim, tenho estes horários livres amanhã. Qual fica melhor para você?</target>
-      </segment>
-    </unit>
     <unit id="1140270431584700899">
       <segment state="translated">
         <source>Conversación con el agente</source>
@@ -130,12 +124,6 @@
       <segment state="translated">
         <source>Idioma</source>
         <target>Idioma</target>
-      </segment>
-    </unit>
-    <unit id="1508508358123506629">
-      <segment state="translated">
-        <source>Ejemplo</source>
-        <target>Exemplo</target>
       </segment>
     </unit>
     <unit id="1525120929403698658">
@@ -222,6 +210,12 @@
         <target>Vários calendários ou filiais</target>
       </segment>
     </unit>
+    <unit id="1790438179098741675">
+      <segment state="translated">
+        <source>En esta página</source>
+        <target>Nesta página</target>
+      </segment>
+    </unit>
     <unit id="179226172910732112">
       <segment state="translated">
         <source>Un pedido de cita</source>
@@ -298,12 +292,6 @@
       <segment state="translated">
         <source>Quiero pedir el paquete «<ph id="0" equiv="name" disp="packageName"/>».</source>
         <target>Quero pedir o pacote &quot;<ph id="0" equiv="name" disp="packageName"/>&quot;.</target>
-      </segment>
-    </unit>
-    <unit id="2061766161112519422">
-      <segment state="translated">
-        <source>16:30</source>
-        <target>16:30</target>
       </segment>
     </unit>
     <unit id="2090485092107532642">
@@ -396,12 +384,6 @@
         <target>Escreva seu nome, entre 2 e 100 caracteres.</target>
       </segment>
     </unit>
-    <unit id="2568424544507799931">
-      <segment state="translated">
-        <source>10:00</source>
-        <target>10:00</target>
-      </segment>
-    </unit>
     <unit id="2592148000343663744">
       <segment state="translated">
         <source>Se repite con los mismos pasos, la información ya es digital y toma tiempo cada semana.</source>
@@ -418,12 +400,6 @@
       <segment state="translated">
         <source>Valen para los tres paquetes.</source>
         <target>Valem para todos os pacotes.</target>
-      </segment>
-    </unit>
-    <unit id="2607524883014904413">
-      <segment state="translated">
-        <source>Ejemplo de una conversación entre un cliente y un agente de citas</source>
-        <target>Exemplo de uma conversa entre um cliente e um agente de agendamentos</target>
       </segment>
     </unit>
     <unit id="2634922418213092372">
@@ -600,10 +576,10 @@
         <target>Você envia uma nota fiscal ou um formulário e o agente devolve os dados organizados.</target>
       </segment>
     </unit>
-    <unit id="3376424332148222112">
+    <unit id="335994651294678117">
       <segment state="translated">
-        <source>Listo, tu cita quedó agendada para mañana a las 16:30.</source>
-        <target>Pronto, seu horário ficou agendado para amanhã às 16:30.</target>
+        <source>Probar el agente en vivo</source>
+        <target>Testar o agente ao vivo</target>
       </segment>
     </unit>
     <unit id="3377628714832620899">
@@ -702,6 +678,12 @@
         <target>Pronto: limpeza na quarta às 9:00. Lembre-se de que é uma demonstração e nada foi reservado de verdade.</target>
       </segment>
     </unit>
+    <unit id="3619601483881283316">
+      <segment state="translated">
+        <source>La pregunta queda escrita y la envías tú. Sin registrarte.</source>
+        <target>A pergunta fica escrita e você envia. Sem cadastro.</target>
+      </segment>
+    </unit>
     <unit id="3635922280616429452">
       <segment state="translated">
         <source>Cobrar a tus clientes por el chat</source>
@@ -742,12 +724,6 @@
       <segment state="translated">
         <source>Empezar otra conversación</source>
         <target>Começar outra conversa</target>
-      </segment>
-    </unit>
-    <unit id="3964194227078158174">
-      <segment state="translated">
-        <source>A las 16:30, gracias.</source>
-        <target>Às 16:30, obrigado.</target>
       </segment>
     </unit>
     <unit id="3970182766701829603">
@@ -922,6 +898,12 @@
       <segment state="translated">
         <source>Con lo que nos cuentas, te recomendamos empezar por otra tarea:</source>
         <target>Pelo que você nos conta, recomendamos começar por outra tarefa:</target>
+      </segment>
+    </unit>
+    <unit id="4733592741115628986">
+      <segment state="translated">
+        <source>Tu agente responde consultas, agenda citas y lee documentos con las herramientas que ya usas.</source>
+        <target>Seu agente responde dúvidas, agenda horários e lê documentos com as ferramentas que você já usa.</target>
       </segment>
     </unit>
     <unit id="4779974222540493801">
@@ -1170,6 +1152,12 @@
         <target>Quero automatizar</target>
       </segment>
     </unit>
+    <unit id="5824739616610276424">
+      <segment state="translated">
+        <source>Sonrisa Clara, clínica dental inventada</source>
+        <target>Sonrisa Clara, clínica odontológica inventada</target>
+      </segment>
+    </unit>
     <unit id="5833200508907133541">
       <segment state="translated">
         <source><ph id="0" equiv="rounds" disp="CHANGE_ROUNDS"/> rondas de cambios dentro del alcance.</source>
@@ -1206,12 +1194,6 @@
         <target>Avisos internos</target>
       </segment>
     </unit>
-    <unit id="6017590621903682316">
-      <segment state="translated">
-        <source>Hola, ¿tienen una cita libre para mañana?</source>
-        <target>Olá, vocês têm um horário livre amanhã?</target>
-      </segment>
-    </unit>
     <unit id="6098886491992321901">
       <segment state="translated">
         <source>Cambian cada vez</source>
@@ -1228,6 +1210,12 @@
       <segment state="translated">
         <source>Contamos las visitas y los pasos de forma anónima, sin cookies.</source>
         <target>Contamos as visitas e os passos de forma anônima, sem cookies.</target>
+      </segment>
+    </unit>
+    <unit id="61260295891553247">
+      <segment state="translated">
+        <source>Igual en todos los paquetes</source>
+        <target>Igual em todos os pacotes</target>
       </segment>
     </unit>
     <unit id="6134777785523892087">
@@ -1252,6 +1240,12 @@
       <segment state="translated">
         <source>Actualizamos el horario de verano</source>
         <target>Atualizamos o horário de verão</target>
+      </segment>
+    </unit>
+    <unit id="6158647899472323532">
+      <segment state="translated">
+        <source>Pregúntale algo</source>
+        <target>Pergunte algo a ele</target>
       </segment>
     </unit>
     <unit id="6173678464979217295">
@@ -1290,12 +1284,6 @@
         <target>Nosso trabalho inclui criar a conta do WhatsApp (Meta) e a conta do seu provedor de IA em seu nome, para que eles cobrem diretamente de você.</target>
       </segment>
     </unit>
-    <unit id="6305576309964393315">
-      <segment state="translated">
-        <source>Rondas de cambios</source>
-        <target>Rodadas de alterações</target>
-      </segment>
-    </unit>
     <unit id="6333053818705726495">
       <segment state="translated">
         <source>Principal</source>
@@ -1330,12 +1318,6 @@
       <segment state="translated">
         <source>Meta, desde tu cuenta de WhatsApp Business, con tu método de pago.</source>
         <target>A Meta, pela sua conta do WhatsApp Business, com a sua forma de pagamento.</target>
-      </segment>
-    </unit>
-    <unit id="6426721685299385881">
-      <segment state="translated">
-        <source>Automatizamos el trabajo repetitivo, como responder consultas, agendar citas o leer documentos, con las herramientas que ya usas.</source>
-        <target>Automatizamos o trabalho repetitivo, como responder dúvidas, agendar horários ou ler documentos, com as ferramentas que você já usa.</target>
       </segment>
     </unit>
     <unit id="6437800268038213273">
@@ -1590,12 +1572,6 @@
         <target>O calendário que você já usa (Google ou Outlook), com acesso por convite</target>
       </segment>
     </unit>
-    <unit id="7544005586832612256">
-      <segment state="translated">
-        <source>Cliente</source>
-        <target>Cliente</target>
-      </segment>
-    </unit>
     <unit id="7544158179573569894">
       <segment state="translated">
         <source>Hasta 15 campos por documento</source>
@@ -1722,6 +1698,12 @@
         <target>Até <ph id="0" equiv="hours" disp="hours"/> horas de alterações por mês</target>
       </segment>
     </unit>
+    <unit id="8054411372690223765">
+      <segment state="translated">
+        <source>Aparte del pago único, hay costos cada mes.</source>
+        <target>Além do pagamento único, há custos todo mês.</target>
+      </segment>
+    </unit>
     <unit id="8123908071404477280">
       <segment state="translated">
         <source>Un canal: WhatsApp o chat en tu sitio web</source>
@@ -1780,12 +1762,6 @@
       <segment state="translated">
         <source>Es un ejemplo con cifras inventadas. No es de ningún cliente.</source>
         <target>Este é um exemplo com números inventados. Não é de nenhum cliente.</target>
-      </segment>
-    </unit>
-    <unit id="8395542535891348294">
-      <segment state="translated">
-        <source>Tu negocio</source>
-        <target>Seu negócio</target>
       </segment>
     </unit>
     <unit id="8408524888783055670">

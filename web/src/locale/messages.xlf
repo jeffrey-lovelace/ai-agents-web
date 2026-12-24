@@ -36,11 +36,6 @@
         <source>Es una demostración con inteligencia artificial: puede equivocarse. La clínica no existe y no se reserva nada de verdad. No escribas datos personales. Microsoft procesa lo que escribes para generar la respuesta y nosotros no guardamos la conversación.</source>
       </segment>
     </unit>
-    <unit id="1106459723941260003">
-      <segment>
-        <source>Sí, tengo estos horarios libres mañana. ¿Cuál te queda mejor?</source>
-      </segment>
-    </unit>
     <unit id="1140270431584700899">
       <segment>
         <source>Conversación con el agente</source>
@@ -109,11 +104,6 @@
     <unit id="1500181871307171807">
       <segment>
         <source>Idioma</source>
-      </segment>
-    </unit>
-    <unit id="1508508358123506629">
-      <segment>
-        <source>Ejemplo</source>
       </segment>
     </unit>
     <unit id="1525120929403698658">
@@ -186,6 +176,11 @@
         <source>Varios calendarios o sucursales</source>
       </segment>
     </unit>
+    <unit id="1790438179098741675">
+      <segment>
+        <source>En esta página</source>
+      </segment>
+    </unit>
     <unit id="179226172910732112">
       <segment>
         <source>Un pedido de cita</source>
@@ -249,11 +244,6 @@
     <unit id="2014804034347076656">
       <segment>
         <source>Quiero pedir el paquete «<ph id="0" equiv="name" disp="packageName"/>».</source>
-      </segment>
-    </unit>
-    <unit id="2061766161112519422">
-      <segment>
-        <source>16:30</source>
       </segment>
     </unit>
     <unit id="2090485092107532642">
@@ -331,11 +321,6 @@
         <source>Escribe tu nombre, entre 2 y 100 caracteres.</source>
       </segment>
     </unit>
-    <unit id="2568424544507799931">
-      <segment>
-        <source>10:00</source>
-      </segment>
-    </unit>
     <unit id="2592148000343663744">
       <segment>
         <source>Se repite con los mismos pasos, la información ya es digital y toma tiempo cada semana.</source>
@@ -349,11 +334,6 @@
     <unit id="2606466501437466520">
       <segment>
         <source>Valen para los tres paquetes.</source>
-      </segment>
-    </unit>
-    <unit id="2607524883014904413">
-      <segment>
-        <source>Ejemplo de una conversación entre un cliente y un agente de citas</source>
       </segment>
     </unit>
     <unit id="2634922418213092372">
@@ -501,9 +481,9 @@
         <source>Subes una factura o un formulario y el agente devuelve los datos ordenados.</source>
       </segment>
     </unit>
-    <unit id="3376424332148222112">
+    <unit id="335994651294678117">
       <segment>
-        <source>Listo, tu cita quedó agendada para mañana a las 16:30.</source>
+        <source>Probar el agente en vivo</source>
       </segment>
     </unit>
     <unit id="3377628714832620899">
@@ -586,6 +566,11 @@
         <source>Listo: limpieza el miércoles a las 9:00. Recuerda que es una demostración y no se reservó nada de verdad.</source>
       </segment>
     </unit>
+    <unit id="3619601483881283316">
+      <segment>
+        <source>La pregunta queda escrita y la envías tú. Sin registrarte.</source>
+      </segment>
+    </unit>
     <unit id="3635922280616429452">
       <segment>
         <source>Cobrar a tus clientes por el chat</source>
@@ -619,11 +604,6 @@
     <unit id="3937062669465434797">
       <segment>
         <source>Empezar otra conversación</source>
-      </segment>
-    </unit>
-    <unit id="3964194227078158174">
-      <segment>
-        <source>A las 16:30, gracias.</source>
       </segment>
     </unit>
     <unit id="3970182766701829603">
@@ -769,6 +749,11 @@
     <unit id="47238868555437265">
       <segment>
         <source>Con lo que nos cuentas, te recomendamos empezar por otra tarea:</source>
+      </segment>
+    </unit>
+    <unit id="4733592741115628986">
+      <segment>
+        <source>Tu agente responde consultas, agenda citas y lee documentos con las herramientas que ya usas.</source>
       </segment>
     </unit>
     <unit id="4779974222540493801">
@@ -976,6 +961,11 @@
         <source>Quiero automatizar</source>
       </segment>
     </unit>
+    <unit id="5824739616610276424">
+      <segment>
+        <source>Sonrisa Clara, clínica dental inventada</source>
+      </segment>
+    </unit>
     <unit id="5833200508907133541">
       <segment>
         <source><ph id="0" equiv="rounds" disp="CHANGE_ROUNDS"/> rondas de cambios dentro del alcance.</source>
@@ -1006,11 +996,6 @@
         <source>Avisos internos</source>
       </segment>
     </unit>
-    <unit id="6017590621903682316">
-      <segment>
-        <source>Hola, ¿tienen una cita libre para mañana?</source>
-      </segment>
-    </unit>
     <unit id="6098886491992321901">
       <segment>
         <source>Cambian cada vez</source>
@@ -1024,6 +1009,11 @@
     <unit id="6121663886747942059">
       <segment>
         <source>Contamos las visitas y los pasos de forma anónima, sin cookies.</source>
+      </segment>
+    </unit>
+    <unit id="61260295891553247">
+      <segment>
+        <source>Igual en todos los paquetes</source>
       </segment>
     </unit>
     <unit id="6134777785523892087">
@@ -1044,6 +1034,11 @@
     <unit id="6156335771414283474">
       <segment>
         <source>Actualizamos el horario de verano</source>
+      </segment>
+    </unit>
+    <unit id="6158647899472323532">
+      <segment>
+        <source>Pregúntale algo</source>
       </segment>
     </unit>
     <unit id="6173678464979217295">
@@ -1076,11 +1071,6 @@
         <source>Nuestro trabajo incluye crear la cuenta de WhatsApp (Meta) y la cuenta de tu proveedor de IA a tu nombre, para que ellos te cobren directamente.</source>
       </segment>
     </unit>
-    <unit id="6305576309964393315">
-      <segment>
-        <source>Rondas de cambios</source>
-      </segment>
-    </unit>
     <unit id="6333053818705726495">
       <segment>
         <source>Principal</source>
@@ -1109,11 +1099,6 @@
     <unit id="6411639783448214132">
       <segment>
         <source>Meta, desde tu cuenta de WhatsApp Business, con tu método de pago.</source>
-      </segment>
-    </unit>
-    <unit id="6426721685299385881">
-      <segment>
-        <source>Automatizamos el trabajo repetitivo, como responder consultas, agendar citas o leer documentos, con las herramientas que ya usas.</source>
       </segment>
     </unit>
     <unit id="6437800268038213273">
@@ -1326,11 +1311,6 @@
         <source>El calendario que ya usas (Google u Outlook), con acceso por invitación</source>
       </segment>
     </unit>
-    <unit id="7544005586832612256">
-      <segment>
-        <source>Cliente</source>
-      </segment>
-    </unit>
     <unit id="7544158179573569894">
       <segment>
         <source>Hasta 15 campos por documento</source>
@@ -1436,6 +1416,11 @@
         <source>Hasta <ph id="0" equiv="hours" disp="hours"/> horas de cambios al mes</source>
       </segment>
     </unit>
+    <unit id="8054411372690223765">
+      <segment>
+        <source>Aparte del pago único, hay costos cada mes.</source>
+      </segment>
+    </unit>
     <unit id="8123908071404477280">
       <segment>
         <source>Un canal: WhatsApp o chat en tu sitio web</source>
@@ -1484,11 +1469,6 @@
     <unit id="8333078247564197520">
       <segment>
         <source>Es un ejemplo con cifras inventadas. No es de ningún cliente.</source>
-      </segment>
-    </unit>
-    <unit id="8395542535891348294">
-      <segment>
-        <source>Tu negocio</source>
       </segment>
     </unit>
     <unit id="8408524888783055670">

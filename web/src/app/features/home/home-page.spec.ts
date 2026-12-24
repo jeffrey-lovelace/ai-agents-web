@@ -1,5 +1,8 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { DEMO_CHAT_CONTENT } from '../../content/demo-chat-content';
+import { HOME_CONTENT } from '../../content/home-content';
+import { DemoQuestionStore } from '../../core/demo-question/demo-question-store';
 import { PackageTerms } from '../../core/pricing/package-catalog';
 import { PACKAGE_TERMS, PRODUCTION_BUILD } from '../../core/pricing/package-tokens';
 import { HomePage } from './home-page';
@@ -8,7 +11,7 @@ describe('HomePage packages', () => {
   function render(terms: readonly PackageTerms[], production = true): HTMLElement {
     TestBed.configureTestingModule({
       providers: [
-        provideRouter([]),
+        provideRouter([{ path: '**', children: [] }]),
         { provide: PACKAGE_TERMS, useValue: terms },
         { provide: PRODUCTION_BUILD, useValue: production },
       ],
@@ -44,5 +47,30 @@ describe('HomePage packages', () => {
 
     expect(page.querySelector('ul.packages')).toBeNull();
     expect(page.querySelector('.facts')?.textContent).not.toContain('USD');
+  });
+
+  it('leads to the live demo from a recorded example that says it is not live', () => {
+    const page = render([{ id: 'enquiry', price: 690, deliveryBusinessDays: 10 }]);
+
+    const preview = page.querySelector('app-demo-preview') as HTMLElement;
+    expect(preview.querySelector('a[appbutton]')?.getAttribute('href')).toContain('demos');
+    expect(preview.textContent).toContain(DEMO_CHAT_CONTENT.recordedLabel);
+    expect(preview.querySelectorAll('.booked')).toHaveLength(1);
+  });
+
+  it('keeps the question that the visitor chooses, for the demo to write', () => {
+    const page = render([{ id: 'enquiry', price: 690, deliveryBusinessDays: 10 }]);
+
+    page.querySelectorAll<HTMLAnchorElement>('app-demo-preview .question')[1].click();
+
+    expect(TestBed.inject(DemoQuestionStore).take()).toBe(DEMO_CHAT_CONTENT.suggestions[1]);
+  });
+
+  it('says beside the packages that there are monthly costs, with a link to them', () => {
+    const page = render([{ id: 'enquiry', price: 690, deliveryBusinessDays: 10 }]);
+
+    const note = page.querySelector('.monthly');
+    expect(note?.textContent).toContain(HOME_CONTENT.packages.monthlyNote);
+    expect(note?.querySelector('a')?.getAttribute('href')).toContain('#monthly-costs');
   });
 });

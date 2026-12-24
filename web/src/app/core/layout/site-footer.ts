@@ -48,15 +48,21 @@ import { PageLinkPipe } from '../i18n/page-link';
       color: var(--color-pine-100);
     }
 
+    p:last-child {
+      margin-top: var(--space-2);
+      font-size: var(--text-sm);
+    }
+
     ul {
       display: flex;
       flex-wrap: wrap;
-      gap: var(--space-2) var(--space-6);
+      gap: 0 var(--space-6);
     }
 
     a {
-      display: inline-block;
-      padding-block: var(--space-2);
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
       color: inherit;
     }
 

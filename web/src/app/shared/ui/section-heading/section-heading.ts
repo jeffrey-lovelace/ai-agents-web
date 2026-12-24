@@ -15,6 +15,10 @@ import { Component, input } from '@angular/core';
       margin-bottom: var(--space-12);
     }
 
+    h2 {
+      font-size: var(--text-3xl);
+    }
+
     p {
       color: var(--text-muted);
     }

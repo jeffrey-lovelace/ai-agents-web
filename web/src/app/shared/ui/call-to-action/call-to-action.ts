@@ -35,11 +35,21 @@ import { Button } from '../button/button';
     .text {
       display: grid;
       gap: var(--space-4);
-      max-width: 36rem;
+      max-width: 42rem;
+    }
+
+    h2 {
+      font-size: var(--text-3xl);
     }
 
     p {
       color: var(--color-pine-100);
+    }
+
+    @media (max-width: 30rem) {
+      .button {
+        width: 100%;
+      }
     }
 
     :focus-visible {

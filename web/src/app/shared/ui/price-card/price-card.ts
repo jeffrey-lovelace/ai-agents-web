@@ -1,5 +1,5 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, input, output } from '@angular/core';
+import { Component, computed, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { PageLinkPipe } from '../../../core/i18n/page-link';
 import { Button } from '../button/button';
@@ -22,6 +22,9 @@ import { PackageView } from './package-view';
             }
           </ul>
         }
+        @if (item.share) {
+          <span class="dimension" aria-hidden="true" [style.--share]="item.share"></span>
+        }
         @if (item.link; as link) {
           <a [routerLink]="'pricing' | pageLink" [fragment]="link.fragment">{{ link.text }}</a>
         }
@@ -35,8 +38,18 @@ import { PackageView } from './package-view';
       <span class="note">{{ view().priceNote }}</span>
     </p>
     <dl>
-      @for (item of view().facts; track item.label) {
-        <div class="fact" [class.fact--line]="item.values.length === 1">
+      @for (item of money(); track item.label) {
+        <div class="fact fact--money">
+          <ng-container *ngTemplateOutlet="fact; context: { $implicit: item }" />
+        </div>
+      }
+    </dl>
+    <a appButton [routerLink]="'contact' | pageLink" (click)="requested.emit()">{{
+      requestLabel()
+    }}</a>
+    <dl>
+      @for (item of scope(); track item.label) {
+        <div class="fact">
           <ng-container *ngTemplateOutlet="fact; context: { $implicit: item }" />
         </div>
       }
@@ -51,25 +64,17 @@ import { PackageView } from './package-view';
         }
       </dl>
     </details>
-    <a
-      appButton
-      variant="secondary"
-      [routerLink]="'contact' | pageLink"
-      (click)="requested.emit()"
-      >{{ requestLabel() }}</a
-    >
   `,
   styles: `
+    /* The packages are columns of one quote sheet, so their rows are read across. */
     :host {
       display: grid;
       grid-template-rows: subgrid;
-      /* Ten rows: name, summary, price, five facts, details and the button. */
-      grid-row: span 10;
-      gap: var(--space-2);
-      padding: var(--space-6);
-      border: 1px solid var(--color-line);
-      border-top: 3px solid var(--color-pine-700);
-      border-radius: var(--radius);
+      /* Nine rows: name, summary, price, two money facts, button, two scope facts and details. */
+      grid-row: span 9;
+      gap: var(--space-4);
+      padding: var(--space-8) var(--space-6);
+      background: var(--surface);
       overflow-wrap: anywhere;
     }
 
@@ -86,17 +91,19 @@ import { PackageView } from './package-view';
       display: flex;
       flex-wrap: wrap;
       align-items: baseline;
-      gap: var(--space-2);
-      padding-block: var(--space-3);
-      border-block: 1px solid var(--color-line);
+      gap: 0 var(--space-3);
+      padding-top: var(--space-4);
+      border-top: 3px solid var(--color-ink);
     }
 
     .price {
-      color: var(--color-pine-700);
-      font-size: var(--text-2xl);
+      color: var(--color-ink);
+      font-size: var(--text-3xl);
       font-stretch: var(--width-display);
       font-weight: 680;
+      font-variant-numeric: tabular-nums;
       line-height: 1.1;
+      white-space: nowrap;
     }
 
     .visually-hidden {
@@ -108,7 +115,7 @@ import { PackageView } from './package-view';
       white-space: nowrap;
     }
 
-    /* The main facts are rows of the card, so the grid of the page lines them up. */
+    /* Every fact is a row of the card, so the grid of the page lines them up. */
     :host > dl {
       display: contents;
     }
@@ -119,30 +126,13 @@ import { PackageView } from './package-view';
       gap: var(--space-1);
     }
 
-    /* One-line facts keep their label beside the value, to keep the card short. */
-    .fact--line {
-      display: block;
+    .fact--money {
+      font-size: var(--text-sm);
     }
 
-    .fact--line dt {
-      display: inline;
-    }
-
-    .fact--line dt::after {
-      content: ': ';
-    }
-
-    .fact--line dd {
-      display: inline;
-    }
-
-    .fact--line dd a {
-      display: inline-block;
-      margin: 0 0 0 var(--space-1);
-    }
-
-    :host > dl > .fact:first-child dd {
+    .fact--money:first-child dd {
       color: var(--color-ink);
+      font-weight: 620;
     }
 
     dt {
@@ -154,22 +144,37 @@ import { PackageView } from './package-view';
     }
 
     dd a {
-      display: block;
-      margin-top: var(--space-1);
+      display: inline-block;
+      padding-block: var(--space-1);
+    }
+
+    .fact--money:first-child a {
+      font-weight: 400;
+    }
+
+    .dimension {
+      margin-top: var(--space-2);
     }
 
     ul {
       display: grid;
-      gap: var(--space-1);
+      gap: var(--space-2);
       padding-left: var(--space-5);
       list-style: disc;
     }
 
+    .button {
+      justify-self: stretch;
+    }
+
     details {
       align-self: start;
+      border-top: 1px solid var(--color-line);
     }
 
     summary {
+      min-height: 2.75rem;
+      padding-top: var(--space-3);
       cursor: pointer;
       color: var(--color-pine-700);
       font-weight: 680;
@@ -178,12 +183,7 @@ import { PackageView } from './package-view';
     details dl {
       display: grid;
       gap: var(--space-3);
-      margin-top: var(--space-3);
-    }
-
-    .button {
-      align-self: end;
-      justify-self: start;
+      margin-top: var(--space-2);
     }
   `,
 })
@@ -193,6 +193,9 @@ export class PriceCard {
   readonly detailsSummary = input.required<string>();
   readonly requestLabel = input.required<string>();
   readonly requested = output();
+  /** The first two facts are about money: they go before the request button. */
+  protected readonly money = computed(() => this.view().facts.slice(0, 2));
+  protected readonly scope = computed(() => this.view().facts.slice(2));
   protected headingId(): string {
     return `package-${this.view().id}`;
   }

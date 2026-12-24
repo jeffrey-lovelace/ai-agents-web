@@ -69,13 +69,15 @@ import { pageOf } from '../routing/current-page';
       color: var(--text-muted);
     }
 
-    /* On a phone the sentence wraps below the links: one short line under them, so the page stays up. */
-    @media (max-width: 40rem) {
+    /* Inside the menu of a narrow screen it starts at the left, with the note under the links. */
+    @media (max-width: 56rem) {
+      :host {
+        justify-content: flex-start;
+        border-top: 1px solid var(--color-line);
+      }
+
       p {
         flex-basis: 100%;
-        margin-top: var(--space-1);
-        text-align: end;
-        line-height: 1.25;
       }
     }
   `,

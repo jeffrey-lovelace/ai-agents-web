@@ -1,3 +1,4 @@
+import { DemoQuestionStore } from '../../core/demo-question/demo-question-store';
 import {
   afterNextRender,
   Component,
@@ -46,7 +47,8 @@ export class DemoChat {
   protected readonly loadingText = FORM_LOADING_TEXT;
   protected readonly maxLength = MAX_VISITOR_TEXT_LENGTH;
   protected readonly conversation = signal(DemoConversation.start());
-  protected readonly draft = signal('');
+  /** A question chosen on the home page waits in the field: only the visitor sends it. */
+  protected readonly draft = signal(inject(DemoQuestionStore).take());
   protected readonly calendar = computed(() => demoCalendar(this.conversation().bookedSlots));
 
   /** False in the prerendered page: the chat needs JavaScript. */
@@ -71,7 +73,15 @@ export class DemoChat {
   });
 
   constructor() {
-    afterNextRender(() => this.ready.set(true));
+    const carried = this.draft() !== '';
+    afterNextRender(() => {
+      this.ready.set(true);
+      // A visitor who arrives with a question lands on it, not on the top of the page.
+      if (carried) {
+        // In the next task: the router scrolls a new page to the top after it renders.
+        setTimeout(() => this.field()?.nativeElement.focus());
+      }
+    });
     inject(DestroyRef).onDestroy(() => this.pending?.unsubscribe());
   }
 
