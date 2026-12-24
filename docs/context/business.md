@@ -9,7 +9,7 @@ The lead decides from this file. The owner keeps payment and AI provider account
 One USD price for every customer. Customers who pay through BNB pay the same amount in Bs at the official
 BCB rate of the payment day. The site does not say this: it says one USD price, payable from any country, and
 no method until the checkout (#16) exists. Market: marketplaces 30-330, LATAM 0-8,957 setup and 0-448 a month (19 of
-29 providers install below 690), US/EU agencies 1,000-15,000. Totals:
+29 providers install below 690), US/EU agencies 1,000-15,000:
 [pricing study](../business/pricing-study.md).
 
 |                   | Enquiry agent                                                                             | Appointment agent                                                                                | Document reading                                                                                                      |
