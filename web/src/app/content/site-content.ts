@@ -48,9 +48,9 @@ export const SITE_CONTENT: SiteContent = {
     },
     demos: {
       title: $localize`Demos`,
-      description: $localize`Demos de agentes de IA para pymes: agenda por WhatsApp y lectura de documentos.`,
+      description: $localize`Prueba en vivo un agente de IA que responde consultas y agenda citas para una clínica dental de ejemplo.`,
       heading: $localize`Demos para probar antes de decidir`,
-      intro: $localize`Estamos preparando las primeras. Si quieres contarnos un caso como el tuyo, escríbenos.`,
+      intro: $localize`Prueba un agente en vivo, sin registrarte. La siguiente demo está en preparación.`,
     },
     pricing: {
       title: $localize`Precios`,
@@ -155,12 +155,6 @@ export const SITE_CONTENT: SiteContent = {
   },
   firstTask: FIRST_TASK_CONTENT,
   demos: [
-    {
-      icon: 'calendar-check',
-      name: $localize`Agenda por WhatsApp`,
-      summary: $localize`Un agente que responde consultas, propone horarios libres y confirma la cita.`,
-      status: $localize`En preparación`,
-    },
     {
       icon: 'file-text',
       name: $localize`Lectura de documentos`,

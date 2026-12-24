@@ -22,3 +22,4 @@ row. At two, run the `retrospective` skill.
 | A new required request field would have broken requests from the web still live during the deploy | api | 1 | 2026-12-18 | Resolved: `Language` optional for one release, rule in the system map |
 | A market comparison left out or mixed in offers against the rule the page states, which skewed its ranges | web | 3 | 2026-12-22 | Fixed again: same rule for all, mixed pages left out; retrospective due |
 | Figures from a provider page were misstated: optional fee added, a total read as extra, the wrong plan | web | 3 | 2026-12-22 | Fixed: down payment, "from" totals, lowest published price; retrospective due |
+| Focus was moved to a field that was still disabled, so restarting the demo chat lost the keyboard | web | 1 | 2026-12-24 | Resolved: focus after the render, with a spec |

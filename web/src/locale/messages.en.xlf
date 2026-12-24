@@ -42,12 +42,6 @@
         <target>Other languages</target>
       </segment>
     </unit>
-    <unit id="1052762040571175913">
-      <segment state="translated">
-        <source>Agenda por WhatsApp</source>
-        <target>Scheduling on WhatsApp</target>
-      </segment>
-    </unit>
     <unit id="1053577006368396287">
       <segment state="translated">
         <source>El soporte mensual es un plan aparte: <ph id="0" equiv="support" disp="support"/> al mes.</source>
@@ -58,6 +52,12 @@
       <segment state="translated">
         <source>Lo que cobra el mercado</source>
         <target>What the market charges</target>
+      </segment>
+    </unit>
+    <unit id="1093208260144183904">
+      <segment state="translated">
+        <source>Es una demostración con inteligencia artificial: puede equivocarse. La clínica no existe y no se reserva nada de verdad. No escribas datos personales. Microsoft procesa lo que escribes para generar la respuesta y nosotros no guardamos la conversación.</source>
+        <target>This is a demonstration with artificial intelligence: it can make mistakes. The clinic does not exist and nothing is really booked. Do not write personal data. Microsoft processes what you write to generate the answer, and we do not store the conversation.</target>
       </segment>
     </unit>
     <unit id="1106459723941260003">
@@ -72,10 +72,22 @@
         <target>AI included in the fee.</target>
       </segment>
     </unit>
+    <unit id="1140270431584700899">
+      <segment state="translated">
+        <source>Conversación con el agente</source>
+        <target>Conversation with the agent</target>
+      </segment>
+    </unit>
     <unit id="1143281550296279111">
       <segment state="translated">
         <source>Ver qué pagas cada mes</source>
         <target>See what you pay each month</target>
+      </segment>
+    </unit>
+    <unit id="1158433355087633928">
+      <segment state="translated">
+        <source>Ya usaste las conversaciones de prueba de hoy. Vuelve mañana o mira cómo sería tener este agente en tu negocio.</source>
+        <target>You have used today&apos;s trial conversations. Come back tomorrow or see what this agent would look like in your business.</target>
       </segment>
     </unit>
     <unit id="1228507392998879916">
@@ -180,6 +192,12 @@
         <target>The installation price is paid with a down payment and <ph id="0" equiv="months" disp="months"/> monthly fees, which end there.</target>
       </segment>
     </unit>
+    <unit id="1588890066546304055">
+      <segment state="translated">
+        <source>Este agente es parte del paquete «Agente de citas»: responde por WhatsApp con los datos y la agenda de tu negocio.</source>
+        <target>This agent is part of the «Appointment agent» package: it answers on WhatsApp with your business&apos;s information and calendar.</target>
+      </segment>
+    </unit>
     <unit id="1593755652278611236">
       <segment state="translated">
         <source>Solo una parte</source>
@@ -196,6 +214,12 @@
       <segment state="translated">
         <source>Los pasos cambian cada vez: primero hay que ordenar cómo se hace.</source>
         <target>The steps change every time: first the way it is done needs to be put in order.</target>
+      </segment>
+    </unit>
+    <unit id="1655533675812257443">
+      <segment state="translated">
+        <source>Tengo libres el martes a las 10:30, el miércoles a las 9:00 y el viernes a las 8:30. ¿Cuál prefieres?</source>
+        <target>I have Tuesday at 10:30, Wednesday at 9:00 and Friday at 8:30 free. Which do you prefer?</target>
       </segment>
     </unit>
     <unit id="1659978874068800712">
@@ -220,6 +244,12 @@
       <segment state="translated">
         <source>Agentes de IA a la medida de tu empresa</source>
         <target>AI agents made to fit your business</target>
+      </segment>
+    </unit>
+    <unit id="1752762693092564989">
+      <segment state="translated">
+        <source>Tú</source>
+        <target>You</target>
       </segment>
     </unit>
     <unit id="1752795784288461985">
@@ -300,6 +330,24 @@
         <target>We reply by email within <ph id="0" equiv="answerTime" disp="ANSWER_TIME"/>.</target>
       </segment>
     </unit>
+    <unit id="1896093879997026163">
+      <segment state="translated">
+        <source>Enviar</source>
+        <target>Send</target>
+      </segment>
+    </unit>
+    <unit id="1909564112398677395">
+      <segment state="translated">
+        <source>Ver el paquete y su precio</source>
+        <target>See the package and its price</target>
+      </segment>
+    </unit>
+    <unit id="1948047667204566534">
+      <segment state="translated">
+        <source>El agente está escribiendo…</source>
+        <target>The agent is typing…</target>
+      </segment>
+    </unit>
     <unit id="1977541917686375857">
       <segment state="translated">
         <source>20 documentos de muestra reales del tipo que quieres leer, sin datos que no puedas compartir</source>
@@ -372,6 +420,12 @@
         <target>WhatsApp messages</target>
       </segment>
     </unit>
+    <unit id="2278265606803280073">
+      <segment state="translated">
+        <source>Hola, ¿cuánto cuesta una limpieza?</source>
+        <target>Hi, how much does a cleaning cost?</target>
+      </segment>
+    </unit>
     <unit id="8431471671272602583">
       <segment state="translated">
         <source>Empresas que instalan el agente por ti. Algunas no cobran la instalación y otras no cobran una cuota cada mes.</source>
@@ -414,6 +468,12 @@
         <target>Pricing</target>
       </segment>
     </unit>
+    <unit id="2463940605818041364">
+      <segment state="translated">
+        <source>Todavía no hay mensajes.</source>
+        <target>There are no messages yet.</target>
+      </segment>
+    </unit>
     <unit id="2465153570780698301">
       <segment state="translated">
         <source>Agente</source>
@@ -436,6 +496,12 @@
       <segment state="translated">
         <source>Se repite con los mismos pasos, la información ya es digital y toma tiempo cada semana.</source>
         <target>It repeats with the same steps, the information is already digital and it takes time every week.</target>
+      </segment>
+    </unit>
+    <unit id="2603426898451246707">
+      <segment state="translated">
+        <source>Libre</source>
+        <target>Free</target>
       </segment>
     </unit>
     <unit id="2606466501437466520">
@@ -540,10 +606,22 @@
         <target>Company <pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;field__optional&quot;&gt;" dispEnd="&lt;/span&gt;">(optional)</pc></target>
       </segment>
     </unit>
+    <unit id="2915654803801073608">
+      <segment state="translated">
+        <source>Conversación grabada de ejemplo, no en vivo</source>
+        <target>Recorded example conversation, not live</target>
+      </segment>
+    </unit>
     <unit id="2932103066507778338">
       <segment state="translated">
         <source>Tu agente</source>
         <target>Your agent</target>
+      </segment>
+    </unit>
+    <unit id="2985315137893918810">
+      <segment state="translated">
+        <source>Semana inventada de la clínica.</source>
+        <target>The clinic&apos;s invented week.</target>
       </segment>
     </unit>
     <unit id="299559636654539069">
@@ -576,6 +654,12 @@
         <target>Opening hours on holidays and the price of a new service</target>
       </segment>
     </unit>
+    <unit id="3034133202174050830">
+      <segment state="translated">
+        <source>Martes</source>
+        <target>Tuesday</target>
+      </segment>
+    </unit>
     <unit id="3121276732294063548">
       <segment state="translated">
         <source>Enviar mensaje</source>
@@ -604,6 +688,12 @@
       <segment state="translated">
         <source>Cuatro pasos, y puedes parar después de cualquiera.</source>
         <target>Four steps, and you can stop after any of them.</target>
+      </segment>
+    </unit>
+    <unit id="3279361939339881718">
+      <segment state="translated">
+        <source>Lunes</source>
+        <target>Monday</target>
       </segment>
     </unit>
     <unit id="3286068609979955731">
@@ -636,6 +726,12 @@
         <target>Good candidate: at least one hour a week, almost always the same steps and all the information digital.</target>
       </segment>
     </unit>
+    <unit id="3425687686977017880">
+      <segment state="translated">
+        <source>Prueba el agente de citas</source>
+        <target>Try the appointment agent</target>
+      </segment>
+    </unit>
     <unit id="343259861482902097">
       <segment state="translated">
         <source>¿No sabes por dónde empezar?</source>
@@ -664,6 +760,12 @@
       <segment state="translated">
         <source>Extraen los datos de facturas, formularios o contratos y los dejan listos para revisar.</source>
         <target>They pull the data out of invoices, forms or contracts and leave it ready to review.</target>
+      </segment>
+    </unit>
+    <unit id="350345129707242891">
+      <segment state="translated">
+        <source>Habla con la recepción de «Sonrisa Clara», una clínica dental inventada. Pregunta por precios u horarios y pide una cita: la agenda de al lado cambia cuando el agente la confirma.</source>
+        <target>Chat with the front desk of «Sonrisa Clara», an invented dental clinic. Ask about prices or hours and request an appointment: the calendar next to the chat changes when the agent confirms it.</target>
       </segment>
     </unit>
     <unit id="3513929894731448506">
@@ -696,10 +798,22 @@
         <target>Custom AI agents and automation for small businesses: customer questions, appointments and documents, connected to the tools you already use.</target>
       </segment>
     </unit>
+    <unit id="3575861279210916236">
+      <segment state="translated">
+        <source>Una limpieza cuesta 35 dólares y dura unos 45 minutos. ¿Quieres que te proponga horarios libres?</source>
+        <target>A cleaning costs 35 dollars and takes about 45 minutes. Would you like me to suggest free times?</target>
+      </segment>
+    </unit>
     <unit id="3600823402131674206">
       <segment state="translated">
         <source>Lo que llega</source>
         <target>What comes in</target>
+      </segment>
+    </unit>
+    <unit id="3609640459999171084">
+      <segment state="translated">
+        <source>Listo: limpieza el miércoles a las 9:00. Recuerda que es una demostración y no se reservó nada de verdad.</source>
+        <target>Done: cleaning on Wednesday at 9:00. Remember this is a demonstration and nothing was really booked.</target>
       </segment>
     </unit>
     <unit id="3635922280616429452">
@@ -744,6 +858,12 @@
         <target>The agent starts working and we support you through the launch.</target>
       </segment>
     </unit>
+    <unit id="3853796394400474449">
+      <segment state="translated">
+        <source>Prueba un agente en vivo, sin registrarte. La siguiente demo está en preparación.</source>
+        <target>Try a live agent, no sign-up. The next demo is in preparation.</target>
+      </segment>
+    </unit>
     <unit id="3874929694375063776">
       <segment state="translated">
         <source>actualizado el <ph id="0" equiv="date" disp="date"/></source>
@@ -760,6 +880,12 @@
       <segment state="translated">
         <source>Son precios que otras empresas publican, no los nuestros. De cada proveedor de América Latina tomamos el plan más barato con un agente de IA que ellos instalan y el más barato que agenda citas. No contamos las plataformas de autoservicio, los proveedores que no dicen cuánto cuesta instalar o en qué país están, los precios que mezclan lo propio con lo que cobra el mercado, la lectura de documentos ni un asistente de reservas de PeoplePerHour, porque no pudimos confirmar su precio en dólares. Cada cifra tiene su fuente y la fecha en que se publicó o en que la leímos. La muestra sale de búsquedas en la web: no están todos los proveedores. Revisamos esta página cada trimestre.</source>
         <target>These are prices that other companies publish, not ours. From each provider in Latin America we take the cheapest plan with an AI agent that they install and the cheapest one that books appointments. We do not count self-service platforms, providers that do not say what installing costs or which country they are in, prices that mix their own with what the market charges, document reading, or a PeoplePerHour booking assistant, because we could not confirm its price in dollars. Each figure has its source and the date it was published or we read it. The sample comes from web searches: not every provider is in it. We review this page every quarter.</target>
+      </segment>
+    </unit>
+    <unit id="3937062669465434797">
+      <segment state="translated">
+        <source>Empezar otra conversación</source>
+        <target>Start another conversation</target>
       </segment>
     </unit>
     <unit id="3964194227078158174">
@@ -822,6 +948,12 @@
         <target>We received your message</target>
       </segment>
     </unit>
+    <unit id="4211272861640406383">
+      <segment state="translated">
+        <source>Sí, mejor por la mañana.</source>
+        <target>Yes, in the morning is better.</target>
+      </segment>
+    </unit>
     <unit id="4216978727216167320">
       <segment state="translated">
         <source>Facturas de proveedores</source>
@@ -832,6 +964,12 @@
       <segment state="translated">
         <source>No dice quién paga la IA.</source>
         <target>Does not say who pays for the AI.</target>
+      </segment>
+    </unit>
+    <unit id="4229462875103270631">
+      <segment state="translated">
+        <source>No pudimos enviar ese mensaje. Empieza otra conversación.</source>
+        <target>We could not send that message. Start another conversation.</target>
       </segment>
     </unit>
     <unit id="4230217200361724415">
@@ -850,6 +988,12 @@
       <segment state="translated">
         <source>Paquetes con precio fijo, desde <ph id="0" equiv="price" disp="price"/>.</source>
         <target>Packages with a fixed price, from <ph id="0" equiv="price" disp="price"/>.</target>
+      </segment>
+    </unit>
+    <unit id="4268314612684201796">
+      <segment state="translated">
+        <source>La demo en vivo llegó a su límite de hoy. Mientras tanto, esta es una conversación grabada de ejemplo.</source>
+        <target>The live demo reached its limit for today. Meanwhile, this is a recorded example conversation.</target>
       </segment>
     </unit>
     <unit id="4278157518419511797">
@@ -880,6 +1024,12 @@
       <segment state="translated">
         <source>leído el <ph id="0" equiv="date" disp="date"/></source>
         <target>read on <ph id="0" equiv="date" disp="date"/></target>
+      </segment>
+    </unit>
+    <unit id="4536263140353672645">
+      <segment state="translated">
+        <source>Me duele una muela, ¿qué tomo?</source>
+        <target>My tooth hurts, what should I take?</target>
       </segment>
     </unit>
     <unit id="453890699654389717">
@@ -934,6 +1084,12 @@
       <segment state="translated">
         <source>Con lo que nos cuentas, te recomendamos empezar por otra tarea:</source>
         <target>From what you tell us, we recommend starting with another task:</target>
+      </segment>
+    </unit>
+    <unit id="4779974222540493801">
+      <segment state="translated">
+        <source>El miércoles a las 9.</source>
+        <target>Wednesday at 9.</target>
       </segment>
     </unit>
     <unit id="4796283941141209205">
@@ -1044,6 +1200,12 @@
         <target>Some details are not valid. Check the fields and send again.</target>
       </segment>
     </unit>
+    <unit id="5110700992340045584">
+      <segment state="translated">
+        <source>Mensajes que te quedan en esta conversación: <ph id="0" equiv="count" disp="count"/></source>
+        <target>Messages you have left in this conversation: <ph id="0" equiv="count" disp="count"/></target>
+      </segment>
+    </unit>
     <unit id="5115420346927637584">
       <segment state="translated">
         <source><ph id="0" equiv="name" disp="packageName"/>: total en USD según los meses de uso, ordenado por el de 12 meses</source>
@@ -1068,6 +1230,12 @@
         <target>Try another task</target>
       </segment>
     </unit>
+    <unit id="5221323135260499346">
+      <segment state="translated">
+        <source>Sábado</source>
+        <target>Saturday</target>
+      </segment>
+    </unit>
     <unit id="5259134685819815817">
       <segment state="translated">
         <source>Ver condiciones</source>
@@ -1090,6 +1258,12 @@
       <segment state="translated">
         <source>Plataformas de freelancers</source>
         <target>Freelance marketplaces</target>
+      </segment>
+    </unit>
+    <unit id="5334248649571870553">
+      <segment state="translated">
+        <source>Intentar otra vez</source>
+        <target>Try again</target>
       </segment>
     </unit>
     <unit id="5337627890373672536">
@@ -1176,6 +1350,12 @@
         <target>Reason</target>
       </segment>
     </unit>
+    <unit id="5734661701157089735">
+      <segment state="translated">
+        <source>Reservado: <ph id="0" equiv="day" disp="day"/> <ph id="1" equiv="time" disp="time"/></source>
+        <target>Booked: <ph id="0" equiv="day" disp="day"/> <ph id="1" equiv="time" disp="time"/></target>
+      </segment>
+    </unit>
     <unit id="5778077810920325902">
       <segment state="translated">
         <source>Pasa los datos de un tipo de documento a una planilla.</source>
@@ -1248,6 +1428,12 @@
         <target>They change every time</target>
       </segment>
     </unit>
+    <unit id="610127185753058923">
+      <segment state="translated">
+        <source>Hasta 500 caracteres. Sin datos personales.</source>
+        <target>Up to 500 characters. No personal data.</target>
+      </segment>
+    </unit>
     <unit id="6121663886747942059">
       <segment state="translated">
         <source>Contamos las visitas y los pasos de forma anónima, sin cookies.</source>
@@ -1264,6 +1450,12 @@
       <segment state="translated">
         <source>Conexión con sistemas de ventas</source>
         <target>Connection to sales systems</target>
+      </segment>
+    </unit>
+    <unit id="6153546602430353751">
+      <segment state="translated">
+        <source>Miércoles</source>
+        <target>Wednesday</target>
       </segment>
     </unit>
     <unit id="6156335771414283474">
@@ -1366,6 +1558,12 @@
       <segment state="translated">
         <source>Automatizamos el trabajo repetitivo, como responder consultas, agendar citas o leer documentos, con las herramientas que ya usas.</source>
         <target>We automate repetitive work, such as answering customer questions, booking appointments or reading documents, with the tools you already use.</target>
+      </segment>
+    </unit>
+    <unit id="6437800268038213273">
+      <segment state="translated">
+        <source>El agente no pudo responder. Tu conversación sigue aquí: intenta otra vez.</source>
+        <target>The agent could not answer. Your conversation is still here: try again.</target>
       </segment>
     </unit>
     <unit id="6440532434290390617">
@@ -1476,6 +1674,12 @@
         <target>Ask us by message</target>
       </segment>
     </unit>
+    <unit id="6875468512042014808">
+      <segment state="translated">
+        <source>El agente tardó demasiado. Tu conversación sigue aquí: intenta otra vez.</source>
+        <target>The agent took too long. Your conversation is still here: try again.</target>
+      </segment>
+    </unit>
     <unit id="6890281063616148402">
       <segment state="translated">
         <source>Facturación</source>
@@ -1548,6 +1752,12 @@
         <target>No monthly fee for the first <ph id="0" equiv="months" disp="months"/> months.</target>
       </segment>
     </unit>
+    <unit id="7200234637731717983">
+      <segment state="translated">
+        <source>Reservada en esta demo</source>
+        <target>Booked in this demo</target>
+      </segment>
+    </unit>
     <unit id="7201053455100480821">
       <segment state="translated">
         <source>publicado el <ph id="0" equiv="date" disp="date"/></source>
@@ -1602,6 +1812,18 @@
         <target>Support price</target>
       </segment>
     </unit>
+    <unit id="736256419788526392">
+      <segment state="translated">
+        <source>Prueba en vivo un agente de IA que responde consultas y agenda citas para una clínica dental de ejemplo.</source>
+        <target>Try live an AI agent that answers enquiries and books appointments for a sample dental clinic.</target>
+      </segment>
+    </unit>
+    <unit id="7379946579583324193">
+      <segment state="translated">
+        <source>Tu mensaje</source>
+        <target>Your message</target>
+      </segment>
+    </unit>
     <unit id="7417200579168485447">
       <segment state="translated">
         <source><ph id="0" equiv="below" disp="below"/> de <ph id="1" equiv="providers" disp="providers"/> proveedores publican una instalación desde menos de <ph id="2" equiv="price" disp="price"/>.</source>
@@ -1618,6 +1840,18 @@
       <segment state="translated">
         <source>Escribe un correo válido, por ejemplo nombre@empresa.com.</source>
         <target>Enter a valid email address, for example name@company.com.</target>
+      </segment>
+    </unit>
+    <unit id="7515922089395500081">
+      <segment state="translated">
+        <source>Viernes</source>
+        <target>Friday</target>
+      </segment>
+    </unit>
+    <unit id="7520577342123180310">
+      <segment state="translated">
+        <source>¿Cuánto cuesta una limpieza?</source>
+        <target>How much does a cleaning cost?</target>
       </segment>
     </unit>
     <unit id="7526230658917668108">
@@ -1648,6 +1882,12 @@
       <segment state="translated">
         <source>Cada mes hay tres costos: nuestro soporte mensual, los mensajes de WhatsApp y el uso de IA. Los dos últimos se pagan a Meta y a tu proveedor de IA, directamente desde tu cuenta. Los detalles y la fuente de Meta están en la sección de costos de cada mes, más arriba.</source>
         <target>There are three costs each month: our monthly support, WhatsApp messages and AI usage. You pay the last two to Meta and to your AI provider, directly from your own account. The details and the Meta source are in the monthly costs section above.</target>
+      </segment>
+    </unit>
+    <unit id="7555155269295080251">
+      <segment state="translated">
+        <source>Agenda de ejemplo</source>
+        <target>Sample calendar</target>
       </segment>
     </unit>
     <unit id="7563587907007534569">
@@ -1722,6 +1962,12 @@
         <target>Part of the information is on paper: it has to be made digital.</target>
       </segment>
     </unit>
+    <unit id="77336496310214398">
+      <segment state="translated">
+        <source>¿Qué horarios tienen libres esta semana?</source>
+        <target>What times do you have free this week?</target>
+      </segment>
+    </unit>
     <unit id="7739966753090163213">
       <segment state="translated">
         <source>Aparte del pago único: soporte de <ph id="0" equiv="price" disp="SUPPORT_PRICE"/> USD al mes, a nosotros, con el primer mes incluido. La IA se paga a tu proveedor, desde tu cuenta.</source>
@@ -1756,12 +2002,6 @@
       <segment state="translated">
         <source>Con este mismo formulario: elige el motivo «Ayuda con mi agente» y cuéntanos qué pasó y cuándo. Respondemos por correo en <ph id="0" equiv="answerTime" disp="ANSWER_TIME"/> como máximo.</source>
         <target>With this same form: choose the reason “Help with my agent” and tell us what happened and when. We reply by email within <ph id="0" equiv="answerTime" disp="ANSWER_TIME"/>.</target>
-      </segment>
-    </unit>
-    <unit id="7961498605916776824">
-      <segment state="translated">
-        <source>Demos de agentes de IA para pymes: agenda por WhatsApp y lectura de documentos.</source>
-        <target>Demos of AI agents for small businesses: scheduling on WhatsApp and document reading.</target>
       </segment>
     </unit>
     <unit id="7972859165550285696">
@@ -1872,12 +2112,6 @@
         <target>Contact</target>
       </segment>
     </unit>
-    <unit id="8448234009614856650">
-      <segment state="translated">
-        <source>Estamos preparando las primeras. Si quieres contarnos un caso como el tuyo, escríbenos.</source>
-        <target>We are preparing the first ones. If you want to tell us about a case like yours, write to us.</target>
-      </segment>
-    </unit>
     <unit id="8508686170389163100">
       <segment state="translated">
         <source>Ver los paquetes</source>
@@ -1980,10 +2214,10 @@
         <target>How many replies the agent sends each month.</target>
       </segment>
     </unit>
-    <unit id="8759765811272500852">
+    <unit id="877853087696080644">
       <segment state="translated">
-        <source>Un agente que responde consultas, propone horarios libres y confirma la cita.</source>
-        <target>An agent that answers questions, offers open time slots and confirms the appointment.</target>
+        <source>Puedes empezar con</source>
+        <target>You can start with</target>
       </segment>
     </unit>
     <unit id="8802638502889745678">
@@ -2020,6 +2254,12 @@
       <segment state="translated">
         <source>Sumamos lo que se paga al empezar y la cuota más baja de cada mes en que se paga. Un total que dice «desde» parte de un precio publicado como mínimo o como rango, así que puede costar más. En nuestro caso sumamos el paquete y el soporte mensual desde el mes <ph id="0" equiv="month" disp="supportFromMonth"/>. Los cargos de Meta quedan fuera para todos, y también el uso de IA que se paga aparte. Cuando una cuota ya incluye la IA, no se puede separar. El agente de citas solo se compara con ofertas cuya página incluye agendar citas. Solo aparecen los proveedores de América Latina que publican lo necesario para calcularlo, y no todas las ofertas incluyen lo mismo. No sumamos impuestos: algunos proveedores publican sus precios sin IVA o IGV y habría que agregarlos. Para contar quién cuesta menos o más, cada proveedor cuenta una vez, por su oferta más barata en cada plazo.</source>
         <target>We add what is paid at the start and the lowest monthly fee for each month it is paid. A total that says &quot;from&quot; rests on a price published as a minimum or as a range, so it may cost more. For us we add the package and the monthly support from month <ph id="0" equiv="month" disp="supportFromMonth"/>. Meta charges are left out for everybody, and so is AI usage that is paid apart. Where a fee already includes the AI, it cannot be separated. The appointment agent is compared only with offers whose page includes booking appointments. Only providers in Latin America that publish what is needed to compute it appear, and not all offers include the same. We do not add taxes: some providers publish their prices without IVA or IGV, and it would have to be added. To count who costs less or more, each provider counts once, by its cheapest offer at each term.</target>
+      </segment>
+    </unit>
+    <unit id="2368534391694153075">
+      <segment state="translated">
+        <source>Jueves</source>
+        <target>Thursday</target>
       </segment>
     </unit>
     <unit id="8928918080037635275">
@@ -2140,6 +2380,12 @@
       <segment state="translated">
         <source>Hasta 5 servicios</source>
         <target>Up to 5 services</target>
+      </segment>
+    </unit>
+    <unit id="938363747573025599">
+      <segment state="translated">
+        <source>Llegaste a los <ph id="0" equiv="max" disp="max"/> mensajes de esta conversación. Puedes empezar otra.</source>
+        <target>You reached the <ph id="0" equiv="max" disp="max"/> messages of this conversation. You can start another one.</target>
       </segment>
     </unit>
     <unit id="978884083847629731">
