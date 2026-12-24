@@ -3,6 +3,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { ContactDraftStore } from '../../core/contact-draft/contact-draft-store';
+import { FunnelCounter } from '../../core/funnel/funnel-counter';
 import { PACKAGE_CATALOG, PackageTerms, PRICE_CURRENCY } from '../../core/pricing/package-catalog';
 import { PACKAGE_TERMS, PRODUCTION_BUILD } from '../../core/pricing/package-tokens';
 import { PACKAGE_TEXTS, PACKAGES_CONTENT } from '../../content/packages-content';
@@ -29,10 +30,21 @@ function render(
 const { labels } = PACKAGES_CONTENT;
 
 describe('PricingPage', () => {
+  afterEach(() => vi.restoreAllMocks());
   let element: HTMLElement;
 
   beforeEach(() => {
     element = render();
+  });
+
+  it('counts the choice of a package', () => {
+    const count = vi
+      .spyOn(TestBed.inject(FunnelCounter), 'count')
+      .mockImplementation(() => undefined);
+
+    element.querySelector<HTMLAnchorElement>('app-price-card a[appbutton]')?.click();
+
+    expect(count.mock.calls).toEqual([['packageSelected']]);
   });
 
   const cards = () => Array.from(element.querySelectorAll<HTMLElement>('app-price-card'));

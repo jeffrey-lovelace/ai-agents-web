@@ -1,10 +1,8 @@
-using System.Threading.RateLimiting;
 using AiAgentsWeb.Api.Contact;
 using AiAgentsWeb.Api.Contact.Spam;
 using AiAgentsWeb.Api.Contact.Storage;
 using Azure.Data.Tables;
 using Azure.Identity;
-using Microsoft.Extensions.Options;
 
 namespace AiAgentsWeb.Api.Configuration;
 
@@ -22,7 +20,8 @@ public static class ContactServiceCollectionExtensions
 
         return services
             .AddContactStorage(configuration, environment)
-            .AddContactRateLimit();
+            .AddPerAddressRateLimit<ContactRateLimitOptions>(
+                ContactEndpoints.RateLimitPolicy, ContactRateLimitOptions.SectionName);
     }
 
     private static IServiceCollection AddContactStorage(
@@ -48,31 +47,5 @@ public static class ContactServiceCollectionExtensions
         }
 
         return services.AddSingleton<IContactSubmissionStore, InMemoryContactSubmissionStore>();
-    }
-
-    private static IServiceCollection AddContactRateLimit(this IServiceCollection services)
-    {
-        services.AddOptions<ContactRateLimitOptions>()
-            .BindConfiguration(ContactRateLimitOptions.SectionName)
-            .ValidateDataAnnotations()
-            .ValidateOnStart();
-
-        return services.AddRateLimiter(limiter =>
-        {
-            limiter.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
-            limiter.AddPolicy(ContactEndpoints.RateLimitPolicy, httpContext =>
-            {
-                var options = httpContext.RequestServices
-                    .GetRequiredService<IOptions<ContactRateLimitOptions>>().Value;
-
-                return RateLimitPartition.GetFixedWindowLimiter(
-                    httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown",
-                    _ => new FixedWindowRateLimiterOptions
-                    {
-                        PermitLimit = options.PermitLimit,
-                        Window = TimeSpan.FromMinutes(options.WindowMinutes),
-                    });
-            });
-        });
     }
 }

@@ -61,15 +61,16 @@ month for similar work.
 | Model                             | Cost per full conversation, estimate |
 | --------------------------------- | ------------------------------------ |
 | Claude Haiku 5.5                  | about 0.006                          |
-| OpenAI gpt-6-luna                 | about 0.006                          |
+| OpenAI gpt-6-luna (no quota here) | about 0.006                          |
+| gpt-5.4-mini, chosen in ADR 8     | about 0.02 to 0.05                   |
 | Gemini 3.1 Flash-Lite             | about 0.016                          |
 | Claude Sonnet 5.5, for comparison | about 0.12                           |
 
 Model of a full conversation: 2,500 tokens of instructions and sample data, 12 visitor messages, the history
 resent each turn: about 50,000 input and 2,000 output tokens.
 
-- **Daily spending limit: 1 USD**, about 160 conversations on a small model; abuse costs at most about 30 a
-  month. Add a monthly budget alert at the provider.
+- **Daily spending limit: 1 USD**, 20 to 50 full conversations on gpt-5.4-mini; abuse costs at most about 30
+  a month. Add a monthly budget alert at the provider.
 - **Per conversation: 12 visitor messages**, 500 characters each, answers up to about 300 tokens.
 - **Per visitor: 3 conversations a day**, on top of the per-IP request limit.
 - Use a small model and a paid tier: Google's free tier uses the text to improve its products.

@@ -1224,6 +1224,12 @@
         <target>Até 500 caracteres. Sem dados pessoais.</target>
       </segment>
     </unit>
+    <unit id="6121663886747942059">
+      <segment state="translated">
+        <source>Contamos las visitas y los pasos de forma anónima, sin cookies.</source>
+        <target>Contamos as visitas e os passos de forma anônima, sem cookies.</target>
+      </segment>
+    </unit>
     <unit id="6134777785523892087">
       <segment state="translated">
         <source>¿Funciona con las herramientas que ya uso?</source>

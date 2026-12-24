@@ -1,5 +1,7 @@
 using AiAgentsWeb.Api.Configuration;
 using AiAgentsWeb.Api.Contact;
+using AiAgentsWeb.Api.Demo;
+using AiAgentsWeb.Api.Funnel;
 
 const long MaxRequestBodyBytes = 32 * 1024;
 
@@ -18,6 +20,8 @@ builder.Services.AddValidation();
 builder.Services.AddHealthChecks();
 builder.Services.AddWebCors(builder.Configuration);
 builder.Services.AddContact(builder.Configuration, builder.Environment);
+builder.Services.AddDemo(builder.Configuration, builder.Environment);
+builder.Services.AddFunnel(builder.Configuration);
 
 var app = builder.Build();
 
@@ -36,5 +40,7 @@ app.UseRateLimiter();
 
 app.MapHealthChecks("/health");
 app.MapContactEndpoints();
+app.MapDemoEndpoints();
+app.MapFunnelEndpoints();
 
 await app.RunAsync();

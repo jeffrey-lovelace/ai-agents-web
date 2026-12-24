@@ -1,7 +1,7 @@
 # 8. Live demo agent on Microsoft Foundry
 
-Status: proposed, 2026-12-17. The owner chooses and pays for the AI provider, so it is accepted when the owner
-approves it.
+Status: proposed, 2026-12-17; model amended 2026-12-18 (see [Amendment](#amendment-2026-12-18-gpt-54-mini)). The
+owner chooses and pays for the AI provider, so it is accepted when the owner approves it.
 
 ## Context
 
@@ -25,11 +25,13 @@ Prices and terms below were read on the providers' pages on 2026-12-17, in USD p
 
 ## Decision
 
-**Provider.** gpt-6-luna as a Global Standard deployment in a Microsoft Foundry resource, declared in Bicep in each
+**Provider.** A Microsoft Foundry resource with one model deployment (gpt-6-luna as Global Standard when this was
+proposed, replaced by gpt-5.4-mini as Data Zone Standard, see the amendment), declared in Bicep in each
 environment's resource group. The API reaches it with its managed identity and the role "Cognitive Services OpenAI
 User". Local keys are turned off (`disableLocalAuth`), so there is no key to keep, rotate or leak, and nothing
-reaches the browser. The deployment's tokens-per-minute quota is set low (about 30,000) as an outer brake that holds
-even if the API has a bug. The model name and prices are configuration, not code.
+reaches the browser. The deployment's tokens-per-minute quota is set low (about 30,000) as a rate brake against bursts and
+bugs. It is not a spending cap: 30,000 tokens per minute sustained for a day would cost about 35 USD, so the daily
+ledger in the API is the real cap. The model name and prices are configuration, not code.
 
 **Flow.** One endpoint, `POST /api/demo/messages`, under the existing CORS. The server keeps no conversation: the
 browser holds the history and sends it each turn.
@@ -39,7 +41,7 @@ browser holds the history and sends it each turn.
   matched against a strict pattern so they cannot carry instructions).
 - Response 200: `reply`, `bookedSlot` (one of the free slots, or null) and `visitorMessagesLeft`.
 - Failures are ProblemDetails with a `code` and no visitor text (ADR 6): 400 `invalid`, 429
-  `conversation_limit` or `visitor_limit`, 503 `daily_limit`, 502 `provider_failed`, 504 `provider_timeout`
+  `conversation_limit` or `visitor_limit`, 503 `daily_limit` or `ledger_unavailable`, 502 `provider_failed`, 504 `provider_timeout`
   (after 20 seconds). The browser keeps the history, so "try again" resends the same turn.
 
 **Owners.**
@@ -56,15 +58,26 @@ tests), `IDemoSpendLedger` (Table Storage, in memory in Development) and `TimePr
 
 **Limits, in this order.**
 
-1. Per visitor: two ASP.NET Core rate limiter policies partitioned by IP, like the contact form: 3 conversations
-   (a request with one visitor message) and 36 messages a day. They live in memory, so a restart resets them; the
-   spending limit is the hard guard.
+1. Per visitor: two in-memory limits partitioned by IP (an IPv6 address by its /64, since one device holds the whole
+   range): 3 conversations (a request with one visitor message) and 36 messages a day. A restart resets them; the
+   spending limit is the hard guard. The client sends the history, so a visitor can trim it to look like a new
+   conversation and dodge the 3 conversations; the 36 messages a day still count every call, and that is the limit
+   that binds. The IP is the visitor's only when the forwarded headers are trusted
+   (`ASPNETCORE_FORWARDEDHEADERS_ENABLED` in `api.bicep`).
 2. Per conversation: validation rejects a 13th visitor message with `conversation_limit`. A visitor who trims the
-   history only starts a new conversation, which limit 1 counts.
+   history only starts a new conversation, which limit 1 counts as above. The demo endpoint accepts a body of 64 KB;
+   the rest of the API keeps 32 KB.
 3. Per day: the table `DemoSpend` has one row per UTC day with input, cached and output tokens and the cost in
-   micro-USD. Before a call the service refuses when the total plus the worst case of one call (about 0.001) passes
-   the limit. After the call it adds the tokens that the provider reports, with an ETag update and retry. Several
-   calls at once can pass the limit by a few thousandths, which is accepted. Limits: 1 USD in prod, 0.25 in dev.
+   micro-USD. Before the model runs the service reserves the worst case of one call with an ETag update: the
+   reservation succeeds only if the total stays within the limit, so calls at the same time cannot pass it together.
+   The worst case is 30,000 input tokens (one per character of the longest request, instructions included, which a
+   test keeps true) and 400 output tokens, about 0.027 USD. After the call the reservation is replaced by the cost
+   the provider reports. A call that times out or whose visitor leaves keeps the worst case as spent, because the
+   model may have run; a provider failure gives the reservation back. Settling uses no cancellation token, since the
+   model was already paid for. If the table fails before the call, the answer is 503 `ledger_unavailable` and the
+   model is not called; if it fails after, the reply is still sent and the reservation stays, which overstates the
+   spend. The only spend above the limit is the real cost of a call over its reservation, which the token limits
+   rule out. Limits: 1 USD in prod, 0.25 in dev.
 4. Output: at most 300 tokens per answer.
 
 **No text kept.** The ledger holds counts only. Logs hold the outcome, token counts and duration. Request bodies
@@ -115,3 +128,40 @@ visitor limits by parameter. Cost about 0.07 a run.
 - Visitor limits reset on restart and can be dodged by changing IP; spending cannot pass the daily limit.
 - Model prices live in configuration and must be updated when the provider changes them.
 - `docs/manual-steps.md` lists what the owner does by hand.
+
+## Amendment 2026-12-18: gpt-5.4-mini
+
+The subscription has no quota for gpt-6-luna, and Foundry rejected the quota request because the subscription type
+is not eligible. The models with quota in `eastus2` were compared. Prices in USD per million tokens, read on
+2026-12-18 in the Foundry model catalog (`eastus2` meters) and the OpenAI model pages
+([gpt-5.4-mini](https://developers.openai.com/api/docs/models/gpt-5.4-mini),
+[gpt-4.1-mini](https://developers.openai.com/api/docs/models/gpt-4.1-mini),
+[gpt-4o-mini](https://developers.openai.com/api/docs/models/gpt-4o-mini),
+[o4-mini](https://developers.openai.com/api/docs/models/o4-mini)); retirements from
+[Foundry model retirements](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirements).
+
+| Model, deployment, quota                        | Input / cached / output | Full conversation, no cache | Notes                                                 |
+| ----------------------------------------------- | ----------------------- | --------------------------- | ----------------------------------------------------- |
+| gpt-5.4-mini, Data Zone Standard (US), 200k TPM | 0.825 / 0.0825 / 4.95   | about 0.051                 | Newest; no reasoning by default; not retiring soon    |
+| gpt-4.1-mini, Global Standard, 200k TPM         | 0.40 / 0.10 / 1.60      | about 0.023                 | Retires 2027-04-14; deprecated at OpenAI              |
+| GPT-4o-mini, Standard, 200k TPM                 | 0.15 / 0.075 / 0.60     | about 0.009                 | Retires 2027-04-14; weakest at following instructions |
+| o4-mini, Global Standard, 100k TPM              | 1.10 / 0.275 / 4.40     | more, plus reasoning tokens | Reasoning model: slower, cost hard to bound           |
+
+**Decision.** gpt-5.4-mini, version `2026-03-17`, Data Zone Standard in `eastus2`, 30,000 tokens per minute per
+environment, reasoning effort `none`, automatic version upgrades off. The other two cheap models retire in four
+months, so the demo would need a new model, prompt and release tests by April; a wrong or clumsy answer in Spanish
+costs more than tokens, since the visitor is a possible customer. Data Zone keeps processing in the US and costs
+10% more than Global, whose quota is 0 for this model here.
+
+**Privacy terms of Data Zone Standard.** Prompts and responses are processed within the data zone (anywhere in the
+United States for a resource there), and data stored at rest, including the abuse monitoring store, stays in the
+resource's geography. Abuse monitoring still applies: flagged prompts and completions may be reviewed by authorized
+Microsoft staff, and the data is not used for training
+([Microsoft](https://learn.microsoft.com/en-us/legal/cognitive-services/openai/data-privacy), read 2026-12-18). The
+privacy cell of the gpt-6-luna row in the table above describes Global Standard and no longer applies.
+
+**Cost.** The daily limits do not change: 1 USD in prod and 0.25 in dev, at most 1.25 a day or about 38 a month
+together. A full conversation of 12 messages costs about 0.05 without prompt caching and about 0.02 with it, since
+each turn resends the previous one as a prefix: 20 to 50 full conversations a day in prod, more for the usual short
+ones. The API keeps the three prices in configuration; the Foundry resource is in `eastus2` while the API runs in
+`chilecentral`, which adds network latency but no cost.

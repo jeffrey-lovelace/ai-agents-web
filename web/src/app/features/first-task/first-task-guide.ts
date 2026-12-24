@@ -15,6 +15,7 @@ import { SITE_CONTENT } from '../../content/site-content';
 import { PageLinkPipe } from '../../core/i18n/page-link';
 import { ContactDraftStore } from '../../core/contact-draft/contact-draft-store';
 import { TypedValuesRestorer } from '../../core/forms/restore-typed-values';
+import { FunnelCounter } from '../../core/funnel/funnel-counter';
 import { Button } from '../../shared/ui/button/button';
 import { DigitalState, FirstTaskAssessment, StepStability } from './first-task-assessment';
 import { hoursPerWeekValidator, parseHoursPerWeek } from './hours-per-week';
@@ -31,11 +32,15 @@ export class FirstTaskGuide {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly typedValuesRestorer = inject(TypedValuesRestorer);
   private readonly injector = inject(Injector);
+  private readonly funnel = inject(FunnelCounter);
+  private readonly countFinish = this.funnel.once('guideFinished');
   /** The hours go into a message the visitor reads, so they use the decimal mark of the page: 0,5 or 0.5. */
   private readonly hoursFormat = new Intl.NumberFormat(inject(LOCALE_ID), {
     maximumFractionDigits: 2,
   });
   private shownAt = 0;
+
+  protected readonly countStart = this.funnel.once('guideStarted');
 
   protected readonly content = SITE_CONTENT.firstTask;
   protected readonly loadingText = FORM_LOADING_TEXT;
@@ -77,6 +82,9 @@ export class FirstTaskGuide {
       return;
     }
 
+    // Also here, for what was typed before the page was ready.
+    this.countStart();
+    this.countFinish();
     this.assessment.set(new FirstTaskAssessment({ hoursPerWeek, steps, information }));
     // Focus moves to the result, so screen readers announce it and the page scrolls to it.
     this.focusAfterRender('.result h2');

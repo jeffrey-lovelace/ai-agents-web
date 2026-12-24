@@ -42,5 +42,5 @@ content that fits any of them.
 ## Out of scope for now
 
 - Agent demos: WhatsApp with a calendar, and document reading.
-- Payments: BNB for customers in Bolivia and Payoneer for the rest, to be defined.
+- Payments: proposed in [ADR 10](adr/0010-checkout-orders-and-payments.md), waiting for the owner.
 - Promotional video.
