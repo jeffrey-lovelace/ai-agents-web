@@ -9,6 +9,7 @@
     <div
       #log
       class="log"
+      [class.log--empty]="!conversation().messages.length"
       role="log"
       tabindex="0"
       [attr.aria-label]="content.conversationLabel"

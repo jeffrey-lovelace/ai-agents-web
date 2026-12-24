@@ -9,7 +9,7 @@ export interface RecordedDemoMessage {
 /** The live demo agent on /demos (issue 15): an invented dental clinic. */
 export const DEMO_CHAT_CONTENT = {
   heading: $localize`Prueba el agente de citas`,
-  intro: $localize`Habla con la recepción de «Sonrisa Clara», una clínica dental inventada. Pregunta por precios u horarios y pide una cita: la agenda de al lado cambia cuando el agente la confirma.`,
+  intro: $localize`Habla con la recepción de «Sonrisa Clara», una clínica dental inventada. Pregunta por precios u horarios y pide una cita: la agenda de ejemplo cambia cuando el agente la confirma.`,
   notice: $localize`Es una demostración con inteligencia artificial: puede equivocarse. La clínica no existe y no se reserva nada de verdad. No escribas datos personales. Microsoft procesa lo que escribes para generar la respuesta y nosotros no guardamos la conversación.`,
   suggestionsLabel: $localize`Puedes empezar con`,
   suggestions: [

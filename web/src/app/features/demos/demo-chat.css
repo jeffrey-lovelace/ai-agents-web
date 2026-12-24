@@ -70,12 +70,17 @@ h3 {
   display: grid;
   gap: var(--space-3);
   align-content: start;
-  min-height: 12rem;
-  max-height: 28rem;
+  height: 18rem;
   overflow-y: auto;
   padding: var(--space-4);
   border: 1px solid var(--color-line);
   border-radius: var(--radius);
+}
+
+/* Nothing to read yet: the suggestions and the field stay close. Once it starts, a fixed height, so an
+   answer that arrives moves nothing under it. */
+.log--empty {
+  height: auto;
 }
 
 .log:focus-visible {
@@ -251,7 +256,7 @@ textarea {
     padding: var(--space-8) var(--space-6);
   }
 
-  .log {
-    min-height: 22rem;
+  .log:not(.log--empty) {
+    height: 24rem;
   }
 }

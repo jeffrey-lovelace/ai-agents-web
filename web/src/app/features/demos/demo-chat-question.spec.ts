@@ -62,4 +62,14 @@ describe('DemoChat with a question from another page', () => {
       DEMO_CHAT_CONTENT.suggestions.length,
     );
   });
+
+  it('keeps the log as small as its text until the conversation starts', async () => {
+    const log = element.querySelector('[role=log]');
+    expect(log?.classList).toContain('log--empty');
+
+    element.querySelector<HTMLButtonElement>('button[type=submit]')?.click();
+    await fixture.whenStable();
+
+    expect(log?.classList).not.toContain('log--empty');
+  });
 });
