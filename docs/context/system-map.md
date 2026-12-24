@@ -7,26 +7,25 @@ How the system works today. Correct it in the same change that alters it.
 ```mermaid
 flowchart LR
   visitor[Visitor] --> web[Static Web Apps: prerendered Angular]
-  visitor -- POST /api/contact --> api[App Service: ASP.NET Core]
-  api -- managed identity --> table[(Table Storage: ContactSubmissions, DemoSpend)]
+  visitor -- POST /api/contact, /api/funnel --> api[App Service: ASP.NET Core]
+  api -- managed identity --> table[(Table Storage: ContactSubmissions, DemoSpend, FunnelCounts)]
   api -- managed identity --> ai[Foundry in eastus2: gpt-5.4-mini]
 ```
 
-The browser calls the API directly, on another origin. Both the site CSP (`connect-src`) and the API CORS
-settings must allow it.
+The browser calls the API on another origin: the site CSP (`connect-src`) and the API CORS settings must allow it.
 
 ## Web (`web/`)
 
-| Path                 | Holds                                                                                                                                                                                      |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `src/app/content/`   | Every text of the site in Spanish, typed and marked with `$localize`; `multilingual-content.ts` holds the texts shown in the three languages at once                                       |
-| `src/locale/`        | `messages.xlf` (extracted) and its translations `messages.en.xlf`, `messages.pt.xlf`                                                                                                       |
-| `src/app/core/`      | Header, footer, language picker, address table (`i18n/site-addresses.ts`), page metadata and search links, runtime configuration, contact draft, restoring what was typed before hydration |
-| `src/app/shared/ui/` | Button, icon, alert, page header, section heading, package card (`price-card`), call to action, guide invitation                                                                           |
-| `src/app/features/`  | One folder per page: home, services, demos, pricing, contact, first-task, price-guide, not-found                                                                                                        |
-| `src/styles/`        | Tokens, base and global component styles                                                                                                                                                   |
-| `public/`            | Logos, icon sprite, `language.js`, `robots.txt`, `app-config.json`, `staticwebapp.config.json` (headers and 404)                                                                           |
-| `scripts/`           | Icon sprite, CSP and language checks, sitemap and post-build step, deployment configuration, and their tests                                                                               |
+| Path                 | Holds                                                                                                                                      |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `src/app/content/`   | Every text of the site in Spanish, marked with `$localize`; `multilingual-content.ts` holds the texts shown in three languages at once     |
+| `src/locale/`        | `messages.xlf` (extracted) and its translations `messages.en.xlf`, `messages.pt.xlf`                                                       |
+| `src/app/core/`      | Header, footer, language picker, addresses, page metadata, runtime configuration, contact draft, restoring what was typed before hydration |
+| `src/app/shared/ui/` | Button, icon, alert, page header, section heading, package card (`price-card`), call to action, guide invitation                           |
+| `src/app/features/`  | One folder per page: home, services, demos, pricing, contact, first-task, price-guide, not-found                                           |
+| `src/styles/`        | Tokens, base and global component styles                                                                                                   |
+| `public/`            | Logos, icon sprite, `language.js`, `robots.txt`, `app-config.json`, `staticwebapp.config.json` (headers and 404)                           |
+| `scripts/`           | Icon sprite, CSP and language checks, sitemap and post-build step, deployment configuration, and their tests                               |
 
 - Three languages, one build ([ADR 6](../adr/0006-three-languages.md)): Spanish at `/`, English at `/en`,
   Portuguese at `/pt`. Seven pages each, with the addresses of `site-addresses.ts`, plus `/no-encontrada`, the one
@@ -44,6 +43,7 @@ settings must allow it.
   `app-config.json` and in the CSP, and the site origin in pages, sitemap and `robots.txt`, at deploy time.
 - The price guide compares totals (`core/pricing/total-cost.ts`, `market-bands.ts`; reread quarterly)
   and writes JSON-LD (`core/seo/structured-data.ts`).
+- `core/funnel/` counts views and steps. Report: `scripts/funnel-report.mjs`.
 - `/contacto` is the only support channel, always in writing. `ANSWER_TIME` in the content is the answer time the site
   promises. `written-only.spec.ts` fails if a page or a translation offers a call.
 - Prices live in one file, `web/src/app/core/pricing/package-catalog.ts`: USD price, delivery days, change rounds,
@@ -59,7 +59,8 @@ settings must allow it.
   per IP in memory, `DemoSpend` daily limit (reserve the worst case, settle after), model. Prices, limits and timeout in `Demo` settings; the clinic and
   rules in `DemoClinicInstructions` (raise its `Version`). Development uses `ScriptedDemoChatClient`, no Azure.
 - Order: CORS, rate limit per IP (5 every 10 minutes), validation, `ISpamRule` checks, store.
-- A message needs a `ContactReason`. Rows stored before it existed have `Phone`, `PreferredDate` and `PreferredTime` instead.
+- `POST /api/funnel`: closed lists only ([ADR 9](../adr/0009-anonymous-funnel-counters.md)).
+- A message needs a `ContactReason`. Rows stored before it existed have `Phone` and preferred date and time instead.
 - `language` is `es`, `en` or `pt`, exactly, and `ContactApi` takes it from the build. It is stored in `Language`,
   the language to answer in. It is required: a request without it gets a 400 that names `Language`. Rows stored
   before it existed have no `Language`.
@@ -69,7 +70,7 @@ settings must allow it.
 - `IContactSubmissionStore`: in memory in Development, Table Storage elsewhere. Outside Development the
   API does not start without `ContactStorage:TableServiceUri`.
 - An Azure Monitor alert emails the owner when a request is stored
-  ([ADR 5](../adr/0005-contact-notice-with-azure-monitor.md)). Every insert in that storage account counts. The
+  ([ADR 5](../adr/0005-contact-notice-with-azure-monitor.md)). Each `InsertEntity` of the account counts. The
   email carries no request data, so the language is read in the table with the rest.
 
 ## Delivery
@@ -88,4 +89,4 @@ settings must allow it.
 
 ## Not built yet
 
-Agent demos, payments, analytics, custom domain and monitoring.
+Agent demos, payments, custom domain and monitoring.

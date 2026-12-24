@@ -1,4 +1,4 @@
-import { PriceGuideContent } from '../../content/site-content.model';
+import { PriceGuideContent } from '../../content/price-guide-content.model';
 import { PriceRange } from '../../core/pricing/market-bands';
 import { formatPrice } from '../../shared/ui/price-card/package-view';
 

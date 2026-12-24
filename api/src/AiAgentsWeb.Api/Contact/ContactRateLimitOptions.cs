@@ -1,14 +1,10 @@
-using System.ComponentModel.DataAnnotations;
+using AiAgentsWeb.Api.Configuration;
 
 namespace AiAgentsWeb.Api.Contact;
 
-public sealed class ContactRateLimitOptions
+public sealed class ContactRateLimitOptions : FixedWindowRateLimitOptions
 {
     public const string SectionName = "ContactRateLimit";
 
-    [Range(1, 1000)]
-    public int PermitLimit { get; init; } = 5;
-
-    [Range(1, 1440)]
-    public int WindowMinutes { get; init; } = 10;
+    public ContactRateLimitOptions() => PermitLimit = 5;
 }

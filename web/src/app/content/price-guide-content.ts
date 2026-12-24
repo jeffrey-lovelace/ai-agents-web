@@ -1,4 +1,4 @@
-import { PriceGuideContent } from './site-content.model';
+import { PriceGuideContent } from './price-guide-content.model';
 
 /** The words of the price guide. Its figures are in `core/pricing/`, and the page formats them. */
 export const PRICE_GUIDE_CONTENT: PriceGuideContent = {

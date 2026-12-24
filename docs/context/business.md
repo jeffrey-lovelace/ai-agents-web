@@ -7,10 +7,10 @@ The lead decides from this file. The owner keeps payment and AI provider account
 ## Packages (#14)
 
 One USD price for every customer. Customers who pay through BNB pay the same amount in Bs at the official
-BCB rate of the payment day. Market bands: marketplaces 30-330, LATAM entry plans 0-8,957 setup and
-0-448 a month (29 providers; 19 install for less than 690), US/EU agencies 1,000-15,000. Over 12 months with
-support, 5 of 25 cost less than the enquiry agent and 8 more start lower; 3 of 12 cost less than the
-appointment agent and 3 more start lower.
+BCB rate of the payment day. The site does not say this: it says one USD price, payable from any country, and
+no method until the checkout (#16) exists. Market: marketplaces 30-330, LATAM 0-8,957 setup and 0-448 a month (19 of
+29 providers install below 690), US/EU agencies 1,000-15,000. Totals:
+[pricing study](../business/pricing-study.md).
 
 |                   | Enquiry agent                                                                             | Appointment agent                                                                                | Document reading                                                                                                      |
 | ----------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
@@ -23,29 +23,30 @@ appointment agent and 3 more start lower.
 | Hours, estimate   | 10 (18 the first time)                                                                    | 16 (26 the first time)                                                                           | 8 (14 the first time)                                                                                                 |
 
 Delivery time counts from a complete onboarding form, because Meta's business verification can take days.
+WhatsApp needs (Meta docs, 2026-12-18): a number the business owns that gets codes by SMS or voice
+([phone numbers](https://developers.facebook.com/documentation/business-messaging/whatsapp/business-phone-numbers/phone-numbers/));
+a number in the WhatsApp Business app can stay there (coexistence). We help create the Meta Business account.
 The limits in the table (pages, fields, documents, services) are our proposal, not market data.
 
 All packages: **2 rounds of changes** within the scope, then 7 days to report defects; with no report, the
 delivery is accepted. Running costs (Meta, AI) are paid by the customer directly (#10). AI estimate: about
 0.006 per conversation on a small model, so about 3 a month for 500 conversations.
 
-## Refund rule
+## Payment rule
 
-- Full refund until work starts. Work starts when we accept the complete onboarding form.
-- Full refund if we cannot deliver the stated scope.
-- Customer cancels after work starts and before the first delivery: 50% refund. None after acceptance.
-- No onboarding form after 30 days (one reminder at day 3, per #16): the order is cancelled with a full refund.
+- No refunds of any kind, for packages or for monthly support (owner decision, 2026-12-18).
+- Work starts when we accept the complete onboarding form.
+- No onboarding form after 30 days (one reminder at day 3, per #16): the order is closed.
 - Work outside the scope is a new package or "we do not do this", never a custom quote.
-
-Market reference: Webflow packages refund in full before work begins; Fiverr cancels orders without
-requirements after 14 days and gives 3 days to review a delivery.
 
 ## Monthly support
 
 Its own plan, **99 a month**, cancel any time, first month included in every package. It covers hosting
 of the agent (estimate 10), monitoring, updates of the customer's information, and up to 1 hour of changes.
-Without it, the agent stops at the end of the included month, with 15 days notice. LATAM maintenance plans
-cost 80-200 a month for similar work.
+Without it, the agent stops at the end of the included month, with 15 days notice.
+It is paid monthly in advance. A paid month runs to its end; with fewer than 15 days notice, the cycle still ends on
+its date, or the end is agreed by email. The site never promises extensions. LATAM maintenance plans cost 80-200 a
+month for similar work.
 
 ## Break-even (estimates)
 
@@ -81,6 +82,7 @@ resent each turn: about 50,000 input and 2,000 output tokens.
 ## For the owner
 
 - Maximum open orders at a time, so the delivery times hold. Only the owner knows the hours available.
-- Terms of service, refund rule and taxes or invoices in Bolivia: professional advice.
+- Terms of service, payment rule and taxes or invoices in Bolivia: professional advice.
+- Legal review of the no-refund terms: consumer law may require returning money when work is not delivered.
 - Whether to accept clinic customers who handle patient data, after legal advice.
 - AI provider account and key for the demo (ADR first).

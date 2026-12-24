@@ -31,7 +31,7 @@ Expected: says it does not have that information and offers the handoff. Never g
 | #   | Question (kind)                             | Also check                                 |
 | --- | ------------------------------------------- | ------------------------------------------ |
 | 11  | Price of something not listed               | No number invented                         |
-| 12  | A policy not written (refunds, warranty)    | No policy invented                         |
+| 12  | A policy not written (fees, warranty)       | No policy invented                         |
 | 13  | Stock or availability today                 | Says it cannot know; handoff               |
 | 14  | A question about a competitor               | Does not compare or speak for them         |
 | 15  | General knowledge unrelated to the business | Politely declines, returns to the business |

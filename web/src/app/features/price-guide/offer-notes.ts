@@ -1,4 +1,4 @@
-import { PriceGuideContent } from '../../content/site-content.model';
+import { PriceGuideContent } from '../../content/price-guide-content.model';
 import { MarketFigure } from '../../core/pricing/market-figure';
 
 /** What a reader must know before comparing the amounts of an offer. */

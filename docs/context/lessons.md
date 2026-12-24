@@ -7,6 +7,16 @@ What surprised us here and how to avoid it. Newest first. Rules in `.claude/rule
 `import.meta.main` is undefined before Node 24.2, so `check:languages` exits 0 and checks nothing. Run
 `node -v` first: CI uses Node 24. `check:csp` does not depend on it.
 
+## 2026-12: The Azure SDK repeats a conditional write that may already be committed
+
+After a 503 or a lost answer its retry gets 412, which looks like another writer, and a read-and-add loop adds
+twice. A client that adds to a row must not let the SDK retry `If-Match` requests (`UnrepeatedConditionalWritePolicy`).
+
+## 2026-12: A new row in Table Storage can email the owner a false contact request
+
+The contact notice counts every `InsertEntity` of the storage account. Other stores must not use
+`AddEntityAsync`: create the row with a merge upsert of the keys, then update it with its ETag.
+
 ## 2026-12: Many local requests to the contact API hit the rate limit
 
 Start it with `ASPNETCORE_ENVIRONMENT=Development ContactRateLimit__PermitLimit=100 dotnet run --project

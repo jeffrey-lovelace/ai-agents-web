@@ -174,7 +174,9 @@ month, 29 providers); US/EU agencies (1,000-15,000, 200-5,000 a month, two sourc
 the installation price of most providers found. Over 12 months 13 of 25 are or start below the enquiry agent,
 and 6 of 12 below the appointment agent. **Review the package prices against this.**
 
-### Refunds and rounds of changes
+### Market reference: refunds and rounds of changes
+
+Our own rule is no refunds (`docs/context/business.md`); the references below are only for comparison.
 
 - Fiverr: the buyer has 3 days after a delivery to accept or ask for a revision, otherwise it completes; an
   order without requirements for 14 days is cancelled and refunded; a completed order cannot be cancelled.
@@ -285,4 +287,4 @@ the fifth line.
 - **Under-pricing against agencies abroad:** the prices sit at the lower end of agency rates. Revisit after the
   first five sales with real hours.
 - **Capacity:** one person; delivery times only hold with a limit of open orders.
-- **Legal:** terms, refunds, taxes and invoices in Bolivia, and handling clinic data, need professional advice.
+- **Legal:** terms, payments, taxes and invoices in Bolivia, and handling clinic data, need professional advice.

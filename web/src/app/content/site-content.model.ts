@@ -1,7 +1,6 @@
 import { Language, PageKey } from '../core/i18n/site-addresses';
-import { TotalComparison as TotalCounts } from '../core/pricing/total-cost';
-import { MarketBandId } from '../core/pricing/market-bands';
 import { IconName } from '../shared/ui/icon/icon-name';
+import { PriceGuideContent } from './price-guide-content.model';
 
 export interface NavigationLink {
   readonly label: string;
@@ -53,7 +52,7 @@ export interface PackagesContent {
     readonly includes: string;
     readonly delivery: string;
     readonly rounds: string;
-    readonly refund: string;
+    readonly payments: string;
     readonly monthly: string;
     readonly excludes: string;
     readonly provides: string;
@@ -62,8 +61,8 @@ export interface PackagesContent {
   readonly detailsSummary: string;
   readonly deliveryText: (days: number) => string;
   readonly roundsShort: string;
-  readonly refundShort: string;
-  readonly refundLink: string;
+  readonly nonRefundable: string;
+  readonly paymentTermsLink: string;
   /** Who is paid each month, apart from the one-time price: the two variants of the monthly costs section. */
   readonly monthlyWithWhatsApp: string;
   readonly monthlyWithoutWhatsApp: string;
@@ -79,8 +78,8 @@ export interface PackagesContent {
     readonly intro: string;
     readonly changesLabel: string;
     readonly changes: readonly string[];
-    readonly refundLabel: string;
-    readonly refund: readonly string[];
+    readonly paymentsLabel: string;
+    readonly payments: readonly string[];
   };
   readonly outsideScope: {
     readonly heading: string;
@@ -123,6 +122,25 @@ export interface MonthlyCostsContent {
   readonly messages: MessagingCost;
   readonly ai: MonthlyCost;
   readonly withoutWhatsApp: { readonly question: string; readonly answer: string };
+}
+
+/** What the support plan customer receives each month, an example of it, how to ask for changes and how to cancel. */
+export interface SupportReportContent {
+  readonly heading: string;
+  readonly intro: string;
+  readonly sample: {
+    readonly heading: string;
+    /** Says that the report is an example with made-up numbers. */
+    readonly notice: string;
+    readonly items: readonly { readonly label: string; readonly value: string }[];
+  };
+  readonly privacy: string;
+  readonly adjust: { readonly text: string; readonly label: string };
+  readonly cancel: {
+    readonly heading: string;
+    readonly steps: readonly string[];
+    readonly notice: string;
+  };
 }
 
 export interface ChoiceOption<Value extends string = string> {
@@ -212,90 +230,6 @@ export interface NotFoundContent {
   readonly texts: Readonly<Record<Language, NotFoundText>>;
 }
 
-/** The prices that the text of the price guide quotes, already formatted for the language of the page. */
-export interface GuidePrices {
-  readonly enquiry: string;
-  readonly appointment: string;
-  readonly support: string;
-}
-
-/** The page "how much a WhatsApp AI agent costs". The amounts it compares are in `core/pricing/`. */
-export interface PriceGuideContent {
-  readonly updatedLabel: (date: string) => string;
-  readonly ours: {
-    readonly heading: string;
-    readonly intro: string;
-    readonly supportNote: (support: string) => string;
-  };
-  readonly market: {
-    readonly heading: string;
-    readonly intro: string;
-    readonly bands: Readonly<
-      Record<MarketBandId, { readonly name: string; readonly summary: string }>
-    >;
-    /** Said under each band: how many offers of how many providers its figures come from. */
-    readonly count: {
-      readonly range: (offers: number, providers: number) => string;
-      /** For a band with too few providers to stand for the market. */
-      readonly few: (offers: number, providers: number) => string;
-    };
-    readonly exchangeNote: (date: string) => string;
-    /** What a figure of `MARKET_BANDS` describes, by its id. One without a text shows its provider. */
-    readonly figures: Readonly<Record<string, string>>;
-    readonly labels: {
-      readonly setup: string;
-      readonly monthly: string;
-      readonly source: string;
-      readonly offers: (count: number) => string;
-    };
-    readonly range: {
-      readonly between: (from: string, to: string) => string;
-      readonly orMore: (from: string) => string;
-      readonly betweenOrMore: (from: string, to: string) => string;
-    };
-    readonly dateText: {
-      readonly published: (date: string) => string;
-      readonly consulted: (date: string) => string;
-      readonly updated: (date: string) => string;
-    };
-    /** The amounts of an offer as its provider publishes them, in another currency. */
-    readonly published: (amounts: string) => string;
-    readonly notes: {
-      readonly optional: string;
-      readonly freeMonths: (months: number) => string;
-      readonly term: (months: number) => string;
-      readonly totalUnclear: string;
-    };
-  };
-  /** What a customer pays in all, with us and with each provider of Latin America. */
-  readonly totals: {
-    readonly heading: string;
-    readonly method: (supportFromMonth: number) => string;
-    /** A total that rests on a starting price. */
-    readonly from: (amount: string) => string;
-    readonly us: string;
-    readonly provider: string;
-    readonly caption: (packageName: string) => string;
-    readonly months: (months: number) => string;
-    readonly ai: Readonly<Record<'included' | 'separate' | 'unstated', string>>;
-    /** When most providers start below our price. */
-    readonly installDearer: (providers: number, below: number, price: string) => string;
-    readonly installOther: (providers: number, below: number, price: string) => string;
-    readonly summary: (months: number, ours: string, counts: TotalCounts) => string;
-  };
-  readonly faq: {
-    readonly heading: string;
-    /** Quotes the prices of both chat packages, so it only shows when both have one. */
-    readonly price: (prices: GuidePrices) => FrequentQuestion;
-    readonly others: readonly FrequentQuestion[];
-  };
-  readonly next: {
-    readonly heading: string;
-    readonly text: string;
-    readonly packagesLabel: string;
-  };
-}
-
 export interface SiteContent {
   readonly brandName: string;
   readonly navigation: readonly NavigationLink[];
@@ -304,7 +238,7 @@ export interface SiteContent {
     readonly heading: string;
     readonly text: string;
   };
-  readonly footer: { readonly tagline: string };
+  readonly footer: { readonly tagline: string; readonly privacy: string };
   readonly pages: Readonly<Record<PageKey, PageContent>>;
   readonly languagePicker: { readonly label: string; readonly note: string };
   readonly fitDiagram: {
@@ -326,6 +260,7 @@ export interface SiteContent {
   readonly pricing: {
     readonly packages: PackagesContent;
     readonly monthlyCosts: MonthlyCostsContent;
+    readonly supportReport: SupportReportContent;
   };
   readonly contact: ContactContent;
   readonly priceGuide: PriceGuideContent;

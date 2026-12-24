@@ -2,6 +2,7 @@ import { afterNextRender, Component, ElementRef, Injector, LOCALE_ID, inject } f
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ContactDraftStore } from '../../core/contact-draft/contact-draft-store';
+import { FunnelCounter } from '../../core/funnel/funnel-counter';
 import { PageLinkPipe } from '../../core/i18n/page-link';
 import { PACKAGE_TERMS, PRODUCTION_BUILD } from '../../core/pricing/package-tokens';
 import { PACKAGE_TEXTS } from '../../content/packages-content';
@@ -13,11 +14,12 @@ import {
   COSTS_SECTION,
   PackageView,
   publishedViews,
-  REFUND_SECTION,
+  PAYMENTS_SECTION,
 } from '../../shared/ui/price-card/package-view';
 import { PriceCard } from '../../shared/ui/price-card/price-card';
 import { SectionHeading } from '../../shared/ui/section-heading/section-heading';
 import { MonthlyCosts } from './monthly-costs';
+import { SupportReport } from './support-report';
 
 @Component({
   selector: 'app-pricing-page',
@@ -30,6 +32,7 @@ import { MonthlyCosts } from './monthly-costs';
     PriceCard,
     RouterLink,
     SectionHeading,
+    SupportReport,
   ],
   template: `
     <app-page-header [heading]="page.heading" [intro]="page.intro" />
@@ -53,7 +56,10 @@ import { MonthlyCosts } from './monthly-costs';
     <div class="section container" [id]="costsSection">
       <app-monthly-costs [costs]="pricing.monthlyCosts" />
     </div>
-    <div class="section container" [id]="refundSection">
+    <div class="section container">
+      <app-support-report [report]="pricing.supportReport" />
+    </div>
+    <div class="section container" [id]="paymentsSection">
       <app-section-heading [heading]="packages.terms.heading" [intro]="packages.terms.intro" />
       <div class="terms">
         <section>
@@ -65,9 +71,9 @@ import { MonthlyCosts } from './monthly-costs';
           </ul>
         </section>
         <section>
-          <h3>{{ packages.terms.refundLabel }}</h3>
+          <h3>{{ packages.terms.paymentsLabel }}</h3>
           <ul>
-            @for (line of packages.terms.refund; track line) {
+            @for (line of packages.terms.payments; track line) {
               <li>{{ line }}</li>
             }
           </ul>
@@ -121,11 +127,12 @@ import { MonthlyCosts } from './monthly-costs';
 export class PricingPage {
   private readonly draftStore = inject(ContactDraftStore);
   private readonly shownAt = Date.now();
+  private readonly funnel = inject(FunnelCounter);
   protected readonly page = SITE_CONTENT.pages.pricing;
   protected readonly pricing = SITE_CONTENT.pricing;
   protected readonly packages = SITE_CONTENT.pricing.packages;
   protected readonly costsSection = COSTS_SECTION;
-  protected readonly refundSection = REFUND_SECTION;
+  protected readonly paymentsSection = PAYMENTS_SECTION;
   protected readonly views: readonly PackageView[] = this.buildViews();
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
@@ -152,6 +159,7 @@ export class PricingPage {
 
   /** Leaves a message for the contact form, which the visitor can edit. */
   protected requestPackage(view: PackageView): void {
+    this.funnel.count('packageSelected');
     const line = this.packages.request.message(view.name);
     const draft = this.draftStore.read();
     if (!draft) {

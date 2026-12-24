@@ -62,7 +62,8 @@ resource newRequest 'Microsoft.Insights/metricAlerts@2018-03-01' = {
           timeAggregation: 'Total'
           operator: 'GreaterThan'
           threshold: 0
-          // The API inserts only contact requests, and spam is never stored.
+          // The API inserts only contact requests, and spam is never stored. Other data of this account is
+          // written without InsertEntity (ADR 9).
           dimensions: [
             {
               name: 'ApiName'
