@@ -27,13 +27,6 @@ public sealed class DemoOptions
     [Range(typeof(decimal), "0", "1000")]
     public decimal OutputUsdPerMillionTokens { get; init; }
 
-    /// <summary>
-    /// Instructions plus the longest request the API accepts (about 28,000 characters), at one token per character,
-    /// rounded up. A test keeps it above that size.
-    /// </summary>
-    [Range(1, 100_000)]
-    public int WorstCaseInputTokens { get; init; } = 30_000;
-
     [Range(50, 4_000)]
     public int MaxOutputTokens { get; init; } = 400;
 

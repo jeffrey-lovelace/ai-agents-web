@@ -21,9 +21,12 @@ public sealed class DemoPricing(IOptions<DemoOptions> options)
         return (long)Math.Ceiling(cost);
     }
 
-    /// <summary>The most one call can cost: the longest request, nothing cached, the longest answer.</summary>
-    public long WorstCaseCallMicroUsd() =>
-        CostMicroUsd(new DemoTokenUsage(options.Value.WorstCaseInputTokens, 0, options.Value.MaxOutputTokens));
+    /// <summary>The most this call can cost: its input at the bound with nothing cached, and the longest answer.</summary>
+    public long ReservationMicroUsd(DemoPrompt prompt)
+    {
+        ArgumentNullException.ThrowIfNull(prompt);
+        return CostMicroUsd(new DemoTokenUsage(prompt.InputTokenUpperBound, 0, prompt.MaxOutputTokens));
+    }
 
     public long DailyLimitMicroUsd() => (long)(options.Value.DailyLimitUsd * MicroUsdPerUsd);
 }
