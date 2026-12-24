@@ -9,55 +9,90 @@ import { SectionHeading } from '../../shared/ui/section-heading/section-heading'
     <app-section-heading [heading]="costs().heading" [intro]="costs().intro" />
     <div class="costs">
       <article>
-        <h3>{{ costs().work.name }}</h3>
-        <dl>
-          <dt>{{ costs().labels.payee }}</dt>
-          <dd>{{ costs().work.payee }}</dd>
-          <dt>{{ costs().labels.changesWith }}</dt>
-          <dd>{{ costs().work.changesWith }}</dd>
-        </dl>
-        <dl>
-          <dt>{{ costs().work.support.priceLabel }}</dt>
-          <dd>{{ costs().work.support.price }}</dd>
-          <dt>{{ costs().work.support.coversLabel }}</dt>
-          <dd>
+        <div class="line">
+          <h3>{{ costs().work.name }}</h3>
+          <p class="who">{{ costs().summary.work }}</p>
+          <p class="amount">
+            <span class="visually-hidden">{{ costs().work.support.priceLabel }}: </span
+            >{{ costs().work.support.price }}
+          </p>
+        </div>
+        <details>
+          <summary>
+            {{ costs().summary.more }}<span class="visually-hidden">: {{ costs().work.name }}</span>
+          </summary>
+          <div class="full">
+            <dl>
+              <dt>{{ costs().labels.payee }}</dt>
+              <dd>{{ costs().work.payee }}</dd>
+              <dt>{{ costs().labels.changesWith }}</dt>
+              <dd>{{ costs().work.changesWith }}</dd>
+            </dl>
+            <dl>
+              <dt>{{ costs().work.support.coversLabel }}</dt>
+              <dd>
+                <ul>
+                  @for (item of costs().work.support.covers; track item) {
+                    <li>{{ item }}</li>
+                  }
+                </ul>
+              </dd>
+              <dt>{{ costs().work.support.withoutLabel }}</dt>
+              <dd>{{ costs().work.support.without }}</dd>
+            </dl>
+            <p>{{ costs().work.setup }}</p>
+          </div>
+        </details>
+      </article>
+      <article>
+        <div class="line">
+          <h3>{{ costs().messages.name }}</h3>
+          <p class="who">{{ costs().summary.messages }}</p>
+          <p class="amount amount--text">{{ costs().messages.changesWith }}</p>
+        </div>
+        <details>
+          <summary>
+            {{ costs().summary.more
+            }}<span class="visually-hidden">: {{ costs().messages.name }}</span>
+          </summary>
+          <div class="full">
+            <dl>
+              <dt>{{ costs().labels.payee }}</dt>
+              <dd>{{ costs().messages.payee }}</dd>
+              <dt>{{ costs().labels.changesWith }}</dt>
+              <dd>{{ costs().messages.changesWith }}</dd>
+            </dl>
             <ul>
-              @for (item of costs().work.support.covers; track item) {
-                <li>{{ item }}</li>
+              @for (detail of costs().messages.details; track detail) {
+                <li>{{ detail }}</li>
               }
             </ul>
-          </dd>
-          <dt>{{ costs().work.support.withoutLabel }}</dt>
-          <dd>{{ costs().work.support.without }}</dd>
-        </dl>
-        <p>{{ costs().work.setup }}</p>
+            <p class="checked">{{ costs().messages.checkedOn }}</p>
+            <p>
+              <a [href]="costs().messages.source.url">{{ costs().messages.source.label }}</a>
+            </p>
+          </div>
+        </details>
       </article>
       <article>
-        <h3>{{ costs().messages.name }}</h3>
-        <dl>
-          <dt>{{ costs().labels.payee }}</dt>
-          <dd>{{ costs().messages.payee }}</dd>
-          <dt>{{ costs().labels.changesWith }}</dt>
-          <dd>{{ costs().messages.changesWith }}</dd>
-        </dl>
-        <ul>
-          @for (detail of costs().messages.details; track detail) {
-            <li>{{ detail }}</li>
-          }
-        </ul>
-        <p class="checked">{{ costs().messages.checkedOn }}</p>
-        <p>
-          <a [href]="costs().messages.source.url">{{ costs().messages.source.label }}</a>
-        </p>
-      </article>
-      <article>
-        <h3>{{ costs().ai.name }}</h3>
-        <dl>
-          <dt>{{ costs().labels.payee }}</dt>
-          <dd>{{ costs().ai.payee }}</dd>
-          <dt>{{ costs().labels.changesWith }}</dt>
-          <dd>{{ costs().ai.changesWith }}</dd>
-        </dl>
+        <div class="line">
+          <h3>{{ costs().ai.name }}</h3>
+          <p class="who">{{ costs().summary.ai }}</p>
+          <p class="amount amount--text">{{ costs().ai.changesWith }}</p>
+        </div>
+        <details>
+          <summary>
+            {{ costs().summary.more }}<span class="visually-hidden">: {{ costs().ai.name }}</span>
+          </summary>
+          <div class="full">
+            <dl>
+              <dt>{{ costs().labels.payee }}</dt>
+              <dd>{{ costs().ai.payee }}</dd>
+              <dt>{{ costs().labels.changesWith }}</dt>
+              <dd>{{ costs().ai.changesWith }}</dd>
+            </dl>
+          </div>
+        </details>
       </article>
     </div>
     <aside>
@@ -66,36 +101,76 @@ import { SectionHeading } from '../../shared/ui/section-heading/section-heading'
     </aside>
   `,
   styles: `
-    /* A ledger: one full-width row for each cost, with its name on the left. */
+    /* Three lines answer what, who and how much; the full terms of each open under its line. */
     .costs {
       border-top: 3px solid var(--color-ink);
     }
 
     article {
-      display: grid;
-      gap: var(--space-4) var(--space-12);
-      padding-block: var(--space-8);
+      padding-block: var(--space-4) var(--space-2);
       border-bottom: 1px solid var(--color-line);
       overflow-wrap: anywhere;
+    }
+
+    .line {
+      display: grid;
+      gap: var(--space-1) var(--space-8);
+      align-items: baseline;
+    }
+
+    h3 {
+      font-size: var(--text-lg);
+    }
+
+    .who {
+      font-weight: 620;
+    }
+
+    .amount {
+      font-size: var(--text-2xl);
+      font-stretch: var(--width-display);
+      font-weight: 680;
+      line-height: 1.2;
+    }
+
+    .amount--text {
+      color: var(--text-muted);
+      font-size: var(--text-base);
+      font-stretch: var(--width-text);
+      font-weight: 400;
+      line-height: 1.6;
+    }
+
+    summary {
+      min-height: 2.75rem;
+      padding-block: var(--space-2);
+      color: var(--color-pine-700);
+      cursor: pointer;
+      font-weight: 620;
+    }
+
+    .full {
+      display: grid;
+      gap: var(--space-3);
+      padding-bottom: var(--space-4);
     }
 
     /* A note about the three costs above, not a fourth cost. */
     aside {
       display: grid;
       gap: var(--space-2);
-      margin-top: var(--space-8);
-      padding: var(--space-6);
+      margin-top: var(--space-6);
+      padding: var(--space-4) var(--space-6);
       border-radius: var(--radius);
       background: var(--color-pine-100);
     }
 
-    h3 {
-      font-size: var(--text-xl);
+    aside h3 {
+      font-size: var(--text-base);
     }
 
     dl {
       display: grid;
-      align-content: start;
       gap: var(--space-1);
     }
 
@@ -110,20 +185,6 @@ import { SectionHeading } from '../../shared/ui/section-heading/section-heading'
 
     dd:last-child {
       margin-bottom: 0;
-    }
-
-    dl + dl {
-      padding: var(--space-6);
-      border-radius: var(--radius);
-      background: var(--surface);
-    }
-
-    dl + dl > dd:first-of-type {
-      color: var(--color-ink);
-      font-size: var(--text-3xl);
-      font-stretch: var(--width-display);
-      font-weight: 680;
-      line-height: 1.1;
     }
 
     ul {
@@ -141,23 +202,8 @@ import { SectionHeading } from '../../shared/ui/section-heading/section-heading'
     }
 
     @media (min-width: 60rem) {
-      /* No row gap: the rows that only the name spans would otherwise leave space behind. */
-      article {
-        grid-template-columns: 1fr 2fr;
-        row-gap: 0;
-        align-content: start;
-      }
-
-      article > h3 {
-        grid-row: span 6;
-      }
-
-      article > :not(h3) {
-        grid-column: 2;
-      }
-
-      article > :not(h3, :last-child) {
-        margin-bottom: var(--space-4);
+      .line {
+        grid-template-columns: 2fr 1fr 2fr;
       }
     }
   `,

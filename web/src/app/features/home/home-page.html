@@ -22,8 +22,12 @@
   </div>
 </section>
 
-<section class="section">
-  <app-fit-diagram class="container" />
+<section class="section work">
+  <div class="container">
+    <app-section-heading [heading]="content.servicesHeading" />
+    <app-work-examples />
+    <app-guide-invitation class="invitation" />
+  </div>
 </section>
 
 @if (views.length) {
@@ -81,22 +85,6 @@
       </li>
     }
   </ol>
-</section>
-
-<section class="section container build">
-  <div>
-    <app-section-heading [heading]="content.servicesHeading" />
-    <app-guide-invitation class="invitation" />
-  </div>
-  <ul class="services">
-    @for (service of content.services; track service.name) {
-      <li>
-        <app-icon [name]="service.icon" />
-        <h3>{{ service.name }}</h3>
-        <p>{{ service.summary }}</p>
-      </li>
-    }
-  </ul>
 </section>
 
 <app-call-to-action />

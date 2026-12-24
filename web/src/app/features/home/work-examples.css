@@ -1,0 +1,158 @@
+:host {
+  display: block;
+}
+
+.works {
+  display: grid;
+  gap: var(--space-12) var(--space-8);
+}
+
+.works > li {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: var(--space-4);
+}
+
+.service {
+  --icon-size: 1.75rem;
+
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-2) var(--space-3);
+  align-content: start;
+  align-items: center;
+}
+
+h3 {
+  font-size: var(--text-xl);
+}
+
+.service p {
+  grid-column: 1 / -1;
+}
+
+/* The example is a sheet of paper on the yellow of the agent. */
+figure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-6);
+  border-radius: var(--radius-bubble);
+  background: var(--surface);
+}
+
+figcaption {
+  align-self: flex-start;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius);
+  background: var(--color-pine-100);
+  font-size: var(--text-sm);
+  font-weight: 620;
+}
+
+.bubble {
+  max-width: 90%;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-bubble);
+}
+
+.bubble--in {
+  align-self: flex-end;
+  border-color: var(--color-pine-100);
+  border-bottom-right-radius: var(--radius);
+  background: var(--color-pine-100);
+}
+
+.bubble--out {
+  align-self: flex-start;
+  border-bottom-left-radius: var(--radius);
+}
+
+.file,
+.done,
+.checks li,
+.slots li {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.file {
+  align-self: flex-end;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-control);
+  border-radius: var(--radius);
+}
+
+.checks {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.sheet {
+  margin: 0;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+}
+
+.sheet div {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+}
+
+.sheet div + div {
+  border-top: 1px solid var(--color-line);
+}
+
+dt,
+dd {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+}
+
+dt {
+  background: var(--surface-muted);
+  font-weight: 620;
+}
+
+.day {
+  font-weight: 680;
+}
+
+.slots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.slots li {
+  justify-content: center;
+  min-height: 3rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+}
+
+.slots .booked {
+  border-color: var(--color-tape-400);
+  background: var(--color-tape-400);
+  font-weight: 680;
+}
+
+/* What is left done, at the foot of every example. */
+.done {
+  margin-top: auto;
+  padding-top: var(--space-3);
+  border-top: 3px solid var(--color-ink);
+  font-size: var(--text-lg);
+  font-stretch: var(--width-display);
+  font-weight: 680;
+}
+
+@media (min-width: 48rem) {
+  .works {
+    grid-template-columns: 1fr 1fr;
+  }
+}

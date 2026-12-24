@@ -91,6 +91,13 @@ Sentence case everywhere. Lines of text stay under 65 characters.
 - Separate with rules and space before boxes. A 3px ink rule opens a list that is compared (home packages,
   price sheet, monthly costs, terms), and 1px lines part its rows. Packages are columns of one sheet on the
   pricing page and rows on the home, never separate cards. `.card` and `.icon-tile` stay on inner pages.
+- A page gets at most one section with a tape 400 surface, for its main content; on the home it is what we
+  build. Text, links and focus on it are ink.
+- The home shows each service as its work (`app-work-examples`): a white sheet labelled "Ejemplo" with what
+  comes in, what the agent does and the result. Use only facts already on the site and invented names.
+- Facts shared by every package are said once, above the first request button (`app-package-overview`);
+  "payments are not refundable" is also next to each price. Long explanations fold into native `details`
+  whose summary says what is inside, and a link to an anchor opens them. Conditions stay open.
 - The home hero is pine 900 with a yellow action; its secondary button is outlined in pine 100. Beside the text,
   `app-demo-preview` shows the end of the recorded demo conversation, labelled as recorded, and the agenda it
   changed, with the booked slot in yellow. Its questions open the demo with the text written, never sent.
@@ -102,8 +109,8 @@ Sentence case everywhere. Lines of text stay under 65 characters.
 - Social card: `web/public/brand/social-share-{es,en,pt}.png` (1200x630) is made from
   `docs/brand/social-share-template.html`; change its text and screenshot it at 1200x630 for each language.
 - The dimension line (`.dimension` in `components.css`) marks only what is measured, fitted or in sequence: the
-  logo, the agent fitted between what comes in and what gets done (home), delivery times drawn to scale with
-  `--share` against the longest one (packages), and the steps of the process.
+  logo, delivery times drawn to scale with `--share` against the longest one (packages), and the steps of the
+  process.
 
 ## Icons
 
@@ -123,17 +130,17 @@ Icons are decorative and hidden from screen readers. Put the meaning in the text
 
 In `web/src/app/shared/ui/`. Field and button styles are in `web/src/styles/components.css`.
 
-| Component        | Example                                                                                                            | Use                                                                                 |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------- |
-| Button           | `<a appButton variant="secondary" routerLink="/servicios">`                                                        | `primary` once per area, `secondary` next to it, `accent` on dark                   |
-| Icon             | `<app-icon name="check" />`                                                                                        | Size with `--icon-size`                                                             |
-| Alert            | `<app-alert tone="error">`                                                                                         | `success` or `error`, announced by screen readers                                   |
-| Page header      | `<app-page-header [heading]="..." [intro]="..." />`                                                                | Top of every inner page                                                             |
-| Section heading  | `<app-section-heading [heading]="..." />`                                                                          | Title and optional introduction                                                     |
-| Price card       | `<app-price-card [view]="..." [priceLabel]="..." [detailsSummary]="..." [requestLabel]="..." (requested)="..." />` | One column of the price sheet: price, money facts, button, scope; rows align across |
-| Call to action   | `<app-call-to-action />`                                                                                           | End of every page except contact and the guide                                      |
-| Guide invitation | `<app-guide-invitation />`                                                                                         | Leads undecided visitors to the guide                                               |
-| Field            | `.field`, `.field__label`, `.field__control`, `.field__error`                                                      | Label above, error below, linked with `aria-describedby`                            |
+| Component        | Example                                                                                                            | Use                                                                                    |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------- |
+| Button           | `<a appButton variant="secondary" routerLink="/servicios">`                                                        | `primary` once per area, `secondary` next to it, `accent` on dark                      |
+| Icon             | `<app-icon name="check" />`                                                                                        | Size with `--icon-size`                                                                |
+| Alert            | `<app-alert tone="error">`                                                                                         | `success` or `error`, announced by screen readers                                      |
+| Page header      | `<app-page-header [heading]="..." [intro]="..." />`                                                                | Top of every inner page                                                                |
+| Section heading  | `<app-section-heading [heading]="..." />`                                                                          | Title and optional introduction                                                        |
+| Price card       | `<app-price-card [view]="..." [priceLabel]="..." [detailsSummary]="..." [requestLabel]="..." (requested)="..." />` | One column of the price sheet: name, price, delivery, scope, button; rows align across |
+| Call to action   | `<app-call-to-action />`                                                                                           | End of every page except contact and the guide                                         |
+| Guide invitation | `<app-guide-invitation />`                                                                                         | Leads undecided visitors to the guide                                                  |
+| Field            | `.field`, `.field__label`, `.field__control`, `.field__error`                                                      | Label above, error below, linked with `aria-describedby`                               |
 
 ## Voice
 

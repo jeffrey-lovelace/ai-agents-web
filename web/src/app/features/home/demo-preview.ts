@@ -62,7 +62,7 @@ const SHOWN_MESSAGES = 2;
     <div class="try">
       <p>{{ text.tryHeading }}</p>
       <ul>
-        @for (question of demo.suggestions; track question) {
+        @for (question of questions; track question) {
           <li>
             <a class="question" [routerLink]="'demos' | pageLink" (click)="choose(question)">{{
               question
@@ -215,15 +215,20 @@ const SHOWN_MESSAGES = 2;
   `,
 })
 export class DemoPreview {
-  private readonly questions = inject(DemoQuestionStore);
+  private readonly chosen = inject(DemoQuestionStore);
   protected readonly demo = DEMO_CHAT_CONTENT;
   protected readonly text = HOME_CONTENT.preview;
+  protected readonly questions: readonly string[] = [
+    DEMO_CHAT_CONTENT.suggestions[1],
+    DEMO_CHAT_CONTENT.suggestions[0],
+    HOME_CONTENT.preview.bookingQuestion,
+  ];
   protected readonly messages = DEMO_CHAT_CONTENT.recorded.slice(-SHOWN_MESSAGES);
   protected readonly days = demoCalendar([BOOKED_SLOT]).filter((day) =>
     OFFERED_DAYS.includes(day.day),
   );
 
   protected choose(question: string): void {
-    this.questions.choose(question);
+    this.chosen.choose(question);
   }
 }

@@ -19,6 +19,12 @@ import { Component, input } from '@angular/core';
       font-size: var(--text-3xl);
     }
 
+    @media (max-width: 40rem) {
+      :host {
+        margin-bottom: var(--space-6);
+      }
+    }
+
     p {
       color: var(--text-muted);
     }

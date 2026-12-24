@@ -1,5 +1,5 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, computed, input, output } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { PageLinkPipe } from '../../../core/i18n/page-link';
 import { Button } from '../button/button';
@@ -31,15 +31,14 @@ import { PackageView } from './package-view';
       </dd>
     </ng-template>
     <h2 [id]="headingId()">{{ view().name }}</h2>
-    <p class="summary">{{ view().summary }}</p>
     <p class="price-line">
       <span class="visually-hidden">{{ priceLabel() }}: </span>
       <span class="price">{{ view().price }}</span>
       <span class="note">{{ view().priceNote }}</span>
     </p>
     <dl>
-      @for (item of money(); track item.label) {
-        <div class="fact fact--money">
+      @for (item of view().facts; track item.label) {
+        <div class="fact" [class.fact--adds]="view().buildsOnPrevious">
           <ng-container *ngTemplateOutlet="fact; context: { $implicit: item }" />
         </div>
       }
@@ -47,15 +46,9 @@ import { PackageView } from './package-view';
     <a appButton [routerLink]="'contact' | pageLink" (click)="requested.emit()">{{
       requestLabel()
     }}</a>
-    <dl>
-      @for (item of scope(); track item.label) {
-        <div class="fact">
-          <ng-container *ngTemplateOutlet="fact; context: { $implicit: item }" />
-        </div>
-      }
-    </dl>
     <details>
       <summary>{{ detailsSummary() }}</summary>
+      <p class="summary">{{ view().summary }}</p>
       <dl>
         @for (item of view().details; track item.label) {
           <div class="fact">
@@ -70,10 +63,10 @@ import { PackageView } from './package-view';
     :host {
       display: grid;
       grid-template-rows: subgrid;
-      /* Nine rows: name, summary, price, two money facts, button, two scope facts and details. */
-      grid-row: span 9;
+      /* Seven rows: name, price, three facts, button and details. */
+      grid-row: span 7;
       gap: var(--space-4);
-      padding: var(--space-8) var(--space-6);
+      padding: var(--space-6);
       background: var(--surface);
       overflow-wrap: anywhere;
     }
@@ -126,12 +119,19 @@ import { PackageView } from './package-view';
       gap: var(--space-1);
     }
 
-    .fact--money {
-      font-size: var(--text-sm);
+    /* Payments are not refundable: said beside every price, without its label on screen. */
+    .fact:first-child dt {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
     }
 
-    .fact--money:first-child dd {
+    .fact:first-child dd {
       color: var(--color-ink);
+      font-size: var(--text-sm);
       font-weight: 620;
     }
 
@@ -148,10 +148,6 @@ import { PackageView } from './package-view';
       padding-block: var(--space-1);
     }
 
-    .fact--money:first-child a {
-      font-weight: 400;
-    }
-
     .dimension {
       margin-top: var(--space-2);
     }
@@ -161,6 +157,11 @@ import { PackageView } from './package-view';
       gap: var(--space-2);
       padding-left: var(--space-5);
       list-style: disc;
+    }
+
+    /* A package that builds on the one before marks what it adds. */
+    .fact--adds ul li + li {
+      list-style-type: '+ ';
     }
 
     .button {
@@ -180,6 +181,26 @@ import { PackageView } from './package-view';
       font-weight: 680;
     }
 
+    details p {
+      margin-top: var(--space-2);
+    }
+
+    /* On a phone the three are read one under another: tighter, so less scrolling compares them. */
+    @media (max-width: 40rem) {
+      :host {
+        gap: var(--space-2);
+        padding-block: var(--space-4);
+      }
+
+      ul {
+        gap: 0;
+      }
+
+      summary {
+        font-size: var(--text-sm);
+      }
+    }
+
     details dl {
       display: grid;
       gap: var(--space-3);
@@ -193,9 +214,6 @@ export class PriceCard {
   readonly detailsSummary = input.required<string>();
   readonly requestLabel = input.required<string>();
   readonly requested = output();
-  /** The first two facts are about money: they go before the request button. */
-  protected readonly money = computed(() => this.view().facts.slice(0, 2));
-  protected readonly scope = computed(() => this.view().facts.slice(2));
   protected headingId(): string {
     return `package-${this.view().id}`;
   }

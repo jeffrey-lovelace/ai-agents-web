@@ -2,7 +2,7 @@
   <section class="chat" aria-labelledby="chat-heading">
     <h2 id="chat-heading">{{ content.heading }}</h2>
     <p>{{ content.intro }}</p>
-    <p class="notice">{{ content.notice }}</p>
+    <p #notice class="notice" role="note" tabindex="-1">{{ content.notice }}</p>
 
     <div
       #log
@@ -57,7 +57,7 @@
       }
     </div>
 
-    @if (!conversation().started) {
+    @if (!conversation().started && !carried) {
       <div class="suggestions" role="group" [attr.aria-label]="content.suggestionsLabel">
         <p>{{ content.suggestionsLabel }}</p>
         @for (suggestion of content.suggestions; track suggestion) {

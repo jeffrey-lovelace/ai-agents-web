@@ -11,9 +11,11 @@ import { SectionHeading } from '../../shared/ui/section-heading/section-heading'
   template: `
     <app-section-heading [heading]="report().heading" [intro]="report().intro" />
     <div class="parts">
-      <article class="sample">
-        <div class="sheet">
+      <details class="sample">
+        <summary>
           <h3>{{ report().sample.heading }}</h3>
+        </summary>
+        <div class="sheet">
           <p class="notice">{{ report().sample.notice }}</p>
           <dl>
             @for (item of report().sample.items; track item.label) {
@@ -27,29 +29,48 @@ import { SectionHeading } from '../../shared/ui/section-heading/section-heading'
         <a appButton variant="secondary" [routerLink]="'contact' | pageLink">{{
           report().adjust.label
         }}</a>
-      </article>
-      <article class="cancel">
-        <h3>{{ report().cancel.heading }}</h3>
+      </details>
+      <details class="cancel">
+        <summary>
+          <h3>{{ report().cancel.heading }}</h3>
+        </summary>
         <ol>
           @for (step of report().cancel.steps; track step) {
             <li>{{ step }}</li>
           }
         </ol>
         <p>{{ report().cancel.notice }}</p>
-      </article>
+      </details>
     </div>
   `,
   styles: `
     .parts {
-      display: grid;
-      gap: var(--space-12);
+      border-top: 3px solid var(--color-ink);
     }
 
-    article {
-      display: grid;
-      align-content: start;
-      gap: var(--space-4);
+    details {
+      border-bottom: 1px solid var(--color-line);
       overflow-wrap: anywhere;
+    }
+
+    summary {
+      min-height: 3.5rem;
+      padding-block: var(--space-4);
+      cursor: pointer;
+    }
+
+    /* The marker stays beside the heading. */
+    summary h3 {
+      display: inline;
+    }
+
+    details[open] {
+      padding-bottom: var(--space-6);
+    }
+
+    details > :not(summary) {
+      max-width: 48rem;
+      margin-top: var(--space-3);
     }
 
     /* The sample looks like the sheet that arrives each month. */
@@ -98,9 +119,8 @@ import { SectionHeading } from '../../shared/ui/section-heading/section-heading'
       margin-top: var(--space-3);
     }
 
-    /* A long label wraps inside its button on the narrowest screens instead of leaving it. */
     .button {
-      justify-self: start;
+      display: inline-flex;
       text-align: center;
       white-space: nowrap;
     }
@@ -127,12 +147,6 @@ import { SectionHeading } from '../../shared/ui/section-heading/section-heading'
 
       dt {
         padding-right: var(--space-4);
-      }
-    }
-
-    @media (min-width: 60rem) {
-      .parts {
-        grid-template-columns: 3fr 2fr;
       }
     }
   `,

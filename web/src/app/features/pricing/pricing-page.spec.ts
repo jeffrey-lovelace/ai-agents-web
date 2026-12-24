@@ -1,7 +1,6 @@
-import { ApplicationRef, ErrorHandler, LOCALE_ID } from '@angular/core';
+import { ApplicationRef, LOCALE_ID } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { RouterTestingHarness } from '@angular/router/testing';
 import { ContactDraftStore } from '../../core/contact-draft/contact-draft-store';
 import { FunnelCounter } from '../../core/funnel/funnel-counter';
 import { PACKAGE_CATALOG, PackageTerms, PRICE_CURRENCY } from '../../core/pricing/package-catalog';
@@ -35,6 +34,24 @@ describe('PricingPage', () => {
 
   beforeEach(() => {
     element = render();
+  });
+
+  it('says once, before the first request button, what is paid, when and to whom', () => {
+    const shared = element.querySelector('.shared') as HTMLElement;
+    for (const { when, what } of PACKAGES_CONTENT.money) {
+      expect(shared.textContent).toContain(when);
+      expect(shared.textContent).toContain(what);
+    }
+    expect(shared.textContent).toContain(PACKAGES_CONTENT.nonRefundable);
+    const button = element.querySelector('app-price-card a[appbutton]') as Element;
+    expect(shared.compareDocumentPosition(button)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  });
+
+  it('marks the package that adds to the one before it', () => {
+    const [enquiry, appointment] = cards();
+    expect(enquiry.querySelector('.fact--adds')).toBeNull();
+    expect(appointment.querySelector('.fact--adds')).not.toBeNull();
+    expect(appointment.textContent).toContain(PACKAGE_TEXTS.appointment.includes[0]);
   });
 
   it('states the rounds of changes once, for every package', () => {
@@ -135,9 +152,9 @@ describe('PricingPage', () => {
     const [first, ...others] = cards().map(labelsOf);
     expect(first).toEqual([
       labels.payments,
-      labels.monthly,
       labels.delivery,
       labels.includes,
+      labels.monthly,
       labels.excludes,
       labels.provides,
     ]);
@@ -147,11 +164,12 @@ describe('PricingPage', () => {
   });
 
   it('links the payment terms and the monthly costs to one section each, and the sections exist', () => {
+    const hrefs = Array.from(element.querySelectorAll('.shared a')).map((link) =>
+      link.getAttribute('href'),
+    );
+    expect(hrefs).toHaveLength(2);
     for (const card of cards()) {
-      const links = Array.from(card.querySelectorAll('dd a')).map((link) =>
-        link.getAttribute('href'),
-      );
-      expect(links).toHaveLength(2);
+      expect(card.querySelector('details dd a')?.getAttribute('href')).toContain('#monthly-costs');
     }
     expect(element.querySelector('#payments-and-changes h2')?.textContent).toContain(
       PACKAGES_CONTENT.terms.heading,
@@ -181,6 +199,9 @@ describe('PricingPage', () => {
 
   it('states in the card that payments are not refundable and who is paid each month, per package', () => {
     const [enquiry, , documents] = cards();
+    expect(factOf(documents, labels.payments).textContent).toContain(
+      PACKAGES_CONTENT.nonRefundable,
+    );
     const enquiryMonthly = factOf(enquiry, labels.monthly).textContent ?? '';
     const documentsMonthly = factOf(documents, labels.monthly).textContent ?? '';
     expect(enquiryMonthly).toContain('Meta');
@@ -248,46 +269,6 @@ describe('PricingPage requests', () => {
     expect(store.read()?.startedAt).toBe(1);
     await requestFrom(0);
     expect(store.read()?.message).toBe(`My own words\n${line}`);
-  });
-});
-
-describe('PricingPage sections', () => {
-  it.each(['payments-and-changes', 'monthly-costs'])(
-    'moves the focus to the heading of the section %s that a link opens',
-    async (fragment) => {
-      TestBed.configureTestingModule({
-        providers: [provideRouter([{ path: '', component: PricingPage }])],
-      });
-      const harness = await RouterTestingHarness.create();
-      await harness.navigateByUrl(`/#${fragment}`, PricingPage);
-      const heading = document.querySelector(`#${fragment} h2`);
-      expect(heading?.getAttribute('tabindex')).toBe('-1');
-      expect(document.activeElement).toBe(heading);
-    },
-  );
-
-  it('moves the focus to the name of the package that the price list opens', async () => {
-    TestBed.configureTestingModule({
-      providers: [provideRouter([{ path: '', component: PricingPage }])],
-    });
-    const harness = await RouterTestingHarness.create();
-    await harness.navigateByUrl('/#package-documents', PricingPage);
-    expect(document.activeElement).toBe(document.querySelector('#package-documents'));
-  });
-
-  it('ignores a fragment that is not a section, even one that is not a valid selector', async () => {
-    // Errors in render callbacks go to the ErrorHandler instead of failing the navigation.
-    const errors = { handleError: vi.fn() };
-    TestBed.configureTestingModule({
-      providers: [
-        provideRouter([{ path: '', component: PricingPage }]),
-        { provide: ErrorHandler, useValue: errors },
-      ],
-    });
-    const harness = await RouterTestingHarness.create();
-    await harness.navigateByUrl('/#a"]b', PricingPage);
-    expect(errors.handleError).not.toHaveBeenCalled();
-    expect(document.querySelector('[tabindex="-1"]')).toBeNull();
   });
 });
 

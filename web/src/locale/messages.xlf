@@ -16,6 +16,11 @@
         <source>Registro de pedidos</source>
       </segment>
     </unit>
+    <unit id="1016974993447975231">
+      <segment>
+        <source>Proveedor</source>
+      </segment>
+    </unit>
     <unit id="1020711894658765557">
       <segment>
         <source>No pudimos enviar tu mensaje. Tus datos siguen aquí: intenta otra vez en un momento.</source>
@@ -49,6 +54,16 @@
     <unit id="1158433355087633928">
       <segment>
         <source>Ya usaste las conversaciones de prueba de hoy. Vuelve mañana o mira cómo sería tener este agente en tu negocio.</source>
+      </segment>
+    </unit>
+    <unit id="1179822969434454649">
+      <segment>
+        <source>Soporte de <ph id="0" equiv="price" disp="SUPPORT_PRICE"/> USD al mes, a nosotros, con el primer mes incluido.</source>
+      </segment>
+    </unit>
+    <unit id="1204591755409341242">
+      <segment>
+        <source>Un pedido nuevo</source>
       </segment>
     </unit>
     <unit id="1228507392998879916">
@@ -91,6 +106,11 @@
         <source>Nos escribes qué tarea es, quién la hace hoy y qué herramientas usa.</source>
       </segment>
     </unit>
+    <unit id="1389103853424686943">
+      <segment>
+        <source>Cobra Meta</source>
+      </segment>
+    </unit>
     <unit id="1394014212235261330">
       <segment>
         <source>Qué aportas tú</source>
@@ -101,9 +121,19 @@
         <source>Son tres costos separados. Nosotros cobramos nuestro trabajo. Meta y el proveedor de IA cobran directamente a tu cuenta, sin pasar por nosotros.</source>
       </segment>
     </unit>
+    <unit id="1456940703162596814">
+      <segment>
+        <source>Aviso interno enviado</source>
+      </segment>
+    </unit>
     <unit id="1500181871307171807">
       <segment>
         <source>Idioma</source>
+      </segment>
+    </unit>
+    <unit id="1508508358123506629">
+      <segment>
+        <source>Ejemplo</source>
       </segment>
     </unit>
     <unit id="1525120929403698658">
@@ -211,6 +241,11 @@
         <source>Cada mes</source>
       </segment>
     </unit>
+    <unit id="1878510145607590818">
+      <segment>
+        <source>Cobramos nosotros</source>
+      </segment>
+    </unit>
     <unit id="1892449914881207646">
       <segment>
         <source>Respondemos por correo en <ph id="0" equiv="answerTime" disp="ANSWER_TIME"/> como máximo.</source>
@@ -244,6 +279,11 @@
     <unit id="2014804034347076656">
       <segment>
         <source>Quiero pedir el paquete «<ph id="0" equiv="name" disp="packageName"/>».</source>
+      </segment>
+    </unit>
+    <unit id="2069345897814803532">
+      <segment>
+        <source><ph id="0" equiv="days" disp="days"/> días hábiles</source>
       </segment>
     </unit>
     <unit id="2090485092107532642">
@@ -406,11 +446,6 @@
         <source>Conversación grabada de ejemplo, no en vivo</source>
       </segment>
     </unit>
-    <unit id="2932103066507778338">
-      <segment>
-        <source>Tu agente</source>
-      </segment>
-    </unit>
     <unit id="2985315137893918810">
       <segment>
         <source>Semana inventada de la clínica.</source>
@@ -511,6 +546,11 @@
         <source>¿No sabes por dónde empezar?</source>
       </segment>
     </unit>
+    <unit id="3448462145758383019">
+      <segment>
+        <source>Total</source>
+      </segment>
+    </unit>
     <unit id="3486334576385696438">
       <segment>
         <source>0,5 de <ph id="0" equiv="hours" disp="MONTHLY_SUPPORT.includedChangeHours"/> h</source>
@@ -594,6 +634,11 @@
     <unit id="380958080870334267">
       <segment>
         <source>El agente entra a trabajar y acompañamos el arranque.</source>
+      </segment>
+    </unit>
+    <unit id="3837683676314024214">
+      <segment>
+        <source>Anotado en tu planilla de pedidos</source>
       </segment>
     </unit>
     <unit id="3853796394400474449">
@@ -686,6 +731,11 @@
         <source>¿Qué pongo en el mensaje si quiero automatizar una tarea?</source>
       </segment>
     </unit>
+    <unit id="4376643589544015420">
+      <segment>
+        <source>Ver el detalle</source>
+      </segment>
+    </unit>
     <unit id="4401057011206112121">
       <segment>
         <source>Correo electrónico</source>
@@ -699,6 +749,11 @@
     <unit id="4437579530529163411">
       <segment>
         <source>un día hábil</source>
+      </segment>
+    </unit>
+    <unit id="4477962539961321964">
+      <segment>
+        <source>Una sola vez</source>
       </segment>
     </unit>
     <unit id="4536263140353672645">
@@ -724,6 +779,11 @@
     <unit id="4632073830314362526">
       <segment>
         <source>Monitoreo</source>
+      </segment>
+    </unit>
+    <unit id="4682572704790561364">
+      <segment>
+        <source>factura.pdf</source>
       </segment>
     </unit>
     <unit id="4690874197325770137">
@@ -801,6 +861,11 @@
         <source>¿Los pasos son siempre los mismos?</source>
       </segment>
     </unit>
+    <unit id="4973805100337295270">
+      <segment>
+        <source>Sumado al reporte de la semana</source>
+      </segment>
+    </unit>
     <unit id="4984245304390588542">
       <segment>
         <source>Toma menos de una hora a la semana, así que hay poco que ganar.</source>
@@ -849,6 +914,11 @@
     <unit id="5183358387290063279">
       <segment>
         <source>Probar con otra tarea</source>
+      </segment>
+    </unit>
+    <unit id="5198389721665032800">
+      <segment>
+        <source>Qué no incluye, qué aportas tú y qué pagas cada mes</source>
       </segment>
     </unit>
     <unit id="5221323135260499346">
@@ -1061,6 +1131,11 @@
         <source>Precio por definir</source>
       </segment>
     </unit>
+    <unit id="62310048502235461">
+      <segment>
+        <source>La IA, a tu proveedor. Si el agente usa WhatsApp, los mensajes a Meta.</source>
+      </segment>
+    </unit>
     <unit id="6249476709853367361">
       <segment>
         <source>Agentes de IA para pymes</source>
@@ -1099,6 +1174,11 @@
     <unit id="6411639783448214132">
       <segment>
         <source>Meta, desde tu cuenta de WhatsApp Business, con tu método de pago.</source>
+      </segment>
+    </unit>
+    <unit id="6433649490579128863">
+      <segment>
+        <source>El precio del paquete, a nosotros.</source>
       </segment>
     </unit>
     <unit id="6437800268038213273">
@@ -1176,6 +1256,11 @@
         <source>Te decimos por correo si conviene automatizarla y por dónde empezar, en <ph id="0" equiv="answerTime" disp="ANSWER_TIME"/> como máximo.</source>
       </segment>
     </unit>
+    <unit id="6746778936547241848">
+      <segment>
+        <source>3 de diciembre</source>
+      </segment>
+    </unit>
     <unit id="675757690269432118">
       <segment>
         <source>Tenemos tres paquetes con precio cerrado en dólares. Están en la página de precios. Si tu tarea no encaja en ninguno, te respondemos por escrito con el paquete que sí encaja o con un «no hacemos esto».</source>
@@ -1214,6 +1299,11 @@
     <unit id="7048638232594145196">
       <segment>
         <source>Agentes de IA y automatización a medida para pequeñas y medianas empresas.</source>
+      </segment>
+    </unit>
+    <unit id="7080809721455378993">
+      <segment>
+        <source>USD 100</source>
       </segment>
     </unit>
     <unit id="5110700992340045584">
@@ -1281,6 +1371,11 @@
         <source>Tu mensaje</source>
       </segment>
     </unit>
+    <unit id="7411104559121358477">
+      <segment>
+        <source>Cobra tu proveedor de IA</source>
+      </segment>
+    </unit>
     <unit id="7440971573024418708">
       <segment>
         <source>Envíanos un mensaje</source>
@@ -1339,6 +1434,11 @@
     <unit id="7599185852031176072">
       <segment>
         <source>Lectura de documentos</source>
+      </segment>
+    </unit>
+    <unit id="7601062821205458914">
+      <segment>
+        <source>Proveedor de ejemplo</source>
       </segment>
     </unit>
     <unit id="7607208936794683365">
@@ -1401,6 +1501,11 @@
         <source>Con este mismo formulario: elige el motivo «Ayuda con mi agente» y cuéntanos qué pasó y cuándo. Respondemos por correo en <ph id="0" equiv="answerTime" disp="ANSWER_TIME"/> como máximo.</source>
       </segment>
     </unit>
+    <unit id="7944442845393176638">
+      <segment>
+        <source>Fecha</source>
+      </segment>
+    </unit>
     <unit id="7972859165550285696">
       <segment>
         <source>Sistemas con API</source>
@@ -1461,11 +1566,6 @@
         <source><ph id="0" equiv="price" disp="MONTHLY_SUPPORT.priceMonthly"/> USD al mes</source>
       </segment>
     </unit>
-    <unit id="8292551170781225586">
-      <segment>
-        <source>Qué no incluye y qué aportas tú</source>
-      </segment>
-    </unit>
     <unit id="8333078247564197520">
       <segment>
         <source>Es un ejemplo con cifras inventadas. No es de ningún cliente.</source>
@@ -1484,6 +1584,11 @@
     <unit id="8433768950518578342">
       <segment>
         <source>Contacto</source>
+      </segment>
+    </unit>
+    <unit id="8454078564425161820">
+      <segment>
+        <source>Pedido registrado y avisado</source>
       </segment>
     </unit>
     <unit id="8525246683057448108">
@@ -1534,6 +1639,16 @@
     <unit id="866948656914608467">
       <segment>
         <source>Lo que queda hecho</source>
+      </segment>
+    </unit>
+    <unit id="8671994178179661164">
+      <segment>
+        <source>Quiero una cita para una limpieza</source>
+      </segment>
+    </unit>
+    <unit id="8679203556728338285">
+      <segment>
+        <source>Cada mes, desde tu cuenta</source>
       </segment>
     </unit>
     <unit id="8722981513047696373">

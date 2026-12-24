@@ -42,6 +42,8 @@ export interface PackageText {
   readonly provides: readonly string[];
   /** Whether the package has the WhatsApp cost, paid to Meta, among its monthly costs. */
   readonly usesWhatsApp: boolean;
+  /** Its first included line is the previous package: the others are what it adds. */
+  readonly buildsOnPrevious?: boolean;
 }
 
 export interface PackagesContent {
@@ -59,6 +61,9 @@ export interface PackagesContent {
   readonly detailsSummary: string;
   readonly deliveryText: (days: number) => string;
   readonly sharedHeading: string;
+  /** What is paid, when and to whom: said once, beside the packages. */
+  readonly money: readonly { readonly when: string; readonly what: string }[];
+  readonly deliveryShort: (days: number) => string;
   readonly roundsShort: string;
   readonly nonRefundable: string;
   readonly paymentTermsLink: string;
@@ -115,6 +120,13 @@ export interface MonthlyCostsContent {
   readonly heading: string;
   readonly intro: string;
   readonly labels: { readonly payee: string; readonly changesWith: string };
+  /** The one-line summary of each cost: who charges, and the words that open its full text. */
+  readonly summary: {
+    readonly work: string;
+    readonly messages: string;
+    readonly ai: string;
+    readonly more: string;
+  };
   readonly work: WorkCost;
   readonly messages: MessagingCost;
   readonly ai: MonthlyCost;
@@ -241,7 +253,6 @@ export interface SiteContent {
   readonly fitDiagram: {
     readonly incomingLabel: string;
     readonly incoming: readonly string[];
-    readonly agentLabel: string;
     readonly outcomeLabel: string;
     readonly outcomes: readonly string[];
   };

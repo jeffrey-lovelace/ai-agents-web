@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { DEMO_CHAT_CONTENT } from '../../content/demo-chat-content';
 import { HOME_CONTENT } from '../../content/home-content';
+import { SITE_CONTENT } from '../../content/site-content';
 import { DemoQuestionStore } from '../../core/demo-question/demo-question-store';
 import { PackageTerms } from '../../core/pricing/package-catalog';
 import { PACKAGE_TERMS, PRODUCTION_BUILD } from '../../core/pricing/package-tokens';
@@ -63,7 +64,32 @@ describe('HomePage packages', () => {
 
     page.querySelectorAll<HTMLAnchorElement>('app-demo-preview .question')[1].click();
 
-    expect(TestBed.inject(DemoQuestionStore).take()).toBe(DEMO_CHAT_CONTENT.suggestions[1]);
+    expect(TestBed.inject(DemoQuestionStore).take()).toBe(DEMO_CHAT_CONTENT.suggestions[0]);
+  });
+
+  it('asks about prices, free times and booking, and not about medicine', () => {
+    const page = render([{ id: 'enquiry', price: 690, deliveryBusinessDays: 10 }]);
+
+    const questions = [...page.querySelectorAll('app-demo-preview .question')].map((link) =>
+      link.textContent?.trim(),
+    );
+    expect(questions).toEqual([
+      DEMO_CHAT_CONTENT.suggestions[1],
+      DEMO_CHAT_CONTENT.suggestions[0],
+      HOME_CONTENT.preview.bookingQuestion,
+    ]);
+  });
+
+  it('shows every service with its text beside one example of its work', () => {
+    const page = render([{ id: 'enquiry', price: 690, deliveryBusinessDays: 10 }]);
+
+    const works = [...page.querySelectorAll('app-work-examples .works > li')];
+    expect(works).toHaveLength(SITE_CONTENT.services.length);
+    works.forEach((work, index) => {
+      expect(work.querySelector('h3')?.textContent).toBe(SITE_CONTENT.services[index].name);
+      expect(work.textContent).toContain(SITE_CONTENT.services[index].summary);
+      expect(work.querySelector('figcaption')?.textContent).toBe(HOME_CONTENT.work.example);
+    });
   });
 
   it('says beside the packages that there are monthly costs, with a link to them', () => {

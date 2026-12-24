@@ -23,6 +23,8 @@ export interface PackageView {
   readonly price: string;
   readonly priceNote: string;
   readonly delivery: PackageFact;
+  readonly deliveryShort: string;
+  readonly buildsOnPrevious: boolean;
   readonly facts: readonly PackageFact[];
   /** Folded in the card: what is not included and what the customer provides. */
   readonly details: readonly PackageFact[];
@@ -60,22 +62,20 @@ export function buildPackageView(
     price: terms.price === null ? content.unavailable : formatPrice(terms.price, locale),
     priceNote: content.oneTime,
     delivery,
+    deliveryShort: content.deliveryShort(terms.deliveryBusinessDays),
+    buildsOnPrevious: text.buildsOnPrevious ?? false,
     // Money first: what is paid once and each month decides before the scope does.
     facts: [
-      {
-        label: labels.payments,
-        values: [content.nonRefundable],
-        link: { text: content.paymentTermsLink, fragment: PAYMENTS_SECTION },
-      },
+      { label: labels.payments, values: [content.nonRefundable] },
+      delivery,
+      { label: labels.includes, values: text.includes },
+    ],
+    details: [
       {
         label: labels.monthly,
         values: [text.usesWhatsApp ? content.monthlyWithWhatsApp : content.monthlyWithoutWhatsApp],
         link: { text: content.monthlyLink, fragment: COSTS_SECTION },
       },
-      delivery,
-      { label: labels.includes, values: text.includes },
-    ],
-    details: [
       { label: labels.excludes, values: text.excludes },
       { label: labels.provides, values: text.provides },
     ],

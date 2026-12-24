@@ -19,6 +19,7 @@ import {
 import { PriceCard } from '../../shared/ui/price-card/price-card';
 import { SectionHeading } from '../../shared/ui/section-heading/section-heading';
 import { MonthlyCosts } from './monthly-costs';
+import { PackageOverview } from './package-overview';
 import { SupportReport } from './support-report';
 
 @Component({
@@ -27,6 +28,7 @@ import { SupportReport } from './support-report';
     Button,
     CallToAction,
     MonthlyCosts,
+    PackageOverview,
     PageHeader,
     PageLinkPipe,
     PriceCard,
@@ -58,16 +60,7 @@ import { SupportReport } from './support-report';
       </nav>
     </app-page-header>
     <div class="offer container">
-      <ul class="price-index">
-        @for (view of views; track view.id) {
-          <li>
-            <a [routerLink]="'pricing' | pageLink" [fragment]="'package-' + view.id">
-              <span>{{ view.name }}</span>
-              <strong>{{ view.price }}</strong>
-            </a>
-          </li>
-        }
-      </ul>
+      <app-package-overview [views]="views" [packages]="packages" />
       <div class="packages">
         @for (view of views; track view.id) {
           <app-price-card
@@ -79,23 +72,16 @@ import { SupportReport } from './support-report';
           />
         }
       </div>
-      <div class="shared">
-        <h2>{{ packages.sharedHeading }}</h2>
-        <ul>
-          <li>{{ packages.roundsShort }}</li>
-          <li>{{ packages.payment }}</li>
-        </ul>
-      </div>
     </div>
-    <div class="section section--muted">
+    <div class="band section--muted">
       <div class="container" [id]="costsSection">
         <app-monthly-costs [costs]="pricing.monthlyCosts" />
       </div>
     </div>
-    <div class="section container">
+    <div class="band container">
       <app-support-report [report]="pricing.supportReport" />
     </div>
-    <div class="section container" [id]="paymentsSection">
+    <div class="band container" [id]="paymentsSection">
       <app-section-heading [heading]="packages.terms.heading" [intro]="packages.terms.intro" />
       <div class="terms">
         <section>
@@ -116,7 +102,7 @@ import { SupportReport } from './support-report';
         </section>
       </div>
     </div>
-    <div class="section section--muted">
+    <div class="band section--muted">
       <div class="container outside">
         <app-section-heading
           [heading]="packages.outsideScope.heading"
@@ -136,8 +122,12 @@ import { SupportReport } from './support-report';
       gap: 0 var(--space-8);
     }
 
+    .band {
+      padding-block: var(--space-12);
+    }
+
     .offer {
-      padding-block: var(--space-8) var(--space-section);
+      padding-block: var(--space-8) var(--space-12);
     }
 
     /* The hairlines between the columns are the background showing through a 1px gap. */
@@ -147,55 +137,6 @@ import { SupportReport } from './support-report';
       gap: 1px;
       border: 1px solid var(--color-line);
       background: var(--color-line);
-    }
-
-    .price-index {
-      margin-bottom: var(--space-8);
-      border-top: 3px solid var(--color-ink);
-    }
-
-    .price-index a {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0 var(--space-4);
-      align-items: center;
-      justify-content: space-between;
-      min-height: 3.25rem;
-      border-bottom: 1px solid var(--color-line);
-    }
-
-    .price-index strong {
-      color: var(--color-ink);
-      font-size: var(--text-lg);
-      font-stretch: var(--width-display);
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-
-    /* Side by side the columns already compare: the short list is for a narrow screen. */
-    @media (min-width: 60rem) {
-      .price-index {
-        display: none;
-      }
-    }
-
-    /* What no column repeats. */
-    .shared {
-      display: grid;
-      gap: var(--space-3);
-      padding: var(--space-6);
-      background: var(--color-pine-100);
-    }
-
-    .shared h2 {
-      font-size: var(--text-lg);
-    }
-
-    .shared ul {
-      display: grid;
-      gap: var(--space-2);
-      padding-left: var(--space-5);
-      list-style: disc;
     }
 
     .terms {
@@ -216,8 +157,31 @@ import { SupportReport } from './support-report';
       border-bottom: 1px solid var(--color-line);
     }
 
+    .outside {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-6) var(--space-12);
+      align-items: end;
+      justify-content: space-between;
+    }
+
     .outside app-section-heading {
-      margin-bottom: var(--space-8);
+      max-width: 40rem;
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 40rem) {
+      .band {
+        padding-block: var(--space-8);
+      }
+
+      .offer {
+        padding-block: var(--space-4) var(--space-8);
+      }
+
+      .terms li {
+        padding-block: var(--space-2);
+      }
     }
   `,
 })
@@ -252,6 +216,10 @@ export class PricingPage {
     );
     // A package link leads to the name of its card, which is the heading itself.
     const heading = section?.matches('h2') ? section : section?.querySelector<HTMLElement>('h2');
+    // Whoever follows a link to the monthly costs wants them in full.
+    if (fragment === COSTS_SECTION) {
+      section?.querySelectorAll('details').forEach((details) => (details.open = true));
+    }
     heading?.setAttribute('tabindex', '-1');
     heading?.focus();
   }

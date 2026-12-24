@@ -40,8 +40,10 @@ export class DemoChat {
   private readonly log = viewChild<ElementRef<HTMLElement>>('log');
   private readonly outcome = viewChild<ElementRef<HTMLElement>>('outcome');
   private readonly restartButton = viewChild<ElementRef<HTMLElement>>('restartButton');
+  private readonly notice = viewChild<ElementRef<HTMLElement>>('notice');
   private readonly field = viewChild<ElementRef<HTMLTextAreaElement>>('field');
   private pending?: Subscription;
+  private landing?: ReturnType<typeof setTimeout>;
 
   protected readonly content = DEMO_CHAT_CONTENT;
   protected readonly loadingText = FORM_LOADING_TEXT;
@@ -49,6 +51,8 @@ export class DemoChat {
   protected readonly conversation = signal(DemoConversation.start());
   /** A question chosen on the home page waits in the field: only the visitor sends it. */
   protected readonly draft = signal(inject(DemoQuestionStore).take());
+  /** The visitor already chose a question, so the suggestions would only push the field away. */
+  protected readonly carried = this.draft() !== '';
   protected readonly calendar = computed(() => demoCalendar(this.conversation().bookedSlots));
 
   /** False in the prerendered page: the chat needs JavaScript. */
@@ -73,16 +77,27 @@ export class DemoChat {
   });
 
   constructor() {
-    const carried = this.draft() !== '';
     afterNextRender(() => {
       this.ready.set(true);
-      // A visitor who arrives with a question lands on it, not on the top of the page.
-      if (carried) {
+      if (this.carried) {
         // In the next task: the router scrolls a new page to the top after it renders.
-        setTimeout(() => this.field()?.nativeElement.focus());
+        this.landing = setTimeout(() => this.landOnNotice());
       }
     });
-    inject(DestroyRef).onDestroy(() => this.pending?.unsubscribe());
+    inject(DestroyRef).onDestroy(() => {
+      this.pending?.unsubscribe();
+      clearTimeout(this.landing);
+    });
+  }
+
+  /**
+   * A visitor who arrives with a question lands on what they must read before sending it, with the field
+   * below. The keyboard starts there too, so a screen reader does not skip it.
+   */
+  private landOnNotice(): void {
+    const notice = this.notice()?.nativeElement;
+    notice?.scrollIntoView?.({ block: 'start' });
+    notice?.focus({ preventScroll: true });
   }
 
   protected send(text: string): void {

@@ -9,7 +9,6 @@ import { PACKAGE_TERMS, PRODUCTION_BUILD } from '../../core/pricing/package-toke
 import { Button } from '../../shared/ui/button/button';
 import { CallToAction } from '../../shared/ui/call-to-action/call-to-action';
 import { GuideInvitation } from '../../shared/ui/guide-invitation/guide-invitation';
-import { Icon } from '../../shared/ui/icon/icon';
 import {
   COSTS_SECTION,
   formatPrice,
@@ -18,7 +17,7 @@ import {
 } from '../../shared/ui/price-card/package-view';
 import { SectionHeading } from '../../shared/ui/section-heading/section-heading';
 import { DemoPreview } from './demo-preview';
-import { FitDiagram } from './fit-diagram';
+import { WorkExamples } from './work-examples';
 
 @Component({
   selector: 'app-home-page',
@@ -26,12 +25,11 @@ import { FitDiagram } from './fit-diagram';
     Button,
     CallToAction,
     DemoPreview,
-    FitDiagram,
     GuideInvitation,
-    Icon,
     PageLinkPipe,
     RouterLink,
     SectionHeading,
+    WorkExamples,
   ],
   templateUrl: './home-page.html',
   styleUrl: './home-page.css',

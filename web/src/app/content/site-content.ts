@@ -77,7 +77,6 @@ export const SITE_CONTENT: SiteContent = {
       $localize`Un pedido de cita`,
       $localize`Una factura en PDF`,
     ],
-    agentLabel: $localize`Tu agente`,
     outcomeLabel: $localize`Lo que queda hecho`,
     outcomes: [
       $localize`Consulta respondida`,

@@ -11,9 +11,29 @@ export const HOME_CONTENT = {
   /** The recorded demo, shown on the home page. Its conversation is in `demo-chat-content.ts`. */
   preview: {
     business: $localize`Sonrisa Clara, clínica dental inventada`,
+    /** The home leads with prices, free times and booking; the demo has its own suggestions. */
+    bookingQuestion: $localize`Quiero una cita para una limpieza`,
     tryHeading: $localize`Pregúntale algo`,
     tryLink: $localize`Probar el agente en vivo`,
     tryNote: $localize`La pregunta queda escrita y la envías tú. Sin registrarte.`,
+  },
+  /** One piece of work for each service, drawn as an example. No real business, customer or figure. */
+  work: {
+    example: $localize`Ejemplo`,
+    newOrder: $localize`Un pedido nuevo`,
+    orderHandled: $localize`Pedido registrado y avisado`,
+    orderSteps: [
+      $localize`Anotado en tu planilla de pedidos`,
+      $localize`Aviso interno enviado`,
+      $localize`Sumado al reporte de la semana`,
+    ],
+    invoiceFile: $localize`factura.pdf`,
+    supplierLabel: $localize`Proveedor`,
+    dateLabel: $localize`Fecha`,
+    totalLabel: $localize`Total`,
+    supplier: $localize`Proveedor de ejemplo`,
+    date: $localize`3 de diciembre`,
+    total: $localize`USD 100`,
   },
   packages: {
     heading: $localize`Paquetes con precio fijo`,

@@ -51,6 +51,7 @@ export const PACKAGE_TEXTS: Readonly<Record<PackageId, PackageText>> = {
       $localize`Campañas de recordatorios`,
       $localize`Varios calendarios o sucursales`,
     ],
+    buildsOnPrevious: true,
     provides: [
       $localize`La información de tu negocio`,
       WHATSAPP_NUMBER,
@@ -94,9 +95,21 @@ export const PACKAGES_CONTENT: PackagesContent = {
     provides: $localize`Qué aportas tú`,
   },
   oneTime: $localize`pago único`,
-  detailsSummary: $localize`Qué no incluye y qué aportas tú`,
+  detailsSummary: $localize`Qué no incluye, qué aportas tú y qué pagas cada mes`,
   deliveryText: (days) => $localize`${days}:days: días hábiles desde el formulario completo`,
   sharedHeading: $localize`Igual en todos los paquetes`,
+  money: [
+    { when: $localize`Una sola vez`, what: $localize`El precio del paquete, a nosotros.` },
+    {
+      when: $localize`Cada mes`,
+      what: $localize`Soporte de ${SUPPORT_PRICE}:price: USD al mes, a nosotros, con el primer mes incluido.`,
+    },
+    {
+      when: $localize`Cada mes, desde tu cuenta`,
+      what: $localize`La IA, a tu proveedor. Si el agente usa WhatsApp, los mensajes a Meta.`,
+    },
+  ],
+  deliveryShort: (days) => $localize`${days}:days: días hábiles`,
   roundsShort: $localize`${CHANGE_ROUNDS}:rounds: rondas de cambios`,
   nonRefundable: $localize`Los pagos no son reembolsables`,
   paymentTermsLink: $localize`Ver condiciones`,

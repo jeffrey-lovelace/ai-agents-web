@@ -80,6 +80,12 @@
   border-bottom: 1px solid var(--color-line);
 }
 
+.what {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+}
+
 .packages h3 {
   font-size: var(--text-xl);
 }
@@ -91,6 +97,7 @@
 
 .when {
   display: grid;
+  max-width: 18rem;
   align-content: start;
   gap: var(--space-2);
   font-size: var(--text-sm);
@@ -145,43 +152,21 @@
   color: var(--text-muted);
 }
 
-.build {
-  display: grid;
-  padding-top: var(--space-8);
+/* The work has its own surface, the yellow of the agent: ink text only. */
+.work {
+  background: var(--color-tape-400);
+}
+
+.work :focus-visible {
+  outline-color: var(--color-ink);
 }
 
 .invitation {
-  padding: var(--space-6);
-  border-radius: var(--radius);
-  background: var(--color-pine-100);
-}
-
-.services {
   margin-top: var(--space-12);
 }
 
-.services li {
-  --icon-size: 1.75rem;
-
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: var(--space-2) var(--space-4);
-  align-items: center;
-  padding-block: var(--space-6);
-  border-top: 1px solid var(--color-line);
-}
-
-.services app-icon {
-  color: var(--color-pine-500);
-}
-
-.services h3 {
-  font-size: var(--text-xl);
-}
-
-.services p {
-  grid-column: 2;
-  color: var(--text-muted);
+.work a {
+  color: var(--color-ink);
 }
 
 @media (min-width: 60rem) {
@@ -193,8 +178,8 @@
   /* The rows share the columns, so a longer price moves all of them and overlaps nothing. */
   .packages {
     display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) auto auto;
-    column-gap: var(--space-8);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) auto auto;
+    column-gap: var(--space-12);
   }
 
   .packages li {
@@ -219,15 +204,6 @@
   }
 
   .steps h3 {
-    margin-top: 0;
-  }
-
-  .build {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-    gap: var(--space-16);
-  }
-
-  .services {
     margin-top: 0;
   }
 }
