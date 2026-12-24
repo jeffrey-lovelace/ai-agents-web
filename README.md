@@ -10,6 +10,18 @@ Website of a business that builds custom AI agents and automation for small and 
 | [`docs/`](docs) | Specification, decisions, visual identity and guides |
 | [`.claude/`](.claude) | Claude Code agents, rules and skills |
 
+## Built by a team of AI agents
+
+Nine specialized [Claude Code agents](.claude/agents) take a GitHub issue to an open pull request: product
+strategist, requirements analyst, architect, UX designer, developer, code reviewer, QA engineer, lead and approver.
+
+- **Independent approval.** The approver did not take part in the work, and no agent merges. A bot merges ordinary
+  changes, and sensitive ones wait for the owner.
+- **Model by task.** Each issue carries a label with the model that works on it: small, mid or strongest.
+- **Rules enforced by code.** [Hooks](.claude/hooks) and CI check every change.
+- **Spending limits.** The API of the [demo agent on Azure AI Foundry](docs/adr/0008-live-demo-agent-on-foundry.md)
+  has visitor limits and a daily budget, and reserves the worst-case cost before each model call.
+
 ## Run it
 
 You need Node.js 24 and the .NET 10 SDK. Use one terminal for each part:
