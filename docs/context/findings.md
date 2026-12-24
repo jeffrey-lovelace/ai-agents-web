@@ -20,3 +20,4 @@ row. At two, run the `retrospective` skill.
 | A CSS token used in components was never defined, so price cards had no padding and no check failed | web | 1 | 2026-12-18 | Resolved: `--space-5` defined |
 | The font swap changed line breaks on narrow screens, so the Portuguese hero shifted (CLS 0.112) | web | 1 | 2026-12-18 | Resolved: width-matched fallback fonts and stable hero rows |
 | A new required request field would have broken requests from the web still live during the deploy | api | 1 | 2026-12-18 | Resolved: `Language` optional for one release, rule in the system map |
+| Focus was moved to a field that was still disabled, so restarting the demo chat lost the keyboard | web | 1 | 2026-12-24 | Resolved: focus after the render, with a spec |

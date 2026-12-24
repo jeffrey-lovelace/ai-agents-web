@@ -16,17 +16,18 @@ The browser calls the API on another origin: the site CSP (`connect-src`) and th
 
 ## Web (`web/`)
 
-| Path                 | Holds                                                                                                                                                                                      |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `src/app/content/`   | Every text of the site in Spanish, typed and marked with `$localize`; `multilingual-content.ts` holds the texts shown in the three languages at once                                       |
-| `src/locale/`        | `messages.xlf` (extracted) and its translations `messages.en.xlf`, `messages.pt.xlf`                                                                                                       |
-| `src/app/core/`      | Header, footer, language picker, address table (`i18n/site-addresses.ts`), page metadata and search links, runtime configuration, contact draft, restoring what was typed before hydration |
-| `src/app/shared/ui/` | Button, icon, alert, page header, section heading, package card (`price-card`), call to action, guide invitation                                                                           |
-| `src/app/features/`  | One folder per page: home, services, demos, pricing, contact, first-task, not-found                                                                                                        |
-| `src/styles/`        | Tokens, base and global component styles                                                                                                                                                   |
-| `public/`            | Logos, icon sprite, `language.js`, `robots.txt`, `app-config.json`, `staticwebapp.config.json` (headers and 404)                                                                           |
-| `scripts/`           | Icon sprite, CSP and language checks, sitemap and post-build step, deployment configuration, and their tests                                                                               |
+| Path                 | Holds                                                                                                                                      |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `src/app/content/`   | Every text of the site in Spanish, marked with `$localize`; `multilingual-content.ts` holds the texts shown in three languages at once     |
+| `src/locale/`        | `messages.xlf` (extracted) and its translations `messages.en.xlf`, `messages.pt.xlf`                                                       |
+| `src/app/core/`      | Header, footer, language picker, addresses, page metadata, runtime configuration, contact draft, restoring what was typed before hydration |
+| `src/app/shared/ui/` | Button, icon, alert, page header, section heading, package card (`price-card`), call to action, guide invitation                           |
+| `src/app/features/`  | One folder per page: home, services, demos, pricing, contact, first-task, not-found                                                        |
+| `src/styles/`        | Tokens, base and global component styles                                                                                                   |
+| `public/`            | Logos, icon sprite, `language.js`, `robots.txt`, `app-config.json`, `staticwebapp.config.json` (headers and 404)                           |
+| `scripts/`           | Icon sprite, CSP and language checks, sitemap and post-build step, deployment configuration, and their tests                               |
 
+- Live demo chat on `/demos` (`features/demos/`): `DemoConversation` is the immutable state of one conversation, kept in browser memory only; `DemoApi` posts it to `/api/demo/messages` each turn, without the exchanges the content filter blocked, and maps the API's error codes to a `DemoFailure`. The sample week is `demo-week.ts`; texts and the recorded example conversation are in `content/demo-chat-content.ts`.
 - Three languages, one build ([ADR 6](../adr/0006-three-languages.md)): Spanish at `/`, English at `/en`,
   Portuguese at `/pt`. Six pages each, with the addresses of `site-addresses.ts`, plus `/no-encontrada`, the one
   404 page, in the three languages. `npm run build` runs `finish-build.mjs`: it removes the copied config files
@@ -87,4 +88,4 @@ The browser calls the API on another origin: the site CSP (`connect-src`) and th
 
 ## Not built yet
 
-Agent demos, payments, custom domain and monitoring.
+Payments, custom domain and monitoring.
