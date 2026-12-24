@@ -3,6 +3,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormGroup } from '@angular/forms';
 import { provideRouter } from '@angular/router';
 import { ContactDraftStore } from '../../core/contact-draft/contact-draft-store';
+import { FunnelCounter } from '../../core/funnel/funnel-counter';
 import { restoreTypedValues, TypedValuesRestorer } from '../../core/forms/restore-typed-values';
 import { FirstTaskGuide } from './first-task-guide';
 
@@ -16,9 +17,14 @@ const PRERENDERED_MARKUP = `
 describe('FirstTaskGuide', () => {
   let fixture: ComponentFixture<FirstTaskGuide>;
   let element: HTMLElement;
+  let counted: unknown[];
 
   beforeEach(async () => {
     TestBed.configureTestingModule({ providers: [provideRouter([{ path: '**', children: [] }])] });
+    counted = [];
+    vi.spyOn(TestBed.inject(FunnelCounter), 'count').mockImplementation((event) => {
+      counted.push(event);
+    });
     fixture = TestBed.createComponent(FirstTaskGuide);
     element = fixture.nativeElement as HTMLElement;
     document.body.append(element);
@@ -40,7 +46,8 @@ describe('FirstTaskGuide', () => {
   function fill(selector: string, value: string): void {
     const control = find<HTMLInputElement>(selector);
     control.value = value;
-    control.dispatchEvent(new Event(control.tagName === 'SELECT' ? 'change' : 'input'));
+    const type = control.tagName === 'SELECT' ? 'change' : 'input';
+    control.dispatchEvent(new Event(type, { bubbles: true }));
   }
 
   async function choose(steps: number, information: number): Promise<void> {
@@ -54,6 +61,26 @@ describe('FirstTaskGuide', () => {
     find<HTMLButtonElement>('button[type=submit]').click();
     await fixture.whenStable();
   }
+
+  it('counts one start and one finish, however often the answers change', async () => {
+    await submit();
+    expect(counted).toEqual([]);
+
+    for (const hours of ['2', '3']) {
+      fill('#task', 'appointments');
+      fill('#hours', hours);
+      await choose(0, 0);
+      await submit();
+    }
+
+    expect(counted).toEqual(['guideStarted', 'guideFinished']);
+  });
+
+  it('counts a start before the result is asked for', () => {
+    fill('#hours', '2');
+
+    expect(counted).toEqual(['guideStarted']);
+  });
 
   it('groups the options, so the arrow keys move inside each question', () => {
     const names = [...element.querySelectorAll<HTMLInputElement>('input[type=radio]')].map(

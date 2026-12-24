@@ -7,6 +7,7 @@ import { SITE_CONTENT } from '../../content/site-content';
 import { ContactReason } from '../../content/site-content.model';
 import { ContactDraftStore } from '../../core/contact-draft/contact-draft-store';
 import { TypedValuesRestorer } from '../../core/forms/restore-typed-values';
+import { FunnelCounter } from '../../core/funnel/funnel-counter';
 import { Alert } from '../../shared/ui/alert/alert';
 import { Button } from '../../shared/ui/button/button';
 import { ContactApi } from './contact-api';
@@ -23,9 +24,12 @@ export class ContactForm {
   private readonly contactApi = inject(ContactApi);
   private readonly draftStore = inject(ContactDraftStore);
   private readonly formBuilder = inject(NonNullableFormBuilder);
+  private readonly funnel = inject(FunnelCounter);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly typedValuesRestorer = inject(TypedValuesRestorer);
   private startedAt = 0;
+
+  protected readonly countStart = this.funnel.once('formStarted');
 
   protected readonly content = SITE_CONTENT.contact;
   protected readonly loadingText = FORM_LOADING_TEXT;
@@ -95,6 +99,8 @@ export class ContactForm {
       return;
     }
 
+    // Also here, for what was typed before the page was ready.
+    this.countStart();
     this.state.set('sending');
     this.contactApi
       .submit({
@@ -105,10 +111,12 @@ export class ContactForm {
       })
       .subscribe({
         next: () => {
+          this.funnel.count('formSent');
           this.draftStore.clear();
           this.state.set('sent');
         },
         error: (error: unknown) => {
+          this.funnel.count('formFailed');
           this.state.set('editing');
           this.errorMessage.set(this.describeError(error));
         },

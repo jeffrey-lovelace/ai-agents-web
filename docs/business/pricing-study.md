@@ -45,7 +45,9 @@ without public prices.
 setup, 80-500 a month), US/EU agencies (1,000-15,000, 200-5,000 a month). A senior developer who delivers in
 writing, with the customer's own accounts, fits the upper LATAM band and the lower agency band.
 
-### Refunds and rounds of changes
+### Market reference: refunds and rounds of changes
+
+Our own rule is no refunds (`docs/context/business.md`); the references below are only for comparison.
 
 - Fiverr: the buyer has 3 days after a delivery to accept or ask for a revision, otherwise it completes; an
   order without requirements for 14 days is cancelled and refunded; a completed order cannot be cancelled.
@@ -156,4 +158,4 @@ the fifth line.
 - **Under-pricing against agencies abroad:** the prices sit at the lower end of agency rates. Revisit after the
   first five sales with real hours.
 - **Capacity:** one person; delivery times only hold with a limit of open orders.
-- **Legal:** terms, refunds, taxes and invoices in Bolivia, and handling clinic data, need professional advice.
+- **Legal:** terms, payments, taxes and invoices in Bolivia, and handling clinic data, need professional advice.

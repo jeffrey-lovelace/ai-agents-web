@@ -51,7 +51,7 @@ export interface PackagesContent {
     readonly includes: string;
     readonly delivery: string;
     readonly rounds: string;
-    readonly refund: string;
+    readonly payments: string;
     readonly monthly: string;
     readonly excludes: string;
     readonly provides: string;
@@ -60,8 +60,8 @@ export interface PackagesContent {
   readonly detailsSummary: string;
   readonly deliveryText: (days: number) => string;
   readonly roundsShort: string;
-  readonly refundShort: string;
-  readonly refundLink: string;
+  readonly nonRefundable: string;
+  readonly paymentTermsLink: string;
   /** Who is paid each month, apart from the one-time price: the two variants of the monthly costs section. */
   readonly monthlyWithWhatsApp: string;
   readonly monthlyWithoutWhatsApp: string;
@@ -75,8 +75,8 @@ export interface PackagesContent {
     readonly intro: string;
     readonly changesLabel: string;
     readonly changes: readonly string[];
-    readonly refundLabel: string;
-    readonly refund: readonly string[];
+    readonly paymentsLabel: string;
+    readonly payments: readonly string[];
   };
   readonly outsideScope: {
     readonly heading: string;
@@ -119,6 +119,25 @@ export interface MonthlyCostsContent {
   readonly messages: MessagingCost;
   readonly ai: MonthlyCost;
   readonly withoutWhatsApp: { readonly question: string; readonly answer: string };
+}
+
+/** What the support plan customer receives each month, an example of it, how to ask for changes and how to cancel. */
+export interface SupportReportContent {
+  readonly heading: string;
+  readonly intro: string;
+  readonly sample: {
+    readonly heading: string;
+    /** Says that the report is an example with made-up numbers. */
+    readonly notice: string;
+    readonly items: readonly { readonly label: string; readonly value: string }[];
+  };
+  readonly privacy: string;
+  readonly adjust: { readonly text: string; readonly label: string };
+  readonly cancel: {
+    readonly heading: string;
+    readonly steps: readonly string[];
+    readonly notice: string;
+  };
 }
 
 export interface ChoiceOption<Value extends string = string> {
@@ -216,7 +235,7 @@ export interface SiteContent {
     readonly heading: string;
     readonly text: string;
   };
-  readonly footer: { readonly tagline: string };
+  readonly footer: { readonly tagline: string; readonly privacy: string };
   readonly pages: Readonly<Record<PageKey, PageContent>>;
   readonly languagePicker: { readonly label: string; readonly note: string };
   readonly fitDiagram: {
@@ -238,6 +257,7 @@ export interface SiteContent {
   readonly pricing: {
     readonly packages: PackagesContent;
     readonly monthlyCosts: MonthlyCostsContent;
+    readonly supportReport: SupportReportContent;
   };
   readonly contact: ContactContent;
 }

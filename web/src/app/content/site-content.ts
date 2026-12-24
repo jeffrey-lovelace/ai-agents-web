@@ -4,6 +4,7 @@ import { FIRST_TASK_CONTENT } from './first-task-content';
 import { MONTHLY_COSTS_CONTENT } from './monthly-costs-content';
 import { PACKAGES_CONTENT } from './packages-content';
 import { SiteContent } from './site-content.model';
+import { SUPPORT_REPORT_CONTENT } from './support-report-content';
 
 /**
  * Every text of the site, in Spanish. Edit it here, without touching the components, and update its
@@ -29,6 +30,7 @@ export const SITE_CONTENT: SiteContent = {
   },
   footer: {
     tagline: $localize`Agentes de IA y automatización a medida para pequeñas y medianas empresas.`,
+    privacy: $localize`Contamos las visitas y los pasos de forma anónima, sin cookies.`,
   },
   pages: {
     home: {
@@ -51,7 +53,7 @@ export const SITE_CONTENT: SiteContent = {
     },
     pricing: {
       title: $localize`Precios`,
-      description: $localize`Paquetes de agentes de IA con precio cerrado en dólares: qué incluyen, qué no, plazo, cambios y reembolso.`,
+      description: $localize`Paquetes de agentes de IA con precio cerrado en dólares: qué incluyen, qué no, plazo, cambios y pagos.`,
       heading: $localize`Pagas por lo que tu empresa necesita`,
       intro: $localize`Hasta tres paquetes, cada uno con su precio, su alcance y su plazo escritos aquí, antes de que nos escribas.`,
     },
@@ -162,6 +164,7 @@ export const SITE_CONTENT: SiteContent = {
   pricing: {
     packages: PACKAGES_CONTENT,
     monthlyCosts: MONTHLY_COSTS_CONTENT,
+    supportReport: SUPPORT_REPORT_CONTENT,
   },
   contact: CONTACT_CONTENT,
 };

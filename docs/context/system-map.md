@@ -7,13 +7,12 @@ How the system works today. Correct it in the same change that alters it.
 ```mermaid
 flowchart LR
   visitor[Visitor] --> web[Static Web Apps: prerendered Angular]
-  visitor -- POST /api/contact --> api[App Service: ASP.NET Core]
-  api -- managed identity --> table[(Table Storage: ContactSubmissions, DemoSpend)]
+  visitor -- POST /api/contact, /api/funnel --> api[App Service: ASP.NET Core]
+  api -- managed identity --> table[(Table Storage: ContactSubmissions, DemoSpend, FunnelCounts)]
   api -- managed identity --> ai[Foundry in eastus2: gpt-5.4-mini]
 ```
 
-The browser calls the API directly, on another origin. Both the site CSP (`connect-src`) and the API CORS
-settings must allow it.
+The browser calls the API on another origin: the site CSP (`connect-src`) and the API CORS settings must allow it.
 
 ## Web (`web/`)
 
@@ -42,6 +41,7 @@ settings must allow it.
   `ContactDraftStore`, in memory only.
 - One build serves every environment. `configure-deployment.mjs` writes the API origin in
   `app-config.json` and in the CSP, and the site origin in pages, sitemap and `robots.txt`, at deploy time.
+- `core/funnel/` counts views and steps. Report: `scripts/funnel-report.mjs`.
 - `/contacto` is the only support channel, always in writing. `ANSWER_TIME` in the content is the answer time the site
   promises. `written-only.spec.ts` fails if a page or a translation offers a call.
 - Prices live in one file, `web/src/app/core/pricing/package-catalog.ts`: USD price, delivery days, change rounds,
@@ -57,7 +57,8 @@ settings must allow it.
   per IP in memory, `DemoSpend` daily limit (reserve what the call can cost, settle after), model. Prices, limits and timeout in `Demo` settings; the clinic and
   rules in `DemoClinicInstructions` (raise its `Version`). Development uses `ScriptedDemoChatClient`, no Azure.
 - Order: CORS, rate limit per IP (5 every 10 minutes), validation, `ISpamRule` checks, store.
-- A message needs a `ContactReason`. Rows stored before it existed have `Phone`, `PreferredDate` and `PreferredTime` instead.
+- `POST /api/funnel`: closed lists only ([ADR 9](../adr/0009-anonymous-funnel-counters.md)).
+- A message needs a `ContactReason`. Rows stored before it existed have `Phone` and preferred date and time instead.
 - `language` is `es`, `en` or `pt`, exactly, and `ContactApi` takes it from the build. It is stored in `Language`,
   the language to answer in. It is required: a request without it gets a 400 that names `Language`. Rows stored
   before it existed have no `Language`.
@@ -67,7 +68,7 @@ settings must allow it.
 - `IContactSubmissionStore`: in memory in Development, Table Storage elsewhere. Outside Development the
   API does not start without `ContactStorage:TableServiceUri`.
 - An Azure Monitor alert emails the owner when a request is stored
-  ([ADR 5](../adr/0005-contact-notice-with-azure-monitor.md)). Every insert in that storage account counts. The
+  ([ADR 5](../adr/0005-contact-notice-with-azure-monitor.md)). Each `InsertEntity` of the account counts. The
   email carries no request data, so the language is read in the table with the rest.
 
 ## Delivery
@@ -86,4 +87,4 @@ settings must allow it.
 
 ## Not built yet
 
-Agent demos, payments, analytics, custom domain and monitoring.
+Agent demos, payments, custom domain and monitoring.

@@ -1,4 +1,4 @@
-<form [formGroup]="form" (ngSubmit)="showResult()">
+<form [formGroup]="form" (ngSubmit)="showResult()" (input)="countStart()">
   <div class="field">
     <label class="field__label" for="task">{{ content.questions.task.label }}</label>
     <select
