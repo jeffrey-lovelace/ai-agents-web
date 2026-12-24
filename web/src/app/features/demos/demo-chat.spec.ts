@@ -237,19 +237,6 @@ describe('DemoChat', () => {
     expect(document.activeElement).toBe(element.querySelector('#demo-message'));
   });
 
-  it.each([
-    ['conversation_limit', 429],
-    ['invalid', 400],
-  ])('moves the keyboard to the field after a restart from %s', async (code, status) => {
-    await write('Hola');
-    await reach({ code }, status);
-
-    element.querySelector<HTMLButtonElement>('.next-step button')?.click();
-    await fixture.whenStable();
-
-    expect(document.activeElement).toBe(element.querySelector('#demo-message'));
-  });
-
   it('does not offer a retry for an invalid turn and offers a new conversation', async () => {
     await write('Hola');
     await reach({ code: 'invalid' }, 400);
@@ -360,7 +347,7 @@ describe('DemoChat', () => {
       ['invalid', 400, true],
       ['visitor_limit', 429, false],
       ['daily_limit', 503, false],
-    ])('%s moves it to the way forward', async (code, status, hasRestart) => {
+    ])('%s moves it to the way forward, and a restart back to the field', async (code, status, hasRestart) => {
       await write('Hola');
       await reach({ code }, status);
 
@@ -369,6 +356,12 @@ describe('DemoChat', () => {
         : element.querySelector('.outcome');
       expect(target).not.toBeNull();
       expect(document.activeElement).toBe(target);
+
+      if (hasRestart) {
+        (target as HTMLButtonElement).click();
+        await fixture.whenStable();
+        expect(document.activeElement).toBe(element.querySelector('#demo-message'));
+      }
     });
 
     it('moves it to the restart button when the last allowed answer arrives', async () => {
