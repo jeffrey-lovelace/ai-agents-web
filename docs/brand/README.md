@@ -93,11 +93,14 @@ Sentence case everywhere. Lines of text stay under 65 characters.
   pricing page and rows on the home, never separate cards. `.card` and `.icon-tile` stay on inner pages.
 - A page gets at most one section with a tape 400 surface, for its main content; on the home it is what we
   build. Text, links and focus on it are ink.
-- The home shows each service as its work (`app-work-examples`): a white sheet labelled "Ejemplo" with what
-  comes in, what the agent does and the result. Use only facts already on the site and invented names.
+- The home draws one example per package (`app-work-examples`): a white sheet labelled "Ejemplo" with what
+  comes in and the result. Use only what a package delivers and invented names; a service that no package
+  sells gets its text and no example.
+- The demo chat and its agenda are one framed piece under a pine 700 bar, with the notice before the field.
 - Facts shared by every package are said once, above the first request button (`app-package-overview`);
   "payments are not refundable" is also next to each price. Long explanations fold into native `details`
-  whose summary says what is inside, and a link to an anchor opens them. Conditions stay open.
+  whose summary says what is inside, and a link to an anchor opens them. Conditions, how to cancel and what
+  stops without support stay open.
 - The home hero is pine 900 with a yellow action; its secondary button is outlined in pine 100. Beside the text,
   `app-demo-preview` shows the end of the recorded demo conversation, labelled as recorded, and the agenda it
   changed, with the booked slot in yellow. Its questions open the demo with the text written, never sent.

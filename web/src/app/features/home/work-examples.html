@@ -1,72 +1,68 @@
 <ul class="works">
-  @for (service of services; track service.name; let index = $index) {
-    <li>
+  @for (group of groups; track group.service.name) {
+    <li [class.pair]="group.examples.length > 1">
       <div class="service">
-        <app-icon [name]="service.icon" />
-        <h3>{{ service.name }}</h3>
-        <p>{{ service.summary }}</p>
+        <app-icon [name]="group.service.icon" />
+        <h3>{{ group.service.name }}</h3>
+        <p>{{ group.service.summary }}</p>
       </div>
-      <figure>
-        <figcaption>{{ work.example }}</figcaption>
-        <p class="visually-hidden">{{ flow.incomingLabel }}</p>
-        @switch (index) {
-          @case (0) {
-            <p class="bubble bubble--in">{{ demo.recorded[0].text }}</p>
-          }
-          @case (1) {
-            <p class="bubble bubble--in">{{ work.newOrder }}</p>
-          }
-          @case (2) {
-            <p class="file"><app-icon name="file-text" />{{ work.invoiceFile }}</p>
-          }
-          @case (3) {
-            <p class="bubble bubble--in">{{ demo.recorded[4].text }}</p>
-          }
-        }
-        <p class="visually-hidden">{{ flow.outcomeLabel }}</p>
-        @switch (index) {
-          @case (0) {
-            <p class="bubble bubble--out">{{ demo.recorded[1].text }}</p>
-            <p class="done"><app-icon name="circle-check" />{{ flow.outcomes[0] }}</p>
-          }
-          @case (1) {
-            <ul class="checks">
-              @for (step of work.orderSteps; track step) {
-                <li><app-icon name="check" />{{ step }}</li>
+      <div class="examples">
+        @for (example of group.examples; track example) {
+          <figure>
+            <figcaption>{{ work.example }}</figcaption>
+            <p class="visually-hidden">{{ flow.incomingLabel }}</p>
+            @switch (example) {
+              @case ('answer') {
+                <p class="bubble bubble--in">{{ demo.recorded[0].text }}</p>
+                <p class="visually-hidden">{{ flow.outcomeLabel }}</p>
+                <p class="bubble bubble--out">{{ demo.recorded[1].text }}</p>
+                <p class="done"><app-icon name="circle-check" />{{ flow.outcomes[0] }}</p>
               }
-            </ul>
-            <p class="done"><app-icon name="circle-check" />{{ work.orderHandled }}</p>
-          }
-          @case (2) {
-            <dl class="sheet">
-              <div>
-                <dt>{{ work.supplierLabel }}</dt>
-                <dd>{{ work.supplier }}</dd>
-              </div>
-              <div>
-                <dt>{{ work.dateLabel }}</dt>
-                <dd>{{ work.date }}</dd>
-              </div>
-              <div>
-                <dt>{{ work.totalLabel }}</dt>
-                <dd>{{ work.total }}</dd>
-              </div>
-            </dl>
-            <p class="done"><app-icon name="circle-check" />{{ flow.outcomes[2] }}</p>
-          }
-          @case (3) {
-            <p class="day">{{ demo.calendar.days.wed }}</p>
-            <ul class="slots">
-              <li class="booked">
-                <app-icon name="calendar-check" />09:00
-                <span class="visually-hidden">{{ demo.calendar.booked }}</span>
-              </li>
-              <li>17:30</li>
-            </ul>
-            <p class="done"><app-icon name="circle-check" />{{ flow.outcomes[1] }}</p>
-          }
+              @case ('booking') {
+                <p class="bubble bubble--in">{{ demo.recorded[4].text }}</p>
+                <p class="visually-hidden">{{ flow.outcomeLabel }}</p>
+                <p class="day">{{ demo.calendar.days.wed }}</p>
+                <ul class="slots">
+                  <li class="booked">
+                    <app-icon name="calendar-check" />09:00
+                    <span class="visually-hidden">{{ demo.calendar.booked }}</span>
+                  </li>
+                  <li>17:30</li>
+                </ul>
+                <p class="done"><app-icon name="circle-check" />{{ flow.outcomes[1] }}</p>
+              }
+              @case ('document') {
+                <p class="file"><app-icon name="file-text" />{{ work.invoiceFile }}</p>
+                <p class="visually-hidden">{{ flow.outcomeLabel }}</p>
+                <dl class="sheet">
+                  <div>
+                    <dt>{{ work.supplierLabel }}</dt>
+                    <dd>{{ work.supplier }}</dd>
+                  </div>
+                  <div>
+                    <dt>{{ work.dateLabel }}</dt>
+                    <dd>{{ work.date }}</dd>
+                  </div>
+                  <div>
+                    <dt>{{ work.totalLabel }}</dt>
+                    <dd>{{ work.total }}</dd>
+                  </div>
+                </dl>
+                <p class="done"><app-icon name="circle-check" />{{ flow.outcomes[2] }}</p>
+              }
+            }
+          </figure>
         }
-      </figure>
+      </div>
+    </li>
+  }
+</ul>
+<ul class="others">
+  @for (service of others; track service.name) {
+    <li>
+      <app-icon [name]="service.icon" />
+      <h3>{{ service.name }}</h3>
+      <p>{{ service.summary }}</p>
     </li>
   }
 </ul>

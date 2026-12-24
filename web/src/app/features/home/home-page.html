@@ -11,6 +11,9 @@
           home.hero.pricesLink
         }}</a>
       </div>
+      <a class="standalone-link try-live" [routerLink]="'demos' | pageLink">{{
+        home.preview.tryLink
+      }}</a>
       <div class="facts">
         @if (lowestPrice(); as price) {
           <p>{{ home.hero.pricesLine(price) }}</p>
@@ -66,6 +69,7 @@
         }
       </ul>
       <p class="monthly">
+        <strong>{{ content.pricing.packages.nonRefundable }}.</strong>
         {{ home.packages.monthlyNote }}
         <a [routerLink]="'pricing' | pageLink" [fragment]="costsSection">{{
           home.packages.monthlyLink

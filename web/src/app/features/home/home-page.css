@@ -45,6 +45,12 @@
   background: rgb(220 235 230 / 14%);
 }
 
+/* On a phone the example and its questions are below the first screen: a way to the demo, not a button. */
+.try-live {
+  justify-self: start;
+  color: var(--color-white);
+}
+
 .facts {
   display: grid;
   gap: var(--space-1);
@@ -170,6 +176,10 @@
 }
 
 @media (min-width: 60rem) {
+  .try-live {
+    display: none;
+  }
+
   .hero-grid {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     gap: var(--space-16);

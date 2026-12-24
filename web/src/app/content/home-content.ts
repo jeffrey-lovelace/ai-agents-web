@@ -17,16 +17,9 @@ export const HOME_CONTENT = {
     tryLink: $localize`Probar el agente en vivo`,
     tryNote: $localize`La pregunta queda escrita y la envías tú. Sin registrarte.`,
   },
-  /** One piece of work for each service, drawn as an example. No real business, customer or figure. */
+  /** One piece of work for each package, drawn as an example. No real business, customer or figure. */
   work: {
     example: $localize`Ejemplo`,
-    newOrder: $localize`Un pedido nuevo`,
-    orderHandled: $localize`Pedido registrado y avisado`,
-    orderSteps: [
-      $localize`Anotado en tu planilla de pedidos`,
-      $localize`Aviso interno enviado`,
-      $localize`Sumado al reporte de la semana`,
-    ],
     invoiceFile: $localize`factura.pdf`,
     supplierLabel: $localize`Proveedor`,
     dateLabel: $localize`Fecha`,

@@ -1,6 +1,6 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
-import { TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { DEMO_CHAT_CONTENT } from '../../content/demo-chat-content';
 import { DemoQuestionStore } from '../../core/demo-question/demo-question-store';
@@ -9,6 +9,7 @@ import { DemoChat } from './demo-chat';
 describe('DemoChat with a question from another page', () => {
   const scrolled: Element[] = [];
   let element: HTMLElement;
+  let fixture: ComponentFixture<DemoChat>;
 
   beforeEach(async () => {
     // jsdom has no scrolling: record which element the page was scrolled to.
@@ -19,7 +20,7 @@ describe('DemoChat with a question from another page', () => {
       providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
     });
     TestBed.inject(DemoQuestionStore).choose(DEMO_CHAT_CONTENT.suggestions[1]);
-    const fixture = TestBed.createComponent(DemoChat);
+    fixture = TestBed.createComponent(DemoChat);
     element = fixture.nativeElement as HTMLElement;
     document.body.append(element);
     await fixture.whenStable();
@@ -47,5 +48,18 @@ describe('DemoChat with a question from another page', () => {
     expect(notice.textContent).toBe(DEMO_CHAT_CONTENT.notice);
     expect(notice.compareDocumentPosition(field)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
     expect(element.querySelector('.suggestions')).toBeNull();
+  });
+
+  it('brings the suggestions back when the conversation is restarted', async () => {
+    element.querySelector<HTMLButtonElement>('button[type=submit]')?.click();
+    await fixture.whenStable();
+    expect(element.querySelector('.suggestions')).toBeNull();
+
+    [...element.querySelectorAll<HTMLButtonElement>('.next-step button')][0].click();
+    await fixture.whenStable();
+
+    expect(element.querySelectorAll('.suggestions button')).toHaveLength(
+      DEMO_CHAT_CONTENT.suggestions.length,
+    );
   });
 });

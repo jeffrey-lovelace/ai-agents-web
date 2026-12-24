@@ -252,7 +252,6 @@ export interface SiteContent {
   readonly languagePicker: { readonly label: string; readonly note: string };
   readonly fitDiagram: {
     readonly incomingLabel: string;
-    readonly incoming: readonly string[];
     readonly outcomeLabel: string;
     readonly outcomes: readonly string[];
   };

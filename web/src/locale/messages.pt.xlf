@@ -69,13 +69,7 @@
     <unit id="1179822969434454649">
       <segment state="translated">
         <source>Soporte de <ph id="0" equiv="price" disp="SUPPORT_PRICE"/> USD al mes, a nosotros, con el primer mes incluido.</source>
-        <target>Suporte de <ph id="0" equiv="price" disp="SUPPORT_PRICE"/> USD por mês, para nós, com o primeiro mês incluído.</target>
-      </segment>
-    </unit>
-    <unit id="1204591755409341242">
-      <segment state="translated">
-        <source>Un pedido nuevo</source>
-        <target>Um pedido novo</target>
+        <target>Suporte de <ph id="0" equiv="price" disp="SUPPORT_PRICE"/> USD por mês, pago a nós, com o primeiro mês incluído.</target>
       </segment>
     </unit>
     <unit id="1228507392998879916">
@@ -129,7 +123,7 @@
     <unit id="1389103853424686943">
       <segment state="translated">
         <source>Cobra Meta</source>
-        <target>A Meta cobra</target>
+        <target>Cobrado pela Meta</target>
       </segment>
     </unit>
     <unit id="1394014212235261330">
@@ -142,12 +136,6 @@
       <segment state="translated">
         <source>Son tres costos separados. Nosotros cobramos nuestro trabajo. Meta y el proveedor de IA cobran directamente a tu cuenta, sin pasar por nosotros.</source>
         <target>São três custos separados. Nós cobramos pelo nosso trabalho. A Meta e o provedor de IA cobram diretamente na sua conta, sem passar por nós.</target>
-      </segment>
-    </unit>
-    <unit id="1456940703162596814">
-      <segment state="translated">
-        <source>Aviso interno enviado</source>
-        <target>Aviso interno enviado</target>
       </segment>
     </unit>
     <unit id="1500181871307171807">
@@ -252,12 +240,6 @@
         <target>Nesta página</target>
       </segment>
     </unit>
-    <unit id="179226172910732112">
-      <segment state="translated">
-        <source>Un pedido de cita</source>
-        <target>Um pedido de horário</target>
-      </segment>
-    </unit>
     <unit id="1805851470634162477">
       <segment state="translated">
         <source>Todavía no conviene automatizarla</source>
@@ -291,7 +273,7 @@
     <unit id="1878510145607590818">
       <segment state="translated">
         <source>Cobramos nosotros</source>
-        <target>Nós cobramos</target>
+        <target>Cobrado por nós</target>
       </segment>
     </unit>
     <unit id="1892449914881207646">
@@ -462,12 +444,6 @@
         <target>Exemplo de relatório</target>
       </segment>
     </unit>
-    <unit id="2659246854568709736">
-      <segment state="translated">
-        <source>Una factura en PDF</source>
-        <target>Uma nota fiscal em PDF</target>
-      </segment>
-    </unit>
     <unit id="2694616741803248645">
       <segment state="translated">
         <source>Elige una tarea de la lista.</source>
@@ -574,6 +550,12 @@
       <segment state="translated">
         <source>Martes</source>
         <target>Terça-feira</target>
+      </segment>
+    </unit>
+    <unit id="310443387592738195">
+      <segment state="translated">
+        <source>Datos en tu planilla</source>
+        <target>Dados na sua planilha</target>
       </segment>
     </unit>
     <unit id="3121276732294063548">
@@ -696,6 +678,12 @@
         <target>Outra tarefa</target>
       </segment>
     </unit>
+    <unit id="354141881607293783">
+      <segment state="translated">
+        <source>Automatizamos tareas repetitivas, como responder consultas, agendar citas o leer documentos.</source>
+        <target>Automatizamos tarefas repetitivas, como responder dúvidas, agendar horários ou ler documentos.</target>
+      </segment>
+    </unit>
     <unit id="3551243618626158824">
       <segment state="translated">
         <source>Elige una tarea</source>
@@ -760,12 +748,6 @@
       <segment state="translated">
         <source>El agente entra a trabajar y acompañamos el arranque.</source>
         <target>O agente começa a trabalhar e acompanhamos o início.</target>
-      </segment>
-    </unit>
-    <unit id="3837683676314024214">
-      <segment state="translated">
-        <source>Anotado en tu planilla de pedidos</source>
-        <target>Anotado na sua planilha de pedidos</target>
       </segment>
     </unit>
     <unit id="3853796394400474449">
@@ -972,12 +954,6 @@
         <target>Pelo que você nos conta, recomendamos começar por outra tarefa:</target>
       </segment>
     </unit>
-    <unit id="4733592741115628986">
-      <segment state="translated">
-        <source>Tu agente responde consultas, agenda citas y lee documentos con las herramientas que ya usas.</source>
-        <target>Seu agente responde dúvidas, agenda horários e lê documentos com as ferramentas que você já usa.</target>
-      </segment>
-    </unit>
     <unit id="4779974222540493801">
       <segment state="translated">
         <source>El miércoles a las 9.</source>
@@ -1030,12 +1006,6 @@
       <segment state="translated">
         <source>¿Los pasos son siempre los mismos?</source>
         <target>Os passos são sempre os mesmos?</target>
-      </segment>
-    </unit>
-    <unit id="4973805100337295270">
-      <segment state="translated">
-        <source>Sumado al reporte de la semana</source>
-        <target>Somado ao relatório da semana</target>
       </segment>
     </unit>
     <unit id="4984245304390588542">
@@ -1260,12 +1230,6 @@
         <target>Serviços</target>
       </segment>
     </unit>
-    <unit id="597114475058098429">
-      <segment state="translated">
-        <source>Datos en tu sistema</source>
-        <target>Dados no seu sistema</target>
-      </segment>
-    </unit>
     <unit id="5979310834386903837">
       <segment state="translated">
         <source>Si quieres que el informe incluya otra cosa o que omita algo, pídelo por escrito.</source>
@@ -1329,7 +1293,7 @@
     <unit id="6158647899472323532">
       <segment state="translated">
         <source>Pregúntale algo</source>
-        <target>Pergunte algo a ele</target>
+        <target>Faça uma pergunta a ele</target>
       </segment>
     </unit>
     <unit id="6173678464979217295">
@@ -1359,7 +1323,7 @@
     <unit id="62310048502235461">
       <segment state="translated">
         <source>La IA, a tu proveedor. Si el agente usa WhatsApp, los mensajes a Meta.</source>
-        <target>A IA, ao seu provedor. Se o agente usa WhatsApp, as mensagens à Meta.</target>
+        <target>A IA é paga ao seu provedor. Se o agente usa WhatsApp, as mensagens são pagas à Meta.</target>
       </segment>
     </unit>
     <unit id="6249476709853367361">
@@ -1386,12 +1350,6 @@
         <target>O relatório só tem números e temas resumidos. Ele nunca guarda nem mostra o texto das conversas dos seus clientes nem os dados deles.</target>
       </segment>
     </unit>
-    <unit id="6372121399047465754">
-      <segment state="translated">
-        <source>Un mensaje de un cliente</source>
-        <target>Uma mensagem de um cliente</target>
-      </segment>
-    </unit>
     <unit id="6375374799648324970">
       <segment state="translated">
         <source>Cada mes te enviamos por escrito un informe corto de lo que hizo el soporte: cuántas conversaciones atendió el agente, qué preguntas no supo responder, qué cambios hicimos y cuántas horas de cambios usaste, y una mejora que te sugerimos.</source>
@@ -1413,7 +1371,7 @@
     <unit id="6433649490579128863">
       <segment state="translated">
         <source>El precio del paquete, a nosotros.</source>
-        <target>O preço do pacote, para nós.</target>
+        <target>O preço do pacote, pago a nós.</target>
       </segment>
     </unit>
     <unit id="6437800268038213273">
@@ -1647,7 +1605,7 @@
     <unit id="7411104559121358477">
       <segment state="translated">
         <source>Cobra tu proveedor de IA</source>
-        <target>Seu provedor de IA cobra</target>
+        <target>Cobrado pelo seu provedor de IA</target>
       </segment>
     </unit>
     <unit id="7440971573024418708">
@@ -1900,12 +1858,6 @@
       <segment state="translated">
         <source>Contacto</source>
         <target>Contato</target>
-      </segment>
-    </unit>
-    <unit id="8454078564425161820">
-      <segment state="translated">
-        <source>Pedido registrado y avisado</source>
-        <target>Pedido registrado e avisado</target>
       </segment>
     </unit>
     <unit id="8525246683057448108">

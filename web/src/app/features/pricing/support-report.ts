@@ -30,17 +30,15 @@ import { SectionHeading } from '../../shared/ui/section-heading/section-heading'
           report().adjust.label
         }}</a>
       </details>
-      <details class="cancel">
-        <summary>
-          <h3>{{ report().cancel.heading }}</h3>
-        </summary>
+      <div class="cancel">
+        <h3>{{ report().cancel.heading }}</h3>
         <ol>
           @for (step of report().cancel.steps; track step) {
             <li>{{ step }}</li>
           }
         </ol>
         <p>{{ report().cancel.notice }}</p>
-      </details>
+      </div>
     </div>
   `,
   styles: `
@@ -48,7 +46,8 @@ import { SectionHeading } from '../../shared/ui/section-heading/section-heading'
       border-top: 3px solid var(--color-ink);
     }
 
-    details {
+    details,
+    .cancel {
       border-bottom: 1px solid var(--color-line);
       overflow-wrap: anywhere;
     }
@@ -68,7 +67,12 @@ import { SectionHeading } from '../../shared/ui/section-heading/section-heading'
       padding-bottom: var(--space-6);
     }
 
-    details > :not(summary) {
+    .cancel {
+      padding-block: var(--space-4) var(--space-6);
+    }
+
+    details > :not(summary),
+    .cancel > :not(h3) {
       max-width: 48rem;
       margin-top: var(--space-3);
     }

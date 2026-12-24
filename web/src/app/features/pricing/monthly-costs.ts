@@ -12,10 +12,16 @@ import { SectionHeading } from '../../shared/ui/section-heading/section-heading'
         <div class="line">
           <h3>{{ costs().work.name }}</h3>
           <p class="who">{{ costs().summary.work }}</p>
-          <p class="amount">
-            <span class="visually-hidden">{{ costs().work.support.priceLabel }}: </span
-            >{{ costs().work.support.price }}
-          </p>
+          <div>
+            <p class="amount">
+              <span class="visually-hidden">{{ costs().work.support.priceLabel }}: </span
+              >{{ costs().work.support.price }}
+            </p>
+            <p class="without">
+              <strong>{{ costs().work.support.withoutLabel }}:</strong>
+              {{ costs().work.support.without }}
+            </p>
+          </div>
         </div>
         <details>
           <summary>
@@ -37,8 +43,6 @@ import { SectionHeading } from '../../shared/ui/section-heading/section-heading'
                   }
                 </ul>
               </dd>
-              <dt>{{ costs().work.support.withoutLabel }}</dt>
-              <dd>{{ costs().work.support.without }}</dd>
             </dl>
             <p>{{ costs().work.setup }}</p>
           </div>
@@ -139,6 +143,11 @@ import { SectionHeading } from '../../shared/ui/section-heading/section-heading'
       font-stretch: var(--width-text);
       font-weight: 400;
       line-height: 1.6;
+    }
+
+    /* What stops without support is decided with the price, so it is never folded. */
+    .without {
+      font-size: var(--text-sm);
     }
 
     summary {

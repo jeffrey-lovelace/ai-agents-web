@@ -52,7 +52,7 @@ export class DemoChat {
   /** A question chosen on the home page waits in the field: only the visitor sends it. */
   protected readonly draft = signal(inject(DemoQuestionStore).take());
   /** The visitor already chose a question, so the suggestions would only push the field away. */
-  protected readonly carried = this.draft() !== '';
+  protected readonly carried = signal(this.draft() !== '');
   protected readonly calendar = computed(() => demoCalendar(this.conversation().bookedSlots));
 
   /** False in the prerendered page: the chat needs JavaScript. */
@@ -79,7 +79,7 @@ export class DemoChat {
   constructor() {
     afterNextRender(() => {
       this.ready.set(true);
-      if (this.carried) {
+      if (this.carried()) {
         // In the next task: the router scrolls a new page to the top after it renders.
         this.landing = setTimeout(() => this.landOnNotice());
       }
@@ -119,6 +119,7 @@ export class DemoChat {
     this.pending?.unsubscribe();
     this.conversation.set(DemoConversation.start());
     this.draft.set('');
+    this.carried.set(false);
     this.keepFocus();
   }
 

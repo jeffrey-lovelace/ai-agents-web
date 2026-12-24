@@ -46,10 +46,17 @@ describe('MonthlyCosts', () => {
     const work = articleWithHeading(SITE_CONTENT.pricing.monthlyCosts.work.name);
     expect(work.textContent?.match(/\d+/g)).toEqual([
       `${MONTHLY_SUPPORT.priceMonthly}`,
-      `${MONTHLY_SUPPORT.includedChangeHours}`,
       `${MONTHLY_SUPPORT.stopNoticeDays}`,
+      `${MONTHLY_SUPPORT.includedChangeHours}`,
     ]);
     expect(work.textContent).toContain('una sola vez');
+  });
+
+  it('says without unfolding anything that the agent stops without support', () => {
+    const { support, name } = SITE_CONTENT.pricing.monthlyCosts.work;
+    const without = articleWithHeading(name).querySelector('.without');
+    expect(without?.textContent).toContain(support.without);
+    expect(without?.closest('details')).toBeNull();
   });
 
   it('states the WhatsApp rules, the date checked and links to the official rates', () => {

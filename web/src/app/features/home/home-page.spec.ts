@@ -80,16 +80,43 @@ describe('HomePage packages', () => {
     ]);
   });
 
-  it('shows every service with its text beside one example of its work', () => {
+  it('draws one example for each package, under the service it belongs to', () => {
     const page = render([{ id: 'enquiry', price: 690, deliveryBusinessDays: 10 }]);
 
-    const works = [...page.querySelectorAll('app-work-examples .works > li')];
-    expect(works).toHaveLength(SITE_CONTENT.services.length);
-    works.forEach((work, index) => {
-      expect(work.querySelector('h3')?.textContent).toBe(SITE_CONTENT.services[index].name);
-      expect(work.textContent).toContain(SITE_CONTENT.services[index].summary);
-      expect(work.querySelector('figcaption')?.textContent).toBe(HOME_CONTENT.work.example);
-    });
+    const groups = [...page.querySelectorAll('app-work-examples .works > li')];
+    expect(groups.map((group) => group.querySelector('h3')?.textContent)).toEqual([
+      SITE_CONTENT.services[0].name,
+      SITE_CONTENT.services[2].name,
+    ]);
+    expect(groups.map((group) => group.querySelectorAll('figure').length)).toEqual([2, 1]);
+    expect(page.querySelectorAll('app-work-examples figcaption')).toHaveLength(3);
+  });
+
+  it('describes automation and integrations without an example', () => {
+    const page = render([{ id: 'enquiry', price: 690, deliveryBusinessDays: 10 }]);
+
+    const lines = [...page.querySelectorAll('app-work-examples .others > li')];
+    expect(lines.map((line) => line.querySelector('p')?.textContent)).toEqual([
+      SITE_CONTENT.services[1].summary,
+      SITE_CONTENT.services[3].summary,
+    ]);
+    expect(page.querySelector('app-work-examples .others figure')).toBeNull();
+  });
+
+  it('says beside the home prices that payments are not refundable', () => {
+    const page = render([{ id: 'enquiry', price: 690, deliveryBusinessDays: 10 }]);
+
+    expect(page.querySelector('.monthly')?.textContent).toContain(
+      SITE_CONTENT.pricing.packages.nonRefundable,
+    );
+  });
+
+  it('offers the live demo from the first screen with a link, not a third button', () => {
+    const page = render([{ id: 'enquiry', price: 690, deliveryBusinessDays: 10 }]);
+
+    const link = page.querySelector('.hero-copy .try-live');
+    expect(link?.getAttribute('href')).toContain('demos');
+    expect(page.querySelectorAll('.hero-copy a[appbutton]')).toHaveLength(2);
   });
 
   it('says beside the packages that there are monthly costs, with a link to them', () => {

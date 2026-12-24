@@ -30,7 +30,10 @@ import { PackageView } from './package-view';
         }
       </dd>
     </ng-template>
-    <h2 [id]="headingId()">{{ view().name }}</h2>
+    <div class="head">
+      <h2 [id]="headingId()">{{ view().name }}</h2>
+      <p class="summary">{{ view().summary }}</p>
+    </div>
     <p class="price-line">
       <span class="visually-hidden">{{ priceLabel() }}: </span>
       <span class="price">{{ view().price }}</span>
@@ -48,7 +51,6 @@ import { PackageView } from './package-view';
     }}</a>
     <details>
       <summary>{{ detailsSummary() }}</summary>
-      <p class="summary">{{ view().summary }}</p>
       <dl>
         @for (item of view().details; track item.label) {
           <div class="fact">
@@ -73,6 +75,12 @@ import { PackageView } from './package-view';
 
     h2 {
       font-size: var(--text-xl);
+    }
+
+    .head {
+      display: grid;
+      align-content: start;
+      gap: var(--space-2);
     }
 
     .summary,
@@ -179,10 +187,6 @@ import { PackageView } from './package-view';
       cursor: pointer;
       color: var(--color-pine-700);
       font-weight: 680;
-    }
-
-    details p {
-      margin-top: var(--space-2);
     }
 
     /* On a phone the three are read one under another: tighter, so less scrolling compares them. */

@@ -26,22 +26,20 @@ import { DemoChat } from './demo-chat';
     <app-call-to-action />
   `,
   styles: `
+    /* What is coming next: a ruled row, like every other list of the site. */
     ul {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-      gap: var(--space-6);
+      padding-top: 0;
     }
 
     li {
       --icon-size: 2rem;
 
       display: grid;
-      gap: var(--space-4);
-      align-content: start;
+      gap: var(--space-3);
       justify-items: start;
-      padding: var(--space-8) var(--space-6);
-      border: 1px solid var(--color-line);
-      border-radius: var(--radius);
+      padding-block: var(--space-6);
+      border-top: 3px solid var(--color-ink);
+      border-bottom: 1px solid var(--color-line);
     }
 
     app-icon {
@@ -59,6 +57,14 @@ import { DemoChat } from './demo-chat';
       color: var(--color-pine-900);
       font-size: var(--text-sm);
       font-weight: 620;
+    }
+
+    @media (min-width: 60rem) {
+      li {
+        grid-template-columns: auto 16rem minmax(0, 1fr) auto;
+        gap: var(--space-6);
+        align-items: center;
+      }
     }
   `,
 })

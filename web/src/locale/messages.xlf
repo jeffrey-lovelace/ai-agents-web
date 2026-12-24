@@ -61,11 +61,6 @@
         <source>Soporte de <ph id="0" equiv="price" disp="SUPPORT_PRICE"/> USD al mes, a nosotros, con el primer mes incluido.</source>
       </segment>
     </unit>
-    <unit id="1204591755409341242">
-      <segment>
-        <source>Un pedido nuevo</source>
-      </segment>
-    </unit>
     <unit id="1228507392998879916">
       <segment>
         <source>No, está en papel</source>
@@ -119,11 +114,6 @@
     <unit id="1448595369074913320">
       <segment>
         <source>Son tres costos separados. Nosotros cobramos nuestro trabajo. Meta y el proveedor de IA cobran directamente a tu cuenta, sin pasar por nosotros.</source>
-      </segment>
-    </unit>
-    <unit id="1456940703162596814">
-      <segment>
-        <source>Aviso interno enviado</source>
       </segment>
     </unit>
     <unit id="1500181871307171807">
@@ -209,11 +199,6 @@
     <unit id="1790438179098741675">
       <segment>
         <source>En esta página</source>
-      </segment>
-    </unit>
-    <unit id="179226172910732112">
-      <segment>
-        <source>Un pedido de cita</source>
       </segment>
     </unit>
     <unit id="1805851470634162477">
@@ -386,11 +371,6 @@
         <source>Ejemplo de informe</source>
       </segment>
     </unit>
-    <unit id="2659246854568709736">
-      <segment>
-        <source>Una factura en PDF</source>
-      </segment>
-    </unit>
     <unit id="2694616741803248645">
       <segment>
         <source>Elige una tarea de la lista.</source>
@@ -479,6 +459,11 @@
     <unit id="3034133202174050830">
       <segment>
         <source>Martes</source>
+      </segment>
+    </unit>
+    <unit id="310443387592738195">
+      <segment>
+        <source>Datos en tu planilla</source>
       </segment>
     </unit>
     <unit id="3121276732294063548">
@@ -581,6 +566,11 @@
         <source>Otra tarea</source>
       </segment>
     </unit>
+    <unit id="354141881607293783">
+      <segment>
+        <source>Automatizamos tareas repetitivas, como responder consultas, agendar citas o leer documentos.</source>
+      </segment>
+    </unit>
     <unit id="3551243618626158824">
       <segment>
         <source>Elige una tarea</source>
@@ -634,11 +624,6 @@
     <unit id="380958080870334267">
       <segment>
         <source>El agente entra a trabajar y acompañamos el arranque.</source>
-      </segment>
-    </unit>
-    <unit id="3837683676314024214">
-      <segment>
-        <source>Anotado en tu planilla de pedidos</source>
       </segment>
     </unit>
     <unit id="3853796394400474449">
@@ -811,11 +796,6 @@
         <source>Con lo que nos cuentas, te recomendamos empezar por otra tarea:</source>
       </segment>
     </unit>
-    <unit id="4733592741115628986">
-      <segment>
-        <source>Tu agente responde consultas, agenda citas y lee documentos con las herramientas que ya usas.</source>
-      </segment>
-    </unit>
     <unit id="4779974222540493801">
       <segment>
         <source>El miércoles a las 9.</source>
@@ -859,11 +839,6 @@
     <unit id="4953816498018236278">
       <segment>
         <source>¿Los pasos son siempre los mismos?</source>
-      </segment>
-    </unit>
-    <unit id="4973805100337295270">
-      <segment>
-        <source>Sumado al reporte de la semana</source>
       </segment>
     </unit>
     <unit id="4984245304390588542">
@@ -1051,11 +1026,6 @@
         <source>Servicios</source>
       </segment>
     </unit>
-    <unit id="597114475058098429">
-      <segment>
-        <source>Datos en tu sistema</source>
-      </segment>
-    </unit>
     <unit id="5979310834386903837">
       <segment>
         <source>Si quieres que el informe incluya otra cosa o que omita algo, pídelo por escrito.</source>
@@ -1154,11 +1124,6 @@
     <unit id="634465272143580651">
       <segment>
         <source>El informe solo tiene números y temas resumidos. Nunca guarda ni muestra el texto de las conversaciones de tus clientes ni sus datos.</source>
-      </segment>
-    </unit>
-    <unit id="6372121399047465754">
-      <segment>
-        <source>Un mensaje de un cliente</source>
       </segment>
     </unit>
     <unit id="6375374799648324970">
@@ -1584,11 +1549,6 @@
     <unit id="8433768950518578342">
       <segment>
         <source>Contacto</source>
-      </segment>
-    </unit>
-    <unit id="8454078564425161820">
-      <segment>
-        <source>Pedido registrado y avisado</source>
       </segment>
     </unit>
     <unit id="8525246683057448108">
