@@ -21,8 +21,8 @@ import { publishedViews } from '../../shared/ui/price-card/package-view';
       @for (service of services; track service.id) {
         <li class="field-row">
           <div class="container">
-            <h2 class="display"><app-icon [name]="service.icon" />{{ service.name }}</h2>
-            <div class="facts">
+            <div class="about">
+              <h2 class="display"><app-icon [name]="service.icon" />{{ service.name }}</h2>
               <p class="summary">{{ service.summary }}</p>
               <dl>
                 <div>
@@ -33,6 +33,10 @@ import { publishedViews } from '../../shared/ui/price-card/package-view';
                   <dt i18n>Para qué negocios</dt>
                   <dd>{{ service.suits }}</dd>
                 </div>
+              </dl>
+            </div>
+            <div class="facts">
+              <dl>
                 <div>
                   <dt i18n>Qué ves al final</dt>
                   <dd>{{ service.result }}</dd>
@@ -100,6 +104,7 @@ import { publishedViews } from '../../shared/ui/price-card/package-view';
       display: grid;
       gap: var(--space-4);
       align-content: start;
+      margin-bottom: var(--space-2);
       font-size: clamp(1.75rem, 1rem + 2.6vw, 3.25rem);
       hyphens: auto;
       overflow-wrap: anywhere;
@@ -109,6 +114,7 @@ import { publishedViews } from '../../shared/ui/price-card/package-view';
       font-size: var(--text-lg);
     }
 
+    .about,
     .facts,
     dl {
       display: grid;
@@ -161,7 +167,7 @@ import { publishedViews } from '../../shared/ui/price-card/package-view';
 
     @media (min-width: 52rem) {
       .field-row > .container {
-        grid-template-columns: 1.3fr 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
   `,

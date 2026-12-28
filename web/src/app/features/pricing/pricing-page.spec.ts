@@ -7,7 +7,7 @@ import { PACKAGE_CATALOG, PackageTerms, PRICE_CURRENCY } from '../../core/pricin
 import { PACKAGE_TERMS, PRODUCTION_BUILD } from '../../core/pricing/package-tokens';
 import { PACKAGE_TEXTS, PACKAGES_CONTENT } from '../../content/packages-content';
 import { SITE_CONTENT } from '../../content/site-content';
-import { buildPackageView, formatPrice } from '../../shared/ui/price-card/package-view';
+import { formatPrice } from '../../shared/ui/price-card/package-view';
 import { PricingPage } from './pricing-page';
 
 function render(
@@ -36,18 +36,27 @@ describe('PricingPage', () => {
     element = render();
   });
 
-  it('says once, before the first request button, what is paid, when and to whom', () => {
-    const shared = element.querySelector('.shared') as HTMLElement;
-    for (const { title: when, what } of [
-      PACKAGES_CONTENT.pay.monthly,
-      PACKAGES_CONTENT.pay.usage,
-    ]) {
-      expect(shared.textContent).toContain(when);
-      expect(shared.textContent).toContain(what);
+  it('says in three lines before the prices what is paid, and in full after them', () => {
+    const summary = element.querySelector('app-pay-summary') as HTMLElement;
+    const full = element.querySelector('.shared') as HTMLElement;
+    const firstCard = element.querySelector('app-price-card') as Element;
+
+    for (const { when, what } of PACKAGES_CONTENT.pay.short) {
+      expect(summary.textContent).toContain(`${when} ${what}`);
     }
-    expect(shared.textContent).toContain(PACKAGES_CONTENT.nonRefundable);
-    const button = element.querySelector('app-price-card a[appbutton]') as Element;
-    expect(shared.compareDocumentPosition(button)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    for (const { title, what } of [PACKAGES_CONTENT.pay.monthly, PACKAGES_CONTENT.pay.usage]) {
+      expect(full.textContent).toContain(title);
+      expect(full.textContent).toContain(what);
+    }
+    expect(full.textContent).toContain(PACKAGES_CONTENT.nonRefundable);
+    expect(summary.compareDocumentPosition(firstCard)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(firstCard.compareDocumentPosition(full)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  });
+
+  it('lists everything that the one-time payment buys', () => {
+    const items = [...element.querySelectorAll('.shared .bought li')];
+
+    expect(items.map((item) => item.textContent?.trim())).toEqual(PACKAGES_CONTENT.pay.once.items);
   });
 
   it('marks the package that adds to the one before it', () => {
@@ -86,19 +95,26 @@ describe('PricingPage', () => {
     expect(element.querySelector('.price-index')).toBeNull();
   });
 
-  it('says what stops without support beside its price, before the first request button', () => {
-    const shared = element.querySelector('.shared')?.textContent ?? '';
+  it('says what stops without support before the first request button', () => {
+    const summary = element.querySelector('app-pay-summary')?.textContent ?? '';
 
-    expect(shared).toContain('99');
-    expect(shared).toContain('se apaga');
+    expect(summary).toContain('99');
+    expect(summary).toContain('se apaga');
   });
 
-  it('adds up the first year of every package before the prices', () => {
-    const years = element.querySelector('.years')?.textContent ?? '';
+  it('adds up the first year inside the card of each package', () => {
+    ['USD 1.779', 'USD 2.179', 'USD 1.639'].forEach((total, index) => {
+      expect(cards()[index].querySelector('.price-line .year')?.textContent).toContain(total);
+    });
+  });
 
-    for (const total of ['USD 1.779', 'USD 2.179', 'USD 1.639']) {
-      expect(years).toContain(total);
-    }
+  it('adds the WhatsApp cost to the first year only of the packages that use it', () => {
+    const years = cards().map((card) => card.querySelector('.year')?.textContent ?? '');
+
+    expect(years[0]).toContain('más el consumo de IA y WhatsApp.');
+    expect(years[1]).toContain('más el consumo de IA y WhatsApp.');
+    expect(years[2]).toContain('más el consumo de IA.');
+    expect(years[2]).not.toContain('WhatsApp');
   });
 
   it('counts the choice of a package', () => {
@@ -310,17 +326,5 @@ describe('PricingPage prices', () => {
     const element = render({ terms: [PACKAGE_CATALOG[0], unpriced], production: false });
     expect(element.querySelectorAll('app-price-card')).toHaveLength(2);
     expect(element.textContent).toContain(PACKAGES_CONTENT.unavailable);
-  });
-});
-
-describe('buildPackageView', () => {
-  it('shows a message instead of a price while the owner has not set it', () => {
-    const view = buildPackageView(
-      { id: 'documents', price: null, deliveryBusinessDays: 7 },
-      PACKAGE_TEXTS.documents,
-      PACKAGES_CONTENT,
-      'es',
-    );
-    expect(view.price).toBe(PACKAGES_CONTENT.unavailable);
   });
 });

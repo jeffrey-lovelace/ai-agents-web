@@ -65,7 +65,7 @@ const QUESTIONS: Partial<Record<PackageId, string>> = {
     RouterLink,
   ],
   templateUrl: './home-page.html',
-  styleUrl: './home-page.css',
+  styleUrls: ['./home-page.css', './home-short.css'],
 })
 export class HomePage {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);

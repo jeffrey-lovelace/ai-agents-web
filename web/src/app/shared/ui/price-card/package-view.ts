@@ -30,7 +30,12 @@ export interface PackageView {
   /** Never shown without the price: what is paid each month after the first. */
   readonly monthlyNote: string;
   readonly paysFor: string;
-  readonly firstYear?: { readonly total: string; readonly sum: string; readonly usage: string };
+  readonly firstYear?: {
+    readonly label: string;
+    readonly total: string;
+    readonly sum: string;
+    readonly usage: string;
+  };
   readonly delivery: PackageFact;
   readonly buildsOnPrevious: boolean;
   readonly facts: readonly PackageFact[];
@@ -67,6 +72,7 @@ function firstYearOf(
 ): NonNullable<PackageView['firstYear']> {
   const { firstYear } = content.pay;
   return {
+    label: firstYear.label,
     total: formatPrice(firstYearTotal(price), locale),
     sum: firstYear.sum(
       formatPrice(price, locale),

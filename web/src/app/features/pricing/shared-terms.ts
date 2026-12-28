@@ -2,13 +2,9 @@ import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { PackagesContent } from '../../content/site-content.model';
 import { PageLinkPipe } from '../../core/i18n/page-link';
-import {
-  COSTS_SECTION,
-  PackageView,
-  PAYMENTS_SECTION,
-} from '../../shared/ui/price-card/package-view';
+import { COSTS_SECTION, PAYMENTS_SECTION } from '../../shared/ui/price-card/package-view';
 
-/** What is paid exactly, for any of the packages, before their prices. */
+/** What is paid exactly, for any of the packages. */
 @Component({
   selector: 'app-shared-terms',
   imports: [PageLinkPipe, RouterLink],
@@ -34,16 +30,6 @@ import {
           <p>{{ packages().pay.usage.what }}</p>
         </li>
       </ol>
-      <h3>{{ packages().pay.firstYear.heading }}</h3>
-      <ul class="years">
-        @for (view of views(); track view.id) {
-          @if (view.firstYear; as year) {
-            <li>
-              {{ view.name }}: <strong>{{ year.total }}</strong> = {{ year.sum }}, {{ year.usage }}.
-            </li>
-          }
-        }
-      </ul>
       <p>
         <strong>{{ packages().nonRefundable }}.</strong>
         {{ packages().roundsShort }}. {{ packages().payment }}
@@ -73,11 +59,10 @@ import {
       display: block;
     }
 
-    /* What is paid, on the yellow itself and before the prices. */
+    /* What is paid, on the yellow itself, under the prices. */
     .shared {
       display: grid;
       gap: var(--space-3);
-      padding-bottom: var(--space-4);
       line-height: 1.45;
     }
 
@@ -136,7 +121,6 @@ import {
 })
 export class SharedTerms {
   readonly packages = input.required<PackagesContent>();
-  readonly views = input.required<readonly PackageView[]>();
   protected readonly costsSection = COSTS_SECTION;
   protected readonly paymentsSection = PAYMENTS_SECTION;
 }

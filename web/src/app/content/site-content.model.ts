@@ -63,8 +63,9 @@ export interface PayContent {
   };
   readonly monthly: { readonly title: string; readonly what: string };
   readonly usage: { readonly title: string; readonly what: string };
+  readonly short: readonly { readonly when: string; readonly what: string }[];
   readonly firstYear: {
-    readonly heading: string;
+    readonly label: string;
     readonly sum: (price: string, months: number, monthly: string) => string;
     readonly usage: string;
     readonly usageWithWhatsApp: string;

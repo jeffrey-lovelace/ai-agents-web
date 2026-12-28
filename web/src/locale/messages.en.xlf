@@ -30,6 +30,12 @@
         <target>Other languages</target>
       </segment>
     </unit>
+    <unit id="1061303721461390952">
+      <segment state="translated">
+        <source>la IA y WhatsApp, a esas empresas.</source>
+        <target>AI and WhatsApp, paid to those companies.</target>
+      </segment>
+    </unit>
     <unit id="1093208260144183904">
       <segment state="translated">
         <source>Es una demostración con inteligencia artificial: puede equivocarse. La clínica no existe y no se reserva nada de verdad. No escribas datos personales. Microsoft procesa lo que escribes para generar la respuesta y nosotros no guardamos la conversación.</source>
@@ -144,10 +150,10 @@
         <target>There are three separate costs. We charge for our work. Meta and the AI provider bill your account directly, without going through us.</target>
       </segment>
     </unit>
-    <unit id="4616831839838429250">
+    <unit id="6588981883117551276">
       <segment state="translated">
-        <source>USD <ph id="0" equiv="price" disp="SUPPORT_PRICE"/> a nosotros para que siga encendido: lo mantenemos en nuestros servidores, vigilamos que funcione, actualizamos tu información y hacemos hasta <ph id="1" equiv="hours" disp="MONTHLY_SUPPORT.includedChangeHours"/> hora de cambios. Sin este pago el agente se apaga; te avisamos <ph id="2" equiv="days" disp="MONTHLY_SUPPORT.stopNoticeDays"/> días antes.</source>
-        <target>USD <ph id="0" equiv="price" disp="SUPPORT_PRICE"/> to us to keep it switched on: we keep it on our servers, watch that it works, update your information and make up to <ph id="1" equiv="hours" disp="MONTHLY_SUPPORT.includedChangeHours"/> hour of changes. Without this payment the agent stops; we tell you <ph id="2" equiv="days" disp="MONTHLY_SUPPORT.stopNoticeDays"/> days before.</target>
+        <source>USD <ph id="0" equiv="price" disp="SUPPORT_PRICE"/> a nosotros para que siga encendido: lo mantenemos en nuestros servidores, vigilamos que funcione, actualizamos tu información y hacemos hasta <ph id="1" equiv="hours" disp="MONTHLY_SUPPORT.includedChangeHours"/> hora de cambios. Sin este pago el agente se apaga; te avisamos <ph id="2" equiv="days" disp="MONTHLY_SUPPORT.stopNoticeDays"/> días antes. Puedes cancelar cuando quieras.</source>
+        <target>USD <ph id="0" equiv="price" disp="SUPPORT_PRICE"/> to us to keep it on: we host it on our servers, check that it works, update your information and make up to <ph id="1" equiv="hours" disp="MONTHLY_SUPPORT.includedChangeHours"/> hour of changes. Without this payment the agent stops; we tell you <ph id="2" equiv="days" disp="MONTHLY_SUPPORT.stopNoticeDays"/> days before. You can cancel whenever you want.</target>
       </segment>
     </unit>
     <unit id="1500181871307171807">
@@ -342,10 +348,10 @@
         <target>Price</target>
       </segment>
     </unit>
-    <unit id="217624833191047925">
+    <unit id="7233776517591722167">
       <segment state="translated">
-        <source>Agentes de IA para negocios pequeños: responden mensajes, agendan citas y pasan facturas a una planilla.</source>
-        <target>AI agents for small businesses: they answer messages, book appointments and put invoices in a spreadsheet.</target>
+        <source>Agentes de IA para negocios pequeños: responden mensajes, agendan citas o pasan facturas a una planilla.</source>
+        <target>AI agents for small businesses: they answer messages, book appointments or put invoices in a spreadsheet.</target>
       </segment>
     </unit>
     <unit id="2197048900919554515">
@@ -436,6 +442,12 @@
       <segment state="translated">
         <source>Cumple lo que hace falta.</source>
         <target>It has what it takes.</target>
+      </segment>
+    </unit>
+    <unit id="2550400429643869224">
+      <segment state="translated">
+        <source>Copia hasta <ph id="0" equiv="fields" disp="DOCUMENT_FIELDS_LIMIT"/> datos que elijas, como proveedor, fecha y total, a tu Google Sheets o Excel en línea.</source>
+        <target>Copies up to <ph id="0" equiv="fields" disp="DOCUMENT_FIELDS_LIMIT"/> details you choose, such as supplier, date and total, to your Google Sheets or Excel online.</target>
       </segment>
     </unit>
     <unit id="2557454442563794981">
@@ -540,10 +552,10 @@
         <target>The clinic&apos;s invented week.</target>
       </segment>
     </unit>
-    <unit id="2986304542687808299">
+    <unit id="7599417786904449228">
       <segment state="translated">
-        <source>Tu agente le responde al momento, por WhatsApp o en el chat de tu web, con tus precios, horarios y servicios. Si no sabe, le dice que responderá una persona de tu equipo.</source>
-        <target>Your agent answers right away, on WhatsApp or in your website chat, with your prices, opening hours and services. If it does not know, it says that someone from your team will answer.</target>
+        <source>Tu agente responde al momento, por WhatsApp o en tu web, con tus precios y horarios. Si no sabe, lo dice e indica a quién de tu equipo acudir y cómo.</source>
+        <target>Your agent answers right away, on WhatsApp or on your website, with your prices and hours. If it does not know, it says so and tells them who on your team to ask and how.</target>
       </segment>
     </unit>
     <unit id="299559636654539069">
@@ -618,12 +630,6 @@
         <target>Monday</target>
       </segment>
     </unit>
-    <unit id="3286068609979955731">
-      <segment state="translated">
-        <source>Subes una factura o un formulario y el agente devuelve los datos ordenados.</source>
-        <target>You upload an invoice or a form and the agent returns the data, neatly organized.</target>
-      </segment>
-    </unit>
     <unit id="3293542334887277635">
       <segment state="translated">
         <source>Por ejemplo, clínicas dentales, peluquerías o talleres.</source>
@@ -642,10 +648,10 @@
         <target>Packages from USD <ph id="0" equiv="price" disp="LOWEST"/> once, plus USD <ph id="1" equiv="monthly" disp="MONTHLY_SUPPORT.priceMonthly"/> a month from the second. AI and WhatsApp usage is paid separately, to those companies. The details are on the pricing page.</target>
       </segment>
     </unit>
-    <unit id="3349776870114962545">
+    <unit id="2010610716511610407">
       <segment state="translated">
-        <source>Te decimos cuál de los tres te sirve, por correo y en <ph id="0" equiv="answerTime" disp="ANSWER_TIME"/> como máximo.</source>
-        <target>We tell you which of the three fits you, by email and within <ph id="0" equiv="answerTime" disp="ANSWER_TIME"/>.</target>
+        <source>Te decimos si alguno de los tres te sirve, por correo y en <ph id="0" equiv="answerTime" disp="ANSWER_TIME"/> como máximo.</source>
+        <target>We tell you whether any of the three is right for you, by email and within <ph id="0" equiv="answerTime" disp="ANSWER_TIME"/> at most.</target>
       </segment>
     </unit>
     <unit id="3358974529113553196">
@@ -682,12 +688,6 @@
       <segment state="translated">
         <source>¿No sabes por dónde empezar?</source>
         <target>Not sure where to start?</target>
-      </segment>
-    </unit>
-    <unit id="3441861553031887393">
-      <segment state="translated">
-        <source>El primer año, sumado</source>
-        <target>The first year, added up</target>
       </segment>
     </unit>
     <unit id="3448462145758383019">
@@ -828,10 +828,10 @@
         <target>Skip to content</target>
       </segment>
     </unit>
-    <unit id="4163023234615204947">
+    <unit id="6726461956050237319">
       <segment state="translated">
-        <source>Cuéntanos de tu negocio y te decimos cuál de los tres agentes te sirve. También para pedir ayuda con tu agente o tu factura.</source>
-        <target>Tell us about your business and we will tell you which of the three agents fits you. Also for help with your agent or your bill.</target>
+        <source>Cuéntanos de tu negocio y te decimos si alguno de los tres agentes te sirve. También para pedir ayuda con tu agente o tu factura.</source>
+        <target>Tell us about your business and we will tell you whether any of the three agents is right for you. Also to ask for help with your agent or your invoice.</target>
       </segment>
     </unit>
     <unit id="4180463510171286580">
@@ -870,10 +870,10 @@
         <target>My task</target>
       </segment>
     </unit>
-    <unit id="4347775109299780631">
+    <unit id="2164088921978080481">
       <segment state="translated">
-        <source>Cuéntanos de tu negocio y te decimos cuál de los tres te sirve. Respondemos por correo en <ph id="0" equiv="answerTime" disp="ANSWER_TIME"/> como máximo.</source>
-        <target>Tell us about your business and we will tell you which of the three fits you. We reply by email within <ph id="0" equiv="answerTime" disp="ANSWER_TIME"/>.</target>
+        <source>Cuéntanos de tu negocio y te decimos si alguno de los tres te sirve. Respondemos por correo en <ph id="0" equiv="answerTime" disp="ANSWER_TIME"/> como máximo.</source>
+        <target>Tell us about your business and we will tell you whether any of the three is right for you. We reply by email within <ph id="0" equiv="answerTime" disp="ANSWER_TIME"/> at most.</target>
       </segment>
     </unit>
     <unit id="4376643589544015420">
@@ -1137,13 +1137,7 @@
     <unit id="3863025645303330623">
       <segment state="translated">
         <source>La empresa de IA y, si usas WhatsApp, Meta cobran en tu cuenta lo que consumes. En WhatsApp, los mensajes de tu cliente son gratis y cada número tiene 1.000 respuestas gratis al mes.</source>
-        <target>The AI company and, if you use WhatsApp, Meta charge your account for what you use. On WhatsApp, your customer's messages are free and each number has 1,000 free replies a month.</target>
-      </segment>
-    </unit>
-    <unit id="3864815412141305075">
-      <segment state="translated">
-        <source>Mira cuál de los tres te sirve</source>
-        <target>See which of the three fits you</target>
+        <target>The AI company and, if you use WhatsApp, Meta charge your account for what you use. On WhatsApp, your customer&apos;s messages are free and each number has 1,000 free replies a month.</target>
       </segment>
     </unit>
     <unit id="5183358387290063279">
@@ -1192,6 +1186,12 @@
       <segment state="translated">
         <source>Responde consultas, propone horarios libres, reserva y confirma la cita.</source>
         <target>Answers enquiries, proposes free times, books and confirms the appointment.</target>
+      </segment>
+    </unit>
+    <unit id="5361773260823066224">
+      <segment state="translated">
+        <source>el paquete, a nosotros.</source>
+        <target>the package, paid to us.</target>
       </segment>
     </unit>
     <unit id="5409645383120898608">
@@ -1287,7 +1287,7 @@
     <unit id="5816719284728848667">
       <segment state="translated">
         <source>A qué se dedica tu negocio, qué tarea te quita tiempo y quién la hace hoy. No incluyas contraseñas ni datos de tus clientes.</source>
-        <target>What your business does, which task eats your time and who does it today. Do not include passwords or your customers' data.</target>
+        <target>What your business does, which task eats your time and who does it today. Do not include passwords or your customers&apos; data.</target>
       </segment>
     </unit>
     <unit id="5890711348511332626">
@@ -1356,6 +1356,12 @@
         <target>Does it work with the tools I already use?</target>
       </segment>
     </unit>
+    <unit id="6149562320284788001">
+      <segment state="translated">
+        <source>Hasta <ph id="0" equiv="fields" disp="DOCUMENT_FIELDS_LIMIT"/> campos por documento</source>
+        <target>Up to <ph id="0" equiv="fields" disp="DOCUMENT_FIELDS_LIMIT"/> fields per document</target>
+      </segment>
+    </unit>
     <unit id="6152192079966647761">
       <segment state="translated">
         <source>Vigilar que funcione</source>
@@ -1410,6 +1416,12 @@
         <target>Our work includes setting up the WhatsApp (Meta) account and your AI provider account in your name, so they bill you directly.</target>
       </segment>
     </unit>
+    <unit id="6319484488921152907">
+      <segment state="translated">
+        <source>El formulario es donde nos das la información de tu negocio.</source>
+        <target>The form is where you give us your business information.</target>
+      </segment>
+    </unit>
     <unit id="6333053818705726495">
       <segment state="translated">
         <source>Principal</source>
@@ -1438,12 +1450,6 @@
       <segment state="translated">
         <source>Guardamos tu elección en este navegador.</source>
         <target>We save your choice in this browser.</target>
-      </segment>
-    </unit>
-    <unit id="638470585800568199">
-      <segment state="translated">
-        <source>Si no sabe, avisa que responderá una persona de tu equipo</source>
-        <target>If it does not know, it says someone from your team will answer</target>
       </segment>
     </unit>
     <unit id="6397392490573735998">
@@ -1602,12 +1608,6 @@
         <target>The target spreadsheet</target>
       </segment>
     </unit>
-    <unit id="6952758374142707404">
-      <segment state="translated">
-        <source>Pagas y nos das tus datos</source>
-        <target>You pay and send your details</target>
-      </segment>
-    </unit>
     <unit id="7080809721455378993">
       <segment state="translated">
         <source>USD 100</source>
@@ -1624,12 +1624,6 @@
       <segment state="translated">
         <source>Un método de pago en Meta y en el proveedor de IA: Meta cobra algunos mensajes según sus tarifas vigentes</source>
         <target>A payment method at Meta and at the AI provider: Meta charges for some messages at its current rates</target>
-      </segment>
-    </unit>
-    <unit id="7162885207798898199">
-      <segment state="translated">
-        <source>Copia el proveedor, la fecha, el total y los demás datos que elijas (hasta 15) a tu Google Sheets o Excel en línea.</source>
-        <target>It copies the supplier, the date, the total and the other details you choose (up to 15) to your Google Sheets or Excel online.</target>
       </segment>
     </unit>
     <unit id="7200234637731717983">
@@ -1650,10 +1644,10 @@
         <target>Work starts when we accept your complete form.</target>
       </segment>
     </unit>
-    <unit id="7289467525790604350">
+    <unit id="5045621880573359551">
       <segment state="translated">
-        <source>Cuatro preguntas para saber cuál de los tres agentes hace tu tarea y si conviene empezar por ella.</source>
-        <target>Four questions to find which of the three agents does your task and whether to start with it.</target>
+        <source>Cuatro preguntas para saber si alguno de los tres agentes hace tu tarea y si conviene empezar por ella.</source>
+        <target>Four questions to find whether any of the three agents does your task and whether to start with it.</target>
       </segment>
     </unit>
     <unit id="7319707050996116497">
@@ -1740,12 +1734,6 @@
         <target>The calendar you already use (Google or Outlook), with access by invitation</target>
       </segment>
     </unit>
-    <unit id="7544158179573569894">
-      <segment state="translated">
-        <source>Hasta 15 campos por documento</source>
-        <target>Up to 15 fields per document</target>
-      </segment>
-    </unit>
     <unit id="7554014356532645664">
       <segment state="translated">
         <source>Con Google Calendar u Outlook (agente de citas) y con Google Sheets o Excel en línea (lectura de documentos). No se conecta a programas de ventas ni de contabilidad.</source>
@@ -1780,6 +1768,12 @@
       <segment state="translated">
         <source>35 dólares y dura|unos 45 minutos.</source>
         <target>35 dollars, and it takes|about 45 minutes.</target>
+      </segment>
+    </unit>
+    <unit id="7666139676208633544">
+      <segment state="translated">
+        <source>USD <ph id="0" equiv="price" disp="SUPPORT_PRICE"/>. Sin ese pago el agente se apaga.</source>
+        <target>USD <ph id="0" equiv="price" disp="SUPPORT_PRICE"/>. Without that payment the agent stops.</target>
       </segment>
     </unit>
     <unit id="7666909286662104523">
@@ -1908,10 +1902,10 @@
         <target>Which one fits me?</target>
       </segment>
     </unit>
-    <unit id="8179024805084866442">
+    <unit id="8156726529902226379">
       <segment state="translated">
-        <source>Responde tu WhatsApp, agenda citas y pasa facturas a una planilla</source>
-        <target>Answers your WhatsApp, books appointments and logs invoices in a spreadsheet</target>
+        <source>Nos das tus datos</source>
+        <target>You give us your details</target>
       </segment>
     </unit>
     <unit id="8199180498988258108">
@@ -1980,6 +1974,12 @@
         <target>Contact</target>
       </segment>
     </unit>
+    <unit id="8459436247780642906">
+      <segment state="translated">
+        <source>Un agente que responde tu WhatsApp, agenda citas o pasa facturas a una planilla</source>
+        <target>An agent that answers your WhatsApp, books appointments or logs invoices in a spreadsheet</target>
+      </segment>
+    </unit>
     <unit id="8513203838160823391">
       <segment state="translated">
         <source>Mantener el agente encendido en nuestros servidores</source>
@@ -2022,6 +2022,12 @@
         <target>Your business information</target>
       </segment>
     </unit>
+    <unit id="8641876621204843382">
+      <segment state="translated">
+        <source>Mira si alguno de los tres te sirve</source>
+        <target>See whether any of the three is right for you</target>
+      </segment>
+    </unit>
     <unit id="8643680036781781676">
       <segment state="translated">
         <source>El proveedor de IA que elijas, directamente a tu cuenta.</source>
@@ -2038,12 +2044,6 @@
       <segment state="translated">
         <source>Qué lo cambia</source>
         <target>What changes it</target>
-      </segment>
-    </unit>
-    <unit id="8727026642856632463">
-      <segment state="translated">
-        <source>El formulario es donde nos das la información de tu negocio; te lo enviamos cuando recibimos tu pago.</source>
-        <target>The form is where you give us your business information; we send it to you when we receive your payment.</target>
       </segment>
     </unit>
     <unit id="8757536177028910400">
@@ -2088,10 +2088,10 @@
         <target>How we decide</target>
       </segment>
     </unit>
-    <unit id="8853497931140784491">
+    <unit id="4827201802039109633">
       <segment state="translated">
-        <source>Llega la factura de un proveedor y sus datos quedan en una fila de tu planilla, sin copiarlos a mano.</source>
-        <target>A supplier's invoice arrives and its details end up in a row of your spreadsheet, without copying them by hand.</target>
+        <source>Llega la factura de un proveedor y sus datos quedan en una fila de tu planilla para que los revises.</source>
+        <target>A supplier&apos;s invoice arrives and its details end up in a row of your spreadsheet for you to check.</target>
       </segment>
     </unit>
     <unit id="8871734164121549542">
@@ -2188,6 +2188,18 @@
       <segment state="translated">
         <source>Cargando el formulario. El botón se activa en un momento.</source>
         <target>Loading the form. The button becomes active in a moment.</target>
+      </segment>
+    </unit>
+    <unit id="912271571260484334">
+      <segment state="translated">
+        <source>El agente lee una factura o un formulario y devuelve los datos ordenados.</source>
+        <target>The agent reads an invoice or a form and returns the data in order.</target>
+      </segment>
+    </unit>
+    <unit id="3622302406398098793">
+      <segment state="translated">
+        <source>Si no sabe, lo dice e indica a quién de tu equipo acudir y cómo</source>
+        <target>If it does not know, it says so and tells them who on your team to ask and how</target>
       </segment>
     </unit>
     <unit id="9146742602444216003">

@@ -30,8 +30,7 @@ import {
           <p class="monthly">{{ view.monthlyNote }}</p>
           @if (view.firstYear; as year) {
             <p class="year">
-              <strong>{{ text.firstYear }} {{ year.total }}</strong> = {{ year.sum }},
-              {{ year.usage }}.
+              <strong>{{ year.label }} {{ year.total }}</strong> = {{ year.sum }}, {{ year.usage }}.
             </p>
           }
         </li>

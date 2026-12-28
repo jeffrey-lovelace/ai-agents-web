@@ -257,6 +257,19 @@ describe('FirstTaskGuide', () => {
     );
   });
 
+  it('writes in the message that there is no package, when none does the task', async () => {
+    fill('#task', 'spreadsheets');
+    fill('#hours', '6');
+    await choose(0, 0);
+    await submit();
+
+    find<HTMLAnchorElement>('.result a[href="/contacto"]').click();
+
+    expect(TestBed.inject(ContactDraftStore).read()?.message).toContain(
+      'Resultado de la guía: Hoy no tenemos un paquete para esto',
+    );
+  });
+
   it.each([
     ['es', '0,5'],
     ['pt', '0,5'],

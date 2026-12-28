@@ -23,21 +23,21 @@ export const SITE_CONTENT: SiteContent = {
   callToAction: {
     label: $localize`Escríbenos`,
     heading: $localize`Cuéntanos de tu negocio`,
-    text: $localize`Te decimos cuál de los tres te sirve, por correo y en ${ANSWER_TIME}:answerTime: como máximo.`,
+    text: $localize`Te decimos si alguno de los tres te sirve, por correo y en ${ANSWER_TIME}:answerTime: como máximo.`,
   },
   languagePicker: {
     label: $localize`Idioma`,
     note: $localize`Guardamos tu elección en este navegador.`,
   },
   footer: {
-    tagline: $localize`Agentes de IA para negocios pequeños: responden mensajes, agendan citas y pasan facturas a una planilla.`,
+    tagline: $localize`Agentes de IA para negocios pequeños: responden mensajes, agendan citas o pasan facturas a una planilla.`,
     privacy: $localize`Contamos las visitas y los pasos de forma anónima, sin cookies.`,
   },
   pages: {
     home: {
       title: $localize`Agentes de IA para negocios pequeños`,
       description: $localize`Un programa con IA que responde tu WhatsApp, agenda tus citas o pasa tus facturas a una planilla. Eliges la tarea y lo configuramos con la información de tu negocio.`,
-      heading: $localize`Responde tu WhatsApp, agenda citas y pasa facturas a una planilla`,
+      heading: $localize`Un agente que responde tu WhatsApp, agenda citas o pasa facturas a una planilla`,
       intro: $localize`Un agente es un programa con IA que hace una tarea por ti. Eliges una de las tres, lo configuramos con la información de tu negocio y queda funcionando.`,
     },
     services: {
@@ -60,13 +60,13 @@ export const SITE_CONTENT: SiteContent = {
     },
     contact: {
       title: $localize`Contacto`,
-      description: $localize`Cuéntanos de tu negocio y te decimos cuál de los tres agentes te sirve. También para pedir ayuda con tu agente o tu factura.`,
+      description: $localize`Cuéntanos de tu negocio y te decimos si alguno de los tres agentes te sirve. También para pedir ayuda con tu agente o tu factura.`,
       heading: $localize`Escríbenos`,
-      intro: $localize`Cuéntanos de tu negocio y te decimos cuál de los tres te sirve. Respondemos por correo en ${ANSWER_TIME}:answerTime: como máximo.`,
+      intro: $localize`Cuéntanos de tu negocio y te decimos si alguno de los tres te sirve. Respondemos por correo en ${ANSWER_TIME}:answerTime: como máximo.`,
     },
     firstTask: {
       title: $localize`Qué paquete me sirve`,
-      description: $localize`Cuatro preguntas para saber cuál de los tres agentes hace tu tarea y si conviene empezar por ella.`,
+      description: $localize`Cuatro preguntas para saber si alguno de los tres agentes hace tu tarea y si conviene empezar por ella.`,
       heading: $localize`¿Cuál me sirve?`,
       intro: $localize`Piensa en una tarea que se repite y responde cuatro preguntas. Ves el resultado al momento y no guardamos tus respuestas.`,
     },
@@ -86,7 +86,7 @@ export const SITE_CONTENT: SiteContent = {
     },
     documents: {
       icon: 'file-text',
-      day: $localize`Llega la factura de un proveedor y sus datos quedan en una fila de tu planilla, sin copiarlos a mano.`,
+      day: $localize`Llega la factura de un proveedor y sus datos quedan en una fila de tu planilla para que los revises.`,
       suits: $localize`Por ejemplo, estudios contables o tiendas que reciben muchas facturas.`,
       result: $localize`Una fila por documento en Google Sheets o Excel en línea, hasta 500 documentos al mes.`,
     },
@@ -104,7 +104,7 @@ export const SITE_CONTENT: SiteContent = {
         detail: $localize`Te decimos por escrito qué paquete te sirve y cuánto cuesta.`,
       },
       {
-        name: $localize`Pagas y nos das tus datos`,
+        name: $localize`Nos das tus datos`,
         detail: $localize`Te enviamos un formulario para la información de tu negocio.`,
       },
       {
@@ -122,7 +122,7 @@ export const SITE_CONTENT: SiteContent = {
     {
       icon: 'file-text',
       name: $localize`Lectura de documentos`,
-      summary: $localize`Subes una factura o un formulario y el agente devuelve los datos ordenados.`,
+      summary: $localize`El agente lee una factura o un formulario y devuelve los datos ordenados.`,
       status: $localize`En preparación`,
     },
   ],

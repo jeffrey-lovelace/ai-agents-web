@@ -36,6 +36,8 @@ export const PACKAGE_CATALOG: readonly PackageTerms[] = [
 ];
 
 /** Months of support paid in the first year: the first one comes with the package. */
+export const DOCUMENT_FIELDS_LIMIT = 15;
+
 export const FIRST_YEAR_PAID_MONTHS = 12 - 1;
 
 /** A package and its support for a year, without the usage that other companies charge. */

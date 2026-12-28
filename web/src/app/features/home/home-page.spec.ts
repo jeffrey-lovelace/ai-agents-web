@@ -48,6 +48,18 @@ describe('HomePage', () => {
     }
   });
 
+  it('says in each act and price row what is paid monthly, and what the first year adds up to', () => {
+    const page = render(ALL);
+    const totals = { enquiry: 'USD 1.779', appointment: 'USD 2.179', documents: 'USD 1.639' };
+    const rows = page.querySelectorAll('ul.packages > li');
+
+    Object.entries(totals).forEach(([id, total], index) => {
+      expect(page.querySelector(`#${id}`)?.textContent).toContain('más USD 99 al mes');
+      expect(rows[index].querySelector('.monthly')?.textContent).toContain('más USD 99 al mes');
+      expect(rows[index].querySelector('.year')?.textContent).toContain(`Primer año: ${total}`);
+    });
+  });
+
   it('states no price where no package is published', () => {
     const page = render([{ id: 'enquiry', price: null, deliveryBusinessDays: 10 }]);
 

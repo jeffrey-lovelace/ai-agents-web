@@ -1,4 +1,4 @@
-import { MONTHLY_SUPPORT, PackageId } from '../core/pricing/package-catalog';
+import { DOCUMENT_FIELDS_LIMIT, MONTHLY_SUPPORT, PackageId } from '../core/pricing/package-catalog';
 import { ANSWER_TIME } from './answer-time';
 
 /** The texts that only the home page shows. The rest of its words are in `site-content.ts`. */
@@ -17,7 +17,7 @@ export const HOME_CONTENT = {
   acts: {
     enquiry: {
       heading: $localize`Un cliente pregunta a las 10 de la noche.`,
-      text: $localize`Tu agente le responde al momento, por WhatsApp o en el chat de tu web, con tus precios, horarios y servicios. Si no sabe, le dice que responderá una persona de tu equipo.`,
+      text: $localize`Tu agente responde al momento, por WhatsApp o en tu web, con tus precios y horarios. Si no sabe, lo dice e indica a quién de tu equipo acudir y cómo.`,
       example: $localize`Ejemplo de una clínica inventada.`,
     },
     appointment: {
@@ -27,7 +27,7 @@ export const HOME_CONTENT = {
     },
     documents: {
       heading: $localize`Llega una factura.`,
-      text: $localize`Copia el proveedor, la fecha, el total y los demás datos que elijas (hasta 15) a tu Google Sheets o Excel en línea.`,
+      text: $localize`Copia hasta ${DOCUMENT_FIELDS_LIMIT}:fields: datos que elijas, como proveedor, fecha y total, a tu Google Sheets o Excel en línea.`,
       example: $localize`Factura de ejemplo.`,
     },
   } satisfies Record<PackageId, { heading: string; text: string; example: string }>,
@@ -70,7 +70,6 @@ export const HOME_CONTENT = {
         what: $localize`la IA y los mensajes de WhatsApp, que pagas directo a esas empresas.`,
       },
     ],
-    firstYear: $localize`Primer año:`,
     monthlyLink: $localize`Ver qué pagas cada mes`,
     conditionsLink: $localize`Ver condiciones`,
   },

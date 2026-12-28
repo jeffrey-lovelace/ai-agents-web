@@ -4,7 +4,7 @@ import { FirstTaskContent } from './site-content.model';
 export const FIRST_TASK_CONTENT: FirstTaskContent = {
   invitation: {
     text: $localize`¿No sabes por dónde empezar?`,
-    label: $localize`Mira cuál de los tres te sirve`,
+    label: $localize`Mira si alguno de los tres te sirve`,
   },
   questions: {
     task: {

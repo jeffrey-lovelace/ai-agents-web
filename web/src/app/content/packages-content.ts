@@ -1,6 +1,7 @@
 import {
   CHANGE_ROUNDS,
   DEFECT_REPORT_DAYS,
+  DOCUMENT_FIELDS_LIMIT,
   MONTHLY_SUPPORT,
   ONBOARDING_FORM_DAYS,
   PackageId,
@@ -24,7 +25,7 @@ export const PACKAGE_TEXTS: Readonly<Record<PackageId, PackageText>> = {
     includes: [
       $localize`WhatsApp o el chat de tu web: eliges uno`,
       $localize`Información de tu negocio de hasta 20 páginas`,
-      $localize`Si no sabe, avisa que responderá una persona de tu equipo`,
+      $localize`Si no sabe, lo dice e indica a quién de tu equipo acudir y cómo`,
     ],
     excludes: [
       $localize`Cobrar a tus clientes por el chat`,
@@ -69,7 +70,7 @@ export const PACKAGE_TEXTS: Readonly<Record<PackageId, PackageText>> = {
     summary: $localize`Pasa los datos de un tipo de documento a una planilla.`,
     includes: [
       $localize`Un tipo de documento: facturas o un formulario`,
-      $localize`Hasta 15 campos por documento`,
+      $localize`Hasta ${DOCUMENT_FIELDS_LIMIT}:fields: campos por documento`,
       $localize`Los datos quedan en Google Sheets o Excel en línea`,
       $localize`Hasta 500 documentos al mes`,
     ],
@@ -104,6 +105,15 @@ export const PACKAGES_CONTENT: PackagesContent = {
   monthlyExtra: (monthly) => $localize`más ${monthly}:monthly: al mes desde el segundo`,
   pay: {
     heading: $localize`Qué pagas exactamente`,
+    // Before the prices, in three short lines: the whole explanation comes after them.
+    short: [
+      { when: $localize`Una vez:`, what: $localize`el paquete, a nosotros.` },
+      {
+        when: $localize`Cada mes, desde el segundo:`,
+        what: $localize`USD ${SUPPORT_PRICE}:price:. Sin ese pago el agente se apaga.`,
+      },
+      { when: $localize`Según el uso:`, what: $localize`la IA y WhatsApp, a esas empresas.` },
+    ],
     once: {
       title: $localize`Una vez`,
       what: $localize`El paquete, a nosotros. Por ese dinero:`,
@@ -117,14 +127,14 @@ export const PACKAGES_CONTENT: PackagesContent = {
     },
     monthly: {
       title: $localize`Cada mes, desde el segundo`,
-      what: $localize`USD ${SUPPORT_PRICE}:price: a nosotros para que siga encendido: lo mantenemos en nuestros servidores, vigilamos que funcione, actualizamos tu información y hacemos hasta ${MONTHLY_SUPPORT.includedChangeHours}:hours: hora de cambios. Sin este pago el agente se apaga; te avisamos ${MONTHLY_SUPPORT.stopNoticeDays}:days: días antes.`,
+      what: $localize`USD ${SUPPORT_PRICE}:price: a nosotros para que siga encendido: lo mantenemos en nuestros servidores, vigilamos que funcione, actualizamos tu información y hacemos hasta ${MONTHLY_SUPPORT.includedChangeHours}:hours: hora de cambios. Sin este pago el agente se apaga; te avisamos ${MONTHLY_SUPPORT.stopNoticeDays}:days: días antes. Puedes cancelar cuando quieras.`,
     },
     usage: {
       title: $localize`Según el uso, directo a otras empresas`,
       what: $localize`La empresa de IA y, si usas WhatsApp, Meta cobran en tu cuenta lo que consumes. En WhatsApp, los mensajes de tu cliente son gratis y cada número tiene 1.000 respuestas gratis al mes.`,
     },
     firstYear: {
-      heading: $localize`El primer año, sumado`,
+      label: $localize`Primer año:`,
       sum: (price, months, monthly) =>
         $localize`${price}:price: del paquete + ${months}:months: meses de ${monthly}:monthly:`,
       usage: $localize`más el consumo de IA`,
@@ -148,7 +158,7 @@ export const PACKAGES_CONTENT: PackagesContent = {
     intro: $localize`Valen para los tres paquetes.`,
     changesLabel: $localize`Cambios`,
     changes: [
-      $localize`El formulario es donde nos das la información de tu negocio; te lo enviamos cuando recibimos tu pago.`,
+      $localize`El formulario es donde nos das la información de tu negocio.`,
       $localize`El plazo de entrega cuenta desde que lo recibimos completo.`,
       $localize`${CHANGE_ROUNDS}:rounds: rondas de cambios sobre lo que incluye tu paquete.`,
       $localize`Después tienes ${DEFECT_REPORT_DAYS}:days: días para avisarnos de defectos.`,

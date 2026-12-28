@@ -52,18 +52,20 @@
               <p class="note">
                 {{ view.monthlyNote }}. {{ content.pricing.packages.nonRefundable }}.
               </p>
-              <p class="note">{{ view.paysFor }}</p>
+              <p class="note pays-for">{{ view.paysFor }}</p>
             </div>
           }
-          <p class="note">{{ act.example }}</p>
-          @if (act.question; as question) {
-            <a
-              class="question chip"
-              [routerLink]="'demos' | pageLink"
-              (click)="choose(question, $event)"
-              >{{ question }}</a
-            >
-          }
+          <div class="foot">
+            <p class="note">{{ act.example }}</p>
+            @if (act.question; as question) {
+              <a
+                class="question chip"
+                [routerLink]="'demos' | pageLink"
+                (click)="choose(question, $event)"
+                >{{ question }}</a
+              >
+            }
+          </div>
         </div>
       </div>
     </section>
