@@ -1,17 +1,39 @@
+/* Four numbered questions, each on its own white piece. */
 :host {
   display: grid;
-  gap: var(--space-12);
+  gap: var(--space-8);
   max-width: 48rem;
+  margin-top: var(--space-6);
 }
 
 form {
   display: grid;
-  gap: var(--space-8);
+  gap: var(--space-4);
   justify-items: start;
+  counter-reset: question;
 }
 
 .field {
+  --focus: var(--color-pine-500);
+
   width: 100%;
+  padding: var(--space-6);
+  border-radius: var(--radius-piece);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.field__label::before {
+  display: block;
+  color: var(--color-pine-500);
+  counter-increment: question;
+  content: counter(question);
+  content: counter(question) / '';
+  font-family: var(--font-family-display);
+  font-size: var(--text-section);
+  font-stretch: var(--width-stage);
+  font-weight: 750;
+  line-height: 1.1;
 }
 
 .hours {
@@ -21,13 +43,19 @@ form {
 fieldset {
   min-width: 0;
   margin: 0;
-  padding: 0;
   border: 0;
 }
 
+/* Floated so that the legend sits inside the white piece, not on its edge. */
 legend {
+  float: left;
+  width: 100%;
   margin-bottom: var(--space-2);
   padding: 0;
+}
+
+legend + * {
+  clear: left;
 }
 
 .choice {
@@ -50,9 +78,10 @@ legend {
   gap: var(--space-4);
   justify-items: start;
   padding: var(--space-6);
-  border-radius: var(--radius);
-  border: 1px solid var(--color-line);
-  background: var(--surface-muted);
+  border-radius: var(--radius-piece);
+  background: var(--color-tape-400);
+  color: var(--color-ink);
+  --focus: var(--color-ink);
 }
 
 .next-steps {
@@ -78,7 +107,12 @@ ul {
 }
 
 .rules,
-.muted {
-  color: var(--text-muted);
+.muted,
+#guide-loading {
+  color: var(--color-pine-100);
   font-size: var(--text-sm);
+}
+
+.result .muted {
+  color: var(--color-ink);
 }

@@ -6,22 +6,24 @@ import { Button } from '../button/button';
 
 @Component({
   selector: 'app-call-to-action',
+  host: { class: 'on-yellow' },
   imports: [Button, PageLinkPipe, RouterLink],
   template: `
     <div class="container">
       <div class="text">
-        <h2>{{ content.heading }}</h2>
+        <h2 class="display">{{ content.heading }}</h2>
         <p>{{ content.text }}</p>
       </div>
-      <a appButton variant="accent" [routerLink]="'contact' | pageLink">{{ content.label }}</a>
+      <a appButton [routerLink]="'contact' | pageLink">{{ content.label }}</a>
     </div>
   `,
   styles: `
     :host {
       display: block;
+      --action: var(--color-pine-900);
+      --action-hover: var(--color-pine-700);
+
       padding-block: var(--space-section);
-      background: var(--color-pine-700);
-      color: var(--color-white);
     }
 
     .container {
@@ -39,21 +41,17 @@ import { Button } from '../button/button';
     }
 
     h2 {
-      font-size: var(--text-3xl);
+      font-size: var(--text-section);
     }
 
     p {
-      color: var(--color-pine-100);
+      font-size: var(--text-lg);
     }
 
     @media (max-width: 30rem) {
       .button {
         width: 100%;
       }
-    }
-
-    :focus-visible {
-      outline-color: var(--color-white);
     }
   `,
 })

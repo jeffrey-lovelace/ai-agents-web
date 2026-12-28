@@ -10,17 +10,19 @@ import { PageHeader } from '../../shared/ui/page-header/page-header';
   imports: [CallToAction, GuideInvitation, Icon, PageHeader],
   template: `
     <app-page-header [heading]="page.heading" [intro]="page.intro" />
-    <ul class="section container">
+    <ul>
       @for (service of services; track service.name) {
-        <li>
-          <h2><app-icon [name]="service.icon" />{{ service.name }}</h2>
-          <div>
-            <p>{{ service.summary }}</p>
-            <ul class="examples">
-              @for (example of service.examples; track example) {
-                <li><app-icon name="check" />{{ example }}</li>
-              }
-            </ul>
+        <li class="field-row">
+          <div class="container">
+            <h2 class="display"><app-icon [name]="service.icon" />{{ service.name }}</h2>
+            <div>
+              <p class="summary">{{ service.summary }}</p>
+              <ul class="examples">
+                @for (example of service.examples; track example) {
+                  <li><app-icon name="check" />{{ example }}</li>
+                }
+              </ul>
+            </div>
           </div>
         </li>
       }
@@ -29,46 +31,72 @@ import { PageHeader } from '../../shared/ui/page-header/page-header';
     <app-call-to-action />
   `,
   styles: `
-    .section > li {
-      display: grid;
-      gap: var(--space-4) var(--space-12);
-      padding-block: var(--space-8);
-      border-top: 1px solid var(--color-line);
+    /* Each service is its own field, and what it does is laid on it as white pieces. */
+    .field-row {
+      padding-block: var(--space-section);
+      background: var(--color-tape-400);
+      color: var(--color-ink);
     }
 
-    .invitation {
-      padding-bottom: var(--space-section);
+    .field-row:nth-child(3n + 2) {
+      background: var(--color-pine-100);
+    }
+
+    .field-row:nth-child(3n) {
+      background: var(--color-pine-700);
+      color: var(--color-white);
+    }
+
+    .field-row > .container {
+      display: grid;
+      gap: var(--space-6) var(--space-12);
     }
 
     h2 {
-      --icon-size: 1.75rem;
+      --icon-size: 3rem;
 
-      display: flex;
+      display: grid;
       gap: var(--space-4);
-      font-size: var(--text-xl);
+      align-content: start;
+      font-size: clamp(1.75rem, 1rem + 2.6vw, 3.25rem);
+      hyphens: auto;
+      overflow-wrap: anywhere;
     }
 
-    app-icon {
-      color: var(--color-pine-500);
+    .summary {
+      font-size: var(--text-lg);
     }
 
     .examples {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-2) var(--space-6);
-      margin-top: var(--space-4);
-      color: var(--text-muted);
+      display: grid;
+      gap: var(--space-3);
+      justify-items: start;
+      margin-top: var(--space-6);
     }
 
     .examples li {
-      display: inline-flex;
-      gap: var(--space-2);
+      display: flex;
+      gap: var(--space-3);
       align-items: center;
+      padding: var(--space-3) var(--space-6) var(--space-3) var(--space-4);
+      border-radius: var(--radius-piece);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 620;
+    }
+
+    .examples app-icon {
+      flex: none;
+      color: var(--color-pine-500);
+    }
+
+    .invitation {
+      padding-block: var(--space-12);
     }
 
     @media (min-width: 52rem) {
-      .section > li {
-        grid-template-columns: 1fr 1.6fr;
+      .field-row > .container {
+        grid-template-columns: 1.3fr 1fr;
       }
     }
   `,

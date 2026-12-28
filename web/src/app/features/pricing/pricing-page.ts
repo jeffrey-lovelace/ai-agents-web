@@ -60,9 +60,11 @@ import { SupportReport } from './support-report';
         </ul>
       </nav>
     </app-page-header>
-    <div class="offer container">
-      <app-package-overview [views]="views" [packages]="packages" />
-      <div class="packages">
+    <div class="on-yellow band">
+      <app-package-overview class="container" [views]="views" [packages]="packages" />
+    </div>
+    <div class="on-pine band">
+      <div class="container packages">
         @for (view of views; track view.id) {
           <app-price-card
             [view]="view"
@@ -74,13 +76,13 @@ import { SupportReport } from './support-report';
         }
       </div>
     </div>
-    <div class="band section--muted">
+    <div class="band">
       <div class="container" [id]="costsSection">
         <app-monthly-costs [costs]="pricing.monthlyCosts" />
       </div>
     </div>
-    <div class="band container">
-      <app-support-report [report]="pricing.supportReport" />
+    <div class="band report">
+      <app-support-report class="container" [report]="pricing.supportReport" />
     </div>
     <div class="band container" [id]="paymentsSection">
       <app-section-heading [heading]="packages.terms.heading" [intro]="packages.terms.intro" />
@@ -123,21 +125,23 @@ import { SupportReport } from './support-report';
       gap: 0 var(--space-8);
     }
 
+    .sections a {
+      color: var(--color-white);
+    }
+
     .band {
-      padding-block: var(--space-12);
+      padding-block: var(--space-section);
     }
 
-    .offer {
-      padding-block: var(--space-8) var(--space-12);
-    }
-
-    /* The hairlines between the columns are the background showing through a 1px gap. */
+    /* Three white pieces of one quote sheet: their rows line up across. */
     .packages {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-      gap: 1px;
-      border: 1px solid var(--color-line);
-      background: var(--color-line);
+      gap: var(--space-4);
+    }
+
+    .report {
+      background: var(--color-pine-100);
     }
 
     .terms {
@@ -172,14 +176,6 @@ import { SupportReport } from './support-report';
     }
 
     @media (max-width: 40rem) {
-      .band {
-        padding-block: var(--space-8);
-      }
-
-      .offer {
-        padding-block: var(--space-4) var(--space-8);
-      }
-
       .terms li {
         padding-block: var(--space-2);
       }

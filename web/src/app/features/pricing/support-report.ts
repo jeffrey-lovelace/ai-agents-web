@@ -42,6 +42,10 @@ import { SectionHeading } from '../../shared/ui/section-heading/section-heading'
     </div>
   `,
   styles: `
+    :host {
+      display: block;
+    }
+
     .parts {
       border-top: 3px solid var(--color-ink);
     }
@@ -82,9 +86,9 @@ import { SectionHeading } from '../../shared/ui/section-heading/section-heading'
       display: grid;
       gap: var(--space-4);
       padding: var(--space-6);
-      border: 1px solid var(--color-line);
       border-top: 0.75rem solid var(--color-pine-700);
-      border-radius: var(--radius);
+      border-radius: var(--radius-piece);
+      background: var(--surface);
     }
 
     h3 {

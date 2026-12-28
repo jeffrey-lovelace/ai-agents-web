@@ -17,15 +17,15 @@ import {
       @for (view of views(); track view.id) {
         <li>
           <a [routerLink]="'pricing' | pageLink" [fragment]="'package-' + view.id">
-            <span
+            <span class="name display"
               >{{ view.name }} <small>{{ view.deliveryShort }}</small></span
             >
-            <strong>{{ view.price }}</strong>
+            <strong class="display">{{ view.price }}</strong>
           </a>
         </li>
       }
     </ul>
-    <div class="shared">
+    <div class="shared piece">
       <h2>{{ packages().sharedHeading }}</h2>
       <dl>
         @for (line of packages().money; track line.when) {
@@ -64,6 +64,7 @@ import {
       display: block;
     }
 
+    /* The prices of the page, large enough to compare at a glance. */
     .price-index {
       margin-bottom: var(--space-8);
       border-top: 3px solid var(--color-ink);
@@ -72,48 +73,40 @@ import {
     .price-index a {
       display: flex;
       flex-wrap: wrap;
-      gap: 0 var(--space-4);
+      gap: var(--space-2) var(--space-6);
       align-items: center;
       justify-content: space-between;
-      min-height: 3.25rem;
-      border-bottom: 1px solid var(--color-line);
+      padding-block: clamp(1rem, 2.5vw, 1.75rem);
+      border-bottom: 3px solid var(--color-ink);
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .name {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      font-size: clamp(1.375rem, 2.6vw, 2.5rem);
     }
 
     .price-index small {
       display: block;
-      color: var(--text-muted);
-      font-size: var(--text-sm);
+      font-family: var(--font-family);
+      font-size: var(--text-base);
+      font-stretch: var(--width-text);
+      font-weight: 500;
+      letter-spacing: 0;
+      line-height: 1.6;
     }
 
     .price-index strong {
-      color: var(--color-ink);
-      font-size: var(--text-lg);
-      font-stretch: var(--width-display);
-      font-variant-numeric: tabular-nums;
+      font-size: clamp(2.375rem, 5.4vw, 5.25rem);
       white-space: nowrap;
     }
 
-    /* Side by side the columns already compare: the short list is for a narrow screen. */
-    @media (max-width: 40rem) {
-      .price-index {
-        margin-bottom: var(--space-4);
-      }
-    }
-
-    @media (min-width: 60rem) {
-      .price-index {
-        display: none;
-      }
-    }
-
-    /* What no package repeats, above all of them. */
+    /* What no package repeats, right under the prices. */
     .shared {
       display: grid;
       gap: var(--space-3);
-      margin-bottom: var(--space-6);
-      padding: var(--space-6);
-      border-radius: var(--radius);
-      background: var(--color-pine-100);
     }
 
     .shared h2 {

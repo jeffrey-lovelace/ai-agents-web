@@ -1,9 +1,9 @@
 <div class="demo">
   <header class="bar">
-    <h2 id="chat-heading">{{ content.heading }}</h2>
+    <h2 id="chat-heading" class="display">{{ content.heading }}</h2>
     <p>{{ content.intro }}</p>
   </header>
-  <section class="chat" aria-labelledby="chat-heading">
+  <section class="chat piece" aria-labelledby="chat-heading">
     <p #notice class="notice" role="note" tabindex="-1">{{ content.notice }}</p>
 
     <div
@@ -113,7 +113,7 @@
     </form>
   </section>
 
-  <section class="calendar" aria-labelledby="calendar-heading">
+  <section class="calendar piece" aria-labelledby="calendar-heading">
     <h2 id="calendar-heading">{{ content.calendar.heading }}</h2>
     <p class="visually-hidden" role="status">{{ bookedStatus() }}</p>
     <p class="hint">{{ content.calendar.note }}</p>
@@ -138,7 +138,7 @@
       }
     </ul>
   </section>
-  <div class="next-step">
+  <div class="next-step piece">
     <p>{{ content.nextStep.text }}</p>
     <a appButton variant="secondary" [routerLink]="'pricing' | pageLink">{{
       content.nextStep.link

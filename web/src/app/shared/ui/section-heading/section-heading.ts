@@ -3,7 +3,7 @@ import { Component, input } from '@angular/core';
 @Component({
   selector: 'app-section-heading',
   template: `
-    <h2>{{ heading() }}</h2>
+    <h2 class="display">{{ heading() }}</h2>
     @if (intro(); as text) {
       <p>{{ text }}</p>
     }
@@ -16,7 +16,7 @@ import { Component, input } from '@angular/core';
     }
 
     h2 {
-      font-size: var(--text-3xl);
+      font-size: var(--text-section);
     }
 
     @media (max-width: 40rem) {

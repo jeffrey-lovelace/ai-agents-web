@@ -9,6 +9,40 @@
   padding-block: var(--space-section);
 }
 
+/* The two full-width fields. The focus ring follows what is behind it. */
+.on-pine {
+  --focus: var(--color-tape-400);
+
+  background: var(--color-pine-900);
+  color: var(--color-white);
+}
+
+.on-yellow {
+  --focus: var(--color-ink);
+
+  background: var(--color-tape-400);
+  color: var(--color-ink);
+}
+
+/* A white piece laid on a field. */
+.piece {
+  --focus: var(--color-pine-500);
+
+  padding: clamp(1.25rem, 4vw, 2.25rem);
+  border-radius: var(--radius-piece);
+  background: var(--surface);
+  color: var(--text);
+}
+
+/* Very large Archivo, for titles, names and prices. */
+.display {
+  font-family: var(--font-family-display);
+  font-stretch: var(--width-stage);
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
 .section--muted {
   background: var(--surface-muted);
 }
@@ -21,7 +55,7 @@
   min-height: 3rem;
   padding: var(--space-2) var(--space-6);
   border: 2px solid transparent;
-  border-radius: var(--radius);
+  border-radius: var(--radius-pill);
   font-weight: 620;
   line-height: 1.2;
   text-decoration: none;
@@ -88,7 +122,7 @@
   min-height: 3rem;
   padding: var(--space-2) var(--space-3);
   border: 1px solid var(--color-control);
-  border-radius: var(--radius);
+  border-radius: 0.75rem;
   background: var(--surface);
 }
 

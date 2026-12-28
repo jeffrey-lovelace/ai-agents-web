@@ -241,7 +241,12 @@ li a.active {
   }
 }
 
+/* The narrowest phones: name and menu stay on one line. */
 @media (max-width: 22rem) {
+  img {
+    height: 1.625rem;
+  }
+
   :host.over-scene header {
     padding-inline: var(--space-3);
   }

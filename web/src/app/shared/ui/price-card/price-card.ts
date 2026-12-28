@@ -69,7 +69,10 @@ import { PackageView } from './package-view';
       grid-row: span 7;
       gap: var(--space-4);
       padding: var(--space-6);
+      border-radius: var(--radius-piece);
       background: var(--surface);
+      color: var(--text);
+      --focus: var(--color-pine-500);
       overflow-wrap: anywhere;
     }
 

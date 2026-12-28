@@ -7,8 +7,9 @@ import { FirstTaskGuide } from './first-task-guide';
   selector: 'app-first-task-page',
   imports: [FirstTaskGuide, PageHeader],
   template: `
-    <app-page-header [heading]="page.heading" [intro]="page.intro" />
-    <div class="section container"><app-first-task-guide /></div>
+    <app-page-header [heading]="page.heading" [intro]="page.intro">
+      <app-first-task-guide />
+    </app-page-header>
   `,
 })
 export class FirstTaskPage {

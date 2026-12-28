@@ -35,7 +35,7 @@ The files are in `web/public/brand/`, except `favicon.svg`, which is in `web/pub
 
 | Swatch                                   | Token                 | Value     | Use                                    |
 | ---------------------------------------- | --------------------- | --------- | -------------------------------------- |
-| ![pine 900](swatches/pine-900.svg)       | `--color-pine-900`    | `#0b2f2a` | Footer, hover on main actions          |
+| ![pine 900](swatches/pine-900.svg)       | `--color-pine-900`    | `#0b2f2a` | Pine fields, footer, hover on actions  |
 | ![pine 700](swatches/pine-700.svg)       | `--color-pine-700`    | `#14524a` | Brand color, main actions, links       |
 | ![pine 500](swatches/pine-500.svg)       | `--color-pine-500`    | `#2b7a6e` | Icons and focus ring                   |
 | ![pine 100](swatches/pine-100.svg)       | `--color-pine-100`    | `#dcebe6` | Success messages, labels, text on pine |
@@ -70,34 +70,38 @@ theme.
 One family, [Archivo](https://fonts.google.com/specimen/Archivo) (SIL Open Font License), in two widths: 112%
 for headings and 100% for text. It is served from our own site, so no visitor data goes to a font provider.
 
-| Token         | Size       | Use                                              |
-| ------------- | ---------- | ------------------------------------------------ |
-| `--text-3xl`  | 32 to 52px | Page and section titles, prices, weight 680      |
-| `--text-2xl`  | 28 to 38px | Titles of the content of inner pages, weight 680 |
-| `--text-xl`   | 24px       | Card title                                       |
-| `--text-lg`   | 20px       | Introductions and subtitles                      |
-| `--text-base` | 17px       | Text, weight 400; buttons and labels, weight 620 |
-| `--text-sm`   | 15px       | Notes and field errors                           |
+| Token            | Size       | Use                                              |
+| ---------------- | ---------- | ------------------------------------------------ |
+| `--text-title`   | 36 to 96px | Page titles (`.display`)                         |
+| `--text-section` | 32 to 60px | Section titles, service names, monthly amounts   |
+| `--text-3xl`     | 32 to 52px | Prices on a price card, weight 680               |
+| `--text-2xl`     | 28 to 38px | Other `h2`, weight 680                           |
+| `--text-xl`      | 24px       | Card title                                       |
+| `--text-lg`      | 20px       | Introductions and subtitles                      |
+| `--text-base`    | 17px       | Text, weight 400; buttons and labels, weight 620 |
+| `--text-sm`      | 15px       | Notes and field errors                           |
 
-The home has its own larger scale, `--text-stage-hero`, `--text-stage` and `--text-stage-prices`, set at width
-115% (`--width-stage`), weight 750.
+The home has its own larger scale, `--text-stage-hero`, `--text-stage` and `--text-stage-prices`. Every very
+large title, name or price is `.display`: width 115% (`--width-stage`), weight 750.
 
 Sentence case everywhere. Lines of text stay under 65 characters.
 
 ## Shape and space
 
 - Spacing follows the `--space-*` tokens, on a 4px scale. `--space-section` separates sections.
-- Corners use `--radius` (6px). Only the agent is a circle.
-- No shadows or gradients on flat pages. Background and thin lines separate areas. The one pattern is the
-  hairline grid (`.grid-paper`, tokens `--grid-*`), like graph paper, behind page titles. The home is the
-  exception: its scene has light and shadow, and pine fades keep it from crossing text and the fixed header.
-- Separate with rules and space before boxes. A 3px ink rule opens a list that is compared (home packages,
-  price sheet, monthly costs, terms), and 1px lines part its rows. Packages are columns of one sheet on the
-  pricing page and rows on the home, never separate cards. `.card` and `.icon-tile` stay on inner pages.
-- A page gets at most one section with a tape 400 surface, for its main content; on the home it is the prices.
-  Text, links and focus on it are ink.
+- Pages are full-width fields, as on the home: `.on-pine` (every page title), `.on-yellow` (prices, the closing
+  call to action), white and pine 100. Each sets the focus ring that shows on it. Cards and boxes are white
+  `.piece`s laid on a field, with `--radius-piece` (24px). Buttons are pills; fields use 12px, small things
+  `--radius` (6px).
+- No shadows or gradients on flat pages. The home is the exception: its scene has light and shadow, and pine
+  fades keep it from crossing text and the fixed header.
+- Each page has one thing to remember, taken from its own content, never a grid of equal cards: the prices as
+  large ruled rows on yellow (`/precios`), the chat and agenda on the title's field (`/demos`), one field per
+  service (`/servicios`), the answer time measured by a dimension line (`/contacto`), and four numbered
+  questions (the guide).
+- A 3px ink rule opens a list that is compared (packages, monthly costs, terms), and 1px lines part its rows.
 - Invented examples are labelled as examples and use no real names.
-- The demo chat and its agenda are one framed piece under a pine 700 bar, with the notice before the field.
+- The demo chat and its agenda are two white pieces on the pine field, with the notice before the field.
 - Facts shared by every package are said once, above the first request button (`app-package-overview`);
   "payments are not refundable" is also next to each price. Long explanations fold into native `details`
   whose summary says what is inside, and a link to an anchor opens them. Conditions, how to cancel and what
@@ -112,7 +116,7 @@ invoice data in a sheet, the prices on the yellow that the sphere leaves, and th
   the content files. A `|` in a chat message breaks its line.
 - Pine pieces are pine 400 (`--color-pine-400`), white and chalk; mint 300 is light only; yellow is the agent,
   the booked slot and the invoice total.
-- Buttons are pills. On pine the main one is yellow and the other is outlined in pine 100.
+- On pine the main button is yellow and the other is outlined in pine 100.
 - Text never shares its place with a piece: on the left of a wide screen, under the scene on a phone.
 - The header stays on screen, pine or yellow like what is behind it, with the section on screen underlined.
   It carries no note about the language: the footer and the phone menu say that the choice is kept.
@@ -126,7 +130,7 @@ invoice data in a sheet, the prices on the yellow that the sphere leaves, and th
   screenshot it at 1280x800 (keep the right 740px) and at 390x844 at 1.5x (keep the top 470px).
 - Without the scene, and with reduced motion, see [ADR 11](../adr/0011-three-and-lenis-on-the-home-page.md).
 
-- `--radius-bubble` is for chat bubbles and question chips. A note under a group is an `aside` on pine 100.
+- `--radius-bubble` is for chat bubbles. A note under a group is an `aside` on pine 100.
 - Fonts: Archivo is self-hosted, preloaded and `font-display: swap`. Until it arrives, text is set in Arial
   scaled to the same width (`Archivo Fallback` for text and buttons, `Archivo Display Fallback` for titles, in `base.css`), so lines do not
   move. If the type scale or the font changes, measure the two factors again.
@@ -158,7 +162,7 @@ In `web/src/app/shared/ui/`. Field and button styles are in `web/src/styles/comp
 | Button           | `<a appButton variant="secondary" routerLink="/servicios">`                                                        | `primary` once per area, `secondary` next to it, `accent` on dark                      |
 | Icon             | `<app-icon name="check" />`                                                                                        | Size with `--icon-size`                                                                |
 | Alert            | `<app-alert tone="error">`                                                                                         | `success` or `error`, announced by screen readers                                      |
-| Page header      | `<app-page-header [heading]="..." [intro]="..." />`                                                                | Top of every inner page                                                                |
+| Page header      | `<app-page-header [heading]="..." [intro]="..." />`                                                                | Pine field of every inner page; `measured` sets the intro large over a dimension line  |
 | Section heading  | `<app-section-heading [heading]="..." />`                                                                          | Title and optional introduction                                                        |
 | Price card       | `<app-price-card [view]="..." [priceLabel]="..." [detailsSummary]="..." [requestLabel]="..." (requested)="..." />` | One column of the price sheet: name, price, delivery, scope, button; rows align across |
 | Call to action   | `<app-call-to-action />`                                                                                           | End of every page except contact and the guide                                         |

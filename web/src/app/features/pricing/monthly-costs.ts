@@ -73,7 +73,9 @@ import { SectionHeading } from '../../shared/ui/section-heading/section-heading'
             </ul>
             <p class="checked">{{ costs().messages.checkedOn }}</p>
             <p>
-              <a [href]="costs().messages.source.url">{{ costs().messages.source.label }}</a>
+              <a class="standalone-link" [href]="costs().messages.source.url">{{
+                costs().messages.source.label
+              }}</a>
             </p>
           </div>
         </details>
@@ -131,10 +133,10 @@ import { SectionHeading } from '../../shared/ui/section-heading/section-heading'
     }
 
     .amount {
-      font-size: var(--text-2xl);
-      font-stretch: var(--width-display);
-      font-weight: 680;
-      line-height: 1.2;
+      font-size: var(--text-section);
+      font-stretch: var(--width-stage);
+      font-weight: 750;
+      line-height: 1;
     }
 
     .amount--text {
@@ -170,7 +172,7 @@ import { SectionHeading } from '../../shared/ui/section-heading/section-heading'
       gap: var(--space-2);
       margin-top: var(--space-6);
       padding: var(--space-4) var(--space-6);
-      border-radius: var(--radius);
+      border-radius: var(--radius-piece);
       background: var(--color-pine-100);
     }
 
