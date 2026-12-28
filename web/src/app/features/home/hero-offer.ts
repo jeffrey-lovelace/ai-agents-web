@@ -18,6 +18,7 @@ import { SITE_CONTENT } from '../../content/site-content';
 
     strong {
       display: block;
+      font-weight: 620;
       font-size: var(--text-base);
     }
   `,

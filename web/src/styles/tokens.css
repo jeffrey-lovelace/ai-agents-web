@@ -32,6 +32,8 @@
   --font-family: 'Archivo Variable', 'Archivo Fallback', 'Segoe UI', system-ui, sans-serif;
   --font-family-display:
     'Archivo Variable', 'Archivo Display Fallback', 'Segoe UI', system-ui, sans-serif;
+  --font-family-stage:
+    'Archivo Variable', 'Archivo Stage Fallback', 'Segoe UI', system-ui, sans-serif;
   --width-text: 100%;
   --width-display: 112%;
   /* The home story: larger, wider and tighter than the titles of the other pages. */

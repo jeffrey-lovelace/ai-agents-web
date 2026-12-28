@@ -5,14 +5,6 @@
   color: var(--color-white);
 }
 
-h1,
-h2 {
-  font-stretch: var(--width-stage);
-  font-weight: 750;
-  line-height: 1;
-  letter-spacing: -0.03em;
-}
-
 h1 {
   max-width: 11em;
   font-size: var(--text-stage-hero);
@@ -112,6 +104,8 @@ h2 {
 
 .button {
   min-height: 3.25rem;
+  /* The two buttons of the hero stay on one row on a 360 px phone, with either font. */
+  padding-inline: var(--space-4);
   font-weight: 700;
 }
 

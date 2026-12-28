@@ -13,7 +13,7 @@
   font-family: 'Archivo Fallback';
   font-weight: 600 900;
   src: local('Arial Bold'), local('Liberation Sans Bold');
-  size-adjust: 95.9%;
+  size-adjust: 95.3%;
 }
 
 @font-face {
@@ -21,6 +21,14 @@
   font-weight: 600 900;
   src: local('Arial Bold'), local('Liberation Sans Bold');
   size-adjust: 110.7%;
+}
+
+/* The very large titles are wider and heavier than the other titles, so their factor is larger. */
+@font-face {
+  font-family: 'Archivo Stage Fallback';
+  font-weight: 600 900;
+  src: local('Arial Bold'), local('Liberation Sans Bold');
+  size-adjust: 115.8%;
 }
 
 *,

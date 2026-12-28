@@ -28,6 +28,18 @@ function project(x: number, y: number, z: number, { width, height }: Screen) {
 }
 
 describe('framing', () => {
+  it('brings the next picture up from under the text that leaves, on a phone', () => {
+    const phone = screen(PHONES[2]);
+
+    for (const act of [0, 1, 2]) {
+      const arrived = frameScene(act + 1, phone).lift;
+      const onTheWay = [0.5, 0.75].map((part) => frameScene(act + part, phone).lift);
+
+      expect(onTheWay[0]).toBeLessThan(onTheWay[1]);
+      expect(onTheWay[1]).toBeLessThan(arrived);
+    }
+  });
+
   it.each(WIDE)('keeps the whole invoice beside the text at %i x %i', (width, height) => {
     const view = screen([width, height]);
     const { side, size } = frameScene(3, view);

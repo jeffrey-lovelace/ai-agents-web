@@ -9,7 +9,7 @@
       }
       <app-examples-label />
       <div class="copy">
-        <h1>
+        <h1 class="display">
           <span class="kicker">{{ home.hero.kicker }}</span>
           {{ content.pages.home.heading }}
         </h1>
@@ -38,7 +38,7 @@
     <section [id]="act.id" data-scene>
       <div class="pin" [attr.data-fades]="$last ? '' : null">
         <div class="copy">
-          <h2>{{ act.heading }}</h2>
+          <h2 class="display">{{ act.heading }}</h2>
           <p class="lead">{{ act.text }}</p>
           @if (act.price; as price) {
             <div>
@@ -73,7 +73,7 @@
   <section class="end" id="contact" data-scene>
     <div class="pin">
       <div class="copy">
-        <h2>{{ content.callToAction.heading }}</h2>
+        <h2 class="display">{{ content.callToAction.heading }}</h2>
         <p class="lead">{{ home.hero.answerNote }}</p>
         <a appButton variant="accent" [routerLink]="'contact' | pageLink">{{
           content.callToAction.label

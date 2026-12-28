@@ -4,7 +4,6 @@
  */
 export interface SectionBox {
   readonly bottom: number;
-  readonly height: number;
 }
 
 /** The section of the prices, where the sphere fills the screen. */
@@ -26,39 +25,30 @@ export function ease(t: number): number {
   return t * t * t * (t * (t * 6 - 15) + 10);
 }
 
-/** How much scroll moves from one scene to the next. A short section, as on a phone, moves sooner. */
-function runOf(index: number, section: SectionBox, viewport: number): number {
-  // The prices are a plain block, not a pinned text: their height says nothing about the change.
-  if (index === YELLOW_SCENE) {
-    return viewport * 0.7;
-  }
-  const longest = viewport * (index === YELLOW_SCENE - 1 ? 0.7 : 0.95);
-  return Math.max(1, Math.min(longest, (section.height - viewport) * 1.06));
-}
-
 /**
- * How far above the bottom of the screen the end of a section is when its change is over. The yellow block
- * of the prices is already on screen when the sphere covers the rest, and the sphere leaves it only once
- * the block scrolls off, so there is always something to read.
+ * How much of the screen the end of a section rises while the story moves to the next scene, from the
+ * moment its pinned text begins to leave. It is over when the next text is well on screen, so that the
+ * picture is never an example of something other than what is being read.
  */
-function lagOf(index: number, viewport: number, run: number): number {
+export function runOf(index: number, viewport: number): number {
+  // The block of the prices must already show when the sphere has covered the rest of the screen.
   if (index === YELLOW_SCENE - 1) {
-    return viewport * 0.4;
+    return viewport * 0.6;
   }
-  return index === YELLOW_SCENE ? run : 0;
+  return viewport * (index === YELLOW_SCENE ? 0.7 : 0.8);
 }
 
+/** 0 is the first scene. The number holds while a section reaches the bottom of the screen or goes past it. */
 export function sceneAt(sections: readonly SectionBox[], viewport: number): number {
   let scene = 0;
   for (const [index, section] of sections.entries()) {
     scene = index;
-    const run = runOf(index, section, viewport);
-    const end = viewport - lagOf(index, viewport, run);
-    if (section.bottom > end + run || index === sections.length - 1) {
+    if (section.bottom >= viewport || index === sections.length - 1) {
       break;
     }
-    if (section.bottom > end) {
-      return index + clamp((end + run - section.bottom) / run);
+    const run = runOf(index, viewport);
+    if (section.bottom > viewport - run) {
+      return index + clamp((viewport - section.bottom) / run);
     }
   }
   return scene;
@@ -69,7 +59,8 @@ export function sceneAt(sections: readonly SectionBox[], viewport: number): numb
  * as early as it is with motion, so the closing text never sits on it.
  */
 export function stillSceneOf(scene: number): number {
-  const early = Math.floor(scene) === YELLOW_SCENE ? 0.8 : 0.001;
+  // The next picture comes when its text does, and the yellow is left before the closing text.
+  const early = Math.floor(scene) === YELLOW_SCENE ? 0.8 : 0.3;
   return Math.floor(scene + early);
 }
 

@@ -123,6 +123,8 @@ invoice data in a sheet, the prices on the yellow that the sphere leaves, and th
   and turns yellow over the yellow. It carries no note about the language: the footer and the phone menu do.
 - The first screen of the home says in its first heading what is sold, then the line of the story, then where
   the prices begin with "no reembolsables", and labels the invented data "Ejemplos".
+- The scene changes between two texts, never while one is pinned: it is never the example of a package other
+  than the one being read. On a phone the next picture comes up from under the text that leaves.
 - The yellow of the prices is a plain block that arrives while the sphere grows: no scroll position shows an
   empty screen.
 - "Pausar animación" is on screen while something moves; on a phone it is only its icon, under the menu
@@ -136,8 +138,9 @@ invoice data in a sheet, the prices on the yellow that the sphere leaves, and th
 
 - `--radius-bubble` is for chat bubbles. A note under a group is an `aside` on pine 100.
 - Fonts: Archivo is self-hosted, preloaded and `font-display: swap`. Until it arrives, text is set in Arial
-  scaled to the same width (`Archivo Fallback` for text and buttons, `Archivo Display Fallback` for titles, in `base.css`), so lines do not
-  move. If the type scale or the font changes, measure the two factors again.
+  scaled to the same width (`Archivo Fallback` for text and buttons, `Archivo Display Fallback` for titles,
+  `Archivo Stage Fallback` for `.display`, in `base.css`), so lines do not move. If the type scale or the font
+  changes, measure the factors again.
 - Social card: `web/public/brand/social-share-{es,en,pt}.png` (1200x630) is made from
   `docs/brand/social-share-template.html`; change its text and screenshot it at 1200x630 for each language.
 - The dimension line (`.dimension` in `components.css`) marks only what is measured, fitted or in sequence: the

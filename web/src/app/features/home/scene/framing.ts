@@ -2,7 +2,7 @@
  * Where the whole picture stands and how large it is, from the screen and the scroll alone: beside the text on a
  * wide screen, above it on a phone, and over the whole screen for the yellow of the prices.
  */
-import { BALL_HOLDS, clamp, ease, mix, YELLOW_SCENE } from './scroll-progress';
+import { BALL_HOLDS, clamp, ease, mix, runOf, YELLOW_SCENE } from './scroll-progress';
 
 export interface Screen {
   readonly width: number;
@@ -82,7 +82,14 @@ function above(scene: number, screen: Screen): Framing {
   const from = phoneStation(k, screen);
   const to = phoneStation(k + 1, screen);
   const eased = ease(t);
-  return { side: 0, lift: mix(from.lift, to.lift, eased), size: mix(from.size, to.size, eased) };
+  const size = mix(from.size, to.size, eased);
+  // Between two texts the old one covers the top of the screen, so the next picture comes up from
+  // under it, just above its own text, and as fast as the page.
+  if (k < YELLOW_SCENE - 1) {
+    const below = (1 - f) * runOf(k, VIEW_HEIGHT);
+    return { side: 0, lift: mix(from.lift, to.lift - below, ease(clamp(f / 0.35))), size };
+  }
+  return { side: 0, lift: mix(from.lift, to.lift, eased), size };
 }
 
 function phoneStation(index: number, { width, height, textTops }: Screen): Framing {
