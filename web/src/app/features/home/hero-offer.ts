@@ -1,13 +1,15 @@
-import { Component, input } from '@angular/core';
+import { Component, inject, input, LOCALE_ID } from '@angular/core';
 import { HOME_CONTENT } from '../../content/home-content';
 import { SITE_CONTENT } from '../../content/site-content';
+import { MONTHLY_SUPPORT } from '../../core/pricing/package-catalog';
+import { formatPrice } from '../../shared/ui/price-card/package-view';
 
 /** Where the prices begin, on the first screen, with what goes beside every price. */
 @Component({
   selector: 'app-hero-offer',
   template: `
     <p>
-      <strong>{{ text.lowestPrice(price()) }}</strong>
+      <strong>{{ text.lowestPrice(price(), monthly) }}</strong>
       {{ nonRefundable }}.
     </p>
   `,
@@ -25,6 +27,7 @@ import { SITE_CONTENT } from '../../content/site-content';
 })
 export class HeroOffer {
   readonly price = input.required<string>();
+  protected readonly monthly = formatPrice(MONTHLY_SUPPORT.priceMonthly, inject(LOCALE_ID));
   protected readonly text = HOME_CONTENT.hero;
   protected readonly nonRefundable = SITE_CONTENT.pricing.packages.nonRefundable;
 }

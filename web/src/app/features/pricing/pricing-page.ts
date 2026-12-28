@@ -61,7 +61,7 @@ import { SupportReport } from './support-report';
       </nav>
     </app-page-header>
     <div class="on-yellow band offer">
-      <app-shared-terms class="container" [packages]="packages" />
+      <app-shared-terms class="container" [packages]="packages" [views]="views" />
       <div class="container packages">
         @for (view of views; track view.id) {
           <app-price-card

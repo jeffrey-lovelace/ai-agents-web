@@ -38,15 +38,21 @@
     <section [id]="act.id" data-scene>
       <div class="pin" [attr.data-fades]="$last ? '' : null">
         <div class="copy">
-          <h2 class="display">{{ act.heading }}</h2>
+          <h2 class="display">
+            <span class="kicker">{{ act.name }}</span>
+            {{ act.heading }}
+          </h2>
           <p class="lead">{{ act.text }}</p>
-          @if (act.price; as price) {
+          @if (act.view; as view) {
             <div>
               <p class="cost">
-                <strong>{{ price }}</strong>
-                <span class="once">{{ content.pricing.packages.oneTime }}</span>
+                <strong>{{ view.price }}</strong>
+                <span>{{ view.priceNote }}</span>
               </p>
-              <p class="note">{{ content.pricing.packages.nonRefundable }}.</p>
+              <p class="note">
+                {{ view.monthlyNote }}. {{ content.pricing.packages.nonRefundable }}.
+              </p>
+              <p class="note">{{ view.paysFor }}</p>
             </div>
           }
           <p class="note">{{ act.example }}</p>

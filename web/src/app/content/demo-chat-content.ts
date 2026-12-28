@@ -74,7 +74,7 @@ export const DEMO_CHAT_CONTENT = {
     restart: $localize`Empezar otra conversación`,
   },
   nextStep: {
-    text: $localize`Este agente es parte del paquete «Agente de citas»: responde por WhatsApp con los datos y la agenda de tu negocio.`,
+    text: $localize`Esto es el «Agente de citas»: responde por WhatsApp o en el chat de tu web, con los datos y el calendario de tu negocio.`,
     link: $localize`Ver el paquete y su precio`,
   },
 } as const;

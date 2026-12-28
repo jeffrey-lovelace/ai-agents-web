@@ -91,7 +91,8 @@ export class HomePage {
   protected readonly acts = (['enquiry', 'appointment', 'documents'] as const).map((id) => ({
     id,
     ...HOME_CONTENT.acts[id],
-    price: this.views.find((view) => view.id === id)?.price,
+    name: PACKAGE_TEXTS[id].name,
+    view: this.views.find((view) => view.id === id),
     question: QUESTIONS[id],
   }));
 

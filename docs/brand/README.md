@@ -122,8 +122,9 @@ invoice data in a sheet, the prices on the yellow that the sphere leaves, and th
   below 72rem. From 360px up the name stays too (the Portuguese action takes two lines). Escape, and
   focus moving on to the page, close the menu. The page on screen, or the part of the home, is underlined. On the home it lies over the story
   and turns yellow over the yellow. It carries no note about the language: the footer and the phone menu do.
-- The first screen of the home says in its first heading what is sold, then the line of the story, then where
-  the prices begin with "no reembolsables", and labels the invented data "Ejemplos".
+- The first screen of the home says in its first heading who it is for and the three tasks, then what an agent
+  is, then the price once and the price each month with "no reembolsables", and labels the invented data
+  "Ejemplos". A one-time price never stands without the monthly one.
 - The scene changes between two texts, never while one is pinned: it is never the example of a package other
   than the one being read. On a phone the next picture comes up from under the text that leaves.
 - The yellow of the prices is a plain block that arrives while the sphere grows: no scroll position shows an
@@ -182,5 +183,8 @@ In `web/src/app/shared/ui/`. Field and button styles are in `web/src/styles/comp
 Plain Spanish, with "tú", as one business owner talks to another. Write it in Spanish first, then translate it
 in the same change: plain English with an informal "you", and Brazilian Portuguese with "você". The brand name
 is not translated. Say what the agent does before how it works.
+A shop owner who never used AI must follow it. Do not sell with "automatización", "procesos",
+"integraciones", "canal", "traspaso", "alcance" or "a medida" (the brand name aside), and offer nothing that no
+package covers.
 Buttons name the action: "Enviar mensaje". Errors say what happened and what to do. No invented figures,
 customers or guarantees.

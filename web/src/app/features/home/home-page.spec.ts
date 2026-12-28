@@ -128,12 +128,19 @@ describe('HomePage', () => {
     expect(page.querySelectorAll('[data-scene]')).toHaveLength(6);
   });
 
-  it('explains how the work goes after the conditions, in four steps', () => {
+  it('explains how the work goes after the conditions, in five steps', () => {
     const page = render(ALL);
 
     const prices = page.querySelector('#prices');
     expect(prices?.textContent).toContain(SITE_CONTENT.process.intro);
-    expect(prices?.querySelectorAll('app-home-steps li')).toHaveLength(4);
+    expect(prices?.querySelectorAll('app-home-steps li')).toHaveLength(5);
+  });
+
+  it('never gives the price of the first screen without what is paid each month', () => {
+    const offer = render(ALL).querySelector('.hero app-hero-offer')?.textContent;
+
+    expect(offer).toContain('USD 550');
+    expect(offer).toContain('USD 99 al mes');
   });
 
   it('shows our own picture of the opening scene until the scene is drawn', () => {

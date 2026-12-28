@@ -38,7 +38,10 @@ describe('PricingPage', () => {
 
   it('says once, before the first request button, what is paid, when and to whom', () => {
     const shared = element.querySelector('.shared') as HTMLElement;
-    for (const { when, what } of PACKAGES_CONTENT.money) {
+    for (const { title: when, what } of [
+      PACKAGES_CONTENT.pay.monthly,
+      PACKAGES_CONTENT.pay.usage,
+    ]) {
       expect(shared.textContent).toContain(when);
       expect(shared.textContent).toContain(what);
     }
@@ -87,7 +90,15 @@ describe('PricingPage', () => {
     const shared = element.querySelector('.shared')?.textContent ?? '';
 
     expect(shared).toContain('99');
-    expect(shared).toContain('deja de funcionar');
+    expect(shared).toContain('se apaga');
+  });
+
+  it('adds up the first year of every package before the prices', () => {
+    const years = element.querySelector('.years')?.textContent ?? '';
+
+    for (const total of ['USD 1.779', 'USD 2.179', 'USD 1.639']) {
+      expect(years).toContain(total);
+    }
   });
 
   it('counts the choice of a package', () => {

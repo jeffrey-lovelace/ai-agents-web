@@ -1,5 +1,8 @@
+import { lowestPrice, MONTHLY_SUPPORT, PACKAGE_CATALOG } from '../core/pricing/package-catalog';
 import { ANSWER_TIME } from './answer-time';
 import { ContactContent } from './site-content.model';
+
+const LOWEST = lowestPrice(PACKAGE_CATALOG) ?? 0;
 
 export const CONTACT_CONTENT: ContactContent = {
   privacyNote: $localize`Usamos estos datos solo para responder tu consulta.`,
@@ -23,15 +26,15 @@ export const CONTACT_CONTENT: ContactContent = {
     items: [
       {
         question: $localize`¿Cuánto cuesta un agente?`,
-        answer: $localize`Tenemos tres paquetes con precio cerrado en dólares. Están en la página de precios. Si tu tarea no encaja en ninguno, te respondemos por escrito con el paquete que sí encaja o con un «no hacemos esto».`,
+        answer: $localize`Paquetes desde USD ${LOWEST}:price:, una sola vez, más USD ${MONTHLY_SUPPORT.priceMonthly}:monthly: al mes desde el segundo. El consumo de IA y WhatsApp se paga aparte, a esas empresas. El detalle está en la página de precios.`,
       },
       {
         question: $localize`¿Funciona con las herramientas que ya uso?`,
-        answer: $localize`Podemos conectar agendas, correo, planillas y sistemas con API. Dinos cuáles usas y te confirmamos si se puede.`,
+        answer: $localize`Con Google Calendar u Outlook (agente de citas) y con Google Sheets o Excel en línea (lectura de documentos). No se conecta a programas de ventas ni de contabilidad.`,
       },
       {
-        question: $localize`¿Qué pongo en el mensaje si quiero automatizar una tarea?`,
-        answer: $localize`Qué tarea es, quién la hace hoy, cuánto tiempo toma y qué herramientas usa. No incluyas contraseñas ni datos de tus clientes.`,
+        question: $localize`¿Qué pongo en el mensaje?`,
+        answer: $localize`A qué se dedica tu negocio, qué tarea te quita tiempo y quién la hace hoy. No incluyas contraseñas ni datos de tus clientes.`,
       },
       {
         question: $localize`¿Cómo pido ayuda con mi agente?`,

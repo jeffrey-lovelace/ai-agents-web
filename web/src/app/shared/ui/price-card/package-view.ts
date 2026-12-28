@@ -1,4 +1,7 @@
 import {
+  FIRST_YEAR_PAID_MONTHS,
+  firstYearTotal,
+  MONTHLY_SUPPORT,
   PackageId,
   PackageTerms,
   PRICE_CURRENCY,
@@ -24,6 +27,10 @@ export interface PackageView {
   readonly summary: string;
   readonly price: string;
   readonly priceNote: string;
+  /** Never shown without the price: what is paid each month after the first. */
+  readonly monthlyNote: string;
+  readonly paysFor: string;
+  readonly firstYear?: { readonly total: string; readonly sum: string; readonly usage: string };
   readonly delivery: PackageFact;
   readonly buildsOnPrevious: boolean;
   readonly facts: readonly PackageFact[];
@@ -52,6 +59,24 @@ export function lowestPriceOf(
   return prices.length ? formatPrice(Math.min(...prices), locale) : undefined;
 }
 
+function firstYearOf(
+  price: number,
+  text: PackageText,
+  content: PackagesContent,
+  locale: string,
+): NonNullable<PackageView['firstYear']> {
+  const { firstYear } = content.pay;
+  return {
+    total: formatPrice(firstYearTotal(price), locale),
+    sum: firstYear.sum(
+      formatPrice(price, locale),
+      FIRST_YEAR_PAID_MONTHS,
+      formatPrice(MONTHLY_SUPPORT.priceMonthly, locale),
+    ),
+    usage: text.usesWhatsApp ? firstYear.usageWithWhatsApp : firstYear.usage,
+  };
+}
+
 export function buildPackageView(
   terms: PackageTerms,
   text: PackageText,
@@ -71,6 +96,9 @@ export function buildPackageView(
     summary: text.summary,
     price: terms.price === null ? content.unavailable : formatPrice(terms.price, locale),
     priceNote: content.oneTime,
+    monthlyNote: content.monthlyExtra(formatPrice(MONTHLY_SUPPORT.priceMonthly, locale)),
+    paysFor: content.paysFor,
+    firstYear: terms.price === null ? undefined : firstYearOf(terms.price, text, content, locale),
     delivery,
     buildsOnPrevious: text.buildsOnPrevious ?? false,
     // Money first: what is paid once and each month decides before the scope does.

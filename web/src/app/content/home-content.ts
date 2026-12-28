@@ -5,28 +5,29 @@ import { ANSWER_TIME } from './answer-time';
 export const HOME_CONTENT = {
   hero: {
     /** Part of the first heading: what is sold, before the line of the story. */
-    kicker: $localize`Agentes de IA a la medida de tu empresa`,
+    kicker: $localize`Agentes de IA para negocios pequeños`,
     demoLink: $localize`Probar el agente`,
     pricesLink: $localize`Ver precios`,
-    lowestPrice: (price: string) => $localize`Paquetes desde ${price}:price:, pago único.`,
+    lowestPrice: (price: string, monthly: string) =>
+      $localize`Paquetes desde ${price}:price:, una sola vez, más ${monthly}:monthly: al mes para que siga funcionando. El primer mes está incluido.`,
     examples: $localize`Ejemplos`,
     answerNote: $localize`Te respondemos por correo en ${ANSWER_TIME}:answerTime: como máximo.`,
   },
   /** One act of the story for each package: what happens, what the agent does and its example. */
   acts: {
     enquiry: {
-      heading: $localize`Te preguntan. Tu agente responde.`,
-      text: $localize`Contesta con la información de tu negocio y pasa a una persona cuando no sabe.`,
-      example: $localize`Conversación de ejemplo con una clínica inventada.`,
+      heading: $localize`Un cliente pregunta a las 10 de la noche.`,
+      text: $localize`Tu agente le responde al momento, por WhatsApp o en el chat de tu web, con tus precios, horarios y servicios. Si no sabe, le dice que responderá una persona de tu equipo.`,
+      example: $localize`Ejemplo de una clínica inventada.`,
     },
     appointment: {
-      heading: $localize`Piden hora. La cita queda en tu agenda.`,
-      text: $localize`Propone horarios libres, reserva y confirma en tu calendario de Google u Outlook.`,
+      heading: $localize`Alguien quiere una cita.`,
+      text: $localize`Además de responder, muestra tus horarios libres, reserva y confirma. La cita aparece en tu Google Calendar u Outlook.`,
       example: $localize`Agenda de ejemplo.`,
     },
     documents: {
-      heading: $localize`Llega una factura. Los datos caen en tu planilla.`,
-      text: $localize`Lee un tipo de documento, hasta 15 campos, y los deja en Google Sheets o Excel en línea.`,
+      heading: $localize`Llega una factura.`,
+      text: $localize`Copia el proveedor, la fecha, el total y los demás datos que elijas (hasta 15) a tu Google Sheets o Excel en línea.`,
       example: $localize`Factura de ejemplo.`,
     },
   } satisfies Record<PackageId, { heading: string; text: string; example: string }>,
@@ -54,21 +55,22 @@ export const HOME_CONTENT = {
     total: $localize`USD 100`,
   },
   prices: {
-    heading: $localize`Precio fijo, por escrito`,
+    heading: $localize`Qué pagas exactamente`,
     terms: [
       {
-        when: $localize`Una sola vez:`,
-        what: $localize`el precio del paquete. Los pagos no son reembolsables.`,
+        when: $localize`Una vez:`,
+        what: $localize`el paquete: lo configuramos, lo conectamos, lo probamos contigo y funciona el primer mes. Los pagos no son reembolsables.`,
       },
       {
-        when: $localize`Cada mes:`,
-        what: $localize`soporte de ${MONTHLY_SUPPORT.priceMonthly}:price: USD, con el primer mes incluido. Sin soporte, el agente deja de funcionar al terminar ese mes; te avisamos ${MONTHLY_SUPPORT.stopNoticeDays}:days: días antes.`,
+        when: $localize`Cada mes, desde el segundo:`,
+        what: $localize`USD ${MONTHLY_SUPPORT.priceMonthly}:price: para que siga encendido. Sin ese pago el agente se apaga; te avisamos ${MONTHLY_SUPPORT.stopNoticeDays}:days: días antes.`,
       },
       {
-        when: $localize`Desde tu cuenta:`,
-        what: $localize`la IA, a tu proveedor, y los mensajes de WhatsApp, a Meta.`,
+        when: $localize`Según el uso:`,
+        what: $localize`la IA y los mensajes de WhatsApp, que pagas directo a esas empresas.`,
       },
     ],
+    firstYear: $localize`Primer año:`,
     monthlyLink: $localize`Ver qué pagas cada mes`,
     conditionsLink: $localize`Ver condiciones`,
   },

@@ -27,6 +27,13 @@ import {
             >{{ view.delivery.values[0] }}
           </p>
           <p class="price">{{ view.price }}</p>
+          <p class="monthly">{{ view.monthlyNote }}</p>
+          @if (view.firstYear; as year) {
+            <p class="year">
+              <strong>{{ text.firstYear }} {{ year.total }}</strong> = {{ year.sum }},
+              {{ year.usage }}.
+            </p>
+          }
         </li>
       }
     </ul>
@@ -105,6 +112,17 @@ import {
       line-height: 0.9;
       text-align: right;
       white-space: nowrap;
+    }
+
+    .monthly {
+      grid-column: 1 / -1;
+      justify-self: end;
+      font-weight: 700;
+    }
+
+    .year {
+      grid-column: 1 / -1;
+      font-size: var(--text-sm);
     }
 
     .terms {
