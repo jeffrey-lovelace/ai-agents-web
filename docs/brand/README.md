@@ -4,7 +4,8 @@ The business fits agents to each company, so the identity comes from measuring: 
 on a technical drawing, with an agent fitted exactly between its two ends. The symbol is that line inside a pine
 tile, so it reads at 16px and works as an avatar and favicon.
 
-The name "Agentes a medida" is provisional. The symbol does not depend on it.
+The name "Agentes a medida" is provisional. The symbol does not depend on it. Options for a name that works in
+the three languages: [name-options.md](name-options.md).
 
 ## Logo
 
