@@ -636,6 +636,11 @@
         <source>Los mensajes que escribe tu cliente son gratis.</source>
       </segment>
     </unit>
+    <unit id="3678091929346277627">
+      <segment>
+        <source>Cinco pasos, todo por escrito.</source>
+      </segment>
+    </unit>
     <unit id="3746618400027691515">
       <segment>
         <source>¿La información que usan ya es digital?</source>
@@ -884,11 +889,6 @@
     <unit id="4953816498018236278">
       <segment>
         <source>¿Los pasos son siempre los mismos?</source>
-      </segment>
-    </unit>
-    <unit id="4967237022519829226">
-      <segment>
-        <source>Cinco pasos. Antes de pagar puedes parar cuando quieras.</source>
       </segment>
     </unit>
     <unit id="4984245304390588542">

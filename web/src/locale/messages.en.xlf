@@ -762,6 +762,12 @@
         <target>Messages your customer writes are free.</target>
       </segment>
     </unit>
+    <unit id="3678091929346277627">
+      <segment state="translated">
+        <source>Cinco pasos, todo por escrito.</source>
+        <target>Five steps, everything in writing.</target>
+      </segment>
+    </unit>
     <unit id="3746618400027691515">
       <segment state="translated">
         <source>¿La información que usan ya es digital?</source>
@@ -1060,12 +1066,6 @@
       <segment state="translated">
         <source>¿Los pasos son siempre los mismos?</source>
         <target>Are the steps always the same?</target>
-      </segment>
-    </unit>
-    <unit id="4967237022519829226">
-      <segment state="translated">
-        <source>Cinco pasos. Antes de pagar puedes parar cuando quieras.</source>
-        <target>Five steps. Before paying you can stop whenever you like.</target>
       </segment>
     </unit>
     <unit id="4984245304390588542">

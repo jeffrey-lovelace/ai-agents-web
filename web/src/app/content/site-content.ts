@@ -93,7 +93,7 @@ export const SITE_CONTENT: SiteContent = {
   },
   process: {
     heading: $localize`Cómo trabajamos`,
-    intro: $localize`Cinco pasos. Antes de pagar puedes parar cuando quieras.`,
+    intro: $localize`Cinco pasos, todo por escrito.`,
     steps: [
       {
         name: $localize`Nos escribes`,
