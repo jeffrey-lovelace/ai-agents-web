@@ -138,7 +138,7 @@ nav .button.here {
 }
 
 /* A phone keeps the name, the two ways forward and the menu on one row from 360px up. */
-@media (max-width: 26rem) {
+@media (max-width: 27rem) {
   header {
     column-gap: var(--space-1);
     padding-inline: var(--space-3);
