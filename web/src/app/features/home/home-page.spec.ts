@@ -99,4 +99,21 @@ describe('HomePage', () => {
     expect(page.querySelectorAll('h1')).toHaveLength(1);
     expect(page.querySelectorAll('[data-scene]')).toHaveLength(6);
   });
+
+  it('explains how the work goes after the conditions, in four steps', () => {
+    const page = render(ALL);
+
+    const prices = page.querySelector('#prices');
+    expect(prices?.textContent).toContain(SITE_CONTENT.process.intro);
+    expect(prices?.querySelectorAll('app-home-steps li')).toHaveLength(4);
+  });
+
+  it('shows our own picture of the opening scene until the scene is drawn', () => {
+    const page = render(ALL);
+
+    const image = page.querySelector('.hero app-opening-still img');
+    expect(image?.getAttribute('src')).toBe('/scene/opening-phone-es.webp');
+    expect(image?.getAttribute('alt')).toBe('');
+    expect(image?.getAttribute('width')).toBe('585');
+  });
 });

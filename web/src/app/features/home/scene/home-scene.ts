@@ -15,16 +15,17 @@ import {
 } from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { AgentFigure } from './agent-figure';
+import { frameScene, Screen, WIDE } from './framing';
 import { PieceArt } from './piece-art';
 import { PieceMesh } from './piece-mesh';
 import { PieceMotion } from './piece-motion';
 import { SceneFrame, SceneRequest, SceneView } from './scene-contract';
 import { BOOKED_SLOT_INDEX, planPieces } from './scene-layout';
-import { clamp, ease, mix } from './scroll-progress';
+import { clamp } from './scroll-progress';
 
-/** Pieces built in each idle period. */
-const BATCH = 4;
-const WIDE = 820;
+/** Pieces built, and uploaded, in each idle period. */
+const BATCH = 2;
+const UPLOAD_BATCH = 8;
 
 /** The Three.js scene of the home page. */
 export class HomeScene implements SceneView {
@@ -40,20 +41,25 @@ export class HomeScene implements SceneView {
   private readonly marked: Color;
   private agent?: AgentFigure;
   private environment?: WebGLRenderTarget;
-  private width = 1;
-  private height = 1;
+  private screen: Screen = { width: 1, height: 1, textTops: [] };
+  /** On a phone the scene is drawn with less: it is small there and the processor is slower. */
+  private readonly compact: boolean;
 
   private constructor(
     private readonly renderer: WebGLRenderer,
     private readonly request: SceneRequest,
   ) {
-    const { palette } = request;
+    const { palette, compact } = request;
+    this.compact = compact;
     this.white = new Color(palette.white);
     this.marked = new Color(palette.tape).multiplyScalar(0.62);
+    // Asking for the compiler log waits for each shader: our materials are the library's own.
+    renderer.debug.checkShaderErrors = false;
     renderer.toneMapping = NeutralToneMapping;
-    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.enabled = !compact;
     renderer.shadowMap.type = PCFSoftShadowMap;
-    this.scene.background = new Color(palette.pine);
+    // A clear color is not tone mapped, so it is exactly the pine of the page around the canvas.
+    renderer.setClearColor(palette.pine);
     this.scene.fog = new Fog(palette.pine, 12, 22);
     this.scene.environmentIntensity = 0.55;
     this.camera.position.z = 12;
@@ -75,9 +81,8 @@ export class HomeScene implements SceneView {
     return view;
   }
 
-  resize(width: number, height: number, pixelRatio: number): void {
-    this.width = width;
-    this.height = height;
+  resize(width: number, height: number, pixelRatio: number, textTops: readonly number[]): void {
+    this.screen = { width, height, textTops };
     this.renderer.setPixelRatio(pixelRatio);
     this.renderer.setSize(width, height, false);
     this.camera.aspect = width / height;
@@ -97,7 +102,7 @@ export class HomeScene implements SceneView {
       k,
       f,
       time,
-      wide: this.width > WIDE,
+      wide: this.screen.width > WIDE,
       textEdge: (this.camera.aspect * 3.78 * 0.14 - side) / size,
       pointer: pointer ? this.pointer : null,
     };
@@ -120,17 +125,20 @@ export class HomeScene implements SceneView {
     await idle();
     const generator = new PMREMGenerator(this.renderer);
     const room = new RoomEnvironment();
-    this.environment = generator.fromScene(room, 0.04);
+    await idle();
+    this.environment = generator.fromScene(room, 0.04, 0.1, 100, {
+      size: this.compact ? 64 : 128,
+    });
     this.scene.environment = this.environment.texture;
     room.dispose();
     generator.dispose();
-    const art = new PieceArt(labels, palette);
+    const art = new PieceArt(labels, palette, this.compact ? 150 : 240);
     const plans = planPieces(labels.chat.map((lines) => lines.length));
     for (const [index, plan] of plans.entries()) {
       if (index % BATCH === 0) {
         await idle();
       }
-      const piece = new PieceMesh(plan, palette, art);
+      const piece = new PieceMesh(plan, palette, art, this.compact);
       if (plan.kind === 'slot' && plan.index === BOOKED_SLOT_INDEX) {
         piece.body.material.toneMapped = false;
       }
@@ -141,10 +149,24 @@ export class HomeScene implements SceneView {
       this.world.add(piece.object);
     }
     await idle();
-    this.agent = new AgentFigure(palette);
+    this.agent = new AgentFigure(palette, this.compact);
     this.world.add(this.agent.object);
     await idle();
     await this.renderer.compileAsync(this.scene, this.camera);
+    await this.upload();
+  }
+
+  /** Sends the geometry to the graphics card a few pieces at a time, before the first frame is shown. */
+  private async upload(): Promise<void> {
+    const { idle } = this.request;
+    this.pieces.forEach((piece) => (piece.object.visible = false));
+    for (let from = 0; from < this.pieces.length; from += UPLOAD_BATCH) {
+      await idle();
+      this.pieces
+        .slice(from, from + UPLOAD_BATCH)
+        .forEach((piece) => (piece.object.visible = true));
+      this.renderer.render(this.scene, this.camera);
+    }
   }
 
   private addLights(): void {
@@ -167,18 +189,10 @@ export class HomeScene implements SceneView {
     this.scene.add(this.sun, rim);
   }
 
-  /** Beside the text on wide screens and above it on phones. */
   private place(scene: number, time: number): { side: number; size: number } {
-    const wide = this.width > WIDE;
-    const ratio = this.width / this.height;
-    const middle = clamp((scene - 3.35) / 0.5);
-    const closing = ease(clamp(scene - 4));
-    const side = wide
-      ? mix(ratio * (1.95 - 0.42 * clamp(1 - Math.abs(scene - 3))), 0, ease(middle))
-      : 0;
-    const size = wide ? clamp(ratio / 1.55, 0.72, 1.08) : clamp(ratio * 1.28, 0.5, 0.8);
-    this.world.position.set(side, wide ? mix(0, 1.6, closing) : mix(1.45, 1.1, ease(middle)), 0);
-    this.world.scale.setScalar(size * (wide ? mix(1, 0.66, closing) : 1));
+    const { side, lift, size } = frameScene(scene, this.screen);
+    this.world.position.set(side, lift, 0);
+    this.world.scale.setScalar(size);
     this.world.rotation.set(
       -this.eased.y * 0.07,
       this.eased.x * 0.13 + Math.sin(time * 0.35) * 0.03,

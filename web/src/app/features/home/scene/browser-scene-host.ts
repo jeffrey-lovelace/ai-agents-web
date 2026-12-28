@@ -30,6 +30,14 @@ export class BrowserSceneHost implements SceneHost {
     );
   }
 
+  textTops(): readonly number[] {
+    return Array.from(this.story.querySelectorAll<HTMLElement>('[data-scene]'), (section) => {
+      const copy = section.querySelector<HTMLElement>('.pin > .copy');
+      // The prices have no pinned text: nothing limits the scene there.
+      return copy ? copy.offsetTop : this.window.innerHeight;
+    });
+  }
+
   hidden(): boolean {
     return this.window.document.hidden;
   }

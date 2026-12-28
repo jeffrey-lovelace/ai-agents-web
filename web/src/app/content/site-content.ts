@@ -108,6 +108,28 @@ export const SITE_CONTENT: SiteContent = {
       examples: [$localize`Agenda y correo`, $localize`Planillas`, $localize`Sistemas con API`],
     },
   ],
+  process: {
+    heading: $localize`Cómo trabajamos`,
+    intro: $localize`Cuatro pasos, y puedes parar después de cualquiera.`,
+    steps: [
+      {
+        name: $localize`Mensaje`,
+        detail: $localize`Nos escribes qué tarea es, quién la hace hoy y qué herramientas usa.`,
+      },
+      {
+        name: $localize`Respuesta`,
+        detail: $localize`Recibes por escrito el paquete que encaja, con su alcance, plazo y precio.`,
+      },
+      {
+        name: $localize`Prueba`,
+        detail: $localize`Tu equipo usa el agente con casos reales y ajustamos lo necesario.`,
+      },
+      {
+        name: $localize`Puesta en marcha`,
+        detail: $localize`El agente entra a trabajar y acompañamos el arranque.`,
+      },
+    ],
+  },
   firstTask: FIRST_TASK_CONTENT,
   demos: [
     {

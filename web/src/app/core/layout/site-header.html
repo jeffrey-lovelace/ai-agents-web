@@ -1,4 +1,4 @@
-<app-language-picker class="container wide-only" />
+<app-language-picker class="container wide-only" [note]="false" />
 
 <header class="container">
   <a class="brand" [routerLink]="'home' | pageLink" (click)="closeMenu()">
@@ -81,6 +81,6 @@
       >{{ content.callToAction.label }}</a
     >
     <app-language-picker class="narrow-only" />
-    <app-language-picker class="in-row" />
+    <app-language-picker class="in-row" [note]="false" />
   </nav>
 </header>

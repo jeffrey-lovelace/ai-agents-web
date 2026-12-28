@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
 import { LANGUAGE_NAMES } from '../../content/multilingual-content';
 import { SITE_CONTENT } from '../../content/site-content';
 import { CHOSEN_LANGUAGE_KEY, LANGUAGE } from '../i18n/language';
@@ -31,7 +31,7 @@ import { currentPage } from '../routing/current-page';
         }
       </ul>
     </nav>
-    @if (page()) {
+    @if (note() && page()) {
       <p>{{ content.note }}</p>
     }
   `,
@@ -82,6 +82,8 @@ import { currentPage } from '../routing/current-page';
 export class LanguagePicker {
   private readonly language = inject(LANGUAGE);
   protected readonly content = SITE_CONTENT.languagePicker;
+  /** False in the header bar, where the footer says it instead. */
+  readonly note = input(true);
 
   private readonly page = currentPage();
 

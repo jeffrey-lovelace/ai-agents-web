@@ -25,6 +25,8 @@ import { GuideInvitation } from '../../shared/ui/guide-invitation/guide-invitati
 import { PackageView, publishedViews } from '../../shared/ui/price-card/package-view';
 import { HomePrices } from './home-prices';
 import { HomeStage } from './home-stage';
+import { HomeSteps } from './home-steps';
+import { OpeningStill } from './opening-still';
 
 const PRICES_SECTION = 'prices';
 
@@ -44,7 +46,16 @@ const QUESTIONS: Partial<Record<PackageId, string>> = {
 
 @Component({
   selector: 'app-home-page',
-  imports: [Button, GuideInvitation, HomePrices, HomeStage, PageLinkPipe, RouterLink],
+  imports: [
+    Button,
+    GuideInvitation,
+    HomePrices,
+    HomeStage,
+    HomeSteps,
+    OpeningStill,
+    PageLinkPipe,
+    RouterLink,
+  ],
   templateUrl: './home-page.html',
   styleUrl: './home-page.css',
 })

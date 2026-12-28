@@ -4,6 +4,9 @@
 <div #story class="story" [class.tall]="!stage.failed()" [class.live]="stage.live()">
   <section class="hero" data-scene>
     <div class="pin">
+      @if (!stage.live()) {
+        <app-opening-still />
+      }
       <div class="copy">
         <h1>{{ content.pages.home.heading }}</h1>
         <p class="lead">{{ content.pages.home.intro }}</p>
@@ -54,6 +57,7 @@
     @if (views.length) {
       <app-home-prices [views]="views" />
     }
+    <app-home-steps />
   </section>
 
   <section class="end" id="contact" data-scene>

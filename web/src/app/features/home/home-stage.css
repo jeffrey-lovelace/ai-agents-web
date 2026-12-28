@@ -11,7 +11,6 @@ canvas,
 canvas {
   z-index: 0;
   opacity: 0;
-  transition: opacity var(--transition);
 }
 
 canvas.drawn {
@@ -62,7 +61,7 @@ canvas.drawn {
  */
 @media (max-width: 51.25rem) {
   .pause {
-    top: 4.75rem;
+    top: 4.5rem;
     bottom: auto;
     justify-content: center;
     width: 2.75rem;

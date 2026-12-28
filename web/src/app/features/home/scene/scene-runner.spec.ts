@@ -49,6 +49,10 @@ class FakeHost implements SceneHost {
     ];
   }
 
+  textTops(): readonly number[] {
+    return [400, 420];
+  }
+
   hidden(): boolean {
     return this.isHidden;
   }

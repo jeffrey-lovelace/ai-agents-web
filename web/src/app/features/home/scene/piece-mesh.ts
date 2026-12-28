@@ -16,8 +16,6 @@ import { PieceArt } from './piece-art';
 import { PiecePlan } from './scene-layout';
 import { ScenePalette } from './scene-contract';
 
-/** Pixels of texture for each unit of the scene. */
-const TEXELS = 260;
 const RADIUS: Readonly<Record<PiecePlan['kind'], number>> = {
   chat: 0.2,
   slot: 0.16,
@@ -40,6 +38,7 @@ export class PieceMesh {
     readonly plan: PiecePlan,
     palette: ScenePalette,
     art: PieceArt,
+    private readonly compact: boolean,
   ) {
     const depth = DEPTH[plan.kind] ?? 0.14;
     this.body = new Mesh(
@@ -107,8 +106,8 @@ export class PieceMesh {
       bevelEnabled: true,
       bevelThickness: 0.03,
       bevelSize: 0.03,
-      bevelSegments: 4,
-      curveSegments: 10,
+      bevelSegments: this.compact ? 2 : 4,
+      curveSegments: this.compact ? 5 : 10,
     });
     geometry.translate(0, 0, -depth / 2);
     return geometry;
@@ -117,16 +116,16 @@ export class PieceMesh {
   private printed(art: PieceArt): Mesh<PlaneGeometry, MeshBasicMaterial> {
     const [width, height] = this.plan.size;
     const canvas = document.createElement('canvas');
-    canvas.width = width * TEXELS;
-    canvas.height = height * TEXELS;
+    canvas.width = width * art.texels;
+    canvas.height = height * art.texels;
     const pen = canvas.getContext('2d');
     if (pen) {
-      pen.scale(TEXELS, TEXELS);
+      pen.scale(art.texels, art.texels);
       art.paint(pen, this.plan);
     }
     const map = new CanvasTexture(canvas);
     map.colorSpace = SRGBColorSpace;
-    map.anisotropy = 8;
+    map.anisotropy = 4;
     return new Mesh(
       new PlaneGeometry(width, height),
       new MeshBasicMaterial({ map, transparent: true, toneMapped: false }),

@@ -120,6 +120,12 @@
         <target>Enviando</target>
       </segment>
     </unit>
+    <unit id="1367508110470079463">
+      <segment state="translated">
+        <source>Nos escribes qué tarea es, quién la hace hoy y qué herramientas usa.</source>
+        <target>Você nos escreve qual é a tarefa, quem a faz hoje e quais ferramentas usa.</target>
+      </segment>
+    </unit>
     <unit id="1389103853424686943">
       <segment state="translated">
         <source>Cobra Meta</source>
@@ -220,6 +226,12 @@
       <segment state="translated">
         <source><ph id="0" equiv="days" disp="days"/> días hábiles desde el formulario completo</source>
         <target><ph id="0" equiv="days" disp="days"/> dias úteis a partir do formulário completo</target>
+      </segment>
+    </unit>
+    <unit id="1754811314617690150">
+      <segment state="translated">
+        <source>Recibes por escrito el paquete que encaja, con su alcance, plazo y precio.</source>
+        <target>Você recebe por escrito o pacote que se encaixa, com escopo, prazo e preço.</target>
       </segment>
     </unit>
     <unit id="1754912279391979500">
@@ -600,6 +612,12 @@
         <target>Revisado em 17 de dezembro de 2026.</target>
       </segment>
     </unit>
+    <unit id="3269194279178074315">
+      <segment state="translated">
+        <source>Cuatro pasos, y puedes parar después de cualquiera.</source>
+        <target>Quatro passos, e você pode parar depois de qualquer um.</target>
+      </segment>
+    </unit>
     <unit id="3279361939339881718">
       <segment state="translated">
         <source>Lunes</source>
@@ -736,6 +754,12 @@
       <segment state="translated">
         <source>¿La información que usan ya es digital?</source>
         <target>A informação que vocês usam já é digital?</target>
+      </segment>
+    </unit>
+    <unit id="380958080870334267">
+      <segment state="translated">
+        <source>El agente entra a trabajar y acompañamos el arranque.</source>
+        <target>O agente começa a trabalhar e acompanhamos o início.</target>
       </segment>
     </unit>
     <unit id="3853796394400474449">
@@ -928,6 +952,12 @@
       <segment state="translated">
         <source>Pasar datos entre planillas</source>
         <target>Passar dados entre planilhas</target>
+      </segment>
+    </unit>
+    <unit id="4715305147770158991">
+      <segment state="translated">
+        <source>Tu equipo usa el agente con casos reales y ajustamos lo necesario.</source>
+        <target>Sua equipe usa o agente com casos reais e ajustamos o que for preciso.</target>
       </segment>
     </unit>
     <unit id="47238868555437265">
@@ -1842,6 +1872,12 @@
         <target>Horas de alterações usadas</target>
       </segment>
     </unit>
+    <unit id="8280124176344036529">
+      <segment state="translated">
+        <source>Prueba</source>
+        <target>Teste</target>
+      </segment>
+    </unit>
     <unit id="8283388356480428932">
       <segment state="translated">
         <source><ph id="0" equiv="price" disp="MONTHLY_SUPPORT.priceMonthly"/> USD al mes</source>
@@ -1884,6 +1920,12 @@
         <target>Uma forma de pagamento no provedor de IA</target>
       </segment>
     </unit>
+    <unit id="8569976324408723311">
+      <segment state="translated">
+        <source>Cómo trabajamos</source>
+        <target>Como trabalhamos</target>
+      </segment>
+    </unit>
     <unit id="8577250963792694837">
       <segment state="translated">
         <source>Pedir un ajuste al informe</source>
@@ -1902,10 +1944,22 @@
         <target>As informações do seu negócio</target>
       </segment>
     </unit>
+    <unit id="8587719824058864319">
+      <segment state="translated">
+        <source>Respuesta</source>
+        <target>Resposta</target>
+      </segment>
+    </unit>
     <unit id="8643680036781781676">
       <segment state="translated">
         <source>El proveedor de IA que elijas, directamente a tu cuenta.</source>
         <target>O provedor de IA que você escolher, diretamente na sua conta.</target>
+      </segment>
+    </unit>
+    <unit id="864734266536137303">
+      <segment state="translated">
+        <source>Puesta en marcha</source>
+        <target>Implantação</target>
       </segment>
     </unit>
     <unit id="865904880487429810">

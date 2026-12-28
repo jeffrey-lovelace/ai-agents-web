@@ -9,7 +9,7 @@ export interface SceneFrame {
 }
 
 export interface SceneView {
-  resize(width: number, height: number, pixelRatio: number): void;
+  resize(width: number, height: number, pixelRatio: number, textTops: readonly number[]): void;
   draw(frame: SceneFrame): void;
   dispose(): void;
 }
@@ -45,6 +45,8 @@ export interface SceneRequest {
   readonly canvas: HTMLCanvasElement;
   readonly palette: ScenePalette;
   readonly labels: SceneLabels;
+  /** A narrow screen: smaller textures, simpler shapes and no shadows. */
+  readonly compact: boolean;
   /** Waits until the browser is free, so the setup never blocks for long. */
   readonly idle: () => Promise<void>;
 }

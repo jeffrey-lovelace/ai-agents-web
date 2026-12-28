@@ -9,6 +9,9 @@ export interface SectionBox {
 
 /** The section of the prices, where the sphere fills the screen. */
 export const YELLOW_SCENE = 4;
+/** How far into the change the sphere has grown over the whole screen, and until when it stays so. */
+export const BALL_FULL = 0.86;
+export const BALL_HOLDS = 0.38;
 
 export function clamp(value: number, min = 0, max = 1): number {
   return Math.min(max, Math.max(min, value));
@@ -58,9 +61,10 @@ export function floodAt(scene: number): number {
   const index = Math.min(YELLOW_SCENE, Math.floor(scene));
   const t = scene - index;
   if (index === YELLOW_SCENE - 1) {
-    return clamp((t - 0.72) / 0.2);
+    // Only over a screen that the sphere already covers: a half yellow over pine is a dirty green.
+    return clamp((t - BALL_FULL - 0.01) / 0.1);
   }
-  return index === YELLOW_SCENE ? 1 - clamp((t - 0.2) / 0.18) : 0;
+  return index === YELLOW_SCENE ? 1 - clamp((t - 0.2) / (BALL_HOLDS - 0.2)) : 0;
 }
 
 /** The text of the last act leaves before the sphere reaches it. */

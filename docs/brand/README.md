@@ -115,9 +115,15 @@ invoice data in a sheet, the prices on the yellow that the sphere leaves, and th
 - Buttons are pills. On pine the main one is yellow and the other is outlined in pine 100.
 - Text never shares its place with a piece: on the left of a wide screen, under the scene on a phone.
 - The header stays on screen, pine or yellow like what is behind it, with the section on screen underlined.
+  It carries no note about the language: the footer and the phone menu say that the choice is kept.
   On a phone "Precios" and "Escríbenos" are beside the menu button.
-- "Pausar animación" is on screen while something moves; on a phone it is only its icon, with the label read
-  out. The choice lasts for the visit.
+- "Pausar animación" is on screen while something moves; on a phone it is only its icon, under the menu
+  button, with the label read out. The choice lasts for the visit. No piece of an act may end up under it.
+- After the conditions, on the yellow, "Cómo trabajamos" says the four steps along a dimension line.
+- Before the canvas draws, and where it cannot, the first screen shows `app-opening-still`: WebP pictures of
+  our own render in `web/public/scene/`, one per language for wide and for phones (740x800 and 585x705).
+  Remake them when the opening scene or its words change: pause the scene, hide everything but the canvas and
+  screenshot it at 1280x800 (keep the right 740px) and at 390x844 at 1.5x (keep the top 470px).
 - Without the scene, and with reduced motion, see [ADR 11](../adr/0011-three-and-lenis-on-the-home-page.md).
 
 - `--radius-bubble` is for chat bubbles and question chips. A note under a group is an `aside` on pine 100.

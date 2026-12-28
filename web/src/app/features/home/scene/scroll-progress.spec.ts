@@ -45,7 +45,7 @@ describe('scroll progress', () => {
   it('covers the canvas in yellow only around the prices', () => {
     expect(floodAt(0)).toBe(0);
     expect(floodAt(3.5)).toBe(0);
-    expect(floodAt(3.95)).toBe(1);
+    expect(floodAt(3.98)).toBe(1);
     expect(floodAt(4)).toBe(1);
     expect(floodAt(4.5)).toBe(0);
     expect(floodAt(5)).toBe(0);

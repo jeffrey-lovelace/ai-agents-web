@@ -101,6 +101,11 @@
         <source>Enviando</source>
       </segment>
     </unit>
+    <unit id="1367508110470079463">
+      <segment>
+        <source>Nos escribes qué tarea es, quién la hace hoy y qué herramientas usa.</source>
+      </segment>
+    </unit>
     <unit id="1389103853424686943">
       <segment>
         <source>Cobra Meta</source>
@@ -184,6 +189,11 @@
     <unit id="1752795784288461985">
       <segment>
         <source><ph id="0" equiv="days" disp="days"/> días hábiles desde el formulario completo</source>
+      </segment>
+    </unit>
+    <unit id="1754811314617690150">
+      <segment>
+        <source>Recibes por escrito el paquete que encaja, con su alcance, plazo y precio.</source>
       </segment>
     </unit>
     <unit id="1754912279391979500">
@@ -501,6 +511,11 @@
         <source>Revisado el 17 de diciembre de 2026.</source>
       </segment>
     </unit>
+    <unit id="3269194279178074315">
+      <segment>
+        <source>Cuatro pasos, y puedes parar después de cualquiera.</source>
+      </segment>
+    </unit>
     <unit id="3279361939339881718">
       <segment>
         <source>Lunes</source>
@@ -614,6 +629,11 @@
     <unit id="3746618400027691515">
       <segment>
         <source>¿La información que usan ya es digital?</source>
+      </segment>
+    </unit>
+    <unit id="380958080870334267">
+      <segment>
+        <source>El agente entra a trabajar y acompañamos el arranque.</source>
       </segment>
     </unit>
     <unit id="3853796394400474449">
@@ -774,6 +794,11 @@
     <unit id="4714133398742115269">
       <segment>
         <source>Pasar datos entre planillas</source>
+      </segment>
+    </unit>
+    <unit id="4715305147770158991">
+      <segment>
+        <source>Tu equipo usa el agente con casos reales y ajustamos lo necesario.</source>
       </segment>
     </unit>
     <unit id="47238868555437265">
@@ -1536,6 +1561,11 @@
         <source>Horas de cambios usadas</source>
       </segment>
     </unit>
+    <unit id="8280124176344036529">
+      <segment>
+        <source>Prueba</source>
+      </segment>
+    </unit>
     <unit id="8283388356480428932">
       <segment>
         <source><ph id="0" equiv="price" disp="MONTHLY_SUPPORT.priceMonthly"/> USD al mes</source>
@@ -1571,6 +1601,11 @@
         <source>Un método de pago en el proveedor de IA</source>
       </segment>
     </unit>
+    <unit id="8569976324408723311">
+      <segment>
+        <source>Cómo trabajamos</source>
+      </segment>
+    </unit>
     <unit id="8577250963792694837">
       <segment>
         <source>Pedir un ajuste al informe</source>
@@ -1586,9 +1621,19 @@
         <source>La información de tu negocio</source>
       </segment>
     </unit>
+    <unit id="8587719824058864319">
+      <segment>
+        <source>Respuesta</source>
+      </segment>
+    </unit>
     <unit id="8643680036781781676">
       <segment>
         <source>El proveedor de IA que elijas, directamente a tu cuenta.</source>
+      </segment>
+    </unit>
+    <unit id="864734266536137303">
+      <segment>
+        <source>Puesta en marcha</source>
       </segment>
     </unit>
     <unit id="865904880487429810">

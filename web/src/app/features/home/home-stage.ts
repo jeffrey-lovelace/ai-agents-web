@@ -13,6 +13,7 @@ import { HOME_CONTENT } from '../../content/home-content';
 import { HeaderState } from '../../core/layout/header-state';
 import { Icon } from '../../shared/ui/icon/icon';
 import { BrowserSceneHost } from './scene/browser-scene-host';
+import { WIDE } from './scene/framing';
 import { SCENE_LOADER } from './scene/scene-loader';
 import { SceneRunner } from './scene/scene-runner';
 import { scenePalette, sceneLabels } from './scene/scene-texts';
@@ -93,9 +94,11 @@ export class HomeStage {
       return;
     }
     const canvas = this.canvas().nativeElement;
+    const compact = window.innerWidth <= WIDE;
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.calm.set(calm);
     try {
+      await this.loaded();
       await this.idle();
       const bundle = await this.loader();
       await document.fonts?.load("600 20px 'Archivo Variable'");
@@ -103,6 +106,7 @@ export class HomeStage {
         canvas,
         palette: scenePalette(getComputedStyle(document.documentElement)),
         labels: sceneLabels(),
+        compact,
         idle: () => this.idle(),
       });
       // The first frame uploads everything, so it gets a task of its own.
@@ -161,6 +165,17 @@ export class HomeStage {
     } catch {
       return false;
     }
+  }
+
+  /** The page and all it needs to be read come first. */
+  private loaded(): Promise<void> {
+    return new Promise((resolve) => {
+      if (document.readyState === 'complete') {
+        resolve();
+      } else {
+        window.addEventListener('load', () => resolve(), { once: true });
+      }
+    });
   }
 
   private idle(): Promise<void> {

@@ -9,7 +9,7 @@ import {
 } from 'three';
 import { AGENT_PATH } from './scene-layout';
 import { ScenePalette } from './scene-contract';
-import { clamp, ease, mix } from './scroll-progress';
+import { BALL_FULL, BALL_HOLDS, clamp, ease, mix } from './scroll-progress';
 
 /** The sphere of the logo, which is the agent, between its two posts. */
 export class AgentFigure {
@@ -21,10 +21,10 @@ export class AgentFigure {
   private readonly places = AGENT_PATH.map((stop) => new Vector3(...stop.position));
   private readonly color: Color;
 
-  constructor(palette: ScenePalette) {
+  constructor(palette: ScenePalette, compact: boolean) {
     this.color = new Color(palette.tape);
     this.ball = new Mesh(
-      new SphereGeometry(1, 96, 64),
+      compact ? new SphereGeometry(1, 56, 40) : new SphereGeometry(1, 96, 64),
       new MeshPhysicalMaterial({
         color: this.color,
         roughness: 0.2,
@@ -60,7 +60,9 @@ export class AgentFigure {
   }
 
   private moveBall(k: number, f: number, time: number, scene: number): void {
-    const eased = ease(f);
+    const travel =
+      k === 3 ? clamp(f / BALL_FULL) : k === 4 ? clamp((f - BALL_HOLDS) / (1 - BALL_HOLDS)) : f;
+    const eased = ease(travel);
     const grows = k === 3 ? eased * eased : k === 4 ? 1 - (1 - eased) ** 2 : eased;
     this.ball.position.lerpVectors(this.places[k], this.places[k + 1], eased);
     if ((k === 0 && f < 0.02) || (k === 4 && f > 0.98)) {
@@ -81,10 +83,12 @@ export class AgentFigure {
   private paintBall(k: number, f: number): void {
     const eased = ease(f);
     const material = this.ball.material;
+    // Flat for as long as it covers the screen, so that it is the same yellow as the page.
+    const leaving = ease(clamp((f - BALL_HOLDS) / (1 - BALL_HOLDS)));
     material.emissiveIntensity =
-      k === 3 ? mix(0.12, 1, eased) : k === 4 ? mix(1, 0.12, eased) : 0.12;
+      k === 3 ? mix(0.12, 1, eased) : k === 4 ? mix(1, 0.12, leaving) : 0.12;
     const lit =
-      k === 3 ? 1 - ease(clamp(f * 1.3 - 0.25)) : k === 4 ? ease(clamp(f * 1.5 - 0.3)) : 1;
+      k === 3 ? 1 - ease(clamp(f * 1.5 - 0.27)) : k === 4 ? ease(clamp(f * 1.5 - 0.55)) : 1;
     material.color.copy(this.color).multiplyScalar(lit);
     material.envMapIntensity = material.clearcoat = material.specularIntensity = lit;
   }

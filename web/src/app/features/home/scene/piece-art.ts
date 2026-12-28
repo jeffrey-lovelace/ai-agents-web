@@ -9,6 +9,8 @@ export class PieceArt {
   constructor(
     private readonly labels: SceneLabels,
     private readonly palette: ScenePalette,
+    /** Pixels of texture for each unit of the scene. */
+    readonly texels: number,
   ) {}
 
   paint(pen: CanvasRenderingContext2D, piece: PiecePlan): void {

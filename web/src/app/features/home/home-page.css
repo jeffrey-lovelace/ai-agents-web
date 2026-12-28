@@ -28,7 +28,10 @@ h2 {
   z-index: 2;
 }
 
-/* Without the scene, and without scripts, the story is a plain page: one section after another. */
+/*
+ * Without the scene, and without scripts, the story is a plain page: the opening picture, the three acts side
+ * by side on a wide screen, the prices and the way to write to us.
+ */
 .pin {
   display: flex;
   flex-direction: column;
@@ -37,8 +40,44 @@ h2 {
 }
 
 .hero .pin {
+  position: relative;
+  isolation: isolate;
   min-height: 100svh;
   padding-top: 6rem;
+}
+
+@media (min-height: 36rem) {
+  .hero .pin {
+    justify-content: flex-end;
+  }
+}
+
+@media (min-width: 51.3125rem) {
+  .story {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .hero,
+  .prices,
+  .end {
+    grid-column: 1 / -1;
+  }
+
+  .hero .pin {
+    justify-content: center;
+  }
+
+  :where(section:not(.hero, .prices, .end)) .pin {
+    justify-content: flex-start;
+    height: 100%;
+    padding: var(--space-12) var(--space-6);
+    border-top: 1px solid var(--color-pine-700);
+  }
+
+  :where(section:not(.hero, .prices, .end)) h2 {
+    font-size: var(--text-2xl);
+  }
 }
 
 .copy {
@@ -135,6 +174,18 @@ app-guide-invitation {
  * height is set here, from the first paint, so nothing moves when the scene arrives.
  */
 @media (scripting: enabled) and (min-height: 36rem) {
+  .story.tall {
+    display: block;
+  }
+
+  :where(.tall) h2 {
+    font-size: var(--text-stage);
+  }
+
+  .tall .pin {
+    border-top: 0;
+  }
+
   .tall section:not(.prices) {
     height: 150lvh;
   }
@@ -229,5 +280,20 @@ app-guide-invitation {
     z-index: -1;
     inset: -3rem 0 -9vh;
     background: linear-gradient(transparent, var(--color-pine-900) 3rem);
+  }
+}
+
+/* A short phone: smaller text leaves the scene room above it. */
+@media (scripting: enabled) and (min-height: 36rem) and (max-height: 44rem) and (max-width: 51.25rem) {
+  :where(.tall) h2 {
+    font-size: 1.875rem;
+  }
+
+  .tall .copy {
+    gap: var(--space-2);
+  }
+
+  .tall .lead {
+    font-size: var(--text-sm);
   }
 }

@@ -251,6 +251,11 @@ export interface SiteContent {
   readonly pages: Readonly<Record<PageKey, PageContent>>;
   readonly languagePicker: { readonly label: string; readonly note: string };
   readonly services: readonly ServiceContent[];
+  readonly process: {
+    readonly heading: string;
+    readonly intro: string;
+    readonly steps: readonly ProcessStep[];
+  };
   readonly firstTask: FirstTaskContent;
   readonly demos: readonly DemoContent[];
   readonly pricing: {

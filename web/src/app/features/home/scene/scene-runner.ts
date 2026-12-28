@@ -8,6 +8,8 @@ export interface SceneHost {
   cancelFrame(handle: number): void;
   viewport(): { width: number; height: number; canvasHeight: number; pixelRatio: number };
   sections(): readonly SectionBox[];
+  /** Where the text of each section begins while it is pinned, from the top of the screen. */
+  textTops(): readonly number[];
   hidden(): boolean;
   /** Calls back on every change of size, scroll, pointer or visibility. Returns how to stop. */
   watch(listener: SceneListener): () => void;
@@ -58,7 +60,7 @@ export class SceneRunner implements SceneListener {
 
   resized(): void {
     const { width, canvasHeight } = this.host.viewport();
-    this.view.resize(width, canvasHeight, this.governor.pixelRatio);
+    this.view.resize(width, canvasHeight, this.governor.pixelRatio, this.host.textTops());
     this.stale = true;
   }
 

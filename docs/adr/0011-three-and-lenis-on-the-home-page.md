@@ -17,7 +17,9 @@ dependency. Both libraries are in one lazy chunk, `features/home/scene/`, that o
   builds the scene. Nothing waits for it.
 - Cost: about 143 kB gzip (559 kB minified). The initial bundle does not grow. The setup adds long tasks after
   the text is on screen.
-- Fallback: without WebGL, with a lost context, with a failed download, without scripts or on a screen under
+- Start: after the load event, in small idle tasks. Phones get smaller textures, simpler shapes and no
+  shadows.
+- Fallback: a picture of the opening scene from our own render stands in for the canvas. Without WebGL, with a lost context, with a failed download, without scripts or on a screen under
   36rem tall, the story is a static page with the same texts, prices and links.
 - Motion: with reduced motion there is no Lenis and each section has a still picture. A button pauses the
   motion for the visit. Lenis smooths the wheel only; touch, keyboard and anchors are the browser's.
