@@ -18,7 +18,7 @@ import { PackageView } from './package-view';
         } @else {
           <ul>
             @for (value of item.values; track value) {
-              <li>{{ value }}</li>
+              <li [class.restated]="item.restated?.includes(value)">{{ value }}</li>
             }
           </ul>
         }
@@ -168,7 +168,7 @@ import { PackageView } from './package-view';
     }
 
     /* A package that builds on the one before marks what it adds. */
-    .fact--adds ul li + li {
+    .fact--adds ul li + li:not(.restated) {
       list-style-type: '+ ';
     }
 

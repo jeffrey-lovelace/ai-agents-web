@@ -1431,11 +1431,6 @@
         <source>Citas y recordatorios</source>
       </segment>
     </unit>
-    <unit id="7597052589270463317">
-      <segment>
-        <source>Un canal y un calendario (Google u Outlook)</source>
-      </segment>
-    </unit>
     <unit id="7599185852031176072">
       <segment>
         <source>Lectura de documentos</source>
@@ -1554,6 +1549,11 @@
     <unit id="3531123967308262822">
       <segment>
         <source>Si no recibimos el formulario de incorporación en <ph id="0" equiv="days" disp="ONBOARDING_FORM_DAYS"/> días, cerramos el pedido. El pago no se devuelve.</source>
+      </segment>
+    </unit>
+    <unit id="8213969465861681840">
+      <segment>
+        <source>En total: un canal y un calendario (Google u Outlook)</source>
       </segment>
     </unit>
     <unit id="8238290768499092076">

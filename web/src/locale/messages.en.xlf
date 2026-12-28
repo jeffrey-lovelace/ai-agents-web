@@ -1716,12 +1716,6 @@
         <target>Appointments and reminders</target>
       </segment>
     </unit>
-    <unit id="7597052589270463317">
-      <segment state="translated">
-        <source>Un canal y un calendario (Google u Outlook)</source>
-        <target>One channel and one calendar (Google or Outlook)</target>
-      </segment>
-    </unit>
     <unit id="7599185852031176072">
       <segment state="translated">
         <source>Lectura de documentos</source>
@@ -1864,6 +1858,12 @@
       <segment state="translated">
         <source>Si no recibimos el formulario de incorporación en <ph id="0" equiv="days" disp="ONBOARDING_FORM_DAYS"/> días, cerramos el pedido. El pago no se devuelve.</source>
         <target>If we do not receive the onboarding form within <ph id="0" equiv="days" disp="ONBOARDING_FORM_DAYS"/> days, we close the order. The payment is not refunded.</target>
+      </segment>
+    </unit>
+    <unit id="8213969465861681840">
+      <segment state="translated">
+        <source>En total: un canal y un calendario (Google u Outlook)</source>
+        <target>In total: one channel and one calendar (Google or Outlook)</target>
       </segment>
     </unit>
     <unit id="8238290768499092076">

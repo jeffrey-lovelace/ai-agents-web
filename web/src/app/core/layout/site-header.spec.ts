@@ -19,6 +19,42 @@ describe('SiteHeader', () => {
       link.getAttribute('aria-current'),
     );
 
+  it('returns the focus to the menu button when Escape closes the menu', async () => {
+    const fixture = await render('/');
+    const header = fixture.nativeElement as HTMLElement;
+    document.body.append(header);
+    const button = header.querySelector('.menu-button') as HTMLButtonElement;
+    button.click();
+    await fixture.whenStable();
+    const link = header.querySelector('nav a') as HTMLAnchorElement;
+    link.focus();
+
+    link.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    await fixture.whenStable();
+
+    expect(button.getAttribute('aria-expanded')).toBe('false');
+    expect(document.activeElement).toBe(button);
+    header.remove();
+  });
+
+  it('closes the menu when the focus moves on to the page under it', async () => {
+    const fixture = await render('/');
+    const header = fixture.nativeElement as HTMLElement;
+    const outside = document.createElement('button');
+    document.body.append(header, outside);
+    const button = header.querySelector('.menu-button') as HTMLButtonElement;
+    button.click();
+    await fixture.whenStable();
+    (header.querySelector('nav a') as HTMLAnchorElement).focus();
+
+    outside.focus();
+    await fixture.whenStable();
+
+    expect(button.getAttribute('aria-expanded')).toBe('false');
+    header.remove();
+    outside.remove();
+  });
+
   it('marks the page on screen on every link to it', async () => {
     const header = (await render('/precios')).nativeElement as HTMLElement;
 

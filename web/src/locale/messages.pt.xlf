@@ -1716,12 +1716,6 @@
         <target>Agendamentos e lembretes</target>
       </segment>
     </unit>
-    <unit id="7597052589270463317">
-      <segment state="translated">
-        <source>Un canal y un calendario (Google u Outlook)</source>
-        <target>Um canal e um calendário (Google ou Outlook)</target>
-      </segment>
-    </unit>
     <unit id="7599185852031176072">
       <segment state="translated">
         <source>Lectura de documentos</source>
@@ -1864,6 +1858,12 @@
       <segment state="translated">
         <source>Si no recibimos el formulario de incorporación en <ph id="0" equiv="days" disp="ONBOARDING_FORM_DAYS"/> días, cerramos el pedido. El pago no se devuelve.</source>
         <target>Se não recebermos o formulário de integração em <ph id="0" equiv="days" disp="ONBOARDING_FORM_DAYS"/> dias, encerramos o pedido. O pagamento não é devolvido.</target>
+      </segment>
+    </unit>
+    <unit id="8213969465861681840">
+      <segment state="translated">
+        <source>En total: un canal y un calendario (Google u Outlook)</source>
+        <target>No total: um canal e um calendário (Google ou Outlook)</target>
       </segment>
     </unit>
     <unit id="8238290768499092076">

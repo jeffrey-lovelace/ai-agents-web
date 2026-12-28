@@ -13,6 +13,8 @@ const SUPPORT_PRICE = MONTHLY_SUPPORT.priceMonthly;
 // Shared by both WhatsApp packages. Sources for each claim are in docs/context/business.md.
 const WHATSAPP_NUMBER = $localize`Un número propio que pueda recibir un código de verificación por SMS o mensaje de voz`;
 const META_BUSINESS_ACCOUNT = $localize`Los datos de tu negocio para crear contigo tu cuenta de Meta Business, a tu nombre: Meta puede pedir verificarlos, lo que puede tardar días`;
+// The previous package already has a channel: said as a total, so that it is not read as a second one.
+const APPOINTMENT_TOTAL = $localize`En total: un canal y un calendario (Google u Outlook)`;
 const RUNNING_COSTS_PAYMENT = $localize`Un método de pago en Meta y en el proveedor de IA: Meta cobra algunos mensajes según sus tarifas vigentes`;
 
 export const PACKAGE_TEXTS: Readonly<Record<PackageId, PackageText>> = {
@@ -43,7 +45,7 @@ export const PACKAGE_TEXTS: Readonly<Record<PackageId, PackageText>> = {
     summary: $localize`Responde consultas, propone horarios libres, reserva y confirma la cita.`,
     includes: [
       $localize`Todo lo del agente de consultas`,
-      $localize`Un canal y un calendario (Google u Outlook)`,
+      APPOINTMENT_TOTAL,
       $localize`Hasta 5 servicios`,
     ],
     excludes: [
@@ -52,6 +54,7 @@ export const PACKAGE_TEXTS: Readonly<Record<PackageId, PackageText>> = {
       $localize`Varios calendarios o sucursales`,
     ],
     buildsOnPrevious: true,
+    restated: [APPOINTMENT_TOTAL],
     provides: [
       $localize`La información de tu negocio`,
       WHATSAPP_NUMBER,

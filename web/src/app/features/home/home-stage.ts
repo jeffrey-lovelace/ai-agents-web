@@ -166,7 +166,17 @@ export class HomeStage {
     }
   }
 
-  private run({ bundle, view }: BuiltScene): void {
+  /** A scene that cannot start leaves the static page, as one that cannot be built does. */
+  private run(scene: BuiltScene): void {
+    try {
+      this.startRunner(scene);
+    } catch (error) {
+      this.fail();
+      this.errors.handleError(error);
+    }
+  }
+
+  private startRunner({ bundle, view }: BuiltScene): void {
     const canvas = this.canvas().nativeElement;
     const calm = this.reducedMotion?.matches ?? false;
     this.calm.set(calm);

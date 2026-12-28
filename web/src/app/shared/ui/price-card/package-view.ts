@@ -10,6 +10,8 @@ import { PackageText, PackagesContent } from '../../../content/site-content.mode
 export interface PackageFact {
   readonly label: string;
   readonly values: readonly string[];
+  /** Values that are no addition to the previous package. */
+  readonly restated?: readonly string[];
   /** Draws the value as a dimension line: its length against the longest of the listed packages. */
   readonly share?: number;
   readonly link?: { readonly text: string; readonly fragment: string };
@@ -75,7 +77,7 @@ export function buildPackageView(
     facts: [
       { label: labels.payments, values: [content.nonRefundable] },
       delivery,
-      { label: labels.includes, values: text.includes },
+      { label: labels.includes, values: text.includes, restated: text.restated },
     ],
     details: [
       {

@@ -25,6 +25,10 @@ describe('HomeStage', () => {
 
   afterEach(() => vi.unstubAllGlobals());
 
+  const fault = (): never => {
+    throw new Error('broken');
+  };
+
   class FakeQuery extends EventTarget {
     constructor(public matches: boolean) {
       super();
@@ -100,6 +104,20 @@ describe('HomeStage', () => {
 
     expect(stage.failed()).toBe(true);
     expect(stage.live()).toBe(false);
+    expect(errors.handleError).toHaveBeenCalled();
+  });
+
+  it.each([
+    ['the first draw', () => vi.mocked(view.draw).mockImplementation(fault)],
+    ['the smooth scroll', () => vi.mocked(bundle.createSmoothScroll).mockImplementation(fault)],
+  ])('keeps the page static when %s fails', async (_part, arrange) => {
+    arrange();
+
+    const { stage } = await render(async () => bundle);
+
+    expect(stage.failed()).toBe(true);
+    expect(stage.live()).toBe(false);
+    expect(view.dispose).toHaveBeenCalled();
     expect(errors.handleError).toHaveBeenCalled();
   });
 

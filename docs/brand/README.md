@@ -119,7 +119,8 @@ invoice data in a sheet, the prices on the yellow that the sphere leaves, and th
 - On pine the main button is yellow and the other is outlined in pine 100.
 - Text never shares its place with a piece: on the left of a wide screen, under the scene on a phone.
 - One header for the whole site: pine, always on screen, with "Precios" and "Escríbenos" beside the menu button
-  below 72rem. The page on screen, or the part of the home, is underlined. On the home it lies over the story
+  below 72rem. From 360px up the name stays too (the Portuguese action takes two lines). Escape, and
+  focus moving on to the page, close the menu. The page on screen, or the part of the home, is underlined. On the home it lies over the story
   and turns yellow over the yellow. It carries no note about the language: the footer and the phone menu do.
 - The first screen of the home says in its first heading what is sold, then the line of the story, then where
   the prices begin with "no reembolsables", and labels the invented data "Ejemplos".
@@ -136,7 +137,7 @@ invoice data in a sheet, the prices on the yellow that the sphere leaves, and th
   screenshot it at 1280x800 (keep the right 740px) and at 390x844 at 1.5x (keep the top 470px).
 - Without the scene, and with reduced motion, see [ADR 11](../adr/0011-three-and-lenis-on-the-home-page.md).
 
-- `--radius-bubble` is for chat bubbles. A note under a group is an `aside` on pine 100.
+- `--radius-bubble` is for chat bubbles, and `.chip` (on pine) for a ready-made question. A note under a group is an `aside` on pine 100.
 - Fonts: Archivo is self-hosted, preloaded and `font-display: swap`. Until it arrives, text is set in Arial
   scaled to the same width (`Archivo Fallback` for text and buttons, `Archivo Display Fallback` for titles,
   `Archivo Stage Fallback` for `.display`, in `base.css`), so lines do not move. If the type scale or the font

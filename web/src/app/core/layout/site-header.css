@@ -137,30 +137,28 @@ nav .button.here {
   text-decoration-thickness: 3px;
 }
 
-@media (max-width: 24rem) {
+/* A phone keeps the name, the two ways forward and the menu on one row from 360px up. */
+@media (max-width: 26rem) {
+  header {
+    column-gap: var(--space-1);
+    padding-inline: var(--space-3);
+  }
+
+  /* The Portuguese action takes two lines. */
+  .quick a:lang(pt):last-child {
+    max-width: 4.5rem;
+    line-height: 1.2;
+    text-align: center;
+  }
+}
+
+@media (max-width: 22.4375rem) {
   .wordmark {
     display: none;
   }
 
   .mark {
     display: block;
-  }
-}
-
-/* The Portuguese links are longer: the mark stands for the name a little sooner. */
-@media (max-width: 26rem) {
-  :host:lang(pt) .wordmark {
-    display: none;
-  }
-
-  :host:lang(pt) .mark {
-    display: block;
-  }
-}
-
-@media (max-width: 22rem) {
-  header {
-    padding-inline: var(--space-3);
   }
 }
 

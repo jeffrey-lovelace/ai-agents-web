@@ -52,7 +52,7 @@
           <p class="note">{{ act.example }}</p>
           @if (act.question; as question) {
             <a
-              class="question"
+              class="question chip"
               [routerLink]="'demos' | pageLink"
               (click)="choose(question, $event)"
               >{{ question }}</a

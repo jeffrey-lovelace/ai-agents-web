@@ -44,6 +44,8 @@ export interface PackageText {
   readonly usesWhatsApp: boolean;
   /** Its first included line is the previous package: the others are what it adds. */
   readonly buildsOnPrevious?: boolean;
+  /** Included lines that add nothing to the previous package: they are not marked as additions. */
+  readonly restated?: readonly string[];
 }
 
 export interface PackagesContent {
