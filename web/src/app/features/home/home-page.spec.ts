@@ -8,7 +8,7 @@ import { PackageTerms } from '../../core/pricing/package-catalog';
 import { PACKAGE_TERMS, PRODUCTION_BUILD } from '../../core/pricing/package-tokens';
 import { HomePage } from './home-page';
 
-describe('HomePage packages', () => {
+describe('HomePage', () => {
   function render(terms: readonly PackageTerms[], production = true): HTMLElement {
     TestBed.configureTestingModule({
       providers: [
@@ -22,108 +22,81 @@ describe('HomePage packages', () => {
     return fixture.nativeElement as HTMLElement;
   }
 
+  const ALL: readonly PackageTerms[] = [
+    { id: 'enquiry', price: 690, deliveryBusinessDays: 10 },
+    { id: 'appointment', price: 1090, deliveryBusinessDays: 15 },
+    { id: 'documents', price: 550, deliveryBusinessDays: 7 },
+  ];
+
   it('lists each published package with its price and a link to its details', () => {
-    const page = render([
-      { id: 'enquiry', price: 690, deliveryBusinessDays: 10 },
-      { id: 'documents', price: 550, deliveryBusinessDays: 7 },
-    ]);
+    const page = render([ALL[0], ALL[2]]);
 
-    const cards = page.querySelectorAll('ul.packages > li');
-    expect(cards).toHaveLength(2);
-    expect(cards[0].textContent).toContain('690');
-    expect(cards[0].querySelector('a')?.getAttribute('href')).toContain('package-enquiry');
+    const rows = page.querySelectorAll('ul.packages > li');
+    expect(rows).toHaveLength(2);
+    expect(rows[0].textContent).toContain('690');
+    expect(rows[0].querySelector('a')?.getAttribute('href')).toContain('package-enquiry');
   });
 
-  it('states the lowest price under the hero buttons', () => {
-    const page = render([
-      { id: 'enquiry', price: 690, deliveryBusinessDays: 10 },
-      { id: 'documents', price: 550, deliveryBusinessDays: 7 },
-    ]);
+  it('tells the three acts with their prices and that payments are not refundable', () => {
+    const page = render(ALL);
 
-    expect(page.querySelector('.facts')?.textContent).toContain('550');
+    for (const id of ['enquiry', 'appointment', 'documents'] as const) {
+      const act = page.querySelector(`#${id}`);
+      expect(act?.querySelector('h2')?.textContent).toContain(HOME_CONTENT.acts[id].heading);
+      expect(act?.querySelector('.cost')).not.toBeNull();
+      expect(act?.textContent).toContain(SITE_CONTENT.pricing.packages.nonRefundable);
+    }
   });
 
-  it('shows no package section and no price line when no package is published', () => {
+  it('states no price where no package is published', () => {
     const page = render([{ id: 'enquiry', price: null, deliveryBusinessDays: 10 }]);
 
     expect(page.querySelector('ul.packages')).toBeNull();
-    expect(page.querySelector('.facts')?.textContent).not.toContain('USD');
+    expect(page.querySelector('.cost')).toBeNull();
   });
 
-  it('leads to the live demo from a recorded example that says it is not live', () => {
-    const page = render([{ id: 'enquiry', price: 690, deliveryBusinessDays: 10 }]);
+  it('says beside the prices what is paid once, each month and from the own account', () => {
+    const page = render(ALL);
 
-    const preview = page.querySelector('app-demo-preview') as HTMLElement;
-    expect(preview.querySelector('a[appbutton]')?.getAttribute('href')).toContain('demos');
-    expect(preview.textContent).toContain(DEMO_CHAT_CONTENT.recordedLabel);
-    expect(preview.querySelectorAll('.booked')).toHaveLength(1);
+    const prices = page.querySelector('#prices');
+    expect(prices?.querySelectorAll('.terms p')).toHaveLength(3);
+    const links = [...(prices?.querySelectorAll('.more a') ?? [])].map((a) =>
+      a.getAttribute('href'),
+    );
+    expect(links.join(' ')).toContain('#monthly-costs');
+    expect(links.join(' ')).toContain('#payments-and-changes');
   });
 
   it('keeps the question that the visitor chooses, for the demo to write', () => {
-    const page = render([{ id: 'enquiry', price: 690, deliveryBusinessDays: 10 }]);
+    const page = render(ALL);
 
-    page.querySelectorAll<HTMLAnchorElement>('app-demo-preview .question')[1].click();
+    page.querySelector<HTMLAnchorElement>('#appointment .question')?.click();
 
-    expect(TestBed.inject(DemoQuestionStore).take()).toBe(DEMO_CHAT_CONTENT.suggestions[0]);
+    expect(TestBed.inject(DemoQuestionStore).take()).toBe(HOME_CONTENT.bookingQuestion);
   });
 
-  it('asks about prices, free times and booking, and not about medicine', () => {
-    const page = render([{ id: 'enquiry', price: 690, deliveryBusinessDays: 10 }]);
+  it('asks about a price in the act that answers messages', () => {
+    const page = render(ALL);
 
-    const questions = [...page.querySelectorAll('app-demo-preview .question')].map((link) =>
-      link.textContent?.trim(),
-    );
-    expect(questions).toEqual([
+    expect(page.querySelector('#enquiry .question')?.textContent?.trim()).toBe(
       DEMO_CHAT_CONTENT.suggestions[1],
-      DEMO_CHAT_CONTENT.suggestions[0],
-      HOME_CONTENT.preview.bookingQuestion,
-    ]);
-  });
-
-  it('draws one example for each package, under the service it belongs to', () => {
-    const page = render([{ id: 'enquiry', price: 690, deliveryBusinessDays: 10 }]);
-
-    const groups = [...page.querySelectorAll('app-work-examples .works > li')];
-    expect(groups.map((group) => group.querySelector('h3')?.textContent)).toEqual([
-      SITE_CONTENT.services[0].name,
-      SITE_CONTENT.services[2].name,
-    ]);
-    expect(groups.map((group) => group.querySelectorAll('figure').length)).toEqual([2, 1]);
-    expect(page.querySelectorAll('app-work-examples figcaption')).toHaveLength(3);
-  });
-
-  it('describes automation and integrations without an example', () => {
-    const page = render([{ id: 'enquiry', price: 690, deliveryBusinessDays: 10 }]);
-
-    const lines = [...page.querySelectorAll('app-work-examples .others > li')];
-    expect(lines.map((line) => line.querySelector('p')?.textContent)).toEqual([
-      SITE_CONTENT.services[1].summary,
-      SITE_CONTENT.services[3].summary,
-    ]);
-    expect(page.querySelector('app-work-examples .others figure')).toBeNull();
-  });
-
-  it('says beside the home prices that payments are not refundable', () => {
-    const page = render([{ id: 'enquiry', price: 690, deliveryBusinessDays: 10 }]);
-
-    expect(page.querySelector('.monthly')?.textContent).toContain(
-      SITE_CONTENT.pricing.packages.nonRefundable,
     );
   });
 
-  it('offers the live demo from the first screen with a link, not a third button', () => {
-    const page = render([{ id: 'enquiry', price: 690, deliveryBusinessDays: 10 }]);
+  it('offers the demo, the prices and the contact page as links', () => {
+    const page = render(ALL);
 
-    const link = page.querySelector('.hero-copy .try-live');
-    expect(link?.getAttribute('href')).toContain('demos');
-    expect(page.querySelectorAll('.hero-copy a[appbutton]')).toHaveLength(2);
+    const hero = [...page.querySelectorAll('.hero a')].map((a) => a.getAttribute('href'));
+    expect(hero).toHaveLength(2);
+    expect(hero[0]).toContain('demos');
+    expect(hero[1]).toContain('#prices');
+    expect(page.querySelector('#contact a[appbutton]')?.getAttribute('href')).toContain('contact');
   });
 
-  it('says beside the packages that there are monthly costs, with a link to them', () => {
-    const page = render([{ id: 'enquiry', price: 690, deliveryBusinessDays: 10 }]);
+  it('has one first heading and reads in order', () => {
+    const page = render(ALL);
 
-    const note = page.querySelector('.monthly');
-    expect(note?.textContent).toContain(HOME_CONTENT.packages.monthlyNote);
-    expect(note?.querySelector('a')?.getAttribute('href')).toContain('#monthly-costs');
+    expect(page.querySelectorAll('h1')).toHaveLength(1);
+    expect(page.querySelectorAll('[data-scene]')).toHaveLength(6);
   });
 });

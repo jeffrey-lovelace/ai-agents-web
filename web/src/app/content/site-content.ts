@@ -36,8 +36,8 @@ export const SITE_CONTENT: SiteContent = {
     home: {
       title: $localize`Agentes de IA para pymes`,
       description: $localize`Agentes de IA y automatización a medida para pymes: atención de consultas, citas y documentos, conectados a las herramientas que ya usas.`,
-      heading: $localize`Agentes de\u00a0IA a la\u00a0medida de\u00a0tu empresa`,
-      intro: $localize`Automatizamos tareas repetitivas, como responder consultas, agendar citas o leer documentos.`,
+      heading: $localize`Del desorden a la tarea hecha`,
+      intro: $localize`Agentes de IA a la medida de tu empresa: responden consultas, agendan citas o leen documentos.`,
     },
     services: {
       title: $localize`Servicios`,
@@ -70,16 +70,6 @@ export const SITE_CONTENT: SiteContent = {
       intro: $localize`Piensa en una tarea que se repite y responde cuatro preguntas. Ves el resultado al momento y no guardamos tus respuestas.`,
     },
   },
-  fitDiagram: {
-    incomingLabel: $localize`Lo que llega`,
-    outcomeLabel: $localize`Lo que queda hecho`,
-    outcomes: [
-      $localize`Consulta respondida`,
-      $localize`Cita en tu agenda`,
-      $localize`Datos en tu planilla`,
-    ],
-  },
-  servicesHeading: $localize`Lo que construimos`,
   services: [
     {
       icon: 'messages-square',
@@ -118,28 +108,6 @@ export const SITE_CONTENT: SiteContent = {
       examples: [$localize`Agenda y correo`, $localize`Planillas`, $localize`Sistemas con API`],
     },
   ],
-  process: {
-    heading: $localize`Cómo trabajamos`,
-    intro: $localize`Cuatro pasos, y puedes parar después de cualquiera.`,
-    steps: [
-      {
-        name: $localize`Mensaje`,
-        detail: $localize`Nos escribes qué tarea es, quién la hace hoy y qué herramientas usa.`,
-      },
-      {
-        name: $localize`Respuesta`,
-        detail: $localize`Recibes por escrito el paquete que encaja, con su alcance, plazo y precio.`,
-      },
-      {
-        name: $localize`Prueba`,
-        detail: $localize`Tu equipo usa el agente con casos reales y ajustamos lo necesario.`,
-      },
-      {
-        name: $localize`Puesta en marcha`,
-        detail: $localize`El agente entra a trabajar y acompañamos el arranque.`,
-      },
-    ],
-  },
   firstTask: FIRST_TASK_CONTENT,
   demos: [
     {

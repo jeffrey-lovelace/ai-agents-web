@@ -2,6 +2,11 @@
 
 What surprised us here and how to avoid it. Newest first. Rules in `.claude/rules/learning.md`.
 
+## 2026-12: A `.class` selector for the host does nothing in a component stylesheet
+
+Angular scopes `.over-scene a` to elements of the template, and the host is not one: write `:host.over-scene a`.
+No test or build warns; only a screenshot showed dark links on pine.
+
 ## 2026-12: The Azure SDK repeats a conditional write that may already be committed
 
 After a 503 or a lost answer its retry gets 412, which looks like another writer, and a read-and-add loop adds

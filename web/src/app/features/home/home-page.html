@@ -1,94 +1,71 @@
-<section class="hero grid-paper">
-  <div class="container hero-grid">
-    <div class="hero-copy">
-      <h1>{{ content.pages.home.heading }}</h1>
-      <p>{{ content.pages.home.intro }}</p>
-      <div class="actions">
+<app-home-stage #stage [story]="story" />
+
+<!-- Pinned from the first render, so nothing moves when the scene arrives. -->
+<div #story class="story" [class.tall]="!stage.failed()" [class.live]="stage.live()">
+  <section class="hero" data-scene>
+    <div class="pin">
+      <div class="copy">
+        <h1>{{ content.pages.home.heading }}</h1>
+        <p class="lead">{{ content.pages.home.intro }}</p>
+        <div class="actions">
+          <a appButton variant="accent" [routerLink]="'demos' | pageLink">{{
+            home.hero.demoLink
+          }}</a>
+          <a
+            appButton
+            variant="secondary"
+            [routerLink]="'home' | pageLink"
+            [fragment]="pricesSection"
+            (click)="showPrices()"
+            >{{ home.hero.pricesLink }}</a
+          >
+        </div>
+      </div>
+    </div>
+  </section>
+
+  @for (act of acts; track act.id) {
+    <section [id]="act.id" data-scene>
+      <div class="pin" [attr.data-fades]="$last ? '' : null">
+        <div class="copy">
+          <h2>{{ act.heading }}</h2>
+          <p class="lead">{{ act.text }}</p>
+          @if (act.price; as price) {
+            <div>
+              <p class="cost">
+                <strong>{{ price }}</strong>
+                <span class="once">{{ content.pricing.packages.oneTime }}</span>
+              </p>
+              <p class="note">{{ content.pricing.packages.nonRefundable }}.</p>
+            </div>
+          }
+          <p class="note">{{ act.example }}</p>
+          @if (act.question; as question) {
+            <a class="question" [routerLink]="'demos' | pageLink" (click)="choose(question)">{{
+              question
+            }}</a>
+          }
+        </div>
+      </div>
+    </section>
+  }
+
+  <section class="prices" [id]="pricesSection" data-scene>
+    @if (views.length) {
+      <app-home-prices [views]="views" />
+    }
+  </section>
+
+  <section class="end" id="contact" data-scene>
+    <div class="pin">
+      <div class="copy">
+        <h2>{{ content.callToAction.heading }}</h2>
+        <p class="lead">{{ home.hero.answerNote }}</p>
         <a appButton variant="accent" [routerLink]="'contact' | pageLink">{{
           content.callToAction.label
         }}</a>
-        <a appButton variant="secondary" [routerLink]="'pricing' | pageLink">{{
-          home.hero.pricesLink
-        }}</a>
+        <app-guide-invitation />
       </div>
-      <a class="standalone-link try-live" [routerLink]="'demos' | pageLink">{{
-        home.preview.tryLink
-      }}</a>
-      <div class="facts">
-        @if (lowestPrice(); as price) {
-          <p>{{ home.hero.pricesLine(price) }}</p>
-        }
-        <p>{{ home.hero.answerNote }}</p>
-      </div>
-    </div>
-    <app-demo-preview />
-  </div>
-</section>
-
-<section class="section work">
-  <div class="container">
-    <app-section-heading [heading]="content.servicesHeading" />
-    <app-work-examples />
-    <app-guide-invitation class="invitation" />
-  </div>
-</section>
-
-@if (views.length) {
-  <section class="section section--muted">
-    <div class="container">
-      <app-section-heading [heading]="home.packages.heading" [intro]="home.packages.intro" />
-      <ul class="packages">
-        @for (view of views; track view.id) {
-          <li>
-            <div class="what">
-              <h3>{{ view.name }}</h3>
-              <p>{{ view.summary }}</p>
-            </div>
-            <div class="when">
-              <p>
-                <span class="visually-hidden">{{ view.delivery.label }}: </span
-                >{{ view.delivery.values[0] }}
-              </p>
-              <span
-                class="dimension"
-                aria-hidden="true"
-                [style.--share]="view.delivery.share"
-              ></span>
-            </div>
-            <p class="price">
-              {{ view.price }} <span>{{ view.priceNote }}</span>
-            </p>
-            <a
-              class="standalone-link"
-              [routerLink]="'pricing' | pageLink"
-              [fragment]="'package-' + view.id"
-              >{{ home.packages.detailsLink
-              }}<span class="visually-hidden">: {{ view.name }}</span></a
-            >
-          </li>
-        }
-      </ul>
-      <p class="monthly">
-        <strong>{{ content.pricing.packages.nonRefundable }}.</strong>
-        {{ home.packages.monthlyNote }}
-        <a [routerLink]="'pricing' | pageLink" [fragment]="costsSection">{{
-          home.packages.monthlyLink
-        }}</a>
-      </p>
     </div>
   </section>
-}
-
-<section class="section container">
-  <app-section-heading [heading]="content.process.heading" [intro]="content.process.intro" />
-  <ol class="steps">
-    @for (step of content.process.steps; track step.name) {
-      <li>
-        <h3>{{ step.name }}</h3>
-        <p>{{ step.detail }}</p>
-      </li>
-    }
-  </ol>
-</section>
-
-<app-call-to-action />
+</div>

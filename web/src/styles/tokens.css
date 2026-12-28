@@ -4,6 +4,9 @@
   --color-pine-900: #0b2f2a;
   --color-pine-700: #14524a;
   --color-pine-500: #2b7a6e;
+  /* The agent's bubbles and the rim light of the home scene. */
+  --color-pine-400: #2b8f7f;
+  --color-mint-300: #3fd6b5;
   --color-pine-100: #dcebe6;
   --color-tape-400: #ffc933;
   --color-tape-300: #ffd866;
@@ -31,6 +34,11 @@
     'Archivo Variable', 'Archivo Display Fallback', 'Segoe UI', system-ui, sans-serif;
   --width-text: 100%;
   --width-display: 112%;
+  /* The home story: larger, wider and tighter than the titles of the other pages. */
+  --width-stage: 115%;
+  --text-stage-hero: clamp(2.875rem, 5.7vw, 6.5rem);
+  --text-stage: clamp(2.375rem, 5vw, 5.125rem);
+  --text-stage-prices: clamp(2.75rem, 7.4vw, 7.75rem);
   --text-xs: 0.8125rem;
   --text-sm: 0.9375rem;
   --text-base: 1.0625rem;

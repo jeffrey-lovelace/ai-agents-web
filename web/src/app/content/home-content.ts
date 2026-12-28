@@ -1,26 +1,47 @@
+import { MONTHLY_SUPPORT, PackageId } from '../core/pricing/package-catalog';
 import { ANSWER_TIME } from './answer-time';
 
 /** The texts that only the home page shows. The rest of its words are in `site-content.ts`. */
 export const HOME_CONTENT = {
   hero: {
+    demoLink: $localize`Probar el agente`,
     pricesLink: $localize`Ver precios`,
-    /** `price` is the lowest price of the published packages, already formatted. */
-    pricesLine: (price: string) => $localize`Paquetes con precio fijo, desde ${price}:price:.`,
-    answerNote: $localize`Respondemos por correo en ${ANSWER_TIME}:answerTime: como máximo.`,
+    answerNote: $localize`Te respondemos por correo en ${ANSWER_TIME}:answerTime: como máximo.`,
   },
-  /** The recorded demo, shown on the home page. Its conversation is in `demo-chat-content.ts`. */
-  preview: {
-    business: $localize`Sonrisa Clara, clínica dental inventada`,
-    /** The home leads with prices, free times and booking; the demo has its own suggestions. */
-    bookingQuestion: $localize`Quiero una cita para una limpieza`,
-    tryHeading: $localize`Pregúntale algo`,
-    tryLink: $localize`Probar el agente en vivo`,
-    tryNote: $localize`La pregunta queda escrita y la envías tú. Sin registrarte.`,
+  /** One act of the story for each package: what happens, what the agent does and its example. */
+  acts: {
+    enquiry: {
+      heading: $localize`Te preguntan. Tu agente responde.`,
+      text: $localize`Contesta con la información de tu negocio y pasa a una persona cuando no sabe.`,
+      example: $localize`Conversación de ejemplo con una clínica inventada.`,
+    },
+    appointment: {
+      heading: $localize`Piden hora. La cita queda en tu agenda.`,
+      text: $localize`Propone horarios libres, reserva y confirma en tu calendario de Google u Outlook.`,
+      example: $localize`Agenda de ejemplo.`,
+    },
+    documents: {
+      heading: $localize`Llega una factura. Los datos caen en tu planilla.`,
+      text: $localize`Lee un tipo de documento, hasta 15 campos, y los deja en Google Sheets o Excel en línea.`,
+      example: $localize`Factura de ejemplo.`,
+    },
+  } satisfies Record<PackageId, { heading: string; text: string; example: string }>,
+  /** The question that an act offers to ask the live demo. */
+  bookingQuestion: $localize`Quiero una cita para una limpieza`,
+  /** What is printed on the pieces of the scene. A `|` breaks the line. */
+  scene: {
+    chat: [
+      $localize`¿Cuánto cuesta una limpieza?`,
+      $localize`35 dólares y dura|unos 45 minutos.`,
+      $localize`¿Atienden el sábado?`,
+      $localize`Sí, de 9:00 a 13:00.`,
+    ],
+    invoiceTitle: $localize`Factura`,
+    pause: $localize`Pausar animación`,
+    resume: $localize`Reanudar animación`,
   },
-  /** One piece of work for each package, drawn as an example. No real business, customer or figure. */
-  work: {
-    example: $localize`Ejemplo`,
-    invoiceFile: $localize`factura.pdf`,
+  /** The example invoice. No real business, customer or figure. */
+  invoice: {
     supplierLabel: $localize`Proveedor`,
     dateLabel: $localize`Fecha`,
     totalLabel: $localize`Total`,
@@ -28,11 +49,23 @@ export const HOME_CONTENT = {
     date: $localize`3 de diciembre`,
     total: $localize`USD 100`,
   },
-  packages: {
-    heading: $localize`Paquetes con precio fijo`,
-    intro: $localize`Cada paquete tiene su precio, su alcance y su plazo por escrito, antes de que nos escribas.`,
-    detailsLink: $localize`Ver detalle`,
-    monthlyNote: $localize`Aparte del pago único, hay costos cada mes.`,
+  prices: {
+    heading: $localize`Precio fijo, por escrito`,
+    terms: [
+      {
+        when: $localize`Una sola vez:`,
+        what: $localize`el precio del paquete. Los pagos no son reembolsables.`,
+      },
+      {
+        when: $localize`Cada mes:`,
+        what: $localize`soporte de ${MONTHLY_SUPPORT.priceMonthly}:price: USD, con el primer mes incluido. Sin soporte, el agente deja de funcionar al terminar ese mes; te avisamos ${MONTHLY_SUPPORT.stopNoticeDays}:days: días antes.`,
+      },
+      {
+        when: $localize`Desde tu cuenta:`,
+        what: $localize`la IA, a tu proveedor, y los mensajes de WhatsApp, a Meta.`,
+      },
+    ],
     monthlyLink: $localize`Ver qué pagas cada mes`,
+    conditionsLink: $localize`Ver condiciones`,
   },
 };

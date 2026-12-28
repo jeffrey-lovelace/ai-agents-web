@@ -113,3 +113,13 @@ textarea {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* The home tells its story on pine under a header that stays: nothing focused may end up behind it. */
+html:has(app-home-page) {
+  scroll-padding-top: 5rem;
+}
+
+body:has(app-home-page) {
+  overflow-x: clip;
+  background: var(--color-pine-900);
+}

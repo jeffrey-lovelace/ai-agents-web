@@ -72,7 +72,6 @@ for headings and 100% for text. It is served from our own site, so no visitor da
 
 | Token         | Size       | Use                                              |
 | ------------- | ---------- | ------------------------------------------------ |
-| `--text-4xl`  | 44 to 84px | Home title, weight 680                           |
 | `--text-3xl`  | 32 to 52px | Page and section titles, prices, weight 680      |
 | `--text-2xl`  | 28 to 38px | Titles of the content of inner pages, weight 680 |
 | `--text-xl`   | 24px       | Card title                                       |
@@ -80,31 +79,47 @@ for headings and 100% for text. It is served from our own site, so no visitor da
 | `--text-base` | 17px       | Text, weight 400; buttons and labels, weight 620 |
 | `--text-sm`   | 15px       | Notes and field errors                           |
 
+The home has its own larger scale, `--text-stage-hero`, `--text-stage` and `--text-stage-prices`, set at width
+115% (`--width-stage`), weight 750.
+
 Sentence case everywhere. Lines of text stay under 65 characters.
 
 ## Shape and space
 
 - Spacing follows the `--space-*` tokens, on a 4px scale. `--space-section` separates sections.
 - Corners use `--radius` (6px). Only the agent is a circle.
-- No shadows or gradients. Background and thin lines separate areas. The one pattern is the hairline grid
-  (`.grid-paper`, tokens `--grid-*`), like graph paper: behind page titles and the home hero only.
+- No shadows or gradients on flat pages. Background and thin lines separate areas. The one pattern is the
+  hairline grid (`.grid-paper`, tokens `--grid-*`), like graph paper, behind page titles. The home is the
+  exception: its scene has light and shadow, and pine fades keep it from crossing text and the fixed header.
 - Separate with rules and space before boxes. A 3px ink rule opens a list that is compared (home packages,
   price sheet, monthly costs, terms), and 1px lines part its rows. Packages are columns of one sheet on the
   pricing page and rows on the home, never separate cards. `.card` and `.icon-tile` stay on inner pages.
-- A page gets at most one section with a tape 400 surface, for its main content; on the home it is what we
-  build. Text, links and focus on it are ink.
-- The home draws one example per package (`app-work-examples`): a white sheet labelled "Ejemplo" with what
-  comes in and the result. Use only what a package delivers and invented names; a service that no package
-  sells gets its text and no example.
+- A page gets at most one section with a tape 400 surface, for its main content; on the home it is the prices.
+  Text, links and focus on it are ink.
+- Invented examples are labelled as examples and use no real names.
 - The demo chat and its agenda are one framed piece under a pine 700 bar, with the notice before the field.
 - Facts shared by every package are said once, above the first request button (`app-package-overview`);
   "payments are not refundable" is also next to each price. Long explanations fold into native `details`
   whose summary says what is inside, and a link to an anchor opens them. Conditions, how to cancel and what
   stops without support stay open.
-- The home hero is pine 900 with a yellow action; its secondary button is outlined in pine 100. Beside the text,
-  `app-demo-preview` shows the end of the recorded demo conversation, labelled as recorded, and the agenda it
-  changed, with the booked slot in yellow. Its questions open the demo with the text written, never sent.
-  Show any other product example the same way: from the real demo, labelled, with no real names.
+
+## Home story
+
+One idea per screen, in this order: the disorder, the question answered, the appointment in the calendar, the
+invoice data in a sheet, the prices on the yellow that the sphere leaves, and the logo with every piece in line.
+
+- The canvas is decoration (`aria-hidden`): everything it shows is also said in text, and its words come from
+  the content files. A `|` in a chat message breaks its line.
+- Pine pieces are pine 400 (`--color-pine-400`), white and chalk; mint 300 is light only; yellow is the agent,
+  the booked slot and the invoice total.
+- Buttons are pills. On pine the main one is yellow and the other is outlined in pine 100.
+- Text never shares its place with a piece: on the left of a wide screen, under the scene on a phone.
+- The header stays on screen, pine or yellow like what is behind it, with the section on screen underlined.
+  On a phone "Precios" and "Escríbenos" are beside the menu button.
+- "Pausar animación" is on screen while something moves; on a phone it is only its icon, with the label read
+  out. The choice lasts for the visit.
+- Without the scene, and with reduced motion, see [ADR 11](../adr/0011-three-and-lenis-on-the-home-page.md).
+
 - `--radius-bubble` is for chat bubbles and question chips. A note under a group is an `aside` on pine 100.
 - Fonts: Archivo is self-hosted, preloaded and `font-display: swap`. Until it arrives, text is set in Arial
   scaled to the same width (`Archivo Fallback` for text and buttons, `Archivo Display Fallback` for titles, in `base.css`), so lines do not
@@ -112,8 +127,7 @@ Sentence case everywhere. Lines of text stay under 65 characters.
 - Social card: `web/public/brand/social-share-{es,en,pt}.png` (1200x630) is made from
   `docs/brand/social-share-template.html`; change its text and screenshot it at 1200x630 for each language.
 - The dimension line (`.dimension` in `components.css`) marks only what is measured, fitted or in sequence: the
-  logo, delivery times drawn to scale with `--share` against the longest one (packages), and the steps of the
-  process.
+  logo, delivery times drawn to scale with `--share` against the longest one (packages), and steps in order.
 
 ## Icons
 

@@ -4,6 +4,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ContactDraftStore } from '../../core/contact-draft/contact-draft-store';
 import { FunnelCounter } from '../../core/funnel/funnel-counter';
 import { PageLinkPipe } from '../../core/i18n/page-link';
+import { focusSection } from '../../core/routing/focus-section';
 import { PACKAGE_TERMS, PRODUCTION_BUILD } from '../../core/pricing/package-tokens';
 import { PACKAGE_TEXTS } from '../../content/packages-content';
 import { SITE_CONTENT } from '../../content/site-content';
@@ -205,23 +206,15 @@ export class PricingPage {
       .subscribe((fragment) => afterNextRender(() => this.focusHeadingOf(fragment), { injector }));
   }
 
-  /** The router scrolls to a section but leaves the focus behind: move it to the heading. */
   private focusHeadingOf(fragment: string | null): void {
     if (!fragment) {
       return;
     }
-    // The fragment comes from the address, so it is never put into a selector.
-    const section = Array.from(this.host.nativeElement.querySelectorAll<HTMLElement>('[id]')).find(
-      (element) => element.id === fragment,
-    );
-    // A package link leads to the name of its card, which is the heading itself.
-    const heading = section?.matches('h2') ? section : section?.querySelector<HTMLElement>('h2');
+    const section = focusSection(this.host.nativeElement, fragment);
     // Whoever follows a link to the monthly costs wants them in full.
     if (fragment === COSTS_SECTION) {
       section?.querySelectorAll('details').forEach((details) => (details.open = true));
     }
-    heading?.setAttribute('tabindex', '-1');
-    heading?.focus();
   }
 
   /** Leaves a message for the contact form, which the visitor can edit. */

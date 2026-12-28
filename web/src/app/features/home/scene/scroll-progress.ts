@@ -1,0 +1,72 @@
+/**
+ * Where the story is, from the page layout alone. The number holds while the text of a scene is read
+ * and moves on to the next one at the end of its section: 0 is the mess and 5 the closing logo.
+ */
+export interface SectionBox {
+  readonly bottom: number;
+  readonly height: number;
+}
+
+/** The section of the prices, where the sphere fills the screen. */
+export const YELLOW_SCENE = 4;
+
+export function clamp(value: number, min = 0, max = 1): number {
+  return Math.min(max, Math.max(min, value));
+}
+
+export function mix(from: number, to: number, t: number): number {
+  return from + (to - from) * t;
+}
+
+/** Smootherstep: starts and stops without a jolt. */
+export function ease(t: number): number {
+  return t * t * t * (t * (t * 6 - 15) + 10);
+}
+
+/** How much scroll moves from one scene to the next. A short section, as on a phone, moves sooner. */
+function runOf(index: number, section: SectionBox, viewport: number): number {
+  const longest = viewport * (index === YELLOW_SCENE ? 0.7 : 0.95);
+  return Math.max(1, Math.min(longest, (section.height - viewport) * 1.06));
+}
+
+export function sceneAt(sections: readonly SectionBox[], viewport: number): number {
+  let scene = 0;
+  for (const [index, section] of sections.entries()) {
+    scene = index;
+    const run = runOf(index, section, viewport);
+    if (section.bottom > viewport + run || index === sections.length - 1) {
+      break;
+    }
+    if (section.bottom > viewport) {
+      return index + clamp((viewport + run - section.bottom) / run);
+    }
+  }
+  return scene;
+}
+
+/**
+ * The still picture for reduced motion: the one of the text being read. The yellow of the prices is left
+ * as early as it is with motion, so the closing text never sits on it.
+ */
+export function stillSceneOf(scene: number): number {
+  const early = Math.floor(scene) === YELLOW_SCENE ? 0.8 : 0.001;
+  return Math.floor(scene + early);
+}
+
+/** How much the flat yellow covers the canvas: the sphere grows into it and leaves it. */
+export function floodAt(scene: number): number {
+  const index = Math.min(YELLOW_SCENE, Math.floor(scene));
+  const t = scene - index;
+  if (index === YELLOW_SCENE - 1) {
+    return clamp((t - 0.72) / 0.2);
+  }
+  return index === YELLOW_SCENE ? 1 - clamp((t - 0.2) / 0.18) : 0;
+}
+
+/** The text of the last act leaves before the sphere reaches it. */
+export function lastActOpacityAt(scene: number): number {
+  if (scene < YELLOW_SCENE - 1) {
+    return 1;
+  }
+  return 1 - clamp((scene - (YELLOW_SCENE - 1) - 0.38) / 0.22);
+}

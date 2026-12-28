@@ -13,7 +13,7 @@ import {
 import { RouterLink } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { DEMO_CHAT_CONTENT } from '../../content/demo-chat-content';
-import { DemoDay, demoCalendar } from './demo-week';
+import { DemoDay, demoCalendar } from '../../core/demo/demo-week';
 import { FORM_LOADING_TEXT } from '../../content/form-loading';
 import { PageLinkPipe } from '../../core/i18n/page-link';
 import { Alert } from '../../shared/ui/alert/alert';

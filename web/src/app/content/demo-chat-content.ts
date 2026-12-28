@@ -1,4 +1,4 @@
-import { DemoDay } from '../features/demos/demo-week';
+import { DemoDay } from '../core/demo/demo-week';
 
 /** One message of the recorded example conversation. */
 export interface RecordedDemoMessage {

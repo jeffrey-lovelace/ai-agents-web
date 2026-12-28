@@ -250,18 +250,7 @@ export interface SiteContent {
   readonly footer: { readonly tagline: string; readonly privacy: string };
   readonly pages: Readonly<Record<PageKey, PageContent>>;
   readonly languagePicker: { readonly label: string; readonly note: string };
-  readonly fitDiagram: {
-    readonly incomingLabel: string;
-    readonly outcomeLabel: string;
-    readonly outcomes: readonly string[];
-  };
-  readonly servicesHeading: string;
   readonly services: readonly ServiceContent[];
-  readonly process: {
-    readonly heading: string;
-    readonly intro: string;
-    readonly steps: readonly ProcessStep[];
-  };
   readonly firstTask: FirstTaskContent;
   readonly demos: readonly DemoContent[];
   readonly pricing: {

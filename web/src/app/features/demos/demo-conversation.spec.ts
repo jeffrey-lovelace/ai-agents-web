@@ -1,4 +1,4 @@
-import { DEMO_SLOTS } from './demo-week';
+import { DEMO_SLOTS } from '../../core/demo/demo-week';
 import { DemoConversation, isRetryable, MAX_VISITOR_MESSAGES } from './demo-conversation';
 
 describe('DemoConversation', () => {

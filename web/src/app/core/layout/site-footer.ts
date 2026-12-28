@@ -30,6 +30,8 @@ import { PageLinkPipe } from '../i18n/page-link';
   styles: `
     :host {
       display: block;
+      position: relative;
+      z-index: 2;
       padding-block: var(--space-12);
       background: var(--color-pine-900);
       color: var(--color-white);

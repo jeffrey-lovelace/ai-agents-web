@@ -1,12 +1,9 @@
 import { Component, computed, inject } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { NavigationEnd, Router } from '@angular/router';
-import { filter, map } from 'rxjs';
 import { LANGUAGE_NAMES } from '../../content/multilingual-content';
 import { SITE_CONTENT } from '../../content/site-content';
 import { CHOSEN_LANGUAGE_KEY, LANGUAGE } from '../i18n/language';
 import { addressOf, Language, LANGUAGES } from '../i18n/site-addresses';
-import { pageOf } from '../routing/current-page';
+import { currentPage } from '../routing/current-page';
 
 /**
  * Links to the same page in the other languages. Each language is another site, so these are plain links
@@ -83,17 +80,10 @@ import { pageOf } from '../routing/current-page';
   `,
 })
 export class LanguagePicker {
-  private readonly router = inject(Router);
   private readonly language = inject(LANGUAGE);
   protected readonly content = SITE_CONTENT.languagePicker;
 
-  private readonly page = toSignal(
-    this.router.events.pipe(
-      filter((event) => event instanceof NavigationEnd),
-      map(() => pageOf(this.router.routerState.snapshot.root)),
-    ),
-    { initialValue: pageOf(this.router.routerState.snapshot.root) },
-  );
+  private readonly page = currentPage();
 
   protected readonly links = computed(() =>
     LANGUAGES.map((language) => ({

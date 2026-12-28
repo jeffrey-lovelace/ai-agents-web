@@ -1,29 +1,56 @@
-.hero {
-  padding-block: var(--space-16);
-  background-color: var(--color-pine-900);
-  --grid-line: var(--grid-line-on-dark);
+:host {
+  display: block;
+  position: relative;
+  z-index: 2;
   color: var(--color-white);
 }
 
-.hero-grid {
+h1,
+h2 {
+  font-stretch: var(--width-stage);
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+h1 {
+  max-width: 11em;
+  font-size: var(--text-stage-hero);
+}
+
+h2 {
+  font-size: var(--text-stage);
+}
+
+/* Above the canvas and the flat yellow, which are fixed behind it. */
+.story {
+  position: relative;
+  z-index: 2;
+}
+
+/* Without the scene, and without scripts, the story is a plain page: one section after another. */
+.pin {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--space-12) var(--page-gutter);
+}
+
+.hero .pin {
+  min-height: 100svh;
+  padding-top: 6rem;
+}
+
+.copy {
   display: grid;
-  gap: var(--space-12);
-  align-items: center;
+  gap: var(--space-5);
+  justify-items: start;
 }
 
-.hero-copy {
-  display: grid;
-  gap: var(--space-6);
-}
-
-.hero h1 {
-  max-width: 13ch;
-  font-size: var(--text-4xl);
-}
-
-.hero-copy p {
+.lead {
+  max-width: 34ch;
   color: var(--color-pine-100);
-  font-size: var(--text-lg);
+  font-size: clamp(1.0625rem, 1.4vw, 1.3125rem);
 }
 
 .actions {
@@ -32,188 +59,175 @@
   gap: var(--space-3);
 }
 
-.hero-copy :focus-visible {
-  outline-color: var(--color-white);
+.button {
+  min-height: 3.25rem;
+  border-radius: 999px;
+  font-weight: 700;
 }
 
-.hero-copy .button--secondary {
+.button--secondary {
   border-color: var(--color-pine-100);
   color: var(--color-white);
 }
 
-.hero-copy .button--secondary:hover {
+.button--secondary:hover {
   background: rgb(220 235 230 / 14%);
 }
 
-/* On a phone the example and its questions are below the first screen: a way to the demo, not a button. */
-.try-live {
-  justify-self: start;
-  color: var(--color-white);
+.cost strong {
+  margin-right: var(--space-2);
+  font-size: 1.875rem;
+  font-stretch: var(--width-stage);
+  letter-spacing: -0.02em;
 }
 
-.facts {
-  display: grid;
-  gap: var(--space-1);
+.once {
+  display: inline-block;
 }
 
-.hero-copy .facts p {
-  font-size: var(--text-base);
-}
-
-/*
- * On a phone a line of text or a row of buttons can break one way with the fallback font and another with
- * Archivo, a few pixels apart, and the page below jumps. Stack the buttons and keep two lines for each note.
- */
-@media (max-width: 30rem) {
-  .actions {
-    display: grid;
-  }
-
-  .facts p {
-    min-height: 3.2em;
-  }
-}
-
-/* A price list: one ruled row for each package, so they are compared at a glance. */
-.packages {
-  border-top: 3px solid var(--color-ink);
-}
-
-.packages li {
-  display: grid;
-  gap: var(--space-3);
-  padding-block: var(--space-6);
-  border-bottom: 1px solid var(--color-line);
-}
-
-.what {
-  display: grid;
-  align-content: start;
-  gap: var(--space-2);
-}
-
-.packages h3 {
-  font-size: var(--text-xl);
-}
-
-.what p,
-.when p {
-  color: var(--text-muted);
-}
-
-.when {
-  display: grid;
-  max-width: 18rem;
-  align-content: start;
-  gap: var(--space-2);
+.note {
+  color: var(--color-pine-100);
   font-size: var(--text-sm);
 }
 
-.packages .price {
-  white-space: nowrap;
-  font-size: var(--text-3xl);
-  font-stretch: var(--width-display);
-  font-weight: 680;
-  font-variant-numeric: tabular-nums;
-  line-height: 1.1;
+.question {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: var(--space-1) var(--space-4);
+  border: 1px solid var(--color-pine-100);
+  border-radius: var(--radius-bubble);
+  color: inherit;
+  text-decoration: none;
 }
 
-.packages .price span {
-  display: block;
-  white-space: normal;
-  color: var(--text-muted);
-  font-size: var(--text-sm);
-  font-stretch: var(--width-text);
-  font-weight: 400;
+.question:hover {
+  background: rgb(220 235 230 / 14%);
 }
 
-.packages a {
-  justify-self: start;
-}
-
-.monthly {
-  margin-top: var(--space-6);
-}
-
-/* Steps sit on a ruler: each tick starts one. */
-.steps {
-  display: grid;
-}
-
-.steps li {
-  display: grid;
-  gap: var(--space-2);
-  align-content: start;
-  padding: 0 0 var(--space-8) var(--space-6);
-  border-left: 3px solid var(--color-pine-700);
-  background: linear-gradient(var(--color-pine-700) 0 0) 0 0 / 1rem 3px no-repeat;
-}
-
-.steps h3 {
-  margin-top: -0.4rem;
-  font-size: var(--text-xl);
-}
-
-.steps p {
-  color: var(--text-muted);
-}
-
-/* The work has its own surface, the yellow of the agent: ink text only. */
-.work {
+.prices {
+  padding: var(--space-16) var(--page-gutter);
   background: var(--color-tape-400);
 }
 
-.work :focus-visible {
-  outline-color: var(--color-ink);
+.end .copy {
+  justify-items: center;
+  text-align: center;
 }
 
-.invitation {
-  margin-top: var(--space-12);
+.end h2 {
+  max-width: 15ch;
+  font-size: clamp(2.375rem, 4.4vw, 4.5rem);
 }
 
-.work a {
-  color: var(--color-ink);
+app-guide-invitation {
+  justify-content: center;
+  --action: var(--color-white);
+  --text: var(--color-white);
 }
 
-@media (min-width: 60rem) {
-  .try-live {
-    display: none;
+:focus-visible {
+  outline-color: var(--color-tape-400);
+}
+
+/*
+ * With scripts and a screen tall enough, each act stays on screen while the scene behind it changes. The
+ * height is set here, from the first paint, so nothing moves when the scene arrives.
+ */
+@media (scripting: enabled) and (min-height: 36rem) {
+  .tall section:not(.prices) {
+    height: 150lvh;
   }
 
-  .hero-grid {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: var(--space-16);
+  .tall section.end {
+    height: 130lvh;
   }
 
-  /* The rows share the columns, so a longer price moves all of them and overlaps nothing. */
-  .packages {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) auto auto;
-    column-gap: var(--space-12);
+  .tall .pin {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    min-height: 0;
+    padding: 5.5rem var(--page-gutter) 2.125rem;
+    justify-content: flex-end;
   }
 
-  .packages li {
-    grid-column: 1 / -1;
-    grid-template-columns: subgrid;
-    align-items: center;
+  .tall .prices {
+    padding-block: 26lvh 160lvh;
   }
 
-  .packages .price {
-    text-align: right;
+  /* The scene shows through once it is drawn: the flat yellow it leaves is the background. */
+  .tall.live .prices {
+    background: none;
   }
 
-  .steps {
-    grid-template-columns: repeat(4, 1fr);
-    border-top: 3px solid var(--color-pine-700);
+  /* A piece never crosses the text: on a phone the scene fades out above it. */
+  .tall .copy {
+    position: relative;
+    gap: var(--space-3);
   }
 
-  .steps li {
-    padding: var(--space-8) var(--space-6) 0 0;
-    border-left: 0;
-    background-size: 3px 1rem;
+  .tall .copy::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -4.5rem calc(-1 * var(--page-gutter)) -2.125rem;
+    background: linear-gradient(transparent, var(--color-pine-900) 4.5rem);
+  }
+}
+
+@media (scripting: enabled) and (min-height: 36rem) and (min-width: 51.3125rem) {
+  .tall section:not(.prices) {
+    height: 190lvh;
   }
 
-  .steps h3 {
-    margin-top: 0;
+  .tall section.end {
+    height: 130lvh;
+  }
+
+  .tall .pin {
+    --copy-width: calc(min(52vw, 47.5rem) - 2 * var(--page-gutter));
+
+    justify-content: center;
+    padding-bottom: 2.5rem;
+  }
+
+  .tall .copy {
+    position: static;
+    max-width: var(--copy-width);
+    gap: var(--space-5);
+  }
+
+  /* On a wide screen the text has the left: the scene fades out before it. */
+  .tall .copy::before {
+    content: none;
+  }
+
+  .tall section:not(.end) .pin::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0 auto 0 0;
+    width: calc(var(--page-gutter) + var(--copy-width) + 3rem);
+    background: linear-gradient(90deg, var(--color-pine-900) calc(100% - 3rem), transparent);
+  }
+
+  .tall .end .pin {
+    justify-content: flex-end;
+    padding-bottom: 9vh;
+  }
+
+  .tall .end .copy {
+    position: relative;
+    max-width: none;
+    justify-self: stretch;
+  }
+
+  .tall .end .copy::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -3rem 0 -9vh;
+    background: linear-gradient(transparent, var(--color-pine-900) 3rem);
   }
 }
