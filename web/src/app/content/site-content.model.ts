@@ -63,7 +63,6 @@ export interface PackagesContent {
   readonly sharedHeading: string;
   /** What is paid, when and to whom: said once, beside the packages. */
   readonly money: readonly { readonly when: string; readonly what: string }[];
-  readonly deliveryShort: (days: number) => string;
   readonly roundsShort: string;
   readonly nonRefundable: string;
   readonly paymentTermsLink: string;

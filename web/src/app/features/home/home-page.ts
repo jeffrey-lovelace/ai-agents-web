@@ -17,12 +17,18 @@ import { DemoQuestionStore } from '../../core/demo-question/demo-question-store'
 import { PageLinkPipe } from '../../core/i18n/page-link';
 import { PageKey } from '../../core/i18n/site-addresses';
 import { HeaderState } from '../../core/layout/header-state';
-import { PackageId } from '../../core/pricing/package-catalog';
+import { PackageId, publishedPackages } from '../../core/pricing/package-catalog';
 import { PACKAGE_TERMS, PRODUCTION_BUILD } from '../../core/pricing/package-tokens';
 import { focusSection } from '../../core/routing/focus-section';
 import { Button } from '../../shared/ui/button/button';
 import { GuideInvitation } from '../../shared/ui/guide-invitation/guide-invitation';
-import { PackageView, publishedViews } from '../../shared/ui/price-card/package-view';
+import {
+  lowestPriceOf,
+  PackageView,
+  publishedViews,
+} from '../../shared/ui/price-card/package-view';
+import { ExamplesLabel } from './examples-label';
+import { HeroOffer } from './hero-offer';
 import { HomePrices } from './home-prices';
 import { HomeStage } from './home-stage';
 import { HomeSteps } from './home-steps';
@@ -48,7 +54,9 @@ const QUESTIONS: Partial<Record<PackageId, string>> = {
   selector: 'app-home-page',
   imports: [
     Button,
+    ExamplesLabel,
     GuideInvitation,
+    HeroOffer,
     HomePrices,
     HomeStage,
     HomeSteps,
@@ -75,6 +83,11 @@ export class HomePage {
     SITE_CONTENT.pricing.packages,
     inject(LOCALE_ID),
   );
+  /** The first screen says where the prices begin, from the catalog. */
+  protected readonly lowestPrice = lowestPriceOf(
+    publishedPackages(inject(PACKAGE_TERMS), inject(PRODUCTION_BUILD)),
+    inject(LOCALE_ID),
+  );
   protected readonly acts = (['enquiry', 'appointment', 'documents'] as const).map((id) => ({
     id,
     ...HOME_CONTENT.acts[id],
@@ -93,7 +106,11 @@ export class HomePage {
     afterNextRender(() => this.followSections(destroyRef));
   }
 
-  protected choose(question: string): void {
+  /** A press that opens the demo elsewhere leaves no question behind in this tab. */
+  protected choose(question: string, press: MouseEvent): void {
+    if (press.button || press.ctrlKey || press.metaKey || press.shiftKey || press.altKey) {
+      return;
+    }
     this.questions.choose(question);
   }
 

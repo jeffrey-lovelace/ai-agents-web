@@ -1,26 +1,13 @@
-<app-language-picker class="container wide-only" [note]="false" />
-
-<header class="container">
+<header>
   <a class="brand" [routerLink]="'home' | pageLink" (click)="closeMenu()">
-    @if (page() === 'home' && !state.day()) {
-      <img
-        class="wordmark"
-        src="/brand/logo-reversed.svg"
-        width="235"
-        height="36"
-        i18n-alt
-        alt="{{ content.brandName }}, inicio"
-      />
-    } @else {
-      <img
-        class="wordmark"
-        src="/brand/logo.svg"
-        width="261"
-        height="40"
-        i18n-alt
-        alt="{{ content.brandName }}, inicio"
-      />
-    }
+    <img
+      class="wordmark"
+      [src]="state.day() ? '/brand/logo.svg' : '/brand/logo-reversed.svg'"
+      width="235"
+      height="36"
+      i18n-alt
+      alt="{{ content.brandName }}, inicio"
+    />
     <img
       class="mark"
       src="/favicon.svg"
@@ -31,13 +18,23 @@
     />
   </a>
 
-  <!-- On a phone, over the story, the two ways forward are on screen without opening the menu. -->
-  @if (page() === 'home') {
-    <div class="quick">
-      <a [routerLink]="'pricing' | pageLink">{{ content.pages.pricing.title }}</a>
-      <a [routerLink]="'contact' | pageLink">{{ content.callToAction.label }}</a>
-    </div>
-  }
+  <!-- On a phone the two ways forward are on screen without opening the menu. -->
+  <div class="quick">
+    <a
+      [routerLink]="'pricing' | pageLink"
+      [class.here]="current('pricing')"
+      [attr.aria-current]="current('pricing')"
+      (click)="closeMenu()"
+      >{{ content.pages.pricing.title }}</a
+    >
+    <a
+      [routerLink]="'contact' | pageLink"
+      [class.here]="current('contact')"
+      [attr.aria-current]="current('contact')"
+      (click)="closeMenu()"
+      >{{ content.callToAction.label }}</a
+    >
+  </div>
 
   <button
     class="menu-button"
@@ -62,10 +59,8 @@
         <li>
           <a
             [routerLink]="link.page | pageLink"
-            routerLinkActive="active"
-            ariaCurrentWhenActive="page"
-            [class.here]="state.section() === link.page"
-            [attr.aria-current]="state.section() === link.page ? 'location' : null"
+            [class.here]="current(link.page)"
+            [attr.aria-current]="current(link.page)"
             (click)="closeMenu()"
             >{{ link.label }}</a
           >
@@ -75,9 +70,9 @@
     <a
       appButton
       [routerLink]="'contact' | pageLink"
+      [class.here]="current('contact')"
+      [attr.aria-current]="current('contact')"
       (click)="closeMenu()"
-      [class.here]="state.section() === 'contact'"
-      [attr.aria-current]="state.section() === 'contact' ? 'location' : null"
       >{{ content.callToAction.label }}</a
     >
     <app-language-picker class="narrow-only" />

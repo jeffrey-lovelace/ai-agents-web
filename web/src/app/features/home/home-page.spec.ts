@@ -75,6 +75,20 @@ describe('HomePage', () => {
     expect(TestBed.inject(DemoQuestionStore).take()).toBe(HOME_CONTENT.bookingQuestion);
   });
 
+  it('keeps no question for a press that opens the demo elsewhere', () => {
+    const page = render(ALL);
+    const question = page.querySelector('#appointment .question') as HTMLAnchorElement;
+
+    for (const modifier of ['ctrlKey', 'metaKey', 'shiftKey']) {
+      question.addEventListener('click', (event) => event.preventDefault(), { once: true });
+      question.dispatchEvent(
+        new MouseEvent('click', { bubbles: true, cancelable: true, [modifier]: true }),
+      );
+    }
+
+    expect(TestBed.inject(DemoQuestionStore).take()).toBeFalsy();
+  });
+
   it('asks about a price in the act that answers messages', () => {
     const page = render(ALL);
 
@@ -91,6 +105,20 @@ describe('HomePage', () => {
     expect(hero[0]).toContain('demos');
     expect(hero[1]).toContain('#prices');
     expect(page.querySelector('#contact a[appbutton]')?.getAttribute('href')).toContain('contact');
+  });
+
+  it('says in the first heading what is sold and where the prices begin, from the catalog', () => {
+    const page = render(ALL);
+
+    const heading = page.querySelector('h1')?.textContent ?? '';
+    expect(heading).toContain(HOME_CONTENT.hero.kicker);
+    expect(heading).toContain(SITE_CONTENT.pages.home.heading);
+    const from = page.querySelector('.hero app-hero-offer')?.textContent ?? '';
+    expect(from).toContain('USD 550');
+    expect(from).toContain(SITE_CONTENT.pricing.packages.nonRefundable);
+    expect(page.querySelector('.hero app-examples-label')?.textContent).toContain(
+      HOME_CONTENT.hero.examples,
+    );
   });
 
   it('has one first heading and reads in order', () => {

@@ -1,143 +1,42 @@
+/* One header for the whole site: it stays on screen, pine, or yellow over the yellow of the home. */
 :host {
+  --behind: var(--color-pine-900);
+  --on-behind: var(--color-white);
+  --quiet: var(--color-pine-100);
+  /* The ring of the child components too, such as the language links. */
+  --focus: var(--on-behind);
+
   display: block;
-  border-bottom: 1px solid var(--color-line);
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: var(--behind);
+  color: var(--on-behind);
+}
+
+/* On the home it lies over the story, and what scrolls under it fades out instead of crossing it. */
+:host.overlay {
+  position: fixed;
+  inset: 0 0 auto;
+  background: linear-gradient(var(--behind) 75%, transparent);
+}
+
+:host.day {
+  --behind: var(--color-tape-400);
+  --on-behind: var(--color-ink);
+  --quiet: var(--color-ink);
 }
 
 header {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  min-height: 4.5rem;
-}
-
-img {
-  width: auto;
-  height: 2rem;
-}
-
-/* On a phone the languages live in the menu, so the header is one line. */
-.wide-only {
-  display: none;
-}
-
-.menu-button {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: 2.75rem;
-  padding-inline: var(--space-2);
-  border: 0;
-  background: none;
-  font-weight: 620;
-  cursor: pointer;
-}
-
-nav {
-  display: none;
-  flex-basis: 100%;
-  gap: var(--space-4);
-  padding-block: var(--space-2) var(--space-6);
-}
-
-nav.open {
-  display: grid;
-}
-
-li a {
-  display: block;
-  padding-block: var(--space-3);
-  color: var(--text);
-  text-decoration: none;
-}
-
-li a:hover {
-  color: var(--action);
-  text-decoration: underline;
-}
-
-li a.active {
-  color: var(--action);
-  font-weight: 620;
-}
-
-@media (min-width: 56rem) {
-  :host:not(.over-scene) .menu-button,
-  :host:not(.over-scene) .narrow-only {
-    display: none;
-  }
-
-  :host:not(.over-scene) .wide-only {
-    display: flex;
-  }
-
-  :host:not(.over-scene) img {
-    height: 2.5rem;
-  }
-
-  :host:not(.over-scene) nav,
-  :host:not(.over-scene) nav.open {
-    display: flex;
-    flex-basis: auto;
-    align-items: center;
-    gap: var(--space-8);
-    padding-block: 0;
-  }
-
-  :host:not(.over-scene) ul {
-    display: flex;
-    gap: var(--space-6);
-  }
-}
-
-.mark,
-.quick,
-.in-row {
-  display: none;
-}
-
-/* Over the story the header stays on screen, in the colors of what is behind it. */
-:host.over-scene {
-  --behind: var(--color-pine-900);
-  --on-behind: var(--color-white);
-  --quiet: var(--color-pine-100);
-
-  position: fixed;
-  inset: 0 0 auto;
-  z-index: 3;
-  border-bottom: 0;
-  /* Text that scrolls under it fades out instead of crossing the links. */
-  background: linear-gradient(var(--behind) 75%, transparent);
-  color: var(--on-behind);
-}
-
-:host.over-scene.day {
-  --behind: var(--color-tape-400);
-  --on-behind: var(--color-ink);
-  --quiet: var(--color-ink);
-}
-
-:host.over-scene header {
-  max-width: none;
-  padding-inline: var(--page-gutter);
-  padding-block: var(--space-2) var(--space-3);
   column-gap: var(--space-2);
+  min-height: 4.5rem;
+  padding: var(--space-2) var(--page-gutter) var(--space-3);
 }
 
-:host.over-scene .wide-only {
-  display: none;
-}
-
-:host.over-scene :focus-visible {
-  outline-color: var(--on-behind);
-}
-
-:host.over-scene .menu-button,
-:host.over-scene li a {
-  color: var(--on-behind);
-}
-
-:host.over-scene .brand {
+.brand {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -146,61 +45,24 @@ li a.active {
   margin-right: auto;
 }
 
-:host.over-scene li a.here {
-  text-decoration: underline;
-  text-decoration-thickness: 3px;
+img {
+  width: auto;
 }
 
-:host.over-scene nav .button {
-  border-radius: 999px;
-  background: var(--color-tape-400);
-  color: var(--color-ink);
+.wordmark {
+  height: 1.375rem;
 }
 
-:host.over-scene nav .button.here {
-  outline: 2px solid var(--on-behind);
-  outline-offset: 2px;
+.mark,
+.in-row {
+  display: none;
 }
 
-:host.over-scene.day nav .button {
-  background: var(--color-pine-900);
-  color: var(--color-white);
+.mark {
+  height: 2rem;
 }
 
-:host.over-scene nav.open {
-  max-height: calc(100svh - 4.5rem);
-  overflow-y: auto;
-  padding-inline: var(--space-4);
-  border-radius: var(--radius-bubble);
-  background: var(--surface);
-  color: var(--text);
-}
-
-:host.over-scene nav.open li a {
-  color: var(--text);
-}
-
-:host.over-scene nav.open .button {
-  background: var(--action);
-  color: var(--color-white);
-}
-
-:host.over-scene .menu-button {
-  min-width: 2.75rem;
-  justify-content: center;
-  padding-inline: 0;
-}
-
-/* Icon only on a narrow screen: the label is still read out. */
-:host.over-scene .menu-label {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-}
-
-:host.over-scene .quick {
+.quick {
   display: flex;
   gap: var(--space-2);
 }
@@ -212,84 +74,140 @@ li a.active {
   color: inherit;
   font-size: var(--text-sm);
   font-weight: 620;
+  text-decoration: none;
 }
 
-:host.over-scene .wordmark {
-  height: 1.375rem;
+.menu-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* The button is only its icon: the label is read out. */
+.menu-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* The open menu is a white piece. */
+nav {
+  --focus: var(--color-pine-500);
+
+  display: none;
+  flex-basis: 100%;
+  gap: var(--space-4);
+  max-height: calc(100svh - 4.5rem);
+  overflow-y: auto;
+  padding: var(--space-2) var(--space-4) var(--space-6);
+  border-radius: var(--radius-bubble);
+  background: var(--surface);
+  color: var(--text);
+}
+
+nav.open {
+  display: grid;
+}
+
+li a {
+  display: block;
+  padding-block: var(--space-3);
+  color: inherit;
+  text-decoration: none;
+}
+
+li a:hover,
+.quick a:hover {
+  text-decoration: underline;
+}
+
+li a.here,
+.quick a.here,
+nav .button.here {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
 }
 
 @media (max-width: 24rem) {
-  :host.over-scene .wordmark {
+  .wordmark {
     display: none;
   }
 
-  :host.over-scene .mark {
+  .mark {
     display: block;
-    height: 2rem;
   }
 }
 
 /* The Portuguese links are longer: the mark stands for the name a little sooner. */
 @media (max-width: 26rem) {
-  :host.over-scene:lang(pt) .wordmark {
+  :host:lang(pt) .wordmark {
     display: none;
   }
 
-  :host.over-scene:lang(pt) .mark {
+  :host:lang(pt) .mark {
     display: block;
-    height: 2rem;
   }
 }
 
-/* The narrowest phones: name and menu stay on one line. */
 @media (max-width: 22rem) {
-  img {
-    height: 1.625rem;
-  }
-
-  :host.over-scene header {
+  header {
     padding-inline: var(--space-3);
   }
 }
 
 @media (min-width: 72rem) {
-  :host.over-scene .menu-button,
-  :host.over-scene .quick,
-  :host.over-scene .narrow-only {
+  .menu-button,
+  .quick,
+  .narrow-only {
     display: none;
   }
 
-  :host.over-scene nav,
-  :host.over-scene nav.open {
+  nav,
+  nav.open {
     display: flex;
     flex-basis: auto;
-    max-height: none;
-    overflow: visible;
     align-items: center;
     gap: var(--space-6);
+    max-height: none;
+    overflow: visible;
     padding: 0;
     background: none;
-    color: var(--on-behind);
+    color: inherit;
+    --focus: var(--on-behind);
   }
 
-  :host.over-scene ul {
+  ul {
     display: flex;
     gap: var(--space-6);
   }
 
-  :host.over-scene nav.open li a {
-    color: var(--on-behind);
+  nav .button {
+    background: var(--color-tape-400);
+    color: var(--color-ink);
   }
 
-  :host.over-scene .in-row {
+  :host.day nav .button {
+    background: var(--color-pine-900);
+    color: var(--color-white);
+  }
+
+  .in-row {
     display: grid;
     justify-items: end;
-    color: var(--on-behind);
     --text-muted: var(--quiet);
     --action: var(--on-behind);
   }
 
-  :host.over-scene .wordmark {
+  .wordmark {
     height: 2.25rem;
   }
 }

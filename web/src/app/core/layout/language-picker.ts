@@ -67,7 +67,7 @@ import { currentPage } from '../routing/current-page';
     }
 
     /* Inside the menu of a narrow screen it starts at the left, with the note under the links. */
-    @media (max-width: 56rem) {
+    @media (max-width: 71.9375rem) {
       :host {
         justify-content: flex-start;
         border-top: 1px solid var(--color-line);

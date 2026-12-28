@@ -24,7 +24,7 @@ export interface SceneListener {
   shown(visible: boolean): void;
 }
 
-/** Drives the frames of the scene and releases everything when the page is left. */
+/** Drives the frames of the scene until it is stopped. The view stays with whoever built it. */
 export class SceneRunner implements SceneListener {
   private readonly governor: FrameGovernor;
   private stopWatching?: () => void;
@@ -77,13 +77,12 @@ export class SceneRunner implements SceneListener {
     this.stale = true;
   }
 
-  destroy(): void {
+  stop(): void {
     if (this.handle !== undefined) {
       this.host.cancelFrame(this.handle);
     }
     this.stopWatching?.();
     this.scroll?.destroy();
-    this.view.dispose();
   }
 
   private readonly frame = (now: number): void => {
@@ -97,8 +96,8 @@ export class SceneRunner implements SceneListener {
     }
     const exact = sceneAt(this.host.sections(), this.host.viewport().height);
     const scene = this.calm ? stillSceneOf(exact) : exact;
-    this.host.follow(scene);
     if (!this.visible) {
+      this.host.follow(scene);
       return;
     }
     if (!still) {
@@ -107,6 +106,8 @@ export class SceneRunner implements SceneListener {
         this.resized();
       }
     }
+    // After any resize, which reads the layout: what follows the story writes to it.
+    this.host.follow(scene);
     this.stale = false;
     this.view.draw({ scene, time: this.time, pointer: still ? null : this.pointer });
   };

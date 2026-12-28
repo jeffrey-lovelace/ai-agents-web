@@ -23,7 +23,6 @@ export interface PackageView {
   readonly price: string;
   readonly priceNote: string;
   readonly delivery: PackageFact;
-  readonly deliveryShort: string;
   readonly buildsOnPrevious: boolean;
   readonly facts: readonly PackageFact[];
   /** Folded in the card: what is not included and what the customer provides. */
@@ -40,6 +39,15 @@ export function formatPrice(amount: number, locale: string): string {
     useGrouping: 'always' as unknown as boolean,
   }).format(amount);
   return `${PRICE_CURRENCY} ${number}`;
+}
+
+/** The smallest published price, written out, or undefined where no price is published. */
+export function lowestPriceOf(
+  packages: readonly PackageTerms[],
+  locale: string,
+): string | undefined {
+  const prices = packages.flatMap(({ price }) => (price === null ? [] : [price]));
+  return prices.length ? formatPrice(Math.min(...prices), locale) : undefined;
 }
 
 export function buildPackageView(
@@ -62,7 +70,6 @@ export function buildPackageView(
     price: terms.price === null ? content.unavailable : formatPrice(terms.price, locale),
     priceNote: content.oneTime,
     delivery,
-    deliveryShort: content.deliveryShort(terms.deliveryBusinessDays),
     buildsOnPrevious: text.buildsOnPrevious ?? false,
     // Money first: what is paid once and each month decides before the scope does.
     facts: [

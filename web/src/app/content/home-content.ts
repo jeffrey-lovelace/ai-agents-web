@@ -4,8 +4,12 @@ import { ANSWER_TIME } from './answer-time';
 /** The texts that only the home page shows. The rest of its words are in `site-content.ts`. */
 export const HOME_CONTENT = {
   hero: {
+    /** Part of the first heading: what is sold, before the line of the story. */
+    kicker: $localize`Agentes de IA a la medida de tu empresa`,
     demoLink: $localize`Probar el agente`,
     pricesLink: $localize`Ver precios`,
+    lowestPrice: (price: string) => $localize`Paquetes desde ${price}:price:, pago único.`,
+    examples: $localize`Ejemplos`,
     answerNote: $localize`Te respondemos por correo en ${ANSWER_TIME}:answerTime: como máximo.`,
   },
   /** One act of the story for each package: what happens, what the agent does and its example. */

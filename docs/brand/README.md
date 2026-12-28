@@ -96,13 +96,13 @@ Sentence case everywhere. Lines of text stay under 65 characters.
 - No shadows or gradients on flat pages. The home is the exception: its scene has light and shadow, and pine
   fades keep it from crossing text and the fixed header.
 - Each page has one thing to remember, taken from its own content, never a grid of equal cards: the prices as
-  large ruled rows on yellow (`/precios`), the chat and agenda on the title's field (`/demos`), one field per
+  the three packages with very large prices on yellow (`/precios`), the chat and agenda on the title's field (`/demos`), one field per
   service (`/servicios`), the answer time measured by a dimension line (`/contacto`), and four numbered
   questions (the guide).
 - A 3px ink rule opens a list that is compared (packages, monthly costs, terms), and 1px lines part its rows.
 - Invented examples are labelled as examples and use no real names.
 - The demo chat and its agenda are two white pieces on the pine field, with the notice before the field.
-- Facts shared by every package are said once, above the first request button (`app-package-overview`);
+- Facts shared by every package are said once, above the first request button (`app-shared-terms`), with what stops without support beside its price;
   "payments are not refundable" is also next to each price. Long explanations fold into native `details`
   whose summary says what is inside, and a link to an anchor opens them. Conditions, how to cancel and what
   stops without support stay open.
@@ -118,9 +118,13 @@ invoice data in a sheet, the prices on the yellow that the sphere leaves, and th
   the booked slot and the invoice total.
 - On pine the main button is yellow and the other is outlined in pine 100.
 - Text never shares its place with a piece: on the left of a wide screen, under the scene on a phone.
-- The header stays on screen, pine or yellow like what is behind it, with the section on screen underlined.
-  It carries no note about the language: the footer and the phone menu say that the choice is kept.
-  On a phone "Precios" and "Escríbenos" are beside the menu button.
+- One header for the whole site: pine, always on screen, with "Precios" and "Escríbenos" beside the menu button
+  below 72rem. The page on screen, or the part of the home, is underlined. On the home it lies over the story
+  and turns yellow over the yellow. It carries no note about the language: the footer and the phone menu do.
+- The first screen of the home says in its first heading what is sold, then the line of the story, then where
+  the prices begin with "no reembolsables", and labels the invented data "Ejemplos".
+- The yellow of the prices is a plain block that arrives while the sphere grows: no scroll position shows an
+  empty screen.
 - "Pausar animación" is on screen while something moves; on a phone it is only its icon, under the menu
   button, with the label read out. The choice lasts for the visit. No piece of an act may end up under it.
 - After the conditions, on the yellow, "Cómo trabajamos" says the four steps along a dimension line.
@@ -157,17 +161,17 @@ Icons are decorative and hidden from screen readers. Put the meaning in the text
 
 In `web/src/app/shared/ui/`. Field and button styles are in `web/src/styles/components.css`.
 
-| Component        | Example                                                                                                            | Use                                                                                    |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------- |
-| Button           | `<a appButton variant="secondary" routerLink="/servicios">`                                                        | `primary` once per area, `secondary` next to it, `accent` on dark                      |
-| Icon             | `<app-icon name="check" />`                                                                                        | Size with `--icon-size`                                                                |
-| Alert            | `<app-alert tone="error">`                                                                                         | `success` or `error`, announced by screen readers                                      |
-| Page header      | `<app-page-header [heading]="..." [intro]="..." />`                                                                | Pine field of every inner page; `measured` sets the intro large over a dimension line  |
-| Section heading  | `<app-section-heading [heading]="..." />`                                                                          | Title and optional introduction                                                        |
-| Price card       | `<app-price-card [view]="..." [priceLabel]="..." [detailsSummary]="..." [requestLabel]="..." (requested)="..." />` | One column of the price sheet: name, price, delivery, scope, button; rows align across |
-| Call to action   | `<app-call-to-action />`                                                                                           | End of every page except contact and the guide                                         |
-| Guide invitation | `<app-guide-invitation />`                                                                                         | Leads undecided visitors to the guide                                                  |
-| Field            | `.field`, `.field__label`, `.field__control`, `.field__error`                                                      | Label above, error below, linked with `aria-describedby`                               |
+| Component        | Example                                                                                                            | Use                                                                                                          |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| Button           | `<a appButton variant="secondary" routerLink="/servicios">`                                                        | `primary` once per area, `secondary` next to it, `accent` on dark                                            |
+| Icon             | `<app-icon name="check" />`                                                                                        | Size with `--icon-size`                                                                                      |
+| Alert            | `<app-alert tone="error">`                                                                                         | `success` or `error`, announced by screen readers                                                            |
+| Page header      | `<app-page-header [heading]="..." [intro]="..." />`                                                                | Pine field of every inner page; `measured` sets the intro over a dimension line, `compact` leaves room below |
+| Section heading  | `<app-section-heading [heading]="..." />`                                                                          | Title and optional introduction                                                                              |
+| Price card       | `<app-price-card [view]="..." [priceLabel]="..." [detailsSummary]="..." [requestLabel]="..." (requested)="..." />` | White piece of the price sheet on yellow: name, price, delivery, scope, button; rows align across            |
+| Call to action   | `<app-call-to-action />`                                                                                           | End of every page except contact and the guide                                                               |
+| Guide invitation | `<app-guide-invitation />`                                                                                         | Leads undecided visitors to the guide                                                                        |
+| Field            | `.field`, `.field__label`, `.field__control`, `.field__error`                                                      | Label above, error below, linked with `aria-describedby`                                                     |
 
 ## Voice
 

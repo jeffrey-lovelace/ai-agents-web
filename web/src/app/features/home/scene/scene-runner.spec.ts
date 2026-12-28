@@ -14,6 +14,10 @@ class FakeView implements SceneView {
     this.frames.push(frame);
   }
 
+  lost(): boolean {
+    return false;
+  }
+
   dispose(): void {
     this.disposed = true;
   }
@@ -25,6 +29,7 @@ class FakeHost implements SceneHost {
   stopped = false;
   cancelled: number[] = [];
   followed: number[] = [];
+  log: string[] = [];
   bottom = 1520;
   private next?: (time: number) => void;
   private now = 0;
@@ -50,6 +55,7 @@ class FakeHost implements SceneHost {
   }
 
   textTops(): readonly number[] {
+    this.log.push('read');
     return [400, 420];
   }
 
@@ -63,6 +69,7 @@ class FakeHost implements SceneHost {
   }
 
   follow(scene: number): void {
+    this.log.push('write');
     this.followed.push(scene);
   }
 
@@ -146,14 +153,24 @@ describe('SceneRunner', () => {
     expect(view.sizes.at(-1)).toBeLessThan(1.6);
   });
 
-  it('releases the frame, the listeners, the smooth scroll and the view', () => {
+  it('reads the layout before it writes to it in a frame that resizes', () => {
+    const { view, host } = start();
+    for (let frame = 0; view.sizes.length < 2 && frame < 200; frame++) {
+      host.log = [];
+      host.tick(1, 60);
+    }
+
+    expect(host.log).toEqual(['read', 'write']);
+  });
+
+  it('releases the frame, the listeners and the smooth scroll, and keeps the view', () => {
     const { view, host, scroll, runner } = start();
 
-    runner.destroy();
+    runner.stop();
 
     expect(host.cancelled).toEqual([7]);
     expect(host.stopped).toBe(true);
     expect(scroll.destroy).toHaveBeenCalled();
-    expect(view.disposed).toBe(true);
+    expect(view.disposed).toBe(false);
   });
 });

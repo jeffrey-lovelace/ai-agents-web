@@ -31,6 +31,8 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  /* The header stays on screen: nothing focused or linked to may end up behind it. */
+  scroll-padding-top: 5rem;
 }
 
 body {
@@ -114,11 +116,7 @@ textarea {
   }
 }
 
-/* The home tells its story on pine under a header that stays: nothing focused may end up behind it. */
-html:has(app-home-page) {
-  scroll-padding-top: 5rem;
-}
-
+/* The home tells its story on pine. */
 body:has(app-home-page) {
   overflow-x: clip;
   background: var(--color-pine-900);

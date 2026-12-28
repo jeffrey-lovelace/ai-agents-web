@@ -101,10 +101,10 @@ import { SectionHeading } from '../../shared/ui/section-heading/section-heading'
         </details>
       </article>
     </div>
-    <aside>
-      <h3>{{ costs().withoutWhatsApp.question }}</h3>
+    <details class="note">
+      <summary>{{ costs().withoutWhatsApp.question }}</summary>
       <p>{{ costs().withoutWhatsApp.answer }}</p>
-    </aside>
+    </details>
   `,
   styles: `
     /* Three lines answer what, who and how much; the full terms of each open under its line. */
@@ -167,17 +167,15 @@ import { SectionHeading } from '../../shared/ui/section-heading/section-heading'
     }
 
     /* A note about the three costs above, not a fourth cost. */
-    aside {
-      display: grid;
-      gap: var(--space-2);
+    .note {
       margin-top: var(--space-6);
-      padding: var(--space-4) var(--space-6);
+      padding: var(--space-2) var(--space-6);
       border-radius: var(--radius-piece);
       background: var(--color-pine-100);
     }
 
-    aside h3 {
-      font-size: var(--text-base);
+    .note p {
+      padding-bottom: var(--space-3);
     }
 
     dl {

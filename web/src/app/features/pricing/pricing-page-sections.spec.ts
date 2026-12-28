@@ -27,12 +27,12 @@ describe('PricingPage sections', () => {
     await harness.navigateByUrl('/#monthly-costs', PricingPage);
     const all = Array.from(document.querySelectorAll('details'));
     const costs = all.filter((details) => details.closest('#monthly-costs'));
-    expect(costs).toHaveLength(3);
+    expect(costs).toHaveLength(4);
     expect(costs.every((details) => details.open)).toBe(true);
-    expect(all.filter((details) => details.open)).toHaveLength(3);
+    expect(all.filter((details) => details.open)).toHaveLength(4);
   });
 
-  it('moves the focus to the name of the package that the price list opens', async () => {
+  it('moves the focus to the name of the package that a link opens', async () => {
     TestBed.configureTestingModule({
       providers: [provideRouter([{ path: '', component: PricingPage }])],
     });

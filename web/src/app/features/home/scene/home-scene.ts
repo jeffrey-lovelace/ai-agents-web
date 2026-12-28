@@ -68,17 +68,25 @@ export class HomeScene implements SceneView {
   }
 
   /** Throws where WebGL is not available. The setup is spread over idle periods. */
-  static async create(request: SceneRequest): Promise<HomeScene> {
+  static async create(
+    request: SceneRequest,
+    createRenderer = (canvas: HTMLCanvasElement) =>
+      new WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }),
+  ): Promise<HomeScene> {
     // Apart from the download: creating the context is a long task of its own.
     await request.idle();
-    const renderer = new WebGLRenderer({
-      canvas: request.canvas,
-      antialias: true,
-      powerPreference: 'high-performance',
-    });
-    const view = new HomeScene(renderer, request);
-    await view.build();
+    const view = new HomeScene(createRenderer(request.canvas), request);
+    try {
+      await view.build();
+    } catch (error) {
+      view.dispose();
+      throw error;
+    }
     return view;
+  }
+
+  lost(): boolean {
+    return this.renderer.getContext().isContextLost();
   }
 
   resize(width: number, height: number, pixelRatio: number, textTops: readonly number[]): void {
@@ -118,6 +126,8 @@ export class HomeScene implements SceneView {
     this.environment?.dispose();
     this.sun.shadow.dispose();
     this.renderer.dispose();
+    // The browser allows few contexts at once: this one is given back now, not when it is collected.
+    this.renderer.forceContextLoss();
   }
 
   private async build(): Promise<void> {

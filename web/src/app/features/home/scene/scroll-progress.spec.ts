@@ -38,6 +38,20 @@ describe('scroll progress', () => {
     expect(sceneAt(layout(HEIGHT), VIEWPORT)).toBeLessThan(1.1);
   });
 
+  it('covers the screen only once the prices are on it, and keeps the sphere until they leave', () => {
+    // The top of the prices block, from the top of the screen, is the end of the section before it.
+    const priceTopAt = (scrolled: number) => 4 * HEIGHT - scrolled;
+    let covered = 0;
+    while (floodAt(sceneAt(layout(covered), VIEWPORT)) < 1) {
+      covered += 10;
+    }
+    expect(priceTopAt(covered)).toBeLessThan(VIEWPORT * 0.75);
+
+    // While the block still fills the screen, the story stays on the prices.
+    expect(sceneAt(layout(5 * HEIGHT - VIEWPORT), VIEWPORT)).toBe(4);
+    expect(sceneAt(layout(5 * HEIGHT - VIEWPORT / 2), VIEWPORT)).toBeGreaterThan(4);
+  });
+
   it('holds at zero for a page with no sections', () => {
     expect(sceneAt([], VIEWPORT)).toBe(0);
   });

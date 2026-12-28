@@ -15,8 +15,14 @@ dependency. Both libraries are in one lazy chunk, `features/home/scene/`, that o
 
 - Loading: the page is complete HTML. After the first render, in idle periods, the home downloads the chunk and
   builds the scene. Nothing waits for it.
-- Cost: about 143 kB gzip (559 kB minified). The initial bundle does not grow. The setup adds long tasks after
+- Cost: about 143 kB gzip (559 kB minified). The initial bundle
+  grew from 383 to 392 kB with the first version of the redesign, although the scene is lazy: the header over
+  the story, its state and the new texts of every page load with every page. One header for the whole site,
+  without the router's active-link directive and the unused styles, brought it to 385 kB. The setup adds long tasks after
   the text is on screen.
+- Screen changes: on a screen that turns short the scene stops and the page is static; it starts again, with
+  the same context, when the screen fits. Turning on reduced motion stops Lenis and the drift. A lost context
+  or a failed build releases the renderer and leaves the static page. Leaving the page releases the context.
 - Start: after the load event, in small idle tasks. Phones get smaller textures, simpler shapes and no
   shadows.
 - Fallback: a picture of the opening scene from our own render stands in for the canvas. Without WebGL, with a lost context, with a failed download, without scripts or on a screen under

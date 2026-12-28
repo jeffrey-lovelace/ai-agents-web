@@ -102,14 +102,13 @@ export const PACKAGES_CONTENT: PackagesContent = {
     { when: $localize`Una sola vez`, what: $localize`El precio del paquete, a nosotros.` },
     {
       when: $localize`Cada mes`,
-      what: $localize`Soporte de ${SUPPORT_PRICE}:price: USD al mes, a nosotros, con el primer mes incluido.`,
+      what: $localize`Soporte de ${SUPPORT_PRICE}:price: USD al mes, a nosotros, con el primer mes incluido. Sin soporte, el agente deja de funcionar al terminar ese mes; te avisamos ${MONTHLY_SUPPORT.stopNoticeDays}:days: días antes.`,
     },
     {
       when: $localize`Cada mes, desde tu cuenta`,
       what: $localize`La IA, a tu proveedor. Si el agente usa WhatsApp, los mensajes a Meta.`,
     },
   ],
-  deliveryShort: (days) => $localize`${days}:days: días hábiles`,
   roundsShort: $localize`${CHANGE_ROUNDS}:rounds: rondas de cambios`,
   nonRefundable: $localize`Los pagos no son reembolsables`,
   paymentTermsLink: $localize`Ver condiciones`,

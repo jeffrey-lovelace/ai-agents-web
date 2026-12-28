@@ -9,12 +9,13 @@ import { SectionHeading } from '../../shared/ui/section-heading/section-heading'
   selector: 'app-support-report',
   imports: [Button, PageLinkPipe, RouterLink, SectionHeading],
   template: `
-    <app-section-heading [heading]="report().heading" [intro]="report().intro" />
+    <app-section-heading [heading]="report().heading" />
     <div class="parts">
       <details class="sample">
         <summary>
           <h3>{{ report().sample.heading }}</h3>
         </summary>
+        <p>{{ report().intro }}</p>
         <div class="sheet">
           <p class="notice">{{ report().sample.notice }}</p>
           <dl>

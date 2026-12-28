@@ -36,7 +36,7 @@
   --width-display: 112%;
   /* The home story: larger, wider and tighter than the titles of the other pages. */
   --width-stage: 115%;
-  --text-stage-hero: clamp(2.875rem, 5.7vw, 6.5rem);
+  --text-stage-hero: clamp(2.5rem, 5.7vw, 6.5rem);
   --text-stage: clamp(2.375rem, 5vw, 5.125rem);
   --text-stage-prices: clamp(2.75rem, 7.4vw, 7.75rem);
   --text-xs: 0.8125rem;
@@ -46,7 +46,6 @@
   --text-xl: 1.5rem;
   --text-2xl: clamp(1.75rem, 1.4rem + 1.5vw, 2.375rem);
   --text-3xl: clamp(2rem, 1.5rem + 2.2vw, 3.25rem);
-  --text-4xl: clamp(2.75rem, 1.4rem + 5.6vw, 5.25rem);
 
   /* Spacing, on a 4px scale */
   --space-1: 0.25rem;
@@ -72,9 +71,4 @@
   --page-width: 72rem;
   --page-gutter: clamp(1.25rem, 4vw, 2.5rem);
   --transition: 150ms ease-out;
-
-  /* Hairline grid, like graph paper: the only pattern, used behind page titles and the hero. */
-  --grid-size: 2rem;
-  --grid-line: rgb(20 82 74 / 9%);
-  --grid-line-on-dark: rgb(220 235 230 / 8%);
 }

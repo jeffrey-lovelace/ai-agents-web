@@ -76,13 +76,18 @@ describe('PricingPage', () => {
     }
   });
 
-  it('lists every package with its price before the cards, linked to its card', () => {
-    const rows = Array.from(element.querySelectorAll('.price-index a'));
-    expect(rows).toHaveLength(PACKAGE_CATALOG.length);
-    rows.forEach((row, index) => {
-      expect(row.textContent).toContain(formatPrice(PACKAGE_CATALOG[index].price ?? 0, 'es'));
-      expect(row.getAttribute('href')).toContain(`#package-${PACKAGE_CATALOG[index].id}`);
-    });
+  it('lets the yellow field hold the packages, each price once in them', () => {
+    const field = element.querySelector('.on-yellow') as HTMLElement;
+
+    expect(field.querySelectorAll('app-price-card')).toHaveLength(PACKAGE_CATALOG.length);
+    expect(element.querySelector('.price-index')).toBeNull();
+  });
+
+  it('says what stops without support beside its price, before the first request button', () => {
+    const shared = element.querySelector('.shared')?.textContent ?? '';
+
+    expect(shared).toContain('99');
+    expect(shared).toContain('deja de funcionar');
   });
 
   it('counts the choice of a package', () => {

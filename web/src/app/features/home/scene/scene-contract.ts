@@ -11,6 +11,8 @@ export interface SceneFrame {
 export interface SceneView {
   resize(width: number, height: number, pixelRatio: number, textTops: readonly number[]): void;
   draw(frame: SceneFrame): void;
+  /** True when the browser has taken the graphics context away. */
+  lost(): boolean;
   dispose(): void;
 }
 

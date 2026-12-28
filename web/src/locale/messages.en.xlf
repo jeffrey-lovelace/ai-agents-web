@@ -72,12 +72,6 @@
         <target>Invoice</target>
       </segment>
     </unit>
-    <unit id="1179822969434454649">
-      <segment state="translated">
-        <source>Soporte de <ph id="0" equiv="price" disp="SUPPORT_PRICE"/> USD al mes, a nosotros, con el primer mes incluido.</source>
-        <target>Support at <ph id="0" equiv="price" disp="SUPPORT_PRICE"/> USD a month, paid to us, first month included.</target>
-      </segment>
-    </unit>
     <unit id="1228507392998879916">
       <segment state="translated">
         <source>No, está en papel</source>
@@ -336,12 +330,6 @@
         <target>I want to order the &quot;<ph id="0" equiv="name" disp="packageName"/>&quot; package.</target>
       </segment>
     </unit>
-    <unit id="2069345897814803532">
-      <segment state="translated">
-        <source><ph id="0" equiv="days" disp="days"/> días hábiles</source>
-        <target><ph id="0" equiv="days" disp="days"/> business days</target>
-      </segment>
-    </unit>
     <unit id="2090485092107532642">
       <segment state="translated">
         <source>Precio</source>
@@ -352,6 +340,12 @@
       <segment state="translated">
         <source>Qué automatizar primero</source>
         <target>What to automate first</target>
+      </segment>
+    </unit>
+    <unit id="596190027283188135">
+      <segment state="translated">
+        <source>Paquetes desde <ph id="0" equiv="price" disp="price"/>, pago único.</source>
+        <target>Packages from <ph id="0" equiv="price" disp="price"/>, one-time payment.</target>
       </segment>
     </unit>
     <unit id="2172607415773368692">
@@ -543,7 +537,7 @@
     <unit id="2979386241650057169">
       <segment state="translated">
         <source>Del desorden a la tarea hecha</source>
-        <target>From clutter to task done</target>
+        <target>Messy tasks in, finished work out</target>
       </segment>
     </unit>
     <unit id="2985315137893918810">
@@ -633,7 +627,7 @@
     <unit id="337727230875975636">
       <segment state="translated">
         <source>Una sola vez:</source>
-        <target>Once:</target>
+        <target>Paid once:</target>
       </segment>
     </unit>
     <unit id="3377628714832620899">
@@ -828,6 +822,12 @@
         <target>We received your message</target>
       </segment>
     </unit>
+    <unit id="4206321408060758965">
+      <segment state="translated">
+        <source>Responden consultas, agendan citas o leen documentos.</source>
+        <target>They answer questions, book appointments or read documents.</target>
+      </segment>
+    </unit>
     <unit id="4211272861640406383">
       <segment state="translated">
         <source>Sí, mejor por la mañana.</source>
@@ -897,7 +897,7 @@
     <unit id="4477962539961321964">
       <segment state="translated">
         <source>Una sola vez</source>
-        <target>Once</target>
+        <target>Paid once</target>
       </segment>
     </unit>
     <unit id="4536263140353672645">
@@ -1092,6 +1092,12 @@
         <target>Try another task</target>
       </segment>
     </unit>
+    <unit id="5187788611156154681">
+      <segment state="translated">
+        <source>Soporte de <ph id="0" equiv="price" disp="SUPPORT_PRICE"/> USD al mes, a nosotros, con el primer mes incluido. Sin soporte, el agente deja de funcionar al terminar ese mes; te avisamos <ph id="1" equiv="days" disp="MONTHLY_SUPPORT.stopNoticeDays"/> días antes.</source>
+        <target>Support at <ph id="0" equiv="price" disp="SUPPORT_PRICE"/> USD a month, paid to us, first month included. Without support, the agent stops working when that month ends; we tell you <ph id="1" equiv="days" disp="MONTHLY_SUPPORT.stopNoticeDays"/> days before.</target>
+      </segment>
+    </unit>
     <unit id="5198389721665032800">
       <segment state="translated">
         <source>Qué no incluye, qué aportas tú y qué pagas cada mes</source>
@@ -1246,12 +1252,6 @@
       <segment state="translated">
         <source>Se puede automatizar, pero antes conviene resolver esto:</source>
         <target>It can be automated, but first it is worth sorting this out:</target>
-      </segment>
-    </unit>
-    <unit id="5944869738870386230">
-      <segment state="translated">
-        <source>Agentes de IA a la medida de tu empresa: responden consultas, agendan citas o leen documentos.</source>
-        <target>AI agents made to fit your business: they answer enquiries, book appointments or read documents.</target>
       </segment>
     </unit>
     <unit id="5962081135827219847">
@@ -1896,6 +1896,12 @@
         <target>This is an example with made-up numbers. It is not from any customer.</target>
       </segment>
     </unit>
+    <unit id="8391189471193684836">
+      <segment state="translated">
+        <source>Agentes de IA a la medida de tu empresa</source>
+        <target>AI agents made to fit your business</target>
+      </segment>
+    </unit>
     <unit id="8408524888783055670">
       <segment state="translated">
         <source>Planillas</source>
@@ -2062,6 +2068,12 @@
       <segment state="translated">
         <source>Ver precios</source>
         <target>See pricing</target>
+      </segment>
+    </unit>
+    <unit id="898944200894780268">
+      <segment state="translated">
+        <source>Ejemplos</source>
+        <target>Examples</target>
       </segment>
     </unit>
     <unit id="9004799950954044975">

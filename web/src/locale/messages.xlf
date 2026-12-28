@@ -61,11 +61,6 @@
         <source>Factura</source>
       </segment>
     </unit>
-    <unit id="1179822969434454649">
-      <segment>
-        <source>Soporte de <ph id="0" equiv="price" disp="SUPPORT_PRICE"/> USD al mes, a nosotros, con el primer mes incluido.</source>
-      </segment>
-    </unit>
     <unit id="1228507392998879916">
       <segment>
         <source>No, está en papel</source>
@@ -281,11 +276,6 @@
         <source>Quiero pedir el paquete «<ph id="0" equiv="name" disp="packageName"/>».</source>
       </segment>
     </unit>
-    <unit id="2069345897814803532">
-      <segment>
-        <source><ph id="0" equiv="days" disp="days"/> días hábiles</source>
-      </segment>
-    </unit>
     <unit id="2090485092107532642">
       <segment>
         <source>Precio</source>
@@ -294,6 +284,11 @@
     <unit id="2111817419218912545">
       <segment>
         <source>Qué automatizar primero</source>
+      </segment>
+    </unit>
+    <unit id="596190027283188135">
+      <segment>
+        <source>Paquetes desde <ph id="0" equiv="price" disp="price"/>, pago único.</source>
       </segment>
     </unit>
     <unit id="2172607415773368692">
@@ -691,6 +686,11 @@
         <source>Recibimos tu mensaje</source>
       </segment>
     </unit>
+    <unit id="4206321408060758965">
+      <segment>
+        <source>Responden consultas, agendan citas o leen documentos.</source>
+      </segment>
+    </unit>
     <unit id="4211272861640406383">
       <segment>
         <source>Sí, mejor por la mañana.</source>
@@ -911,6 +911,11 @@
         <source>Probar con otra tarea</source>
       </segment>
     </unit>
+    <unit id="5187788611156154681">
+      <segment>
+        <source>Soporte de <ph id="0" equiv="price" disp="SUPPORT_PRICE"/> USD al mes, a nosotros, con el primer mes incluido. Sin soporte, el agente deja de funcionar al terminar ese mes; te avisamos <ph id="1" equiv="days" disp="MONTHLY_SUPPORT.stopNoticeDays"/> días antes.</source>
+      </segment>
+    </unit>
     <unit id="5198389721665032800">
       <segment>
         <source>Qué no incluye, qué aportas tú y qué pagas cada mes</source>
@@ -1039,11 +1044,6 @@
     <unit id="5838477599074604827">
       <segment>
         <source>Se puede automatizar, pero antes conviene resolver esto:</source>
-      </segment>
-    </unit>
-    <unit id="5944869738870386230">
-      <segment>
-        <source>Agentes de IA a la medida de tu empresa: responden consultas, agendan citas o leen documentos.</source>
       </segment>
     </unit>
     <unit id="5962081135827219847">
@@ -1581,6 +1581,11 @@
         <source>Es un ejemplo con cifras inventadas. No es de ningún cliente.</source>
       </segment>
     </unit>
+    <unit id="8391189471193684836">
+      <segment>
+        <source>Agentes de IA a la medida de tu empresa</source>
+      </segment>
+    </unit>
     <unit id="8408524888783055670">
       <segment>
         <source>Planillas</source>
@@ -1719,6 +1724,11 @@
     <unit id="8988995352274164771">
       <segment>
         <source>Ver precios</source>
+      </segment>
+    </unit>
+    <unit id="898944200894780268">
+      <segment>
+        <source>Ejemplos</source>
       </segment>
     </unit>
     <unit id="9004799950954044975">

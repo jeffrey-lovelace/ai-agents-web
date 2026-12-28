@@ -1,5 +1,6 @@
 import { ErrorHandler } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { HeaderState } from '../../core/layout/header-state';
 import { HomeStage } from './home-stage';
 import { SceneBundle, SceneView } from './scene/scene-contract';
 import { SCENE_LOADER } from './scene/scene-loader';
@@ -11,7 +12,7 @@ describe('HomeStage', () => {
   const errors = { handleError: vi.fn() };
 
   beforeEach(() => {
-    view = { resize: vi.fn(), draw: vi.fn(), dispose: vi.fn() };
+    view = { resize: vi.fn(), draw: vi.fn(), lost: vi.fn(() => false), dispose: vi.fn() };
     scroll = { raf: vi.fn(), destroy: vi.fn() };
     bundle = {
       createView: vi.fn(async () => view),
@@ -24,10 +25,25 @@ describe('HomeStage', () => {
 
   afterEach(() => vi.unstubAllGlobals());
 
-  async function render(load: () => Promise<SceneBundle>, reducedMotion = false) {
-    vi.stubGlobal('matchMedia', (query: string) => ({
-      matches: query.includes('reduced-motion') ? reducedMotion : true,
-    }));
+  class FakeQuery extends EventTarget {
+    constructor(public matches: boolean) {
+      super();
+    }
+
+    change(matches: boolean): void {
+      this.matches = matches;
+      this.dispatchEvent(new Event('change'));
+    }
+  }
+  let tall: FakeQuery;
+  let calm: FakeQuery;
+
+  function mount(load: () => Promise<SceneBundle>, reducedMotion = false) {
+    tall = new FakeQuery(true);
+    calm = new FakeQuery(reducedMotion);
+    vi.stubGlobal('matchMedia', (query: string) =>
+      query.includes('reduced-motion') ? calm : tall,
+    );
     TestBed.configureTestingModule({
       providers: [
         { provide: SCENE_LOADER, useValue: load },
@@ -35,8 +51,15 @@ describe('HomeStage', () => {
       ],
     });
     const fixture = TestBed.createComponent(HomeStage);
-    fixture.componentRef.setInput('story', document.createElement('div'));
+    const story = document.createElement('div');
+    story.innerHTML = '<div data-fades></div>';
+    fixture.componentRef.setInput('story', story);
     fixture.detectChanges();
+    return fixture;
+  }
+
+  async function render(load: () => Promise<SceneBundle>, reducedMotion = false) {
+    const fixture = mount(load, reducedMotion);
     const stage = fixture.componentInstance;
     await vi.waitFor(() => expect(stage.live() || stage.failed()).toBe(true));
     fixture.detectChanges();
@@ -115,5 +138,96 @@ describe('HomeStage', () => {
 
     expect(view.dispose).toHaveBeenCalled();
     expect(scroll.destroy).toHaveBeenCalled();
+  });
+
+  it('stops on a screen too short for the story and starts again when it fits', async () => {
+    const { stage, element } = await render(async () => bundle);
+    const header = TestBed.inject(HeaderState);
+    header.day.set(true);
+    const canvas = element.querySelector('canvas') as HTMLCanvasElement;
+    canvas.style.transform = 'translateY(-4px)';
+
+    tall.change(false);
+
+    expect(stage.live()).toBe(false);
+    expect(scroll.destroy).toHaveBeenCalled();
+    expect(header.day()).toBe(false);
+    expect(canvas.style.transform).toBe('');
+    expect(view.dispose).not.toHaveBeenCalled();
+
+    tall.change(true);
+    await vi.waitFor(() => expect(stage.live()).toBe(true));
+    expect(bundle.createView).toHaveBeenCalledTimes(1);
+  });
+
+  it('stops the smooth scroll when reduced motion is turned on', async () => {
+    const { fixture, pause } = await render(async () => bundle);
+
+    calm.change(true);
+    await vi.waitFor(() => expect(fixture.componentInstance.live()).toBe(true));
+    fixture.detectChanges();
+
+    expect(scroll.destroy).toHaveBeenCalled();
+    expect(bundle.createSmoothScroll).toHaveBeenCalledTimes(1);
+    expect(pause()).toBeNull();
+  });
+
+  it('gives up a context that was lost before the scene was ready', async () => {
+    view.lost = () => true;
+
+    const { stage } = await render(async () => bundle);
+
+    expect(stage.failed()).toBe(true);
+    expect(stage.live()).toBe(false);
+    expect(view.dispose).toHaveBeenCalled();
+  });
+
+  it('hears a context that is lost while the scene is being built', async () => {
+    let finish: (built: SceneView) => void = () => undefined;
+    bundle.createView = vi.fn(() => new Promise<SceneView>((resolve) => (finish = resolve)));
+    const fixture = mount(async () => bundle);
+    await vi.waitFor(() => expect(bundle.createView).toHaveBeenCalled());
+
+    fixture.nativeElement.querySelector('canvas').dispatchEvent(new Event('webglcontextlost'));
+    finish(view);
+
+    await vi.waitFor(() => expect(view.dispose).toHaveBeenCalled());
+    expect(fixture.componentInstance.failed()).toBe(true);
+    expect(bundle.createSmoothScroll).not.toHaveBeenCalled();
+  });
+
+  it('starts nothing when the page is left while the scene is being built', async () => {
+    let finish: (built: SceneView) => void = () => undefined;
+    bundle.createView = vi.fn(() => new Promise<SceneView>((resolve) => (finish = resolve)));
+    const fixture = mount(async () => bundle);
+    await vi.waitFor(() => expect(bundle.createView).toHaveBeenCalled());
+
+    fixture.destroy();
+    finish(view);
+
+    await vi.waitFor(() => expect(view.dispose).toHaveBeenCalled());
+    expect(bundle.createSmoothScroll).not.toHaveBeenCalled();
+    expect(view.draw).not.toHaveBeenCalled();
+  });
+
+  it('stops listening to the screen and to the context when the page is left', async () => {
+    const { fixture, stage, element } = await render(async () => bundle);
+    const canvas = element.querySelector('canvas');
+
+    fixture.destroy();
+    canvas?.dispatchEvent(new Event('webglcontextlost'));
+    tall.change(true);
+    await new Promise((resolve) => setTimeout(resolve));
+
+    expect(stage.failed()).toBe(false);
+    expect(stage.live()).toBe(false);
+    expect(bundle.createSmoothScroll).toHaveBeenCalledTimes(1);
+  });
+
+  it('moves what is outside the canvas with the story, from the first frame', async () => {
+    const { fixture } = await render(async () => bundle);
+    const story = fixture.componentInstance.story();
+
+    expect(story.querySelector<HTMLElement>('[data-fades]')?.style.opacity).toBe('1');
   });
 });

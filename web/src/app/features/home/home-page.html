@@ -7,9 +7,16 @@
       @if (!stage.live()) {
         <app-opening-still />
       }
+      <app-examples-label />
       <div class="copy">
-        <h1>{{ content.pages.home.heading }}</h1>
+        <h1>
+          <span class="kicker">{{ home.hero.kicker }}</span>
+          {{ content.pages.home.heading }}
+        </h1>
         <p class="lead">{{ content.pages.home.intro }}</p>
+        @if (lowestPrice; as price) {
+          <app-hero-offer [price]="price" />
+        }
         <div class="actions">
           <a appButton variant="accent" [routerLink]="'demos' | pageLink">{{
             home.hero.demoLink
@@ -44,16 +51,19 @@
           }
           <p class="note">{{ act.example }}</p>
           @if (act.question; as question) {
-            <a class="question" [routerLink]="'demos' | pageLink" (click)="choose(question)">{{
-              question
-            }}</a>
+            <a
+              class="question"
+              [routerLink]="'demos' | pageLink"
+              (click)="choose(question, $event)"
+              >{{ question }}</a
+            >
           }
         </div>
       </div>
     </section>
   }
 
-  <section class="prices" [id]="pricesSection" data-scene>
+  <section class="prices" [id]="pricesSection" data-scene data-yellow>
     @if (views.length) {
       <app-home-prices [views]="views" />
     }

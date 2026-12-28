@@ -20,7 +20,7 @@ import {
 import { PriceCard } from '../../shared/ui/price-card/price-card';
 import { SectionHeading } from '../../shared/ui/section-heading/section-heading';
 import { MonthlyCosts } from './monthly-costs';
-import { PackageOverview } from './package-overview';
+import { SharedTerms } from './shared-terms';
 import { SupportReport } from './support-report';
 
 @Component({
@@ -29,7 +29,7 @@ import { SupportReport } from './support-report';
     Button,
     CallToAction,
     MonthlyCosts,
-    PackageOverview,
+    SharedTerms,
     PageHeader,
     PageLinkPipe,
     PriceCard,
@@ -38,7 +38,7 @@ import { SupportReport } from './support-report';
     SupportReport,
   ],
   template: `
-    <app-page-header [heading]="page.heading" [intro]="page.intro">
+    <app-page-header [heading]="page.heading" [intro]="page.intro" [compact]="true">
       <nav [attr.aria-label]="sectionsLabel">
         <ul class="sections">
           <li>
@@ -60,10 +60,8 @@ import { SupportReport } from './support-report';
         </ul>
       </nav>
     </app-page-header>
-    <div class="on-yellow band">
-      <app-package-overview class="container" [views]="views" [packages]="packages" />
-    </div>
-    <div class="on-pine band">
+    <div class="on-yellow band offer">
+      <app-shared-terms class="container" [packages]="packages" />
       <div class="container packages">
         @for (view of views; track view.id) {
           <app-price-card
@@ -105,7 +103,7 @@ import { SupportReport } from './support-report';
         </section>
       </div>
     </div>
-    <div class="band section--muted">
+    <div class="band outer">
       <div class="container outside">
         <app-section-heading
           [heading]="packages.outsideScope.heading"
@@ -133,11 +131,23 @@ import { SupportReport } from './support-report';
       padding-block: var(--space-section);
     }
 
+    .offer {
+      padding-block: var(--space-4) var(--space-12);
+    }
+
+    app-shared-terms {
+      margin-bottom: var(--space-4);
+    }
+
     /* Three white pieces of one quote sheet: their rows line up across. */
     .packages {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
       gap: var(--space-4);
+    }
+
+    .outer {
+      background: var(--surface-muted);
     }
 
     .report {

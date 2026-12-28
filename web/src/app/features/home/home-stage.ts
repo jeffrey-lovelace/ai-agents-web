@@ -14,15 +14,23 @@ import { HeaderState } from '../../core/layout/header-state';
 import { Icon } from '../../shared/ui/icon/icon';
 import { BrowserSceneHost } from './scene/browser-scene-host';
 import { WIDE } from './scene/framing';
+import { SceneBundle, SceneView } from './scene/scene-contract';
 import { SCENE_LOADER } from './scene/scene-loader';
 import { SceneRunner } from './scene/scene-runner';
 import { scenePalette, sceneLabels } from './scene/scene-texts';
-import { floodAt, lastActOpacityAt } from './scene/scroll-progress';
+import { StoryFollower } from './story-follower';
 
 /** Where the visitor's choice to stop the motion is kept until the tab is closed. */
 const PAUSED_KEY = 'scene-paused';
 /** A shorter screen cannot hold a pinned text, so the story is a plain page there. Also in the styles. */
 const PINNED_QUERY = '(min-height: 36rem)';
+const CALM_QUERY = '(prefers-reduced-motion: reduce)';
+
+/** The scene once it is built: it is kept while the screen cannot show it. */
+interface BuiltScene {
+  readonly bundle: SceneBundle;
+  readonly view: SceneView;
+}
 
 /**
  * The canvas behind the story. The page is complete without it: it is downloaded after the first render,
@@ -54,6 +62,11 @@ export class HomeStage {
   private readonly canvas = viewChild.required<ElementRef<HTMLCanvasElement>>('canvas');
   private readonly flood = viewChild.required<ElementRef<HTMLElement>>('flood');
   private runner?: SceneRunner;
+  private follower?: StoryFollower;
+  private building?: Promise<BuiltScene | undefined>;
+  private built?: BuiltScene;
+  private tall?: MediaQueryList;
+  private reducedMotion?: MediaQueryList;
   private readonly leaving = new AbortController();
 
   protected readonly text = HOME_CONTENT.scene;
@@ -67,10 +80,10 @@ export class HomeStage {
   protected readonly day = this.header.day.asReadonly();
 
   constructor() {
-    afterNextRender(() => void this.start());
+    afterNextRender(() => this.watchScreen());
     inject(DestroyRef).onDestroy(() => {
       this.leaving.abort();
-      this.stop();
+      this.release();
     });
   }
 
@@ -84,8 +97,22 @@ export class HomeStage {
     }
   }
 
-  private async start(): Promise<void> {
-    if (!window.matchMedia?.(PINNED_QUERY).matches) {
+  /** The scene follows the screen: turning a phone, zooming or asking for less motion changes it. */
+  private watchScreen(): void {
+    if (!window.matchMedia) {
+      return;
+    }
+    this.tall = window.matchMedia(PINNED_QUERY);
+    this.reducedMotion = window.matchMedia(CALM_QUERY);
+    for (const query of [this.tall, this.reducedMotion]) {
+      query.addEventListener('change', () => void this.sync(), { signal: this.leaving.signal });
+    }
+    void this.sync();
+  }
+
+  private async sync(): Promise<void> {
+    this.stop();
+    if (this.failed() || !this.tall?.matches) {
       return;
     }
     // A browser without WebGL is not made to download the scene.
@@ -93,10 +120,22 @@ export class HomeStage {
       this.failed.set(true);
       return;
     }
+    this.building ??= this.build();
+    const scene = await this.building;
+    if (!scene || this.gone() || !this.tall.matches) {
+      return;
+    }
+    // Another change may have started it while this one waited.
+    this.stop();
+    this.run(scene);
+  }
+
+  private async build(): Promise<BuiltScene | undefined> {
     const canvas = this.canvas().nativeElement;
-    const compact = window.innerWidth <= WIDE;
-    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    this.calm.set(calm);
+    // Listened from before the context exists: it can be lost while the scene is being built.
+    canvas.addEventListener('webglcontextlost', () => this.fail(), {
+      signal: this.leaving.signal,
+    });
     try {
       await this.loaded();
       await this.idle();
@@ -106,57 +145,74 @@ export class HomeStage {
         canvas,
         palette: scenePalette(getComputedStyle(document.documentElement)),
         labels: sceneLabels(),
-        compact,
+        compact: window.innerWidth <= WIDE,
         idle: () => this.idle(),
       });
       // The first frame uploads everything, so it gets a task of its own.
       await this.idle();
-      if (this.leaving.signal.aborted) {
-        view.dispose();
-        return;
+      if (view.lost()) {
+        this.fail();
       }
-      const host = new BrowserSceneHost(window, canvas, this.story(), (scene) =>
-        this.follow(scene),
-      );
-      this.runner = new SceneRunner(view, calm ? null : bundle.createSmoothScroll(), host, calm);
-      canvas.addEventListener('webglcontextlost', () => this.fail(), {
-        signal: this.leaving.signal,
-      });
-      this.paused.set(!calm && this.wasPaused());
-      this.runner.setPaused(this.paused());
-      this.live.set(true);
-      this.runner.start();
-      canvas.classList.add('drawn');
+      if (this.gone()) {
+        view.dispose();
+        return undefined;
+      }
+      this.built = { bundle, view };
+      return this.built;
     } catch (error) {
       this.fail();
       this.errors.handleError(error);
+      return undefined;
     }
   }
 
-  /** What follows the story outside the canvas. */
-  private follow(scene: number): void {
-    const flood = floodAt(scene);
-    this.flood().nativeElement.style.opacity = String(flood);
-    this.header.day.set(flood > 0.5);
-    const lastAct = this.story().querySelector<HTMLElement>('[data-fades]');
-    if (lastAct) {
-      lastAct.style.opacity = String(lastActOpacityAt(scene));
-    }
-    // At the end of the page the whole picture moves up with the story, above the footer.
-    const lift = Math.max(0, window.innerHeight - this.story().getBoundingClientRect().bottom);
-    this.canvas().nativeElement.style.transform = lift ? `translateY(${-lift}px)` : '';
+  private run({ bundle, view }: BuiltScene): void {
+    const canvas = this.canvas().nativeElement;
+    const calm = this.reducedMotion?.matches ?? false;
+    this.calm.set(calm);
+    this.follower ??= new StoryFollower(
+      window,
+      this.story(),
+      canvas,
+      this.flood().nativeElement,
+      this.header.day,
+    );
+    const follower = this.follower;
+    const host = new BrowserSceneHost(window, canvas, this.story(), (scene) =>
+      follower.follow(scene),
+    );
+    this.runner = new SceneRunner(view, calm ? null : bundle.createSmoothScroll(), host, calm);
+    this.paused.set(!calm && this.wasPaused());
+    this.runner.setPaused(this.paused());
+    this.live.set(true);
+    this.runner.start();
+    canvas.classList.add('drawn');
+  }
+
+  /** True once there is nothing left to draw for. */
+  private gone(): boolean {
+    return this.leaving.signal.aborted || this.failed();
   }
 
   private fail(): void {
-    this.stop();
+    if (this.failed()) {
+      return;
+    }
     this.failed.set(true);
+    this.release();
   }
 
   private stop(): void {
-    this.runner?.destroy();
+    this.runner?.stop();
     this.runner = undefined;
+    this.follower?.clear();
     this.live.set(false);
-    this.header.day.set(false);
+  }
+
+  private release(): void {
+    this.stop();
+    this.built?.view.dispose();
+    this.built = undefined;
   }
 
   private wasPaused(): boolean {

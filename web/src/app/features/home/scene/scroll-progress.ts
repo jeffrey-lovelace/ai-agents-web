@@ -28,8 +28,24 @@ export function ease(t: number): number {
 
 /** How much scroll moves from one scene to the next. A short section, as on a phone, moves sooner. */
 function runOf(index: number, section: SectionBox, viewport: number): number {
-  const longest = viewport * (index === YELLOW_SCENE ? 0.7 : 0.95);
+  // The prices are a plain block, not a pinned text: their height says nothing about the change.
+  if (index === YELLOW_SCENE) {
+    return viewport * 0.7;
+  }
+  const longest = viewport * (index === YELLOW_SCENE - 1 ? 0.7 : 0.95);
   return Math.max(1, Math.min(longest, (section.height - viewport) * 1.06));
+}
+
+/**
+ * How far above the bottom of the screen the end of a section is when its change is over. The yellow block
+ * of the prices is already on screen when the sphere covers the rest, and the sphere leaves it only once
+ * the block scrolls off, so there is always something to read.
+ */
+function lagOf(index: number, viewport: number, run: number): number {
+  if (index === YELLOW_SCENE - 1) {
+    return viewport * 0.4;
+  }
+  return index === YELLOW_SCENE ? run : 0;
 }
 
 export function sceneAt(sections: readonly SectionBox[], viewport: number): number {
@@ -37,11 +53,12 @@ export function sceneAt(sections: readonly SectionBox[], viewport: number): numb
   for (const [index, section] of sections.entries()) {
     scene = index;
     const run = runOf(index, section, viewport);
-    if (section.bottom > viewport + run || index === sections.length - 1) {
+    const end = viewport - lagOf(index, viewport, run);
+    if (section.bottom > end + run || index === sections.length - 1) {
       break;
     }
-    if (section.bottom > viewport) {
-      return index + clamp((viewport + run - section.bottom) / run);
+    if (section.bottom > end) {
+      return index + clamp((end + run - section.bottom) / run);
     }
   }
   return scene;

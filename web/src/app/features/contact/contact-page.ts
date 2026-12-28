@@ -10,11 +10,11 @@ import { FrequentQuestions } from './frequent-questions';
   template: `
     <app-page-header [heading]="page.heading" [intro]="page.intro" [measured]="true">
       <div class="pieces">
-        <app-frequent-questions class="piece" />
         <section class="piece" aria-labelledby="form-heading">
           <h2 id="form-heading" class="display">{{ formHeading }}</h2>
           <app-contact-form />
         </section>
+        <app-frequent-questions class="piece" />
       </div>
     </app-page-header>
   `,
@@ -38,7 +38,7 @@ import { FrequentQuestions } from './frequent-questions';
 
     @media (min-width: 60rem) {
       .pieces {
-        grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
       }
     }
   `,

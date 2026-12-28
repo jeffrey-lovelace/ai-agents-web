@@ -76,12 +76,3 @@ canvas.drawn {
     clip-path: inset(50%);
   }
 }
-
-/* A screen that turns short while the story runs shows it as a plain page. */
-@media not all and (min-height: 36rem) {
-  canvas,
-  .flood,
-  .pause {
-    display: none;
-  }
-}

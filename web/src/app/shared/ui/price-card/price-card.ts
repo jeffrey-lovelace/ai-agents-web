@@ -36,7 +36,7 @@ import { PackageView } from './package-view';
     </div>
     <p class="price-line">
       <span class="visually-hidden">{{ priceLabel() }}: </span>
-      <span class="price">{{ view().price }}</span>
+      <span class="price display">{{ view().price }}</span>
       <span class="note">{{ view().priceNote }}</span>
     </p>
     <dl>
@@ -102,11 +102,8 @@ import { PackageView } from './package-view';
 
     .price {
       color: var(--color-ink);
-      font-size: var(--text-3xl);
-      font-stretch: var(--width-display);
-      font-weight: 680;
+      font-size: clamp(2.25rem, 11vw, 3.25rem);
       font-variant-numeric: tabular-nums;
-      line-height: 1.1;
       white-space: nowrap;
     }
 

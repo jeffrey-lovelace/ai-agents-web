@@ -37,7 +37,7 @@ export const SITE_CONTENT: SiteContent = {
       title: $localize`Agentes de IA para pymes`,
       description: $localize`Agentes de IA y automatización a medida para pymes: atención de consultas, citas y documentos, conectados a las herramientas que ya usas.`,
       heading: $localize`Del desorden a la tarea hecha`,
-      intro: $localize`Agentes de IA a la medida de tu empresa: responden consultas, agendan citas o leen documentos.`,
+      intro: $localize`Responden consultas, agendan citas o leen documentos.`,
     },
     services: {
       title: $localize`Servicios`,
