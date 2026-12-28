@@ -4,6 +4,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ContactDraftStore } from '../../core/contact-draft/contact-draft-store';
 import { FunnelCounter } from '../../core/funnel/funnel-counter';
 import { PageLinkPipe } from '../../core/i18n/page-link';
+import { focusSection } from '../../core/routing/focus-section';
 import { PACKAGE_TERMS, PRODUCTION_BUILD } from '../../core/pricing/package-tokens';
 import { PACKAGE_TEXTS } from '../../content/packages-content';
 import { SITE_CONTENT } from '../../content/site-content';
@@ -19,6 +20,7 @@ import {
 import { PriceCard } from '../../shared/ui/price-card/price-card';
 import { SectionHeading } from '../../shared/ui/section-heading/section-heading';
 import { MonthlyCosts } from './monthly-costs';
+import { SharedTerms } from './shared-terms';
 import { SupportReport } from './support-report';
 
 @Component({
@@ -27,6 +29,7 @@ import { SupportReport } from './support-report';
     Button,
     CallToAction,
     MonthlyCosts,
+    SharedTerms,
     PageHeader,
     PageLinkPipe,
     PriceCard,
@@ -35,9 +38,31 @@ import { SupportReport } from './support-report';
     SupportReport,
   ],
   template: `
-    <app-page-header [heading]="page.heading" [intro]="page.intro" />
-    <div class="section container">
-      <div class="packages">
+    <app-page-header [heading]="page.heading" [intro]="page.intro" [compact]="true">
+      <nav [attr.aria-label]="sectionsLabel">
+        <ul class="sections">
+          <li>
+            <a
+              class="standalone-link"
+              [routerLink]="'pricing' | pageLink"
+              [fragment]="costsSection"
+              >{{ pricing.monthlyCosts.heading }}</a
+            >
+          </li>
+          <li>
+            <a
+              class="standalone-link"
+              [routerLink]="'pricing' | pageLink"
+              [fragment]="paymentsSection"
+              >{{ packages.terms.heading }}</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </app-page-header>
+    <div class="on-yellow band offer">
+      <app-shared-terms class="container" [packages]="packages" />
+      <div class="container packages">
         @for (view of views; track view.id) {
           <app-price-card
             [view]="view"
@@ -48,15 +73,16 @@ import { SupportReport } from './support-report';
           />
         }
       </div>
-      <p class="note">{{ packages.payment }}</p>
     </div>
-    <div class="section container" [id]="costsSection">
-      <app-monthly-costs [costs]="pricing.monthlyCosts" />
+    <div class="band">
+      <div class="container" [id]="costsSection">
+        <app-monthly-costs [costs]="pricing.monthlyCosts" />
+      </div>
     </div>
-    <div class="section container">
-      <app-support-report [report]="pricing.supportReport" />
+    <div class="band report">
+      <app-support-report class="container" [report]="pricing.supportReport" />
     </div>
-    <div class="section container" [id]="paymentsSection">
+    <div class="band container" [id]="paymentsSection">
       <app-section-heading [heading]="packages.terms.heading" [intro]="packages.terms.intro" />
       <div class="terms">
         <section>
@@ -77,47 +103,92 @@ import { SupportReport } from './support-report';
         </section>
       </div>
     </div>
-    <div class="section container">
-      <app-section-heading
-        [heading]="packages.outsideScope.heading"
-        [intro]="packages.outsideScope.text"
-      />
-      <a appButton variant="secondary" [routerLink]="'contact' | pageLink">{{
-        packages.outsideScope.label
-      }}</a>
+    <div class="band outer">
+      <div class="container outside">
+        <app-section-heading
+          [heading]="packages.outsideScope.heading"
+          [intro]="packages.outsideScope.text"
+        />
+        <a appButton variant="secondary" [routerLink]="'contact' | pageLink">{{
+          packages.outsideScope.label
+        }}</a>
+      </div>
     </div>
     <app-call-to-action />
   `,
   styles: `
+    .sections {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 var(--space-8);
+    }
+
+    .sections a {
+      color: var(--color-white);
+    }
+
+    .band {
+      padding-block: var(--space-section);
+    }
+
+    .offer {
+      padding-block: var(--space-4) var(--space-12);
+    }
+
+    app-shared-terms {
+      margin-bottom: var(--space-4);
+    }
+
+    /* Three white pieces of one quote sheet: their rows line up across. */
     .packages {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-      gap: var(--space-6);
+      gap: var(--space-4);
     }
 
-    .note {
-      margin-top: var(--space-6);
-      color: var(--text-muted);
+    .outer {
+      background: var(--surface-muted);
+    }
+
+    .report {
+      background: var(--color-pine-100);
     }
 
     .terms {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-      gap: var(--space-6);
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+      gap: var(--space-8) var(--space-12);
       overflow-wrap: anywhere;
     }
 
     h3 {
-      margin-bottom: var(--space-3);
+      padding-bottom: var(--space-3);
+      border-bottom: 3px solid var(--color-ink);
       font-size: var(--text-xl);
     }
 
-    ul {
-      display: grid;
-      gap: var(--space-2);
-      padding-left: var(--space-5);
-      list-style: disc;
-      color: var(--text-muted);
+    .terms li {
+      padding-block: var(--space-4);
+      border-bottom: 1px solid var(--color-line);
+    }
+
+    .outside {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-6) var(--space-12);
+      align-items: end;
+      justify-content: space-between;
+    }
+
+    .outside app-section-heading {
+      max-width: 40rem;
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 40rem) {
+      .terms li {
+        padding-block: var(--space-2);
+      }
     }
   `,
 })
@@ -128,6 +199,7 @@ export class PricingPage {
   protected readonly page = SITE_CONTENT.pages.pricing;
   protected readonly pricing = SITE_CONTENT.pricing;
   protected readonly packages = SITE_CONTENT.pricing.packages;
+  protected readonly sectionsLabel = $localize`En esta página`;
   protected readonly costsSection = COSTS_SECTION;
   protected readonly paymentsSection = PAYMENTS_SECTION;
   protected readonly views: readonly PackageView[] = this.buildViews();
@@ -140,18 +212,15 @@ export class PricingPage {
       .subscribe((fragment) => afterNextRender(() => this.focusHeadingOf(fragment), { injector }));
   }
 
-  /** The router scrolls to a section but leaves the focus behind: move it to the heading. */
   private focusHeadingOf(fragment: string | null): void {
     if (!fragment) {
       return;
     }
-    // The fragment comes from the address, so it is never put into a selector.
-    const section = Array.from(this.host.nativeElement.querySelectorAll<HTMLElement>('[id]')).find(
-      (element) => element.id === fragment,
-    );
-    const heading = section?.querySelector<HTMLElement>('h2');
-    heading?.setAttribute('tabindex', '-1');
-    heading?.focus();
+    const section = focusSection(this.host.nativeElement, fragment);
+    // Whoever follows a link to the monthly costs wants them in full.
+    if (fragment === COSTS_SECTION) {
+      section?.querySelectorAll('details').forEach((details) => (details.open = true));
+    }
   }
 
   /** Leaves a message for the contact form, which the visitor can edit. */

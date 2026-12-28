@@ -10,6 +10,10 @@ import { PackageText, PackagesContent } from '../../../content/site-content.mode
 export interface PackageFact {
   readonly label: string;
   readonly values: readonly string[];
+  /** Values that are no addition to the previous package. */
+  readonly restated?: readonly string[];
+  /** Draws the value as a dimension line: its length against the longest of the listed packages. */
+  readonly share?: number;
   readonly link?: { readonly text: string; readonly fragment: string };
 }
 
@@ -20,6 +24,8 @@ export interface PackageView {
   readonly summary: string;
   readonly price: string;
   readonly priceNote: string;
+  readonly delivery: PackageFact;
+  readonly buildsOnPrevious: boolean;
   readonly facts: readonly PackageFact[];
   /** Folded in the card: what is not included and what the customer provides. */
   readonly details: readonly PackageFact[];
@@ -37,35 +43,48 @@ export function formatPrice(amount: number, locale: string): string {
   return `${PRICE_CURRENCY} ${number}`;
 }
 
+/** The smallest published price, written out, or undefined where no price is published. */
+export function lowestPriceOf(
+  packages: readonly PackageTerms[],
+  locale: string,
+): string | undefined {
+  const prices = packages.flatMap(({ price }) => (price === null ? [] : [price]));
+  return prices.length ? formatPrice(Math.min(...prices), locale) : undefined;
+}
+
 export function buildPackageView(
   terms: PackageTerms,
   text: PackageText,
   content: PackagesContent,
   locale: string,
+  longestDeliveryDays = terms.deliveryBusinessDays,
 ): PackageView {
   const { labels } = content;
+  const delivery: PackageFact = {
+    label: labels.delivery,
+    values: [content.deliveryText(terms.deliveryBusinessDays)],
+    share: terms.deliveryBusinessDays / longestDeliveryDays,
+  };
   return {
     id: terms.id,
     name: text.name,
     summary: text.summary,
     price: terms.price === null ? content.unavailable : formatPrice(terms.price, locale),
     priceNote: content.oneTime,
+    delivery,
+    buildsOnPrevious: text.buildsOnPrevious ?? false,
+    // Money first: what is paid once and each month decides before the scope does.
     facts: [
-      { label: labels.includes, values: text.includes },
-      { label: labels.delivery, values: [content.deliveryText(terms.deliveryBusinessDays)] },
-      { label: labels.rounds, values: [content.roundsShort] },
-      {
-        label: labels.payments,
-        values: [content.nonRefundable],
-        link: { text: content.paymentTermsLink, fragment: PAYMENTS_SECTION },
-      },
+      { label: labels.payments, values: [content.nonRefundable] },
+      delivery,
+      { label: labels.includes, values: text.includes, restated: text.restated },
+    ],
+    details: [
       {
         label: labels.monthly,
         values: [text.usesWhatsApp ? content.monthlyWithWhatsApp : content.monthlyWithoutWhatsApp],
         link: { text: content.monthlyLink, fragment: COSTS_SECTION },
       },
-    ],
-    details: [
       { label: labels.excludes, values: text.excludes },
       { label: labels.provides, values: text.provides },
     ],
@@ -80,7 +99,9 @@ export function publishedViews(
   content: PackagesContent,
   locale: string,
 ): PackageView[] {
-  return publishedPackages(catalog, production).map((terms) =>
-    buildPackageView(terms, texts[terms.id], content, locale),
+  const published = publishedPackages(catalog, production);
+  const longest = Math.max(...published.map((terms) => terms.deliveryBusinessDays));
+  return published.map((terms) =>
+    buildPackageView(terms, texts[terms.id], content, locale, longest),
   );
 }

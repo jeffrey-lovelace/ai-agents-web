@@ -9,15 +9,14 @@ import { DemoChat } from './demo-chat';
   selector: 'app-demos-page',
   imports: [CallToAction, DemoChat, Icon, PageHeader],
   template: `
-    <app-page-header [heading]="page.heading" [intro]="page.intro" />
-    <div class="section container">
+    <app-page-header [heading]="page.heading" [intro]="page.intro">
       <app-demo-chat />
-    </div>
+    </app-page-header>
     <ul class="section container">
       @for (demo of demos; track demo.name) {
         <li>
           <app-icon [name]="demo.icon" />
-          <h2>{{ demo.name }}</h2>
+          <h2 class="display">{{ demo.name }}</h2>
           <p>{{ demo.summary }}</p>
           <p class="status">{{ demo.status }}</p>
         </li>
@@ -26,22 +25,20 @@ import { DemoChat } from './demo-chat';
     <app-call-to-action />
   `,
   styles: `
-    ul {
+    /* What is coming next: a ruled row, like every other list of the site. */
+    /* What is coming next: large ruled rows. */
+    li {
+      --icon-size: 2.5rem;
+
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-      gap: var(--space-6);
+      gap: var(--space-3);
+      justify-items: start;
+      padding-block: var(--space-8);
+      border-bottom: 3px solid var(--color-ink);
     }
 
-    li {
-      --icon-size: 2rem;
-
-      display: grid;
-      gap: var(--space-4);
-      align-content: start;
-      justify-items: start;
-      padding: var(--space-8) var(--space-6);
-      border: 1px solid var(--color-line);
-      border-radius: var(--radius);
+    li:first-child {
+      border-top: 3px solid var(--color-ink);
     }
 
     app-icon {
@@ -49,16 +46,24 @@ import { DemoChat } from './demo-chat';
     }
 
     h2 {
-      font-size: var(--text-xl);
+      font-size: clamp(1.625rem, 3vw, 2.5rem);
     }
 
     .status {
-      padding: var(--space-1) var(--space-3);
-      border-radius: var(--radius);
+      padding: var(--space-1) var(--space-4);
+      border-radius: var(--radius-pill);
       background: var(--color-pine-100);
       color: var(--color-pine-900);
       font-size: var(--text-sm);
       font-weight: 620;
+    }
+
+    @media (min-width: 60rem) {
+      li {
+        grid-template-columns: auto 20rem minmax(0, 1fr) auto;
+        gap: var(--space-6);
+        align-items: center;
+      }
     }
   `,
 })

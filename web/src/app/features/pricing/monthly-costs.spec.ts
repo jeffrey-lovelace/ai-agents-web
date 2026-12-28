@@ -46,10 +46,17 @@ describe('MonthlyCosts', () => {
     const work = articleWithHeading(SITE_CONTENT.pricing.monthlyCosts.work.name);
     expect(work.textContent?.match(/\d+/g)).toEqual([
       `${MONTHLY_SUPPORT.priceMonthly}`,
-      `${MONTHLY_SUPPORT.includedChangeHours}`,
       `${MONTHLY_SUPPORT.stopNoticeDays}`,
+      `${MONTHLY_SUPPORT.includedChangeHours}`,
     ]);
     expect(work.textContent).toContain('una sola vez');
+  });
+
+  it('says without unfolding anything that the agent stops without support', () => {
+    const { support, name } = SITE_CONTENT.pricing.monthlyCosts.work;
+    const without = articleWithHeading(name).querySelector('.without');
+    expect(without?.textContent).toContain(support.without);
+    expect(without?.closest('details')).toBeNull();
   });
 
   it('states the WhatsApp rules, the date checked and links to the official rates', () => {
@@ -75,13 +82,14 @@ describe('MonthlyCosts', () => {
 
   it('answers what happens without WhatsApp', () => {
     const costs = SITE_CONTENT.pricing.monthlyCosts;
-    const note = element.querySelector('aside');
+    const note = element.querySelector('details.note');
     expect(note?.textContent).toContain(costs.withoutWhatsApp.question);
     expect(note?.textContent).toContain(costs.withoutWhatsApp.answer);
   });
 
   it('shows that answer as a note under the three costs, not as a fourth one', () => {
     expect(element.querySelectorAll('.costs > article')).toHaveLength(3);
-    expect(element.querySelector('.costs aside')).toBeNull();
+    expect(element.querySelector('.costs .note')).toBeNull();
+    expect(element.querySelector<HTMLDetailsElement>('.note')?.open).toBe(false);
   });
 });

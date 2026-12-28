@@ -8,6 +8,8 @@ export type IconName =
   | 'file-text'
   | 'menu'
   | 'messages-square'
+  | 'pause'
+  | 'play'
   | 'plug'
   | 'workflow'
   | 'x';

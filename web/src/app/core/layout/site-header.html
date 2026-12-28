@@ -1,17 +1,43 @@
-<app-language-picker class="container" />
-
-<header class="container">
-  <a [routerLink]="'home' | pageLink" (click)="closeMenu()">
+<header>
+  <a class="brand" [routerLink]="'home' | pageLink" (click)="closeMenu()">
     <img
-      src="/brand/logo.svg"
-      width="261"
-      height="40"
+      class="wordmark"
+      [src]="state.day() ? '/brand/logo.svg' : '/brand/logo-reversed.svg'"
+      width="235"
+      height="36"
+      i18n-alt
+      alt="{{ content.brandName }}, inicio"
+    />
+    <img
+      class="mark"
+      src="/favicon.svg"
+      width="32"
+      height="32"
       i18n-alt
       alt="{{ content.brandName }}, inicio"
     />
   </a>
 
+  <!-- On a phone the two ways forward are on screen without opening the menu. -->
+  <div class="quick">
+    <a
+      [routerLink]="'pricing' | pageLink"
+      [class.here]="current('pricing')"
+      [attr.aria-current]="current('pricing')"
+      (click)="closeMenu()"
+      >{{ content.pages.pricing.title }}</a
+    >
+    <a
+      [routerLink]="'contact' | pageLink"
+      [class.here]="current('contact')"
+      [attr.aria-current]="current('contact')"
+      (click)="closeMenu()"
+      >{{ content.callToAction.label }}</a
+    >
+  </div>
+
   <button
+    #menuButton
     class="menu-button"
     type="button"
     aria-controls="site-menu"
@@ -19,25 +45,38 @@
     (click)="toggleMenu()"
   >
     <app-icon [name]="menuOpen() ? 'x' : 'menu'" />
-    <ng-container i18n>Menú</ng-container>
+    <span class="menu-label"><ng-container i18n>Menú</ng-container></span>
   </button>
 
-  <nav id="site-menu" i18n-aria-label aria-label="Principal" [class.open]="menuOpen()">
+  <nav
+    id="site-menu"
+    data-lenis-prevent
+    i18n-aria-label
+    aria-label="Principal"
+    [class.open]="menuOpen()"
+  >
     <ul>
       @for (link of content.navigation; track link.page) {
         <li>
           <a
             [routerLink]="link.page | pageLink"
-            routerLinkActive="active"
-            ariaCurrentWhenActive="page"
+            [class.here]="current(link.page)"
+            [attr.aria-current]="current(link.page)"
             (click)="closeMenu()"
             >{{ link.label }}</a
           >
         </li>
       }
     </ul>
-    <a appButton [routerLink]="'contact' | pageLink" (click)="closeMenu()">{{
-      content.callToAction.label
-    }}</a>
+    <a
+      appButton
+      [routerLink]="'contact' | pageLink"
+      [class.here]="current('contact')"
+      [attr.aria-current]="current('contact')"
+      (click)="closeMenu()"
+      >{{ content.callToAction.label }}</a
+    >
+    <app-language-picker class="narrow-only" />
+    <app-language-picker class="in-row" [note]="false" />
   </nav>
 </header>

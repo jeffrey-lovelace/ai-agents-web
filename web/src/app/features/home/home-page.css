@@ -1,183 +1,300 @@
-.hero {
-  padding-block: var(--space-section);
-  background-color: var(--color-pine-900);
-  --grid-line: var(--grid-line-on-dark);
+:host {
+  display: block;
+  position: relative;
+  z-index: 2;
   color: var(--color-white);
 }
 
-.hero-grid {
-  display: grid;
-  gap: var(--space-12);
-  align-items: center;
+h1 {
+  max-width: 11em;
+  font-size: var(--text-stage-hero);
 }
 
-.hero-copy {
-  display: grid;
-  gap: var(--space-6);
+h2 {
+  font-size: var(--text-stage);
 }
 
-.hero h1 {
-  max-width: 13ch;
-  font-size: var(--text-4xl);
+/* Above the canvas and the flat yellow, which are fixed behind it. */
+.story {
+  position: relative;
+  z-index: 2;
 }
 
-.hero p {
-  color: var(--color-pine-100);
+/*
+ * Without the scene, and without scripts, the story is a plain page: the opening picture, the three acts side
+ * by side on a wide screen, the prices and the way to write to us.
+ */
+.pin {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--space-12) var(--page-gutter);
+}
+
+.hero .pin {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  padding-top: 6rem;
+}
+
+@media (min-height: 36rem) {
+  .hero .pin {
+    justify-content: flex-end;
+  }
+}
+
+@media (min-width: 51.3125rem) {
+  .story {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .hero,
+  .prices,
+  .end {
+    grid-column: 1 / -1;
+  }
+
+  .hero .pin {
+    justify-content: center;
+  }
+
+  :where(section:not(.hero, .prices, .end)) .pin {
+    justify-content: flex-start;
+    height: 100%;
+    padding: var(--space-12) var(--space-6);
+    border-top: 1px solid var(--color-pine-700);
+  }
+
+  :where(section:not(.hero, .prices, .end)) h2 {
+    font-size: var(--text-2xl);
+  }
+}
+
+.kicker {
+  display: block;
+  margin-bottom: var(--space-3);
+  color: var(--color-tape-400);
+  font-family: var(--font-family);
   font-size: var(--text-lg);
+  font-stretch: var(--width-text);
+  font-weight: 620;
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+
+.copy {
+  display: grid;
+  gap: var(--space-5);
+  justify-items: start;
+}
+
+.lead {
+  max-width: 34ch;
+  color: var(--color-pine-100);
+  font-size: clamp(1.0625rem, 1.4vw, 1.3125rem);
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
-  font-size: var(--text-base);
 }
 
-.hero :focus-visible {
-  outline-color: var(--color-white);
+.button {
+  min-height: 3.25rem;
+  /* The two buttons of the hero stay on one row on a 360 px phone, with either font. */
+  padding-inline: var(--space-4);
+  font-weight: 700;
 }
 
-.hero .button--secondary {
+.button--secondary {
   border-color: var(--color-pine-100);
   color: var(--color-white);
 }
 
-.hero .button--secondary:hover {
+.button--secondary:hover {
   background: rgb(220 235 230 / 14%);
 }
 
-.facts {
-  display: grid;
-  gap: var(--space-1);
+.cost strong {
+  margin-right: var(--space-2);
+  font-size: 1.875rem;
+  font-stretch: var(--width-stage);
+  letter-spacing: -0.02em;
 }
 
-.facts p {
-  font-size: var(--text-base);
+.once {
+  display: inline-block;
+}
+
+.note {
+  color: var(--color-pine-100);
+  font-size: var(--text-sm);
+}
+
+.prices {
+  padding: var(--space-16) var(--page-gutter);
+  background: var(--color-tape-400);
+}
+
+.end .copy {
+  justify-items: center;
+  text-align: center;
+}
+
+.end h2 {
+  max-width: 15ch;
+  font-size: clamp(2.375rem, 4.4vw, 4.5rem);
+}
+
+app-guide-invitation {
+  justify-content: center;
+  --action: var(--color-white);
+  --text: var(--color-white);
+}
+
+:focus-visible {
+  outline-color: var(--color-tape-400);
 }
 
 /*
- * On a phone a line of text or a row of buttons can break one way with the fallback font and another with
- * Archivo, a few pixels apart, and the page below jumps. Stack the buttons and keep two lines for each note.
+ * With scripts and a screen tall enough, each act stays on screen while the scene behind it changes. The
+ * height is set here, from the first paint, so nothing moves when the scene arrives.
  */
-@media (max-width: 30rem) {
-  .actions {
-    display: grid;
+@media (scripting: enabled) and (min-height: 36rem) {
+  .story.tall {
+    display: block;
   }
 
-  .facts p {
-    min-height: 3.2em;
+  :where(.tall) h2 {
+    font-size: var(--text-stage);
   }
-}
 
-.packages {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-  gap: var(--space-6);
-}
+  .tall .pin {
+    border-top: 0;
+  }
 
-.packages h3 {
-  font-size: var(--text-xl);
-}
+  .tall section:not(.prices) {
+    height: 150lvh;
+  }
 
-.packages p {
-  color: var(--text-muted);
-}
+  .tall section.end {
+    height: 130lvh;
+  }
 
-.packages .price {
-  color: var(--color-pine-700);
-  font-size: var(--text-2xl);
-  font-stretch: var(--width-display);
-  font-weight: 680;
-  line-height: 1.1;
-}
+  .tall .pin {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    min-height: 0;
+    padding: 5.5rem var(--page-gutter) 2.125rem;
+    justify-content: flex-end;
+  }
 
-.packages .price span {
-  color: var(--text-muted);
-  font-size: var(--text-sm);
-  font-stretch: var(--width-text);
-  font-weight: 400;
-}
+  /* A piece never crosses the text: on a phone the scene fades out above it. */
+  .tall .copy {
+    position: relative;
+    gap: var(--space-3);
+  }
 
-.packages a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  font-weight: 620;
-}
-
-.diagram {
-  padding-block: var(--space-16);
-  background: var(--surface-muted);
-  border-bottom: 1px solid var(--color-line);
-}
-
-.services {
-  display: grid;
-  gap: var(--space-6);
-}
-
-.services li {
-  --icon-size: 1.5rem;
-}
-
-.services h3 {
-  font-size: var(--text-xl);
-}
-
-.services p {
-  color: var(--text-muted);
-}
-
-/* Steps sit on a ruler: each tick starts one. */
-.steps {
-  display: grid;
-}
-
-.steps li {
-  display: grid;
-  gap: var(--space-2);
-  align-content: start;
-  padding: 0 var(--space-6) var(--space-8) var(--space-6);
-  border-left: 3px solid var(--color-pine-700);
-  background: linear-gradient(var(--color-pine-700) 0 0) 0 0 / 1rem 3px no-repeat;
-}
-
-.steps li h3 {
-  margin-top: -0.4rem;
-}
-
-.steps p {
-  color: var(--text-muted);
-}
-
-@media (min-width: 48rem) {
-  .services {
-    grid-template-columns: 1fr 1fr;
+  .tall .copy::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -4.5rem calc(-1 * var(--page-gutter)) -2.125rem;
+    background: linear-gradient(transparent, var(--color-pine-900) 4.5rem);
   }
 }
 
-@media (min-width: 60rem) {
-  .hero-grid {
-    grid-template-columns: 1.3fr 1fr;
-    gap: var(--space-16);
+@media (scripting: enabled) and (min-height: 36rem) and (min-width: 51.3125rem) {
+  .tall section:not(.prices) {
+    height: 190lvh;
   }
 
-  .steps {
-    grid-template-columns: repeat(4, 1fr);
-    border-top: 3px solid var(--color-pine-700);
+  .tall section.end {
+    height: 130lvh;
   }
 
-  .steps li {
-    padding: var(--space-8) var(--space-6) 0 0;
-    border-left: 0;
-    background-size: 3px 1rem;
+  .tall .pin {
+    --copy-width: calc(min(52vw, 47.5rem) - 2 * var(--page-gutter));
+
+    justify-content: center;
+    padding-bottom: 2.5rem;
   }
 
-  .steps li h3 {
-    margin-top: 0;
+  .tall .copy {
+    position: static;
+    max-width: var(--copy-width);
+    gap: var(--space-5);
+  }
+
+  /* On a wide screen the text has the left: the scene fades out before it. */
+  .tall .copy::before {
+    content: none;
+  }
+
+  .tall section:not(.end) .pin::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0 auto 0 0;
+    width: calc(var(--page-gutter) + var(--copy-width) + 3rem);
+    background: linear-gradient(90deg, var(--color-pine-900) calc(100% - 3rem), transparent);
+  }
+
+  .tall .end .pin {
+    justify-content: flex-end;
+    padding-bottom: 9vh;
+  }
+
+  .tall .end .copy {
+    position: relative;
+    max-width: none;
+    justify-self: stretch;
+  }
+
+  .tall .end .copy::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -3rem 0 -9vh;
+    background: linear-gradient(transparent, var(--color-pine-900) 3rem);
   }
 }
 
-.invitation {
-  margin-top: var(--space-12);
+/* A phone on its side: smaller and closer, so that both actions are on the first screen. */
+@media (max-height: 35.9375rem) and (min-width: 35rem) {
+  .hero .pin {
+    padding-block: 5rem var(--space-3);
+  }
+
+  .hero h1 {
+    max-width: 18em;
+    font-size: 1.875rem;
+  }
+
+  .hero .copy {
+    gap: var(--space-2);
+  }
+
+  .kicker {
+    margin-bottom: var(--space-1);
+  }
+}
+
+/* A short phone: smaller text leaves the scene room above it. */
+@media (scripting: enabled) and (min-height: 36rem) and (max-height: 44rem) and (max-width: 51.25rem) {
+  :where(.tall) h2 {
+    font-size: 1.875rem;
+  }
+
+  .tall .copy {
+    gap: var(--space-2);
+  }
+
+  .tall .lead {
+    font-size: var(--text-sm);
+  }
 }

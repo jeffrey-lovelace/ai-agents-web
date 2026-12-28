@@ -36,8 +36,8 @@ export const SITE_CONTENT: SiteContent = {
     home: {
       title: $localize`Agentes de IA para pymes`,
       description: $localize`Agentes de IA y automatización a medida para pymes: atención de consultas, citas y documentos, conectados a las herramientas que ya usas.`,
-      heading: $localize`Agentes de\u00a0IA a la\u00a0medida de\u00a0tu empresa`,
-      intro: $localize`Automatizamos el trabajo repetitivo, como responder consultas, agendar citas o leer documentos, con las herramientas que ya usas.`,
+      heading: $localize`Del desorden a la tarea hecha`,
+      intro: $localize`Responden consultas, agendan citas o leen documentos.`,
     },
     services: {
       title: $localize`Servicios`,
@@ -70,22 +70,6 @@ export const SITE_CONTENT: SiteContent = {
       intro: $localize`Piensa en una tarea que se repite y responde cuatro preguntas. Ves el resultado al momento y no guardamos tus respuestas.`,
     },
   },
-  fitDiagram: {
-    incomingLabel: $localize`Lo que llega`,
-    incoming: [
-      $localize`Un mensaje de un cliente`,
-      $localize`Un pedido de cita`,
-      $localize`Una factura en PDF`,
-    ],
-    agentLabel: $localize`Tu agente`,
-    outcomeLabel: $localize`Lo que queda hecho`,
-    outcomes: [
-      $localize`Consulta respondida`,
-      $localize`Cita en tu agenda`,
-      $localize`Datos en tu sistema`,
-    ],
-  },
-  servicesHeading: $localize`Lo que construimos`,
   services: [
     {
       icon: 'messages-square',

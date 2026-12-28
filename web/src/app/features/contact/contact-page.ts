@@ -8,24 +8,38 @@ import { FrequentQuestions } from './frequent-questions';
   selector: 'app-contact-page',
   imports: [ContactForm, FrequentQuestions, PageHeader],
   template: `
-    <app-page-header [heading]="page.heading" [intro]="page.intro" />
-    <div class="section container">
-      <app-frequent-questions />
-      <section aria-labelledby="form-heading">
-        <h2 id="form-heading">{{ formHeading }}</h2>
-        <app-contact-form />
-      </section>
-    </div>
+    <app-page-header [heading]="page.heading" [intro]="page.intro" [measured]="true">
+      <div class="pieces">
+        <section class="piece" aria-labelledby="form-heading">
+          <h2 id="form-heading" class="display">{{ formHeading }}</h2>
+          <app-contact-form />
+        </section>
+        <app-frequent-questions class="piece" />
+      </div>
+    </app-page-header>
   `,
   styles: `
-    .section {
+    .pieces {
       display: grid;
-      gap: var(--space-12);
+      gap: var(--space-4);
+      align-items: start;
+      margin-top: var(--space-6);
+    }
+
+    /* The form ends like the bubble of a message about to be sent. */
+    section {
+      border-bottom-right-radius: var(--radius);
     }
 
     h2 {
       margin-bottom: var(--space-6);
-      font-size: var(--text-xl);
+      font-size: clamp(1.625rem, 3vw, 2.5rem);
+    }
+
+    @media (min-width: 60rem) {
+      .pieces {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      }
     }
   `,
 })

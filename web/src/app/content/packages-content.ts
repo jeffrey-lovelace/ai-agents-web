@@ -13,6 +13,8 @@ const SUPPORT_PRICE = MONTHLY_SUPPORT.priceMonthly;
 // Shared by both WhatsApp packages. Sources for each claim are in docs/context/business.md.
 const WHATSAPP_NUMBER = $localize`Un número propio que pueda recibir un código de verificación por SMS o mensaje de voz`;
 const META_BUSINESS_ACCOUNT = $localize`Los datos de tu negocio para crear contigo tu cuenta de Meta Business, a tu nombre: Meta puede pedir verificarlos, lo que puede tardar días`;
+// The previous package already has a channel: said as a total, so that it is not read as a second one.
+const APPOINTMENT_TOTAL = $localize`En total: un canal y un calendario (Google u Outlook)`;
 const RUNNING_COSTS_PAYMENT = $localize`Un método de pago en Meta y en el proveedor de IA: Meta cobra algunos mensajes según sus tarifas vigentes`;
 
 export const PACKAGE_TEXTS: Readonly<Record<PackageId, PackageText>> = {
@@ -43,7 +45,7 @@ export const PACKAGE_TEXTS: Readonly<Record<PackageId, PackageText>> = {
     summary: $localize`Responde consultas, propone horarios libres, reserva y confirma la cita.`,
     includes: [
       $localize`Todo lo del agente de consultas`,
-      $localize`Un canal y un calendario (Google u Outlook)`,
+      APPOINTMENT_TOTAL,
       $localize`Hasta 5 servicios`,
     ],
     excludes: [
@@ -51,6 +53,8 @@ export const PACKAGE_TEXTS: Readonly<Record<PackageId, PackageText>> = {
       $localize`Campañas de recordatorios`,
       $localize`Varios calendarios o sucursales`,
     ],
+    buildsOnPrevious: true,
+    restated: [APPOINTMENT_TOTAL],
     provides: [
       $localize`La información de tu negocio`,
       WHATSAPP_NUMBER,
@@ -88,15 +92,26 @@ export const PACKAGES_CONTENT: PackagesContent = {
     price: $localize`Precio`,
     includes: $localize`Qué incluye`,
     delivery: $localize`Plazo de entrega`,
-    rounds: $localize`Rondas de cambios`,
     payments: $localize`Pagos`,
     monthly: $localize`Cada mes`,
     excludes: $localize`Qué no incluye`,
     provides: $localize`Qué aportas tú`,
   },
   oneTime: $localize`pago único`,
-  detailsSummary: $localize`Qué no incluye y qué aportas tú`,
+  detailsSummary: $localize`Qué no incluye, qué aportas tú y qué pagas cada mes`,
   deliveryText: (days) => $localize`${days}:days: días hábiles desde el formulario completo`,
+  sharedHeading: $localize`Igual en todos los paquetes`,
+  money: [
+    { when: $localize`Una sola vez`, what: $localize`El precio del paquete, a nosotros.` },
+    {
+      when: $localize`Cada mes`,
+      what: $localize`Soporte de ${SUPPORT_PRICE}:price: USD al mes, a nosotros, con el primer mes incluido. Sin soporte, el agente deja de funcionar al terminar ese mes; te avisamos ${MONTHLY_SUPPORT.stopNoticeDays}:days: días antes.`,
+    },
+    {
+      when: $localize`Cada mes, desde tu cuenta`,
+      what: $localize`La IA, a tu proveedor. Si el agente usa WhatsApp, los mensajes a Meta.`,
+    },
+  ],
   roundsShort: $localize`${CHANGE_ROUNDS}:rounds: rondas de cambios`,
   nonRefundable: $localize`Los pagos no son reembolsables`,
   paymentTermsLink: $localize`Ver condiciones`,
