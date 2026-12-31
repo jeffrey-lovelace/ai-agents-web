@@ -49,7 +49,7 @@ describe('MonthlyCosts', () => {
       `${MONTHLY_SUPPORT.stopNoticeDays}`,
       `${MONTHLY_SUPPORT.includedChangeHours}`,
     ]);
-    expect(work.textContent).toContain('una sola vez');
+    expect(work.textContent).toContain('en dos mitades');
   });
 
   it('says without unfolding anything that the agent stops without support', () => {

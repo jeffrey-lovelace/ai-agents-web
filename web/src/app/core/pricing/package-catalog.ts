@@ -35,6 +35,11 @@ export const PACKAGE_CATALOG: readonly PackageTerms[] = [
   { id: 'documents', price: 550, deliveryBusinessDays: 7 },
 ];
 
+/** A package is paid in two equal halves: one to start, one on delivery. */
+export function paymentHalf(price: number): number {
+  return price / 2;
+}
+
 /** Fields that the document package copies from each document. */
 export const DOCUMENT_FIELDS_LIMIT = 15;
 

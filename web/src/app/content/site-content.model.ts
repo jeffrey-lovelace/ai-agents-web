@@ -89,6 +89,8 @@ export interface PackagesContent {
     readonly provides: string;
   };
   readonly oneTime: string;
+  /** What each of the two payments of a package is. */
+  readonly halves: (half: string) => string;
   readonly detailsSummary: string;
   readonly deliveryText: (days: number) => string;
   /** What the one-time price buys, said under every price. */

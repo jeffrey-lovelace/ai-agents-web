@@ -114,16 +114,16 @@ export const SITE_CONTENT: SiteContent = {
         detail: $localize`Te decimos por escrito qué paquete te sirve y cuánto cuesta.`,
       },
       {
-        name: $localize`Nos das tus datos`,
+        name: $localize`Pagas la mitad y nos das tus datos`,
         detail: $localize`Te enviamos un formulario para la información de tu negocio.`,
       },
       {
         name: $localize`Lo pruebas`,
-        detail: $localize`Lo usas con casos reales y tienes ${CHANGE_ROUNDS}:rounds: rondas de cambios.`,
+        detail: $localize`Te lo damos en modo de prueba, sin tus clientes. Tienes ${CHANGE_ROUNDS}:rounds: rondas de cambios.`,
       },
       {
         name: $localize`Queda funcionando`,
-        detail: $localize`El agente empieza a trabajar y te acompañamos en el arranque.`,
+        detail: $localize`Cuando lo aceptas pagas la otra mitad. El agente se activa y empieza el mes incluido.`,
       },
     ],
   },

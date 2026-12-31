@@ -27,6 +27,9 @@ import {
             >{{ view.delivery.values[0] }}
           </p>
           <p class="price">{{ view.price }}</p>
+          @if (view.halves) {
+            <p class="halves">{{ view.halves }}</p>
+          }
           <p class="monthly">{{ view.monthlyNote }}</p>
           @if (view.firstYear; as year) {
             <p class="year">
@@ -113,9 +116,11 @@ import {
       white-space: nowrap;
     }
 
+    .halves,
     .monthly {
       grid-column: 1 / -1;
       justify-self: end;
+      text-align: right;
       font-weight: 700;
     }
 

@@ -87,7 +87,7 @@ The browser calls the API on another origin: the site CSP (`connect-src`) and th
   merge commit: it runs CI, then prod after approval ([ADR 7](../adr/0007-develop-and-releases.md)).
 - Deployments are skipped until the variable `AZURE_DEPLOY_ENABLED` is `true`.
 - Previews cannot send the form, because the API does not allow their origin.
-- `docs/delivery/` holds the base to deliver the enquiry agent: onboarding form, instructions template, 30-question test set, handover checklist, with time boxes. Hours of each delivery go to the log in `docs/business/pricing-study.md`. No customer data goes there.
+- `docs/delivery/` holds what delivering each package needs: forms, instructions, tests, handover, time boxes, open decisions. Hours of each delivery go to the log in `docs/business/pricing-study.md`. No customer data goes there.
 
 ## Not built yet
 

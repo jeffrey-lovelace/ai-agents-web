@@ -1,8 +1,17 @@
-# Delivery base: enquiry agent
+# Delivery base
 
-How to deliver the enquiry agent (690 USD, 10 business days, `web/src/app/core/pricing/package-catalog.ts`)
-in the hours the price assumes. Follow the steps in order. Each step has a template or checklist and a time
-box in hours. The time boxes are the 10 hours of `docs/business/pricing-study.md` section 3 (18 the first time).
+How to deliver each package in the hours its price assumes. Prices and delivery days are in
+`web/src/app/core/pricing/package-catalog.ts`, scope in `docs/context/business.md`, and what is not decided in
+[open-decisions.md](open-decisions.md).
+
+| Package          | Form                                                                  | Instructions, tests, handover                           |
+| ---------------- | --------------------------------------------------------------------- | ------------------------------------------------------- |
+| Enquiry agent    | [onboarding-form.md](onboarding-form.md)                              | The templates in the steps below                        |
+| Appointment      | Also [onboarding-form-appointment.md](onboarding-form-appointment.md) | Also [delivery-appointment.md](delivery-appointment.md) |
+| Document reading | [onboarding-form-documents.md](onboarding-form-documents.md)          | [delivery-documents.md](delivery-documents.md)          |
+
+Follow the steps in order. The time boxes below are the enquiry agent's, the 10 hours of
+`docs/business/pricing-study.md` section 3 (18 the first time).
 
 This repository is public. Never write customer data, filled forms, phone numbers, keys or conversations in
 it. Keep each customer's folder outside the repository, named by order number only.
@@ -18,13 +27,15 @@ it. Keep each customer's folder outside the repository, named by order number on
 
 ## Rules for every order
 
-- Scope is the package: one channel (WhatsApp or web chat), information up to 20 pages, one language, handoff
-  to a person. Payments, sales systems, other channels and other languages are not done. Say so in writing and
-  suggest another package if one fits; never quote a custom price (`docs/context/business.md`).
+- Scope is the package, as its form says. What is outside it is not done: say so in writing and suggest another
+  package if one fits; never quote a custom price.
 - Two rounds of changes within the scope, then 7 days to report defects. With no report, the delivery is accepted.
-- The customer pays Meta and the AI provider directly. Accounts are in their name. We never hold their card.
+- The customer pays the AI provider, and Meta for WhatsApp, directly. Accounts are in their name. We never hold their card.
+- The first half is paid before the form is sent. The customer tries the agent in test mode, without their
+  customers. The second half is paid when they accept, or after 7 days with no defect reported: only then
+  activate the agent. The included month starts that day.
 - The customer has 30 days to send the form. One reminder at day 3. At day 30 with no answer the order is
-  closed and the payment is not refunded (`ONBOARDING_FORM_DAYS`).
+  closed and what was paid is not refunded (`ONBOARDING_FORM_DAYS`).
 - Stop and tell the owner when a step passes twice its time box: the price assumes those hours. The first
   delivery (planned 18 h, not 10) is exempt, but its hours are logged.
 
