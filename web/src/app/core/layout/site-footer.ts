@@ -21,7 +21,7 @@ import { PageLinkPipe } from '../i18n/page-link';
             </li>
           }
           <li>
-            <a [routerLink]="'contact' | pageLink">{{ content.pages.contact.title }}</a>
+            <a [routerLink]="'contact' | pageLink">{{ content.pages.contact.name }}</a>
           </li>
         </ul>
       </nav>

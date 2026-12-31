@@ -416,11 +416,6 @@
         <source>Responde las preguntas frecuentes con la información de tu negocio.</source>
       </segment>
     </unit>
-    <unit id="2792266441209038088">
-      <segment>
-        <source>Tres agentes de IA para negocios pequeños: responder consultas, agendar citas o pasar facturas a una planilla. Qué hace cada uno, qué no hace y cuánto cuesta.</source>
-      </segment>
-    </unit>
     <unit id="2842130197275916050">
       <segment>
         <source>Nuestro trabajo: el soporte mensual</source>
@@ -434,6 +429,11 @@
     <unit id="2871106096645345502">
       <segment>
         <source>Reanudar animación</source>
+      </segment>
+    </unit>
+    <unit id="2881774564935139075">
+      <segment>
+        <source>Demo en vivo: agente de IA que agenda citas</source>
       </segment>
     </unit>
     <unit id="2907866240987983421">
@@ -691,11 +691,6 @@
         <source>Saltar al contenido</source>
       </segment>
     </unit>
-    <unit id="6726461956050237319">
-      <segment>
-        <source>Cuéntanos de tu negocio y te decimos si alguno de los tres agentes te sirve. También para pedir ayuda con tu agente o tu factura.</source>
-      </segment>
-    </unit>
     <unit id="4180463510171286580">
       <segment>
         <source>Recibimos tu mensaje</source>
@@ -756,6 +751,11 @@
         <source>Por ejemplo, peluquerías, tiendas o talleres.</source>
       </segment>
     </unit>
+    <unit id="445406537193944216">
+      <segment>
+        <source>Para negocios pequeños: un agente de IA que responde tu WhatsApp, agenda citas o pasa facturas a una planilla. Desde USD <ph id="0" equiv="price" disp="LOWEST_PRICE"/>, más USD <ph id="1" equiv="monthly" disp="SUPPORT_PRICE"/> al mes desde el segundo.</source>
+      </segment>
+    </unit>
     <unit id="7972236335042747578">
       <segment>
         <source>una sola vez</source>
@@ -779,11 +779,6 @@
     <unit id="45727021684717451">
       <segment>
         <source>Conectarse con tu programa de ventas</source>
-      </segment>
-    </unit>
-    <unit id="457615201694483244">
-      <segment>
-        <source>Qué paquete me sirve</source>
       </segment>
     </unit>
     <unit id="4595641134826189058">
@@ -1031,6 +1026,11 @@
         <source>Uso de IA</source>
       </segment>
     </unit>
+    <unit id="5565830969778728775">
+      <segment>
+        <source>Un agente responde consultas por WhatsApp o en tu web, otro agenda citas en Google Calendar u Outlook y otro pasa facturas a una planilla. Qué no hace cada uno.</source>
+      </segment>
+    </unit>
     <unit id="561868330749459643">
       <segment>
         <source>Escríbenos por el formulario. Te respondemos por escrito con el paquete que te sirve o con un «no hacemos esto». Solo vendemos estos tres paquetes.</source>
@@ -1121,6 +1121,11 @@
         <source>Contamos las visitas y los pasos de forma anónima, sin cookies.</source>
       </segment>
     </unit>
+    <unit id="613268614917535356">
+      <segment>
+        <source>Qué tarea de tu negocio puede hacer un agente de IA</source>
+      </segment>
+    </unit>
     <unit id="6134194070311227932">
       <segment>
         <source>Te respondemos</source>
@@ -1174,6 +1179,11 @@
     <unit id="6258081904175330893">
       <segment>
         <source>Te decimos por escrito qué paquete te sirve y cuánto cuesta.</source>
+      </segment>
+    </unit>
+    <unit id="6260377721660599472">
+      <segment>
+        <source>Agentes de IA para WhatsApp, citas y facturas</source>
       </segment>
     </unit>
     <unit id="6287322947047814341">
@@ -1236,6 +1246,11 @@
         <source>Agente de citas</source>
       </segment>
     </unit>
+    <unit id="6036027102570945268">
+      <segment>
+        <source>Cuánto cuesta un agente de IA: paquetes desde USD <ph id="0" equiv="price" disp="LOWEST_PRICE"/> y soporte de USD <ph id="1" equiv="monthly" disp="SUPPORT_PRICE"/> al mes desde el segundo, más el uso de IA y WhatsApp. Qué incluye y cuánto tarda.</source>
+      </segment>
+    </unit>
     <unit id="6490740510870762414">
       <segment>
         <source>Según el uso, directo a otras empresas</source>
@@ -1284,11 +1299,6 @@
     <unit id="6704007074583305528">
       <segment>
         <source>Pagos</source>
-      </segment>
-    </unit>
-    <unit id="6715008389123559708">
-      <segment>
-        <source>Un programa con IA que responde tu WhatsApp, agenda tus citas o pasa tus facturas a una planilla. Eliges la tarea y lo configuramos con la información de tu negocio.</source>
       </segment>
     </unit>
     <unit id="673354646493948319">
@@ -1341,6 +1351,11 @@
         <source>La planilla de destino</source>
       </segment>
     </unit>
+    <unit id="6998465889242905440">
+      <segment>
+        <source>Precios de agentes de IA: WhatsApp, citas y facturas</source>
+      </segment>
+    </unit>
     <unit id="7080809721455378993">
       <segment>
         <source>USD 100</source>
@@ -1354,6 +1369,11 @@
     <unit id="5143611992604955607">
       <segment>
         <source>La guardas, en PDF o foto, en una carpeta de tu Google Drive o OneDrive. Hasta <ph id="0" equiv="fields" disp="DOCUMENT_FIELDS_LIMIT"/> datos que elijas, como proveedor y total, quedan en tu planilla.</source>
+      </segment>
+    </unit>
+    <unit id="7144874635307000525">
+      <segment>
+        <source>Cuatro preguntas para saber si un agente de IA puede hacer tu tarea repetitiva: responder consultas, agendar citas o pasar facturas a una planilla.</source>
       </segment>
     </unit>
     <unit id="7156746102901236405">
@@ -1376,11 +1396,6 @@
         <source>El trabajo empieza cuando aceptamos tu formulario completo.</source>
       </segment>
     </unit>
-    <unit id="5045621880573359551">
-      <segment>
-        <source>Cuatro preguntas para saber si alguno de los tres agentes hace tu tarea y si conviene empezar por ella.</source>
-      </segment>
-    </unit>
     <unit id="7319707050996116497">
       <segment>
         <source>la IA y los mensajes de WhatsApp, que pagas directo a esas empresas.</source>
@@ -1396,6 +1411,11 @@
         <source>Qué pagas cada mes y a quién</source>
       </segment>
     </unit>
+    <unit id="7355251400564527934">
+      <segment>
+        <source>Cuéntanos de tu negocio y te decimos por correo si te sirve un agente de WhatsApp, de citas o de facturas. También para pedir ayuda con tu agente o tu factura.</source>
+      </segment>
+    </unit>
     <unit id="7360191471587363741">
       <segment>
         <source>Elige un motivo de la lista.</source>
@@ -1406,9 +1426,9 @@
         <source>Precio del soporte</source>
       </segment>
     </unit>
-    <unit id="736256419788526392">
+    <unit id="3115199995062531705">
       <segment>
-        <source>Prueba en vivo un agente de IA que responde consultas y agenda citas para una clínica dental de ejemplo.</source>
+        <source>Prueba en vivo, sin registrarte, un agente de IA que responde consultas y agenda citas para una clínica dental de ejemplo.</source>
       </segment>
     </unit>
     <unit id="7371917993516980851">
@@ -1546,14 +1566,14 @@
         <source>Pruébalo antes de decidir</source>
       </segment>
     </unit>
-    <unit id="786377707443402156">
-      <segment>
-        <source>Precio de cada agente de IA en dólares: qué pagas una vez, qué pagas cada mes y qué pagas a otras empresas. Qué incluye, qué no y cuánto tarda.</source>
-      </segment>
-    </unit>
     <unit id="7864762326462991523">
       <segment>
         <source>Con este mismo formulario: elige el motivo «Ayuda con mi agente» y cuéntanos qué pasó y cuándo. Respondemos por correo en <ph id="0" equiv="answerTime" disp="ANSWER_TIME"/> como máximo.</source>
+      </segment>
+    </unit>
+    <unit id="792354980147941041">
+      <segment>
+        <source>Contacto: pregunta por tu agente de IA</source>
       </segment>
     </unit>
     <unit id="7939133136553455752">
@@ -1624,6 +1644,11 @@
     <unit id="5317449025253012513">
       <segment>
         <source>USD <ph id="0" equiv="price" disp="MONTHLY_SUPPORT.priceMonthly"/> al mes</source>
+      </segment>
+    </unit>
+    <unit id="8309747935223127705">
+      <segment>
+        <source>Qué hace cada agente: WhatsApp, citas y facturas</source>
       </segment>
     </unit>
     <unit id="8320240262929053143">

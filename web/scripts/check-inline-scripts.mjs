@@ -8,7 +8,7 @@ if (files.length === 0) {
   throw new Error(`No pages found in ${site}. Build the site first.`);
 }
 
-const inlineScript = /<script(?![^>]*\ssrc=)(?![^>]*type="application\/json")[^>]*>/g;
+const inlineScript = /<script(?![^>]*\ssrc=)(?![^>]*type="application\/(?:ld\+)?json")[^>]*>/g;
 const inlineHandler = /<[^>]+\son[a-z]+=/g;
 let failed = false;
 for (const file of files) {

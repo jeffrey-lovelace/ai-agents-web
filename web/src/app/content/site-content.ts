@@ -1,4 +1,9 @@
-import { CHANGE_ROUNDS } from '../core/pricing/package-catalog';
+import {
+  CHANGE_ROUNDS,
+  lowestPrice,
+  MONTHLY_SUPPORT,
+  PACKAGE_CATALOG,
+} from '../core/pricing/package-catalog';
 import { ANSWER_TIME } from './answer-time';
 import { CONTACT_CONTENT } from './contact-content';
 import { FIRST_TASK_CONTENT } from './first-task-content';
@@ -6,6 +11,9 @@ import { MONTHLY_COSTS_CONTENT } from './monthly-costs-content';
 import { PACKAGES_CONTENT } from './packages-content';
 import { SiteContent } from './site-content.model';
 import { SUPPORT_REPORT_CONTENT } from './support-report-content';
+
+const LOWEST_PRICE = lowestPrice(PACKAGE_CATALOG);
+const SUPPORT_PRICE = MONTHLY_SUPPORT.priceMonthly;
 
 /**
  * Every text of the site, in Spanish. Edit it here, without touching the components, and update its
@@ -35,38 +43,40 @@ export const SITE_CONTENT: SiteContent = {
   },
   pages: {
     home: {
-      title: $localize`Agentes de IA para negocios pequeños`,
-      description: $localize`Un programa con IA que responde tu WhatsApp, agenda tus citas o pasa tus facturas a una planilla. Eliges la tarea y lo configuramos con la información de tu negocio.`,
+      title: $localize`Agentes de IA para WhatsApp, citas y facturas`,
+      description: $localize`Para negocios pequeños: un agente de IA que responde tu WhatsApp, agenda citas o pasa facturas a una planilla. Desde USD ${LOWEST_PRICE}:price:, más USD ${SUPPORT_PRICE}:monthly: al mes desde el segundo.`,
       heading: $localize`Un agente que responde tu WhatsApp, agenda citas o pasa facturas a una planilla`,
       intro: $localize`Un agente es un programa con IA que hace una tarea por ti. Eliges una de las tres, lo configuramos con la información de tu negocio y queda funcionando.`,
     },
     services: {
-      title: $localize`Qué hacemos`,
-      description: $localize`Tres agentes de IA para negocios pequeños: responder consultas, agendar citas o pasar facturas a una planilla. Qué hace cada uno, qué no hace y cuánto cuesta.`,
+      title: $localize`Qué hace cada agente: WhatsApp, citas y facturas`,
+      description: $localize`Un agente responde consultas por WhatsApp o en tu web, otro agenda citas en Google Calendar u Outlook y otro pasa facturas a una planilla. Qué no hace cada uno.`,
       heading: $localize`Tres tareas que un agente hace por ti`,
       intro: $localize`Un agente es un programa con IA que hace una tarea con la información de tu negocio. Eliges una.`,
     },
     demos: {
-      title: $localize`Demos`,
-      description: $localize`Prueba en vivo un agente de IA que responde consultas y agenda citas para una clínica dental de ejemplo.`,
+      title: $localize`Demo en vivo: agente de IA que agenda citas`,
+      description: $localize`Prueba en vivo, sin registrarte, un agente de IA que responde consultas y agenda citas para una clínica dental de ejemplo.`,
       heading: $localize`Pruébalo antes de decidir`,
       intro: $localize`Escríbele a un agente de ejemplo, sin registrarte. La prueba de lectura de documentos está en preparación.`,
     },
     pricing: {
-      title: $localize`Precios`,
-      description: $localize`Precio de cada agente de IA en dólares: qué pagas una vez, qué pagas cada mes y qué pagas a otras empresas. Qué incluye, qué no y cuánto tarda.`,
+      name: $localize`Precios`,
+      title: $localize`Precios de agentes de IA: WhatsApp, citas y facturas`,
+      description: $localize`Cuánto cuesta un agente de IA: paquetes desde USD ${LOWEST_PRICE}:price: y soporte de USD ${SUPPORT_PRICE}:monthly: al mes desde el segundo, más el uso de IA y WhatsApp. Qué incluye y cuánto tarda.`,
       heading: $localize`Precios claros, antes de que nos escribas`,
       intro: $localize`Tres paquetes, cada uno para una tarea, con su precio y su plazo.`,
     },
     contact: {
-      title: $localize`Contacto`,
-      description: $localize`Cuéntanos de tu negocio y te decimos si alguno de los tres agentes te sirve. También para pedir ayuda con tu agente o tu factura.`,
+      name: $localize`Contacto`,
+      title: $localize`Contacto: pregunta por tu agente de IA`,
+      description: $localize`Cuéntanos de tu negocio y te decimos por correo si te sirve un agente de WhatsApp, de citas o de facturas. También para pedir ayuda con tu agente o tu factura.`,
       heading: $localize`Escríbenos`,
       intro: $localize`Cuéntanos de tu negocio y te decimos si alguno de los tres te sirve. Respondemos por correo en ${ANSWER_TIME}:answerTime: como máximo.`,
     },
     firstTask: {
-      title: $localize`Qué paquete me sirve`,
-      description: $localize`Cuatro preguntas para saber si alguno de los tres agentes hace tu tarea y si conviene empezar por ella.`,
+      title: $localize`Qué tarea de tu negocio puede hacer un agente de IA`,
+      description: $localize`Cuatro preguntas para saber si un agente de IA puede hacer tu tarea repetitiva: responder consultas, agendar citas o pasar facturas a una planilla.`,
       heading: $localize`¿Cuál me sirve?`,
       intro: $localize`Piensa en una tarea que se repite y responde cuatro preguntas. Ves el resultado al momento y no guardamos tus respuestas.`,
     },

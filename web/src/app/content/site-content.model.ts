@@ -26,6 +26,11 @@ export interface ServiceContent {
   readonly result: string;
 }
 
+/** A page that the header or the footer links to by a short name of its own. */
+export interface NamedPageContent extends PageContent {
+  readonly name: string;
+}
+
 export interface ProcessStep {
   readonly name: string;
   readonly detail: string;
@@ -279,7 +284,9 @@ export interface SiteContent {
     readonly text: string;
   };
   readonly footer: { readonly tagline: string; readonly privacy: string };
-  readonly pages: Readonly<Record<PageKey, PageContent>>;
+  readonly pages: Readonly<
+    Record<PageKey, PageContent> & Record<'pricing' | 'contact', NamedPageContent>
+  >;
   readonly languagePicker: { readonly label: string; readonly note: string };
   readonly services: Readonly<Record<PackageId, ServiceContent>>;
   readonly process: {
