@@ -131,6 +131,10 @@ const agentsMistakes = {
     (partsOf(agentsData).policy = { type: 'Microsoft.KeyVault/vaults/accessPolicies' }),
   'a role in the module of the app': ({ resources: { agentsApp } }) =>
     (partsOf(agentsApp).more = role('vaultSecretsUserRoleId', VAULT)),
+  'a second app': ({ resources: { agentsApp } }) =>
+    (partsOf(agentsApp).other = { type: 'Microsoft.Web/sites', properties: {} }),
+  'an app made in a loop': ({ resources: { agentsApp } }) =>
+    (partsOf(agentsApp).app.copy = { name: 'apps', count: 2 }),
   'another module': ({ resources }) => (resources.more = module({})),
   'a vault without purge protection': ({ resources: { agentsData } }) =>
     delete partsOf(agentsData).vault.properties.enablePurgeProtection,

@@ -337,7 +337,7 @@ For each agent:
    unzip -q ~/"$NAME.zip" -d ~
    AGENT_ID=$(jq -er .id ~/"$NAME/agent.json") && echo "agent $AGENT_ID"
    az storage blob upload-batch --auth-mode login --account-name "$ACCOUNT" --destination agents \
-     --destination-path "$NAME" --source ~/"$NAME" --overwrite --output none
+     --destination-path "${NAME:?}" --source ~/"${NAME:?}" --overwrite --output none
    read -rsp 'OpenAI key: ' KEY; echo
    ```
 
@@ -347,9 +347,10 @@ For each agent:
    ```
 
 4. Delete the copies in Cloud Shell, which keeps files between visits: they are the customer's information.
+   If the terminal was opened again, set `NAME` first: the command stops when it is empty.
 
    ```bash
-   rm -r ~/"$NAME" ~/"$NAME.zip"
+   rm -r ~/"${NAME:?}" ~/"${NAME:?}.zip"
    ```
 
 When everything is loaded, take your own access away. Create it again the next time.

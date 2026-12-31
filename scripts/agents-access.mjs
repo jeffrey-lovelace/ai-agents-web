@@ -90,6 +90,11 @@ export function findAgentsProblems(template) {
       }
     }
   }
+  // A second site, also from a loop, could use the agents' identity.
+  const sites = [...walk(template)].filter(({ resource }) => resource.type === 'Microsoft.Web/sites');
+  if (sites.length !== 1 || sites[0].resource.copy) {
+    problems.push('The agents need exactly one app.');
+  }
   const data = modules.find(({ name }) => name === 'agents-data');
   return data
     ? [...problems, ...findDataProblems(data.properties.template)]
