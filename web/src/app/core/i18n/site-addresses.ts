@@ -21,6 +21,11 @@ export const PAGE_ADDRESSES = {
   pricing: { es: 'precios', en: 'pricing', pt: 'precos' },
   contact: { es: 'contacto', en: 'contact', pt: 'contato' },
   firstTask: { es: 'que-automatizar', en: 'what-to-automate', pt: 'o-que-automatizar' },
+  priceGuide: {
+    es: 'cuanto-cuesta-agente-ia-whatsapp',
+    en: 'whatsapp-ai-agent-cost',
+    pt: 'quanto-custa-agente-ia-whatsapp',
+  },
 } as const satisfies Readonly<Record<string, Readonly<Record<Language, string>>>>;
 
 export type PageKey = keyof typeof PAGE_ADDRESSES;

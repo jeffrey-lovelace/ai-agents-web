@@ -17,6 +17,7 @@ const pageComponents: Readonly<Record<PageKey, Route['loadComponent']>> = {
   pricing: () => import('./features/pricing/pricing-page').then((m) => m.PricingPage),
   contact: () => import('./features/contact/contact-page').then((m) => m.ContactPage),
   firstTask: () => import('./features/first-task/first-task-page').then((m) => m.FirstTaskPage),
+  priceGuide: () => import('./features/price-guide/price-guide-page').then((m) => m.PriceGuidePage),
 };
 
 function pageRoute(page: PageKey, language: Language): Route {

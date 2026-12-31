@@ -1,6 +1,7 @@
 import { Language, PageKey } from '../core/i18n/site-addresses';
 import { PackageId } from '../core/pricing/package-catalog';
 import { IconName } from '../shared/ui/icon/icon-name';
+import { PriceGuideContent } from './price-guide-content.model';
 
 export interface NavigationLink {
   readonly label: string;
@@ -107,6 +108,8 @@ export interface PackagesContent {
   readonly monthlyLink: string;
   readonly request: { readonly label: string; readonly message: (packageName: string) => string };
   readonly payment: string;
+  /** Leads to the price guide, which compares these prices with the market. */
+  readonly marketGuideLink: string;
   /** Shown instead of the price in development when the owner has not set it. */
   readonly unavailable: string;
   readonly terms: {
@@ -287,7 +290,7 @@ export interface SiteContent {
   };
   readonly footer: { readonly tagline: string; readonly privacy: string };
   readonly pages: Readonly<
-    Record<PageKey, PageContent> & Record<'pricing' | 'contact', NamedPageContent>
+    Record<PageKey, PageContent> & Record<'pricing' | 'contact' | 'priceGuide', NamedPageContent>
   >;
   readonly languagePicker: { readonly label: string; readonly note: string };
   readonly services: Readonly<Record<PackageId, ServiceContent>>;
@@ -304,4 +307,5 @@ export interface SiteContent {
     readonly supportReport: SupportReportContent;
   };
   readonly contact: ContactContent;
+  readonly priceGuide: PriceGuideContent;
 }

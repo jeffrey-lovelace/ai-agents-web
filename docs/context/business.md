@@ -1,14 +1,14 @@
 # Business decisions
 
-For #14 (packages and prices) and #15 (live demo); sources and dates in `docs/business/pricing-study.md`.
+For #14 (prices) and #15 (demo); sources and dates in `docs/business/pricing-study.md`.
 Amounts in USD. The lead decides from this file. The owner keeps payment and AI accounts, and legal terms.
 
 ## Packages (#14)
 
 One USD price for every customer. Through BNB it is paid in Bs at the official BCB rate of the payment day.
 The site does not say this: it says one USD price, payable from any country, and no method until the checkout
-(#16) exists. Market: marketplaces 30-330, LATAM small providers 300-2,500 setup and 80-500 a month, US/EU
-agencies 1,000-15,000.
+(#16) exists. Market: marketplaces 30-330, LATAM 0-8,957 setup and 0-448 a month (19 of 29 providers install
+below 690), US/EU agencies 1,000-15,000.
 
 |                   | Enquiry agent                                                                             | Appointment agent                                                                                | Document reading                                                                                                      |
 | ----------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
