@@ -22,6 +22,7 @@
 
   <ItemGroup>
     <Compile Include="..\AiAgentsWeb.Api.Tests\Demo\CapturingLoggerProvider.cs" Link="CapturingLoggerProvider.cs" />
+    <Compile Include="..\AiAgentsWeb.Api.Tests\Demo\FakeTableClient.cs" Link="FakeTableClient.cs" />
   </ItemGroup>
 
 </Project>

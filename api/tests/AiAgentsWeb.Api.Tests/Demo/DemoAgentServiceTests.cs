@@ -121,10 +121,10 @@ public sealed class DemoAgentServiceTests : IDisposable
     [Fact]
     public async Task Of_two_first_calls_of_a_day_only_the_one_that_fits_reaches_the_model()
     {
-        var table = new TableDemoSpendLedgerTests.FakeTableClient { ReadsAtOnce = 2 };
+        var table = new FakeTableClient { ReadsAtOnce = 2 };
         // Room for one held call and 2,270 micro-USD more: not a second one, even after the first settles at 3,053.
         var limit = (Reserved(DemoRequests.First()) + 2_270) / 1_000_000m;
-        var service = Service(ledger: new TableDemoSpendLedger(table), limits: Limits(limit));
+        var service = Service(ledger: new TableSpendLedger(new CounterTable(table), DemoSpendKey.Of), limits: Limits(limit));
 
         var outcomes = await Task.WhenAll(Enumerable.Range(1, 2)
             .Select(visitor => service.ReplyAsync(DemoRequests.First(), $"10.0.0.{visitor}", CancellationToken)));
@@ -140,13 +140,13 @@ public sealed class DemoAgentServiceTests : IDisposable
     [InlineData(null, true)]
     public async Task First_call_of_a_day_whose_row_cannot_be_created_never_reaches_the_model(int? upsertStatus, bool loseUpserts)
     {
-        var table = new TableDemoSpendLedgerTests.FakeTableClient
+        var table = new FakeTableClient
         {
             FailUpsertWith = upsertStatus is { } status ? new RequestFailedException(status, "Simulated.") : null,
             LoseUpserts = loseUpserts,
         };
 
-        var outcome = await Service(ledger: new TableDemoSpendLedger(table))
+        var outcome = await Service(ledger: new TableSpendLedger(new CounterTable(table), DemoSpendKey.Of))
             .ReplyAsync(DemoRequests.First(), "1.1.1.1", CancellationToken);
 
         Assert.Same(DemoRefusal.LedgerUnavailable, outcome.Refusal);

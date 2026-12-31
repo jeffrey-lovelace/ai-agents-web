@@ -2,6 +2,11 @@
 
 What surprised us here and how to avoid it. Newest first. Rules in `.claude/rules/learning.md`.
 
+## 2026-12: A test host that must fail to start fails with the wrong exception now and then
+
+`WebApplicationFactory` runs `Program` on another thread, so a failure at start can surface as `ObjectDisposedException`.
+Test the settings with `IStartupValidator.Validate()` over the same service registration.
+
 ## 2026-12: Below Node 24 a script check passes without running
 
 `import.meta.main` is undefined before Node 24.2, so `check:languages` exits 0 and checks nothing. Run

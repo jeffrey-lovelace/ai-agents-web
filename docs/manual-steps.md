@@ -237,3 +237,176 @@ Only prod is indexed: every other build sends `X-Robots-Tag: noindex`. None of t
 5. Google Business Profile: do not create one while the business works only online. Google requires
    ["in-person contact with customers during its stated hours"](https://support.google.com/business/answer/13763036)
    and lists "online-only businesses" as not eligible.
+
+## 8. Customer agents
+
+The agent service ([ADR 13](adr/0013-customer-enquiry-agents.md)) is off: `agentsStage` in `infra/agents-dev.bicepparam` and
+`infra/agents-prod.bicepparam`. It has its own deployment, which runs after the website is live: if it fails, the run is red
+and the website is already updated.
+
+Every command below is for [Cloud Shell](https://shell.azure.com) in Bash mode. Run this first **each time you open it**, because
+a new terminal forgets the variables. Those of things that do not exist yet stay empty. The other commands write
+`${NAME:?}` so that they stop when a variable is empty: Azure takes an empty scope as the whole subscription.
+
+```bash
+set +H
+ENV=dev # or prod
+GROUP="rg-aiagents-$ENV"
+VAULT=$(az keyvault list --resource-group "$GROUP" --query '[0].name' -o tsv)
+ACCOUNT=$(az storage account list --resource-group "$GROUP" --query "[?starts_with(name, 'stagents')].name | [0]" -o tsv)
+APP=$(az webapp list --resource-group "$GROUP" --query "[?starts_with(name, 'app-agents')].name | [0]" -o tsv)
+ME=$(az ad signed-in-user show --query id -o tsv)
+SCOPE=$(az group show --name "$GROUP" --query id -o tsv)
+SP_ID=$(az ad sp list --display-name "github-ai-agents-web-$ENV" --query '[0].id' -o tsv)
+NEW_ROLES='2a2b9908-6ea1-4ae2-8e65-a410df84e7d1, 4633458b-17de-408a-b874-0445c86b69e6' # Blob Data Reader, Secrets User
+echo "vault=$VAULT storage=$ACCOUNT app=$APP me=$ME deployer=$SP_ID"
+```
+
+### 8.1 Price a month when it is on
+
+| | dev | prod | Source |
+| --- | --- | --- | --- |
+| Compute: a second app on the plan there is | 0 (F1) | 0 more (the B1 is paid already, about 17.4 USD) | [App Service](https://azure.microsoft.com/pricing/details/app-service/linux/) |
+| Storage: a few MB, two or three writes a message | under 0.05 USD | under 0.05 USD | [Table Storage](https://azure.microsoft.com/pricing/details/storage/tables/) |
+| Vault: one read a key at each start, 0.03 USD for 10,000 | under 0.01 USD | under 0.01 USD | [Key Vault](https://azure.microsoft.com/pricing/details/key-vault/) |
+| Audit log: capped at 0.1 GB a day; the first 5 GB a month are free | 0 | 0 | [Azure Monitor](https://azure.microsoft.com/pricing/details/monitor/) |
+| **Azure** | **under 0.10 USD** | **under 0.10 USD** | estimate, not measured |
+
+AI is apart, in the OpenAI account of the key: at most 1 USD a day for each agent.
+
+Dev can run it, for short tries. F1 allows
+[10 apps, 60 minutes of processor a day and 1 GB of memory](https://learn.microsoft.com/azure/azure-resource-manager/management/azure-subscription-service-limits#azure-app-service-limits)
+for the whole plan, so the agents can use up the minutes of the dev API, and the app sleeps when idle. Everything goes to
+`chilecentral`, like the API. That the region gives a vault and a log workspace to this subscription is not verified.
+
+### 8.2 Prepare
+
+Once for each environment. The deployment identity gets permission to give two more roles, by changing the condition it already
+has. The first block changes nothing: check that the printed condition shows the two new roles in both of its lists.
+
+```bash
+for P in KeyVault OperationalInsights ManagedIdentity; do az provider register --namespace "Microsoft.$P" --wait; done
+az role assignment list --assignee "${SP_ID:?}" --scope "${SCOPE:?}" --role 'Role Based Access Control Administrator' -o json |
+  jq --arg table 0a9a7e1f-b9d0-4cc4-a60d-0319b160aaa3 --arg new "${NEW_ROLES:?}" \
+    'if length != 1 then error("expected one assignment, found \(length)") else .[0] end
+     | if (.condition | contains($new)) then . else .condition |= gsub($table; "\($table), \($new)") end' > ~/condition.json
+jq -r .condition ~/condition.json
+```
+
+```bash
+az role assignment update --role-assignment ~/condition.json --output none && rm ~/condition.json
+```
+
+Then change `agentsStage` to `'prepared'` in the agents file of the environment, in a pull request. To see what it would create
+before merging, without changing anything:
+
+```bash
+git clone --depth 1 --branch '<branch of the pull request>' https://github.com/jeffrey-lovelace/ai-agents-web ~/what-if
+az deployment group what-if --resource-group "${GROUP:?}" --parameters ~/what-if/infra/agents-${ENV:?}.bicepparam
+rm -rf ~/what-if
+```
+
+### 8.3 Load the keys and an agent
+
+After that deployment. Run the first block of this section again, so `VAULT` and `ACCOUNT` have a value. Give yourself access, only
+while you load things:
+
+```bash
+VAULT_ID=$(az keyvault show --name "${VAULT:?}" --query id -o tsv)
+ACCOUNT_ID=$(az storage account show --name "${ACCOUNT:?}" --resource-group "${GROUP:?}" --query id -o tsv)
+az role assignment create --assignee-object-id "${ME:?}" --assignee-principal-type User --role 'Key Vault Secrets Officer' --scope "${VAULT_ID:?}" --output none
+az role assignment create --assignee-object-id "${ME:?}" --assignee-principal-type User --role 'Storage Blob Data Contributor' --scope "${ACCOUNT_ID:?}" --output none
+```
+
+Wait about five minutes: a new role takes time, and until then the next commands answer Forbidden. The signing key is made once for
+each environment. Doing it again ends every open conversation.
+
+```bash
+az keyvault secret set --vault-name "${VAULT:?}" --name signing-key --value "$(openssl rand -base64 32)" --output none
+```
+
+For each agent:
+
+1. On your computer, run `new-agent` (see `AGENTS.md`), keep the password it shows and fill in the two files.
+2. Compress its folder as `<name>.zip`, with the folder inside, and upload it to Cloud Shell (Manage files, Upload).
+3. Load it. The key is typed without showing it, and is not saved in the history. Never send one in a chat, an email or a file.
+   For our own test key, use an OpenAI project of its own with a
+   [hard limit](https://developers.openai.com/api/docs/guides/spend-limits) of 5 USD.
+
+   ```bash
+   NAME='<name>'
+   unzip -q ~/"${NAME:?}.zip" -d ~
+   AGENT_ID=$(jq -er .id ~/"${NAME:?}/agent.json") && echo "agent ${AGENT_ID:?}"
+   az storage blob upload-batch --auth-mode login --account-name "${ACCOUNT:?}" --destination agents \
+     --destination-path "${NAME:?}" --source ~/"${NAME:?}" --overwrite --output none
+   read -rsp 'OpenAI key: ' KEY; echo
+   ```
+
+   ```bash
+   az keyvault secret set --vault-name "${VAULT:?}" --name "provider-key-${AGENT_ID:?}" --value "${KEY:?}" --output none
+   unset KEY
+   ```
+
+4. Delete the copies in Cloud Shell, which keeps files between visits: they are the customer's information.
+   If the terminal was opened again, set `NAME` first.
+
+   ```bash
+   rm -r ~/"${NAME:?}" ~/"${NAME:?}.zip"
+   ```
+
+When everything is loaded, take your own access away. Create it again the next time.
+
+```bash
+VAULT_ID=$(az keyvault show --name "${VAULT:?}" --query id -o tsv)
+ACCOUNT_ID=$(az storage account show --name "${ACCOUNT:?}" --resource-group "${GROUP:?}" --query id -o tsv)
+az role assignment delete --assignee "${ME:?}" --role 'Key Vault Secrets Officer' --scope "${VAULT_ID:?}"
+az role assignment delete --assignee "${ME:?}" --role 'Storage Blob Data Contributor' --scope "${ACCOUNT_ID:?}"
+```
+
+### 8.4 Turn on
+
+1. Publish the privacy text first, and add its address to the agents file of the environment for each language that has
+   agents. Without it the app starts, but serves no agent of that language:
+   `param agentsPrivacyUrls = { es: 'https://<site>/privacidad' }`
+2. Change `agentsStage` to `'on'` in a pull request. The deployment ends with a test of the agent app.
+3. Open the address that this prints, followed by `/test/<agent id>`, type the password and try it. Run the first block of
+   this section again before it, so `APP` has a value.
+
+   ```bash
+   az webapp show --resource-group "${GROUP:?}" --name "${APP:?}" --query "join('', ['https://', defaultHostName])" -o tsv
+   ```
+
+Agents and keys are read when the app starts, so restart it after a change. The log says which agents were
+rejected and why. Stop it with Ctrl + C.
+
+```bash
+az webapp log config --resource-group "${GROUP:?}" --name "${APP:?}" --docker-container-logging filesystem --output none
+az webapp restart --resource-group "${GROUP:?}" --name "${APP:?}"
+az webapp log tail --resource-group "${GROUP:?}" --name "${APP:?}"
+```
+
+### 8.5 Turn off
+
+At once: `az webapp stop --resource-group "${GROUP:?}" --name "${APP:?}"`. A later deployment might start it, so to take it away:
+
+1. Change `agentsStage` to `'off'` in a pull request, or the next deployment creates the app again.
+2. A deployment never deletes, so delete the app by hand. Keep the option, which protects the plan of the website:
+   `az webapp delete --resource-group "${GROUP:?}" --name "${APP:?}" --keep-empty-plan`
+3. Revoke the test key in OpenAI. That stops it at once, wherever it is stored.
+4. Take back what 8.2 gave to the deployment identity. Only with the stage `off`: any other deployment of the agents needs it.
+   The first block changes nothing, and the printed condition must not show the two roles.
+
+   ```bash
+   az role assignment list --assignee "${SP_ID:?}" --scope "${SCOPE:?}" --role 'Role Based Access Control Administrator' -o json |
+     jq --arg new "${NEW_ROLES:?}" \
+       'if length != 1 then error("expected one assignment, found \(length)") else .[0] end
+        | .condition |= gsub(", " + $new; "")' > ~/condition.json
+   jq -r .condition ~/condition.json
+   ```
+
+   ```bash
+   az role assignment update --role-assignment ~/condition.json --output none && rm ~/condition.json
+   ```
+
+The storage and the vault stay and cost cents. If you delete the vault, Azure keeps it for 90 days and nobody can shorten that:
+its name stays taken, so recover it with `az keyvault recover --name '<name of the vault>'` before turning the agents on again.

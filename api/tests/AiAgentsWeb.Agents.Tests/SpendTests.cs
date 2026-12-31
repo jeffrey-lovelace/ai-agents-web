@@ -37,7 +37,7 @@ public sealed class SpendTests : IDisposable
     [Fact]
     public async Task Calls_at_the_same_time_cannot_pass_the_daily_limit_together()
     {
-        // One worst case is about 0.0006 USD here, so three fit.
+        // Room for a few worst cases, and not for all the calls.
         _app.Setting("Agents:DailyLimitUsd", "0.002");
         var release = new TaskCompletionSource();
         _app.OpenAi.Respond = async _ =>

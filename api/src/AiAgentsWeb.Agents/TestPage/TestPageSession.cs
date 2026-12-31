@@ -7,7 +7,7 @@ namespace AiAgentsWeb.Agents.TestPage;
 /// Remembers in a signed cookie that this browser knew the password of one agent. A new password ends the sessions
 /// opened with the old one.
 /// </summary>
-public sealed class TestPageSession(Signer signer, TimeProvider timeProvider)
+public sealed class TestPageSession(TimeProvider timeProvider)
 {
     public const string CookieName = "test-page";
 
@@ -35,10 +35,10 @@ public sealed class TestPageSession(Signer signer, TimeProvider timeProvider)
         ArgumentNullException.ThrowIfNull(httpContext);
         ArgumentNullException.ThrowIfNull(agent);
         return httpContext.Request.Cookies[CookieName]?.Split('.') is [var expiresAt, var signature]
-            && signer.IsSignature(signature, Purpose, agent.Id, expiresAt, agent.Definition.Configuration.TestPasswordHash!)
+            && agent.Signer.IsSignature(signature, Purpose, agent.Id, expiresAt, agent.Definition.Configuration.TestPasswordHash!)
             && long.Parse(expiresAt, CultureInfo.InvariantCulture) > timeProvider.GetUtcNow().ToUnixTimeSeconds();
     }
 
-    private string Sign(AgentContext agent, string expiresAt) =>
-        signer.Sign(Purpose, agent.Id, expiresAt, agent.Definition.Configuration.TestPasswordHash!);
+    private static string Sign(AgentContext agent, string expiresAt) =>
+        agent.Signer.Sign(Purpose, agent.Id, expiresAt, agent.Definition.Configuration.TestPasswordHash!);
 }

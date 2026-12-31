@@ -1,7 +1,6 @@
 using AiAgentsWeb.AgentCore;
-using AiAgentsWeb.Agents.Chat;
 using AiAgentsWeb.Agents.Configuration;
-using AiAgentsWeb.Agents.Models;
+using AiAgentsWeb.Agents.Storage;
 using AiAgentsWeb.Agents.TestPage;
 using Microsoft.Extensions.Options;
 
@@ -10,8 +9,9 @@ namespace AiAgentsWeb.Agents.Agents;
 /// <summary>The agents in use, read when the app starts. An invalid one is left out and the others keep working.</summary>
 public sealed partial class AgentCatalog(
     IAgentSource source,
+    IAgentSecrets secrets,
+    IUsageStore usage,
     IOptions<AgentsOptions> options,
-    IOptions<OpenAiOptions> openAi,
     IHostEnvironment environment,
     ILogger<AgentCatalog> logger) : IHostedService, IDisposable
 {
@@ -21,12 +21,13 @@ public sealed partial class AgentCatalog(
 
     public async Task StartAsync(CancellationToken cancellationToken)
     {
+        var signer = new Signer(await secrets.GetSigningKeyAsync(cancellationToken));
         foreach (var name in await source.ListAsync(cancellationToken))
         {
             try
             {
                 var definition = AgentDefinition.Parse(await source.ReadAsync(name, cancellationToken));
-                Add(definition);
+                await AddAsync(definition, signer, cancellationToken);
                 LogLoaded(name, TestPageEndpoints.PathOf(definition.Id));
             }
             catch (InvalidAgentException exception)
@@ -46,7 +47,7 @@ public sealed partial class AgentCatalog(
         }
     }
 
-    private void Add(AgentDefinition definition)
+    private async Task AddAsync(AgentDefinition definition, Signer signer, CancellationToken cancellationToken)
     {
         if (_agents.ContainsKey(definition.Id))
         {
@@ -62,11 +63,12 @@ public sealed partial class AgentCatalog(
 
         _agents.Add(definition.Id, new AgentContext(
             definition,
-            openAi.Value.ApiKey,
+            signer,
+            await secrets.GetProviderKeyAsync(definition.Id, cancellationToken),
             privacyUrl,
-            new InMemorySpendLedger(),
+            usage.LedgerOf(definition.Id),
             new VisitorAllowance(limits.VisitorConversationsPerDay, limits.VisitorMessagesPerDay),
-            new ConversationAllowance(TimeSpan.FromMinutes(limits.ConversationMinutes)),
+            usage.ConversationsOf(definition.Id),
             new PasswordAttempts()));
     }
 
