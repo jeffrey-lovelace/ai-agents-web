@@ -120,6 +120,7 @@ import {
     .monthly {
       grid-column: 1 / -1;
       justify-self: end;
+      text-align: right;
       font-weight: 700;
     }
 
