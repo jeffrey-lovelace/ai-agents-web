@@ -30,7 +30,7 @@ test('lists every page of the three sites with its translations', () => {
   assert.match(sitemap, /<loc>https:\/\/example\.test\/pt\/o-que-automatizar<\/loc>/);
   assert.match(sitemap, /hreflang="x-default" href="https:\/\/example\.test\/que-automatizar"/);
   // Only pages to index, and no date that nobody keeps true.
-  assert.doesNotMatch(sitemap, /no-encontrada|lastmod/);
+  assert.doesNotMatch(sitemap, /no-encontrada|lastmod|privacidad|terminos|privacy|terms|termos/);
 });
 
 test('writes the origins of the environment', async () => {

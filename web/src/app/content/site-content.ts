@@ -80,6 +80,20 @@ export const SITE_CONTENT: SiteContent = {
       heading: $localize`¿Cuál me sirve?`,
       intro: $localize`Piensa en una tarea que se repite y responde cuatro preguntas. Ves el resultado al momento y no guardamos tus respuestas.`,
     },
+    privacy: {
+      name: $localize`Privacidad`,
+      title: $localize`Privacidad: qué datos usa este sitio`,
+      description: $localize`Qué datos usan el formulario, la demo y el contador de visitas, dónde se guardan y cómo pedir que los borremos.`,
+      heading: $localize`Privacidad`,
+      intro: $localize`Qué pasa con lo que escribes en este sitio.`,
+    },
+    terms: {
+      name: $localize`Términos de venta`,
+      title: $localize`Términos de venta de los agentes de IA`,
+      description: $localize`Precios, pagos en dos mitades, pruebas, soporte mensual y reembolsos de los tres paquetes de agentes de IA.`,
+      heading: $localize`Términos de venta`,
+      intro: $localize`Las condiciones de los tres paquetes y del soporte mensual.`,
+    },
   },
   services: {
     enquiry: {

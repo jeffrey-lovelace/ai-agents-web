@@ -11,12 +11,13 @@ import { FunnelCounter } from '../../core/funnel/funnel-counter';
 import { Alert } from '../../shared/ui/alert/alert';
 import { Button } from '../../shared/ui/button/button';
 import { ContactApi } from './contact-api';
+import { PrivacyLink } from '../../shared/ui/privacy-link/privacy-link';
 
 type SubmissionState = 'editing' | 'sending' | 'sent';
 
 @Component({
   selector: 'app-contact-form',
-  imports: [Alert, Button, ReactiveFormsModule],
+  imports: [PrivacyLink, Alert, Button, ReactiveFormsModule],
   templateUrl: './contact-form.html',
   styleUrl: './contact-form.css',
 })

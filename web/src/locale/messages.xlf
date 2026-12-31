@@ -16,6 +16,11 @@
         <source>No pudimos enviar tu mensaje. Tus datos siguen aquí: intenta otra vez en un momento.</source>
       </segment>
     </unit>
+    <unit id="1024494543406958213">
+      <segment>
+        <source>Quién procesa los datos</source>
+      </segment>
+    </unit>
     <unit id="1031530762801600162">
       <segment>
         <source>Sí, toda</source>
@@ -31,9 +36,19 @@
         <source>la IA y WhatsApp, a esas empresas.</source>
       </segment>
     </unit>
+    <unit id="1089477726820879886">
+      <segment>
+        <source>Tu dirección IP</source>
+      </segment>
+    </unit>
     <unit id="1093208260144183904">
       <segment>
         <source>Es una demostración con inteligencia artificial: puede equivocarse. La clínica no existe y no se reserva nada de verdad. No escribas datos personales. Microsoft procesa lo que escribes para generar la respuesta y nosotros no guardamos la conversación.</source>
+      </segment>
+    </unit>
+    <unit id="1101686519447196005">
+      <segment>
+        <source>Términos de venta</source>
       </segment>
     </unit>
     <unit id="1140270431584700899">
@@ -151,6 +166,11 @@
         <source>Plazo de entrega</source>
       </segment>
     </unit>
+    <unit id="1555458983705306512">
+      <segment>
+        <source>Microsoft, con sus servicios de Azure: aloja el sitio y el servidor, guarda los mensajes y ejecuta el modelo de la demo.</source>
+      </segment>
+    </unit>
     <unit id="1593755652278611236">
       <segment>
         <source>Solo una parte</source>
@@ -266,6 +286,11 @@
         <source>Ver el paquete y su precio</source>
       </segment>
     </unit>
+    <unit id="1918499114019399255">
+      <segment>
+        <source>Las condiciones de los tres paquetes y del soporte mensual.</source>
+      </segment>
+    </unit>
     <unit id="1948047667204566534">
       <segment>
         <source>El agente está escribiendo…</source>
@@ -279,6 +304,11 @@
     <unit id="1977541917686375857">
       <segment>
         <source>20 documentos de muestra reales del tipo que quieres leer, sin datos que no puedas compartir</source>
+      </segment>
+    </unit>
+    <unit id="1982973653616499591">
+      <segment>
+        <source>Quién vende</source>
       </segment>
     </unit>
     <unit id="2009768807938632891">
@@ -346,6 +376,11 @@
         <source>Todo lo del agente de consultas</source>
       </segment>
     </unit>
+    <unit id="234951437355577537">
+      <segment>
+        <source>No usamos cookies, analítica de terceros ni publicidad. Tu navegador guarda dos cosas:</source>
+      </segment>
+    </unit>
     <unit id="2368534391694153075">
       <segment>
         <source>Jueves</source>
@@ -396,9 +431,19 @@
         <source>Libre</source>
       </segment>
     </unit>
+    <unit id="2605393267524775405">
+      <segment>
+        <source>Precios, pagos en dos mitades, pruebas, soporte mensual y reembolsos de los tres paquetes de agentes de IA.</source>
+      </segment>
+    </unit>
     <unit id="2606466501437466520">
       <segment>
         <source>Valen para los tres paquetes.</source>
+      </segment>
+    </unit>
+    <unit id="261618449285198220">
+      <segment>
+        <source>Qué pasa con lo que escribes en este sitio.</source>
       </segment>
     </unit>
     <unit id="2634922418213092372">
@@ -526,6 +571,11 @@
         <source>Necesita preparación: todos los demás casos.</source>
       </segment>
     </unit>
+    <unit id="32085201440657467">
+      <segment>
+        <source>Términos de venta de los agentes de IA</source>
+      </segment>
+    </unit>
     <unit id="3246115948464354786">
       <segment>
         <source>Agente de consultas</source>
@@ -616,6 +666,11 @@
         <source>Habla con la recepción de «Sonrisa Clara», una clínica dental inventada. Pregunta por precios u horarios y pide una cita: la agenda de ejemplo cambia cuando el agente la confirma.</source>
       </segment>
     </unit>
+    <unit id="3500407717481071272">
+      <segment>
+        <source>Qué datos usan el formulario, la demo y el contador de visitas, dónde se guardan y cómo pedir que los borremos.</source>
+      </segment>
+    </unit>
     <unit id="3513929894731448506">
       <segment>
         <source>La información está en papel: hay que escanearla o registrarla en digital.</source>
@@ -669,6 +724,11 @@
     <unit id="3746618400027691515">
       <segment>
         <source>¿La información que usan ya es digital?</source>
+      </segment>
+    </unit>
+    <unit id="3749569480959467327">
+      <segment>
+        <source>(se abre en otra pestaña)</source>
       </segment>
     </unit>
     <unit id="3790642628289835608">
@@ -791,6 +851,11 @@
         <source>Para negocios pequeños: un agente de IA que responde tu WhatsApp, agenda citas o pasa facturas a una planilla. Desde USD <ph id="0" equiv="price" disp="LOWEST_PRICE"/>, más USD <ph id="1" equiv="monthly" disp="SUPPORT_PRICE"/> al mes desde el segundo.</source>
       </segment>
     </unit>
+    <unit id="446732627059787785">
+      <segment>
+        <source>Un mensaje que un filtro automático marca como spam se descarta sin guardarse.</source>
+      </segment>
+    </unit>
     <unit id="4536263140353672645">
       <segment>
         <source>Me duele una muela, ¿qué tomo?</source>
@@ -801,6 +866,11 @@
         <source>Conversaciones atendidas</source>
       </segment>
     </unit>
+    <unit id="4563973577150586121">
+      <segment>
+        <source>[[Por completar: proveedor del correo con el que respondemos y dónde guarda la conversación.]]</source>
+      </segment>
+    </unit>
     <unit id="4571096569480076631">
       <segment>
         <source>Respuestas por WhatsApp o en el chat de tu web. Con el soporte mensual recibes además un informe con las preguntas que no supo responder.</source>
@@ -809,6 +879,11 @@
     <unit id="45727021684717451">
       <segment>
         <source>Conectarse con tu programa de ventas</source>
+      </segment>
+    </unit>
+    <unit id="4572836303075496993">
+      <segment>
+        <source>En cada turno, tu navegador envía la conversación, los horarios libres de ejemplo y el idioma de la página a nuestro servidor en Chile, y de ahí a un modelo de IA de Microsoft que los procesa en Estados Unidos.</source>
       </segment>
     </unit>
     <unit id="4595641134826189058">
@@ -831,6 +906,11 @@
         <source>Pagos y cambios</source>
       </segment>
     </unit>
+    <unit id="471073217939215643">
+      <segment>
+        <source>[[Por completar por un abogado: base legal, derechos según tu país, transferencias internacionales, plazo de respuesta, menores de edad y cambios a esta política.]]</source>
+      </segment>
+    </unit>
     <unit id="4714133398742115269">
       <segment>
         <source>Pasar datos entre planillas</source>
@@ -849,6 +929,11 @@
     <unit id="4728138414550510921">
       <segment>
         <source>Acceso por invitación a una carpeta compartida de tu Google Drive o OneDrive, donde guardas cada documento (PDF o foto)</source>
+      </segment>
+    </unit>
+    <unit id="4728865348791550420">
+      <segment>
+        <source>El formulario de contacto</source>
       </segment>
     </unit>
     <unit id="4770679911260156871">
@@ -884,6 +969,11 @@
     <unit id="4886216780624837740">
       <segment>
         <source>Qué incluye</source>
+      </segment>
+    </unit>
+    <unit id="4888519146269734242">
+      <segment>
+        <source>Quién responde por tus datos</source>
       </segment>
     </unit>
     <unit id="4893058522994150441">
@@ -1051,6 +1141,16 @@
         <source>Pagas la mitad y nos das tus datos</source>
       </segment>
     </unit>
+    <unit id="5552885512443655670">
+      <segment>
+        <source>Privacidad: qué datos usa este sitio</source>
+      </segment>
+    </unit>
+    <unit id="5557677072327441963">
+      <segment>
+        <source>Guardamos tu nombre, tu correo, tu empresa si la escribes, el motivo, tu mensaje, el idioma de la página y la fecha y hora. Los usamos para responder tu consulta.</source>
+      </segment>
+    </unit>
     <unit id="5565830969778728775">
       <segment>
         <source>Un agente responde consultas por WhatsApp o en tu web, otro agenda citas en Google Calendar u Outlook y otro pasa facturas a una planilla. Qué no hace cada uno.</source>
@@ -1196,6 +1296,11 @@
         <source>Mensaje</source>
       </segment>
     </unit>
+    <unit id="6189506409664186154">
+      <segment>
+        <source>[[Por completar: nombre legal del responsable, dirección, país, número de identificación tributaria y correo de contacto.]]</source>
+      </segment>
+    </unit>
     <unit id="6219599159605538061">
       <segment>
         <source>Si no avisas, la entrega se da por aceptada.</source>
@@ -1266,6 +1371,11 @@
         <source>más <ph id="0" equiv="monthly" disp="monthly"/> al mes desde el segundo</source>
       </segment>
     </unit>
+    <unit id="6410256729147628658">
+      <segment>
+        <source>Cómo pedir acceso o borrado</source>
+      </segment>
+    </unit>
     <unit id="6411639783448214132">
       <segment>
         <source>Meta, desde tu cuenta de WhatsApp Business, con tu método de pago.</source>
@@ -1279,6 +1389,11 @@
     <unit id="6440532434290390617">
       <segment>
         <source>Agente de citas</source>
+      </segment>
+    </unit>
+    <unit id="6034120615083317348">
+      <segment>
+        <source>Borrador sin validez. Falta la revisión de un abogado y completar lo que está entre corchetes dobles.</source>
       </segment>
     </unit>
     <unit id="6036027102570945268">
@@ -1299,6 +1414,11 @@
     <unit id="6526016840769388209">
       <segment>
         <source>Necesita algo de preparación</source>
+      </segment>
+    </unit>
+    <unit id="6557090130874522437">
+      <segment>
+        <source>Microsoft puede guardar lo que sus filtros de abuso marquen, para que personal autorizado lo revise. No lo usa para entrenar modelos. No escribas datos personales en la demo.</source>
       </segment>
     </unit>
     <unit id="657141827453247920">
@@ -1364,6 +1484,11 @@
     <unit id="6890281063616148402">
       <segment>
         <source>Facturación</source>
+      </segment>
+    </unit>
+    <unit id="6892487885708719132">
+      <segment>
+        <source>Si pausaste la animación del inicio, hasta que cierres la pestaña.</source>
       </segment>
     </unit>
     <unit id="6915077982987220786">
@@ -1436,6 +1561,11 @@
         <source>Qué pagas cada mes y a quién</source>
       </segment>
     </unit>
+    <unit id="7334518823617777319">
+      <segment>
+        <source>Pendiente de revisión legal</source>
+      </segment>
+    </unit>
     <unit id="7355251400564527934">
       <segment>
         <source>Cuéntanos de tu negocio y te decimos por correo si te sirve un agente de WhatsApp, de citas o de facturas. También para pedir ayuda con tu agente o tu factura.</source>
@@ -1464,6 +1594,11 @@
     <unit id="7379946579583324193">
       <segment>
         <source>Tu mensaje</source>
+      </segment>
+    </unit>
+    <unit id="7385431692623104814">
+      <segment>
+        <source>Para frenar abusos, nuestro servidor usa tu dirección IP en memoria: minutos para el formulario y el contador, y hasta un día para la demo. No la guardamos ni la registramos.</source>
       </segment>
     </unit>
     <unit id="7411104559121358477">
@@ -1561,6 +1696,16 @@
         <source>¿Qué pongo en el mensaje?</source>
       </segment>
     </unit>
+    <unit id="7738747041039335124">
+      <segment>
+        <source>Si falta el formulario, te enviamos un recordatorio al tercer día.</source>
+      </segment>
+    </unit>
+    <unit id="1001787100416919319">
+      <segment>
+        <source>[[Por completar: nombre legal del vendedor, dirección, país, número de identificación tributaria y correo de contacto.]]</source>
+      </segment>
+    </unit>
     <unit id="1004133064050139883">
       <segment>
         <source>Aparte del paquete: soporte de USD <ph id="0" equiv="price" disp="SUPPORT_PRICE"/> al mes, a nosotros, con el primer mes incluido. La IA se paga a tu proveedor, desde tu cuenta.</source>
@@ -1601,6 +1746,11 @@
         <source>Con este mismo formulario: elige el motivo «Ayuda con mi agente» y cuéntanos qué pasó y cuándo. Respondemos por correo en <ph id="0" equiv="answerTime" disp="ANSWER_TIME"/> como máximo.</source>
       </segment>
     </unit>
+    <unit id="7869762857627599148">
+      <segment>
+        <source>Cuánto tiempo los guardamos</source>
+      </segment>
+    </unit>
     <unit id="792354980147941041">
       <segment>
         <source>Contacto: pregunta por tu agente de IA</source>
@@ -1614,6 +1764,11 @@
     <unit id="7944442845393176638">
       <segment>
         <source>Fecha</source>
+      </segment>
+    </unit>
+    <unit id="794805597287669615">
+      <segment>
+        <source>El idioma que elegiste, hasta que borres los datos del sitio.</source>
       </segment>
     </unit>
     <unit id="7983857361358584429">
@@ -1646,6 +1801,16 @@
         <source>¿Cuál me sirve?</source>
       </segment>
     </unit>
+    <unit id="8152503028900684173">
+      <segment>
+        <source>La demo con inteligencia artificial</source>
+      </segment>
+    </unit>
+    <unit id="8159089807979828880">
+      <segment>
+        <source>[[Por completar por un abogado: ley aplicable y jurisdicción, límites de responsabilidad, derechos del consumidor frente a la regla de no reembolso, impuestos y facturas, y tratamiento de datos de los clientes de tu negocio, en especial para clínicas.]]</source>
+      </segment>
+    </unit>
     <unit id="8199180498988258108">
       <segment>
         <source>Información de tu negocio de hasta 20 páginas</source>
@@ -1654,6 +1819,11 @@
     <unit id="3972294344382203520">
       <segment>
         <source>Si no recibimos el formulario en <ph id="0" equiv="days" disp="ONBOARDING_FORM_DAYS"/> días, cerramos el pedido. Lo pagado no se devuelve.</source>
+      </segment>
+    </unit>
+    <unit id="8208790290431347450">
+      <segment>
+        <source>Se guardan en Microsoft Azure, en la región de Chile. Cuando llega un mensaje, Azure nos avisa por correo sin incluir tus datos.</source>
       </segment>
     </unit>
     <unit id="8238290768499092076">
@@ -1711,6 +1881,11 @@
         <source>Un agente que responde tu WhatsApp, agenda citas o pasa facturas a una planilla</source>
       </segment>
     </unit>
+    <unit id="8478078333985230559">
+      <segment>
+        <source>Contamos vistas de páginas y pasos, como empezar o enviar el formulario. Sumamos por día, idioma y tipo de origen: directo, buscador, red social u otro. No guardamos identificadores, tu dirección IP ni la página de la que vienes.</source>
+      </segment>
+    </unit>
     <unit id="8513203838160823391">
       <segment>
         <source>Mantener el agente encendido en nuestros servidores</source>
@@ -1724,6 +1899,11 @@
     <unit id="8569976324408723311">
       <segment>
         <source>Cómo trabajamos</source>
+      </segment>
+    </unit>
+    <unit id="857110953797571262">
+      <segment>
+        <source>Nosotros no guardamos ni registramos la conversación: está en tu navegador y se borra al salir de la página o recargarla. Guardamos totales por día de uso y costo del modelo, sin texto.</source>
       </segment>
     </unit>
     <unit id="857431862511295570">
@@ -1766,6 +1946,11 @@
         <source>Qué lo cambia</source>
       </segment>
     </unit>
+    <unit id="8755159944644827724">
+      <segment>
+        <source>Escríbenos con el formulario de contacto, desde el correo por el que preguntas: elige cualquier motivo y di si quieres ver, corregir o borrar tus datos. Ese pedido también se guarda como un mensaje.</source>
+      </segment>
+    </unit>
     <unit id="8757536177028910400">
       <segment>
         <source>Cuántas respuestas envía el agente cada mes.</source>
@@ -1786,6 +1971,11 @@
         <source>Precios claros, antes de que nos escribas</source>
       </segment>
     </unit>
+    <unit id="8780742013563722573">
+      <segment>
+        <source>Privacidad</source>
+      </segment>
+    </unit>
     <unit id="8802638502889745678">
       <segment>
         <source>Responder consultas</source>
@@ -1796,14 +1986,29 @@
         <source>Recibimos varios envíos seguidos. Espera unos minutos y vuelve a intentar.</source>
       </segment>
     </unit>
+    <unit id="8822680876954921895">
+      <segment>
+        <source>Como en cualquier sitio web, Microsoft la recibe para entregarte las páginas y responder a tu navegador.</source>
+      </segment>
+    </unit>
     <unit id="8836899712024124276">
       <segment>
         <source>Cómo decidimos</source>
       </segment>
     </unit>
+    <unit id="8858942893910784842">
+      <segment>
+        <source>[[Propuesta por decidir: conservamos tu mensaje 12 meses, o mientras seas cliente.]]</source>
+      </segment>
+    </unit>
     <unit id="8871734164121549542">
       <segment>
         <source>El agente deja de funcionar al terminar el mes incluido. Te avisamos <ph id="0" equiv="days" disp="MONTHLY_SUPPORT.stopNoticeDays"/> días antes.</source>
+      </segment>
+    </unit>
+    <unit id="8874655065933216744">
+      <segment>
+        <source>Prueba y cambios</source>
       </segment>
     </unit>
     <unit id="8892206513629474385">
@@ -1814,6 +2019,11 @@
     <unit id="8892671662809712728">
       <segment>
         <source><ph id="0" equiv="rounds" disp="CHANGE_ROUNDS"/> rondas de cambios sobre lo que incluye tu paquete.</source>
+      </segment>
+    </unit>
+    <unit id="89109006523136395">
+      <segment>
+        <source>Tu navegador</source>
       </segment>
     </unit>
     <unit id="8928918080037635275">
@@ -1831,6 +2041,11 @@
         <source>Un solo precio en dólares (USD) para todos los clientes, desde cualquier país. Te decimos cómo pagar al confirmar tu pedido.</source>
       </segment>
     </unit>
+    <unit id="8980733576076701787">
+      <segment>
+        <source>Contador de visitas</source>
+      </segment>
+    </unit>
     <unit id="8988995352274164771">
       <segment>
         <source>Ver precios</source>
@@ -1844,6 +2059,11 @@
     <unit id="9004799950954044975">
       <segment>
         <source>Agregar a la información del agente los precios de los servicios nuevos</source>
+      </segment>
+    </unit>
+    <unit id="9011070730534691480">
+      <segment>
+        <source>Cómo usamos tus datos</source>
       </segment>
     </unit>
     <unit id="9020669730499474187">

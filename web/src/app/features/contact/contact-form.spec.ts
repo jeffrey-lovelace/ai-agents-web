@@ -3,6 +3,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormGroup } from '@angular/forms';
+import { provideRouter } from '@angular/router';
 import { ContactDraftStore } from '../../core/contact-draft/contact-draft-store';
 import { FunnelCounter } from '../../core/funnel/funnel-counter';
 import { restoreTypedValues, TypedValuesRestorer } from '../../core/forms/restore-typed-values';
@@ -25,7 +26,7 @@ describe('ContactForm', () => {
 
   beforeEach(async () => {
     TestBed.configureTestingModule({
-      providers: [provideHttpClient(), provideHttpClientTesting()],
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
     });
     http = TestBed.inject(HttpTestingController);
     counted = [];
@@ -197,6 +198,7 @@ describe('ContactForm', () => {
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),
+        provideRouter([]),
         {
           provide: TypedValuesRestorer,
           useValue: {

@@ -31,6 +31,13 @@ export interface NamedPageContent extends PageContent {
   readonly name: string;
 }
 
+/** A headed part of a legal page. A text between "[[" and "]]" is still to be written. */
+export interface LegalSection {
+  readonly heading: string;
+  readonly paragraphs?: readonly string[];
+  readonly lists?: readonly { readonly label?: string; readonly items: readonly string[] }[];
+}
+
 export interface ProcessStep {
   readonly name: string;
   readonly detail: string;
@@ -287,7 +294,8 @@ export interface SiteContent {
   };
   readonly footer: { readonly tagline: string; readonly privacy: string };
   readonly pages: Readonly<
-    Record<PageKey, PageContent> & Record<'pricing' | 'contact', NamedPageContent>
+    Record<PageKey, PageContent> &
+      Record<'pricing' | 'contact' | 'privacy' | 'terms', NamedPageContent>
   >;
   readonly languagePicker: { readonly label: string; readonly note: string };
   readonly services: Readonly<Record<PackageId, ServiceContent>>;

@@ -121,6 +121,7 @@
         {{ state() === 'sending' ? content.sendingLabel : content.submitLabel }}
       </button>
       <p class="privacy">{{ content.privacyNote }}</p>
+      <app-privacy-link />
     </div>
   </form>
 }

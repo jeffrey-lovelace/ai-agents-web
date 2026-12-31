@@ -21,11 +21,23 @@ export const PAGE_ADDRESSES = {
   pricing: { es: 'precios', en: 'pricing', pt: 'precos' },
   contact: { es: 'contacto', en: 'contact', pt: 'contato' },
   firstTask: { es: 'que-automatizar', en: 'what-to-automate', pt: 'o-que-automatizar' },
+  privacy: { es: 'privacidad', en: 'privacy', pt: 'privacidade' },
+  terms: { es: 'terminos', en: 'terms', pt: 'termos' },
 } as const satisfies Readonly<Record<string, Readonly<Record<Language, string>>>>;
 
 export type PageKey = keyof typeof PAGE_ADDRESSES;
 
 export const PAGE_KEYS = Object.keys(PAGE_ADDRESSES) as readonly PageKey[];
+
+/**
+ * Pages that a lawyer has not approved. They show a draft notice, ask not to be indexed, stay out of the
+ * sitemap and stop a prod release. Take a page off this list only with its final text.
+ */
+export const DRAFT_PAGES: readonly PageKey[] = ['privacy', 'terms'];
+
+export function isDraft(page: PageKey): boolean {
+  return DRAFT_PAGES.includes(page);
+}
 
 /** The prerendered page that Static Web Apps serves for every unknown address. It speaks the three languages. */
 export const NOT_FOUND_ADDRESS = '/no-encontrada';

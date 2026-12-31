@@ -182,15 +182,35 @@ and `main: checks and history`.
 
 - Name: the site says MyAgentHere. The trademark risk is medium: search and register it before filing or printing
   anything. `docs/brand/README.md` explains the wordmark.
-- Prices: the three plans show "Precio según alcance" until you set them.
-- Texts: the services, the work process and the plans are a draft. Check that they describe what you will offer.
+- Prices are set (`package-catalog.ts`) for the enquiry agent, the appointment agent and document reading, plus
+  the monthly support. Their terms are in `docs/context/business.md`.
 - Translations: before the first prod release, a fluent reader checks `web/src/locale/messages.en.xlf` and
   `messages.pt.xlf`, above all prices and legal text, and changes `state="translated"` to `state="reviewed"`
   on each target that is right. Until then the prod deployment stops at "Check reviewed translations".
-- Niche of the first package.
 - Domain: add it to the Static Web App, and to `customWebOrigins` in `infra/prod.bicepparam`.
-- How long to keep contact requests, and a privacy policy that says so.
 - License: "all rights reserved" for now.
+
+### Privacy page and terms of sale
+
+`/privacidad` and `/terminos` are drafts. The prod deployment stops until every `[[...]]` placeholder is filled
+and both are off `DRAFT_PAGES` (`site-addresses.ts`). Do it in `content/legal-content.ts`,
+`content/terms-content.ts` and both translations.
+
+The owner decides and fills in:
+
+- Legal name, address, country, tax number and contact email of who sells and answers for the data.
+- The mail provider used to answer requests, and where it keeps them.
+- How long contact requests are kept. Proposal: 12 months, or while the person is a customer. Nothing deletes
+  them today: it needs a routine by hand or code.
+- Who answers access and deletion requests, and in how long. Whether the form gets a "privacy" reason.
+
+A lawyer adds or checks:
+
+- Governing law and jurisdiction, and liability limits.
+- Consumer rights against the no-refund rule.
+- Taxes and invoices.
+- Legal basis, visitors' rights, international transfers (Chile, United States), minors, policy changes.
+- Data processing for customers' own end users, above all clinics.
 
 ## 6. Live demo agent
 
@@ -205,7 +225,7 @@ model deployment and the role. Before the first deployment of the demo:
    `rg-aiagents-dev` was made by hand and is not used: delete it when you like, so nobody pays for it by mistake.
 4. Let the deployment identities of section 1.2 also grant "Cognitive Services OpenAI User", so Bicep can give
    it to the API. Create the new assignment before you delete the old one (`az role assignment list --scope
-   <group>`), or the identity is left without it:
+<group>`), or the identity is left without it:
 
    ```bash
    set +H
@@ -217,6 +237,7 @@ model deployment and the role. Before the first deployment of the demo:
    ```
 
    Done for dev and prod on 2026-12-18.
+
 5. In Cost Management, add a monthly budget of 40 USD on `rg-aiagents-prod` and 10 USD on `rg-aiagents-dev`,
    with email alerts at 50% and 100%. A budget only warns; the API's daily limit is what stops spending.
 6. Read the page text that names Microsoft as the processor of what visitors type.

@@ -18,6 +18,12 @@
         <target>Não conseguimos enviar sua mensagem. Seus dados continuam aqui: tente de novo em um instante.</target>
       </segment>
     </unit>
+    <unit id="1024494543406958213">
+      <segment state="translated">
+        <source>Quién procesa los datos</source>
+        <target>Quem processa os dados</target>
+      </segment>
+    </unit>
     <unit id="1031530762801600162">
       <segment state="translated">
         <source>Sí, toda</source>
@@ -36,10 +42,22 @@
         <target>a IA e o WhatsApp, pagos a essas empresas.</target>
       </segment>
     </unit>
+    <unit id="1089477726820879886">
+      <segment state="translated">
+        <source>Tu dirección IP</source>
+        <target>Seu endereço IP</target>
+      </segment>
+    </unit>
     <unit id="1093208260144183904">
       <segment state="translated">
         <source>Es una demostración con inteligencia artificial: puede equivocarse. La clínica no existe y no se reserva nada de verdad. No escribas datos personales. Microsoft procesa lo que escribes para generar la respuesta y nosotros no guardamos la conversación.</source>
         <target>Esta é uma demonstração com inteligência artificial: pode errar. A clínica não existe e nada é reservado de verdade. Não escreva dados pessoais. A Microsoft processa o que você escreve para gerar a resposta e nós não guardamos a conversa.</target>
+      </segment>
+    </unit>
+    <unit id="1101686519447196005">
+      <segment state="translated">
+        <source>Términos de venta</source>
+        <target>Termos de venda</target>
       </segment>
     </unit>
     <unit id="1140270431584700899">
@@ -180,6 +198,12 @@
         <target>Prazo de entrega</target>
       </segment>
     </unit>
+    <unit id="1555458983705306512">
+      <segment state="translated">
+        <source>Microsoft, con sus servicios de Azure: aloja el sitio y el servidor, guarda los mensajes y ejecuta el modelo de la demo.</source>
+        <target>A Microsoft, com os serviços do Azure: hospeda o site e o servidor, guarda as mensagens e executa o modelo da demo.</target>
+      </segment>
+    </unit>
     <unit id="1593755652278611236">
       <segment state="translated">
         <source>Solo una parte</source>
@@ -318,6 +342,12 @@
         <target>Ver o pacote e o preço</target>
       </segment>
     </unit>
+    <unit id="1918499114019399255">
+      <segment state="translated">
+        <source>Las condiciones de los tres paquetes y del soporte mensual.</source>
+        <target>As condições dos três pacotes e do suporte mensal.</target>
+      </segment>
+    </unit>
     <unit id="1948047667204566534">
       <segment state="translated">
         <source>El agente está escribiendo…</source>
@@ -334,6 +364,12 @@
       <segment state="translated">
         <source>20 documentos de muestra reales del tipo que quieres leer, sin datos que no puedas compartir</source>
         <target>20 documentos de exemplo reais do tipo que você quer ler, sem dados que não possa compartilhar</target>
+      </segment>
+    </unit>
+    <unit id="1982973653616499591">
+      <segment state="translated">
+        <source>Quién vende</source>
+        <target>Quem vende</target>
       </segment>
     </unit>
     <unit id="2009768807938632891">
@@ -414,6 +450,12 @@
         <target>Tudo do agente de consultas</target>
       </segment>
     </unit>
+    <unit id="234951437355577537">
+      <segment state="translated">
+        <source>No usamos cookies, analítica de terceros ni publicidad. Tu navegador guarda dos cosas:</source>
+        <target>Não usamos cookies, análises de terceiros nem publicidade. Seu navegador guarda duas coisas:</target>
+      </segment>
+    </unit>
     <unit id="2368534391694153075">
       <segment state="translated">
         <source>Jueves</source>
@@ -474,10 +516,22 @@
         <target>Livre</target>
       </segment>
     </unit>
+    <unit id="2605393267524775405">
+      <segment state="translated">
+        <source>Precios, pagos en dos mitades, pruebas, soporte mensual y reembolsos de los tres paquetes de agentes de IA.</source>
+        <target>Preços, pagamento em duas metades, testes, suporte mensal e reembolsos dos três pacotes de agentes de IA.</target>
+      </segment>
+    </unit>
     <unit id="2606466501437466520">
       <segment state="translated">
         <source>Valen para los tres paquetes.</source>
         <target>Valem para todos os pacotes.</target>
+      </segment>
+    </unit>
+    <unit id="261618449285198220">
+      <segment state="translated">
+        <source>Qué pasa con lo que escribes en este sitio.</source>
+        <target>O que acontece com o que você escreve neste site.</target>
       </segment>
     </unit>
     <unit id="2634922418213092372">
@@ -630,6 +684,12 @@
         <target>Precisa de preparação: todos os outros casos.</target>
       </segment>
     </unit>
+    <unit id="32085201440657467">
+      <segment state="translated">
+        <source>Términos de venta de los agentes de IA</source>
+        <target>Termos de venda dos agentes de IA</target>
+      </segment>
+    </unit>
     <unit id="3246115948464354786">
       <segment state="translated">
         <source>Agente de consultas</source>
@@ -738,6 +798,12 @@
         <target>Converse com a recepção da «Sonrisa Clara», uma clínica odontológica inventada. Pergunte sobre preços ou horários e peça um horário: a agenda de exemplo muda quando o agente a confirma.</target>
       </segment>
     </unit>
+    <unit id="3500407717481071272">
+      <segment state="translated">
+        <source>Qué datos usan el formulario, la demo y el contador de visitas, dónde se guardan y cómo pedir que los borremos.</source>
+        <target>Quais dados o formulário, a demo e o contador de visitas usam, onde ficam guardados e como pedir que sejam apagados.</target>
+      </segment>
+    </unit>
     <unit id="3513929894731448506">
       <segment state="translated">
         <source>La información está en papel: hay que escanearla o registrarla en digital.</source>
@@ -802,6 +868,12 @@
       <segment state="translated">
         <source>¿La información que usan ya es digital?</source>
         <target>A informação que vocês usam já é digital?</target>
+      </segment>
+    </unit>
+    <unit id="3749569480959467327">
+      <segment state="translated">
+        <source>(se abre en otra pestaña)</source>
+        <target>(abre em outra aba)</target>
       </segment>
     </unit>
     <unit id="3790642628289835608">
@@ -948,6 +1020,12 @@
         <target>Para pequenos negócios: um agente de IA que responde seu WhatsApp, agenda horários ou passa notas fiscais para uma planilha. A partir de USD <ph id="0" equiv="price" disp="LOWEST_PRICE"/>, mais USD <ph id="1" equiv="monthly" disp="SUPPORT_PRICE"/> por mês a partir do segundo.</target>
       </segment>
     </unit>
+    <unit id="446732627059787785">
+      <segment state="translated">
+        <source>Un mensaje que un filtro automático marca como spam se descarta sin guardarse.</source>
+        <target>Uma mensagem que um filtro automático marca como spam é descartada sem ser guardada.</target>
+      </segment>
+    </unit>
     <unit id="4536263140353672645">
       <segment state="translated">
         <source>Me duele una muela, ¿qué tomo?</source>
@@ -960,6 +1038,12 @@
         <target>Conversas atendidas</target>
       </segment>
     </unit>
+    <unit id="4563973577150586121">
+      <segment state="translated">
+        <source>[[Por completar: proveedor del correo con el que respondemos y dónde guarda la conversación.]]</source>
+        <target>[[A completar: o provedor de e-mail com que respondemos e onde ele guarda a conversa.]]</target>
+      </segment>
+    </unit>
     <unit id="4571096569480076631">
       <segment state="translated">
         <source>Respuestas por WhatsApp o en el chat de tu web. Con el soporte mensual recibes además un informe con las preguntas que no supo responder.</source>
@@ -970,6 +1054,12 @@
       <segment state="translated">
         <source>Conectarse con tu programa de ventas</source>
         <target>Conectar ao seu programa de vendas</target>
+      </segment>
+    </unit>
+    <unit id="4572836303075496993">
+      <segment state="translated">
+        <source>En cada turno, tu navegador envía la conversación, los horarios libres de ejemplo y el idioma de la página a nuestro servidor en Chile, y de ahí a un modelo de IA de Microsoft que los procesa en Estados Unidos.</source>
+        <target>A cada mensagem, seu navegador envia a conversa, os horários livres de exemplo e o idioma da página ao nosso servidor no Chile, e de lá a um modelo de IA da Microsoft que os processa nos Estados Unidos.</target>
       </segment>
     </unit>
     <unit id="4595641134826189058">
@@ -996,6 +1086,12 @@
         <target>Pagamentos e alterações</target>
       </segment>
     </unit>
+    <unit id="471073217939215643">
+      <segment state="translated">
+        <source>[[Por completar por un abogado: base legal, derechos según tu país, transferencias internacionales, plazo de respuesta, menores de edad y cambios a esta política.]]</source>
+        <target>[[A completar por um advogado: base legal, direitos conforme seu país, transferências internacionais, prazo de resposta, menores de idade e mudanças nesta política.]]</target>
+      </segment>
+    </unit>
     <unit id="4714133398742115269">
       <segment state="translated">
         <source>Pasar datos entre planillas</source>
@@ -1018,6 +1114,12 @@
       <segment state="translated">
         <source>Acceso por invitación a una carpeta compartida de tu Google Drive o OneDrive, donde guardas cada documento (PDF o foto)</source>
         <target>Acesso por convite a uma pasta compartilhada do seu Google Drive ou OneDrive, onde você salva cada documento (PDF ou foto)</target>
+      </segment>
+    </unit>
+    <unit id="4728865348791550420">
+      <segment state="translated">
+        <source>El formulario de contacto</source>
+        <target>O formulário de contato</target>
       </segment>
     </unit>
     <unit id="4770679911260156871">
@@ -1060,6 +1162,12 @@
       <segment state="translated">
         <source>Qué incluye</source>
         <target>O que está incluído</target>
+      </segment>
+    </unit>
+    <unit id="4888519146269734242">
+      <segment state="translated">
+        <source>Quién responde por tus datos</source>
+        <target>Quem responde pelos seus dados</target>
       </segment>
     </unit>
     <unit id="4893058522994150441">
@@ -1260,6 +1368,18 @@
         <target>Você paga metade e nos passa seus dados</target>
       </segment>
     </unit>
+    <unit id="5552885512443655670">
+      <segment state="translated">
+        <source>Privacidad: qué datos usa este sitio</source>
+        <target>Privacidade: quais dados este site usa</target>
+      </segment>
+    </unit>
+    <unit id="5557677072327441963">
+      <segment state="translated">
+        <source>Guardamos tu nombre, tu correo, tu empresa si la escribes, el motivo, tu mensaje, el idioma de la página y la fecha y hora. Los usamos para responder tu consulta.</source>
+        <target>Guardamos seu nome, seu e-mail, sua empresa se você a escrever, o motivo, sua mensagem, o idioma da página e a data e hora. Usamos esses dados para responder.</target>
+      </segment>
+    </unit>
     <unit id="5565830969778728775">
       <segment state="translated">
         <source>Un agente responde consultas por WhatsApp o en tu web, otro agenda citas en Google Calendar u Outlook y otro pasa facturas a una planilla. Qué no hace cada uno.</source>
@@ -1434,6 +1554,12 @@
         <target>Mensagem</target>
       </segment>
     </unit>
+    <unit id="6189506409664186154">
+      <segment state="translated">
+        <source>[[Por completar: nombre legal del responsable, dirección, país, número de identificación tributaria y correo de contacto.]]</source>
+        <target>[[A completar: nome legal do responsável, endereço, país, número de identificação fiscal e e-mail de contato.]]</target>
+      </segment>
+    </unit>
     <unit id="6219599159605538061">
       <segment state="translated">
         <source>Si no avisas, la entrega se da por aceptada.</source>
@@ -1518,6 +1644,12 @@
         <target>mais <ph id="0" equiv="monthly" disp="monthly"/> por mês a partir do segundo</target>
       </segment>
     </unit>
+    <unit id="6410256729147628658">
+      <segment state="translated">
+        <source>Cómo pedir acceso o borrado</source>
+        <target>Como pedir acesso ou exclusão</target>
+      </segment>
+    </unit>
     <unit id="6411639783448214132">
       <segment state="translated">
         <source>Meta, desde tu cuenta de WhatsApp Business, con tu método de pago.</source>
@@ -1534,6 +1666,12 @@
       <segment state="translated">
         <source>Agente de citas</source>
         <target>Agente de agendamentos</target>
+      </segment>
+    </unit>
+    <unit id="6034120615083317348">
+      <segment state="translated">
+        <source>Borrador sin validez. Falta la revisión de un abogado y completar lo que está entre corchetes dobles.</source>
+        <target>Rascunho sem validade. Falta a revisão de um advogado e completar o que está entre colchetes duplos.</target>
       </segment>
     </unit>
     <unit id="6036027102570945268">
@@ -1558,6 +1696,12 @@
       <segment state="translated">
         <source>Necesita algo de preparación</source>
         <target>Precisa de alguma preparação</target>
+      </segment>
+    </unit>
+    <unit id="6557090130874522437">
+      <segment state="translated">
+        <source>Microsoft puede guardar lo que sus filtros de abuso marquen, para que personal autorizado lo revise. No lo usa para entrenar modelos. No escribas datos personales en la demo.</source>
+        <target>A Microsoft pode guardar o que os filtros de abuso marcarem, para revisão por pessoal autorizado. Não usa isso para treinar modelos. Não escreva dados pessoais na demo.</target>
       </segment>
     </unit>
     <unit id="657141827453247920">
@@ -1636,6 +1780,12 @@
       <segment state="translated">
         <source>Facturación</source>
         <target>Faturamento</target>
+      </segment>
+    </unit>
+    <unit id="6892487885708719132">
+      <segment state="translated">
+        <source>Si pausaste la animación del inicio, hasta que cierres la pestaña.</source>
+        <target>Se você pausou a animação da página inicial, até fechar a aba.</target>
       </segment>
     </unit>
     <unit id="6915077982987220786">
@@ -1722,6 +1872,12 @@
         <target>O que você paga por mês e para quem</target>
       </segment>
     </unit>
+    <unit id="7334518823617777319">
+      <segment state="translated">
+        <source>Pendiente de revisión legal</source>
+        <target>Pendente de revisão jurídica</target>
+      </segment>
+    </unit>
     <unit id="7355251400564527934">
       <segment state="translated">
         <source>Cuéntanos de tu negocio y te decimos por correo si te sirve un agente de WhatsApp, de citas o de facturas. También para pedir ayuda con tu agente o tu factura.</source>
@@ -1756,6 +1912,12 @@
       <segment state="translated">
         <source>Tu mensaje</source>
         <target>Sua mensagem</target>
+      </segment>
+    </unit>
+    <unit id="7385431692623104814">
+      <segment state="translated">
+        <source>Para frenar abusos, nuestro servidor usa tu dirección IP en memoria: minutos para el formulario y el contador, y hasta un día para la demo. No la guardamos ni la registramos.</source>
+        <target>Para conter abusos, nosso servidor usa seu endereço IP em memória: minutos para o formulário e o contador, e até um dia para a demo. Não o guardamos nem registramos.</target>
       </segment>
     </unit>
     <unit id="7411104559121358477">
@@ -1872,6 +2034,18 @@
         <target>O que escrevo na mensagem?</target>
       </segment>
     </unit>
+    <unit id="7738747041039335124">
+      <segment state="translated">
+        <source>Si falta el formulario, te enviamos un recordatorio al tercer día.</source>
+        <target>Se faltar o formulário, enviamos um lembrete no terceiro dia.</target>
+      </segment>
+    </unit>
+    <unit id="1001787100416919319">
+      <segment state="translated">
+        <source>[[Por completar: nombre legal del vendedor, dirección, país, número de identificación tributaria y correo de contacto.]]</source>
+        <target>[[A completar: nome legal do vendedor, endereço, país, número de identificação fiscal e e-mail de contato.]]</target>
+      </segment>
+    </unit>
     <unit id="1004133064050139883">
       <segment state="translated">
         <source>Aparte del paquete: soporte de USD <ph id="0" equiv="price" disp="SUPPORT_PRICE"/> al mes, a nosotros, con el primer mes incluido. La IA se paga a tu proveedor, desde tu cuenta.</source>
@@ -1920,6 +2094,12 @@
         <target>Com este mesmo formulário: escolha o motivo “Ajuda com o meu agente” e conte o que aconteceu e quando. Respondemos por e-mail em até <ph id="0" equiv="answerTime" disp="ANSWER_TIME"/>.</target>
       </segment>
     </unit>
+    <unit id="7869762857627599148">
+      <segment state="translated">
+        <source>Cuánto tiempo los guardamos</source>
+        <target>Por quanto tempo os guardamos</target>
+      </segment>
+    </unit>
     <unit id="792354980147941041">
       <segment state="translated">
         <source>Contacto: pregunta por tu agente de IA</source>
@@ -1936,6 +2116,12 @@
       <segment state="translated">
         <source>Fecha</source>
         <target>Data</target>
+      </segment>
+    </unit>
+    <unit id="794805597287669615">
+      <segment state="translated">
+        <source>El idioma que elegiste, hasta que borres los datos del sitio.</source>
+        <target>O idioma que você escolheu, até apagar os dados do site.</target>
       </segment>
     </unit>
     <unit id="7983857361358584429">
@@ -1974,6 +2160,18 @@
         <target>Qual serve para mim?</target>
       </segment>
     </unit>
+    <unit id="8152503028900684173">
+      <segment state="translated">
+        <source>La demo con inteligencia artificial</source>
+        <target>A demo com inteligência artificial</target>
+      </segment>
+    </unit>
+    <unit id="8159089807979828880">
+      <segment state="translated">
+        <source>[[Por completar por un abogado: ley aplicable y jurisdicción, límites de responsabilidad, derechos del consumidor frente a la regla de no reembolso, impuestos y facturas, y tratamiento de datos de los clientes de tu negocio, en especial para clínicas.]]</source>
+        <target>[[A completar por um advogado: lei aplicável e jurisdição, limites de responsabilidade, direitos do consumidor diante da regra de não reembolso, impostos e notas fiscais, e tratamento de dados dos clientes do seu negócio, em especial para clínicas.]]</target>
+      </segment>
+    </unit>
     <unit id="8199180498988258108">
       <segment state="translated">
         <source>Información de tu negocio de hasta 20 páginas</source>
@@ -1984,6 +2182,12 @@
       <segment state="translated">
         <source>Si no recibimos el formulario en <ph id="0" equiv="days" disp="ONBOARDING_FORM_DAYS"/> días, cerramos el pedido. Lo pagado no se devuelve.</source>
         <target>Se não recebermos o formulário em <ph id="0" equiv="days" disp="ONBOARDING_FORM_DAYS"/> dias, encerramos o pedido. O que foi pago não é devolvido.</target>
+      </segment>
+    </unit>
+    <unit id="8208790290431347450">
+      <segment state="translated">
+        <source>Se guardan en Microsoft Azure, en la región de Chile. Cuando llega un mensaje, Azure nos avisa por correo sin incluir tus datos.</source>
+        <target>Ficam guardados no Microsoft Azure, na região do Chile. Quando chega uma mensagem, o Azure nos avisa por e-mail sem incluir seus dados.</target>
       </segment>
     </unit>
     <unit id="8238290768499092076">
@@ -2052,6 +2256,12 @@
         <target>Um agente que responde seu WhatsApp, agenda horários ou passa notas fiscais para uma planilha</target>
       </segment>
     </unit>
+    <unit id="8478078333985230559">
+      <segment state="translated">
+        <source>Contamos vistas de páginas y pasos, como empezar o enviar el formulario. Sumamos por día, idioma y tipo de origen: directo, buscador, red social u otro. No guardamos identificadores, tu dirección IP ni la página de la que vienes.</source>
+        <target>Contamos visualizações de páginas e passos, como começar ou enviar o formulário. Somamos por dia, idioma e tipo de origem: direto, buscador, rede social ou outro. Não guardamos identificadores, seu endereço IP nem a página de onde você vem.</target>
+      </segment>
+    </unit>
     <unit id="8513203838160823391">
       <segment state="translated">
         <source>Mantener el agente encendido en nuestros servidores</source>
@@ -2068,6 +2278,12 @@
       <segment state="translated">
         <source>Cómo trabajamos</source>
         <target>Como trabalhamos</target>
+      </segment>
+    </unit>
+    <unit id="857110953797571262">
+      <segment state="translated">
+        <source>Nosotros no guardamos ni registramos la conversación: está en tu navegador y se borra al salir de la página o recargarla. Guardamos totales por día de uso y costo del modelo, sin texto.</source>
+        <target>Nós não guardamos nem registramos a conversa: ela fica no seu navegador e é apagada ao sair da página ou recarregá-la. Guardamos totais diários de uso e custo do modelo, sem texto.</target>
       </segment>
     </unit>
     <unit id="857431862511295570">
@@ -2118,6 +2334,12 @@
         <target>O que muda o valor</target>
       </segment>
     </unit>
+    <unit id="8755159944644827724">
+      <segment state="translated">
+        <source>Escríbenos con el formulario de contacto, desde el correo por el que preguntas: elige cualquier motivo y di si quieres ver, corregir o borrar tus datos. Ese pedido también se guarda como un mensaje.</source>
+        <target>Escreva pelo formulário de contato, com o e-mail sobre o qual pergunta: escolha qualquer motivo e diga se quer ver, corrigir ou apagar seus dados. Esse pedido também é guardado como uma mensagem.</target>
+      </segment>
+    </unit>
     <unit id="8757536177028910400">
       <segment state="translated">
         <source>Cuántas respuestas envía el agente cada mes.</source>
@@ -2142,6 +2364,12 @@
         <target>Preços claros, antes de você escrever</target>
       </segment>
     </unit>
+    <unit id="8780742013563722573">
+      <segment state="translated">
+        <source>Privacidad</source>
+        <target>Privacidade</target>
+      </segment>
+    </unit>
     <unit id="8802638502889745678">
       <segment state="translated">
         <source>Responder consultas</source>
@@ -2154,16 +2382,34 @@
         <target>Recebemos vários envios seguidos. Espere alguns minutos e tente de novo.</target>
       </segment>
     </unit>
+    <unit id="8822680876954921895">
+      <segment state="translated">
+        <source>Como en cualquier sitio web, Microsoft la recibe para entregarte las páginas y responder a tu navegador.</source>
+        <target>Como em qualquer site, a Microsoft o recebe para entregar as páginas e responder ao seu navegador.</target>
+      </segment>
+    </unit>
     <unit id="8836899712024124276">
       <segment state="translated">
         <source>Cómo decidimos</source>
         <target>Como decidimos</target>
       </segment>
     </unit>
+    <unit id="8858942893910784842">
+      <segment state="translated">
+        <source>[[Propuesta por decidir: conservamos tu mensaje 12 meses, o mientras seas cliente.]]</source>
+        <target>[[Proposta a decidir: guardamos sua mensagem por 12 meses, ou enquanto você for cliente.]]</target>
+      </segment>
+    </unit>
     <unit id="8871734164121549542">
       <segment state="translated">
         <source>El agente deja de funcionar al terminar el mes incluido. Te avisamos <ph id="0" equiv="days" disp="MONTHLY_SUPPORT.stopNoticeDays"/> días antes.</source>
         <target>O agente deixa de funcionar ao fim do mês incluído. Avisamos você <ph id="0" equiv="days" disp="MONTHLY_SUPPORT.stopNoticeDays"/> dias antes.</target>
+      </segment>
+    </unit>
+    <unit id="8874655065933216744">
+      <segment state="translated">
+        <source>Prueba y cambios</source>
+        <target>Testes e mudanças</target>
       </segment>
     </unit>
     <unit id="8892206513629474385">
@@ -2176,6 +2422,12 @@
       <segment state="translated">
         <source><ph id="0" equiv="rounds" disp="CHANGE_ROUNDS"/> rondas de cambios sobre lo que incluye tu paquete.</source>
         <target><ph id="0" equiv="rounds" disp="CHANGE_ROUNDS"/> rodadas de mudanças sobre o que o seu pacote inclui.</target>
+      </segment>
+    </unit>
+    <unit id="89109006523136395">
+      <segment state="translated">
+        <source>Tu navegador</source>
+        <target>Seu navegador</target>
       </segment>
     </unit>
     <unit id="8928918080037635275">
@@ -2196,6 +2448,12 @@
         <target>Um único preço em dólares (USD) para todos os clientes, de qualquer país. Dizemos como pagar quando confirmarmos o seu pedido.</target>
       </segment>
     </unit>
+    <unit id="8980733576076701787">
+      <segment state="translated">
+        <source>Contador de visitas</source>
+        <target>Contador de visitas</target>
+      </segment>
+    </unit>
     <unit id="8988995352274164771">
       <segment state="translated">
         <source>Ver precios</source>
@@ -2212,6 +2470,12 @@
       <segment state="translated">
         <source>Agregar a la información del agente los precios de los servicios nuevos</source>
         <target>Adicionar à informação do agente os preços dos serviços novos</target>
+      </segment>
+    </unit>
+    <unit id="9011070730534691480">
+      <segment state="translated">
+        <source>Cómo usamos tus datos</source>
+        <target>Como usamos seus dados</target>
       </segment>
     </unit>
     <unit id="9020669730499474187">
