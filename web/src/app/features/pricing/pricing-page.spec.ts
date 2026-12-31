@@ -115,7 +115,7 @@ describe('PricingPage', () => {
       );
     });
     const terms = element.querySelector('#payments-and-changes')?.textContent ?? '';
-    expect(terms).toContain('El agente se activa cuando recibimos la segunda mitad.');
+    expect(terms).toContain('Ahí empieza el primer mes incluido.');
     expect(terms).toContain('Lo pagado no se devuelve.');
   });
 

@@ -58,8 +58,8 @@ export const HOME_CONTENT = {
     heading: $localize`Qué pagas exactamente`,
     terms: [
       {
-        when: $localize`Una vez:`,
-        what: $localize`el paquete: pagas la mitad al empezar y la mitad en la entrega, y el agente se activa con la segunda. Incluye el primer mes. Los pagos no son reembolsables.`,
+        when: $localize`El paquete:`,
+        what: $localize`la mitad al empezar y la mitad en la entrega, cuando ya lo probaste. Con la segunda se activa el agente y empieza el mes incluido. Los pagos no son reembolsables.`,
       },
       {
         when: $localize`Cada mes, desde el segundo:`,

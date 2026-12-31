@@ -32,7 +32,9 @@ conversation on a small model, about 3 a month for 500.
 
 ## Decided 2026-12-31
 
-- A package is paid half to start and half on delivery. The agent is activated only when the second half arrives.
+- A package is paid in halves: the first when the order is confirmed, before the form; the second on delivery,
+  when the customer accepts the test or 7 days pass with no defect reported. Then the agent is activated and the
+  included month starts. Unpaid second half: not activated, first half kept.
 - The customer shares calendar, folder and sheet with a business account (not a personal one), created with the
   domain.
 - The appointment agent does not move or cancel bookings in this version: it says whom to contact.

@@ -54,7 +54,7 @@ export const SITE_CONTENT: SiteContent = {
     },
     pricing: {
       title: $localize`Precios`,
-      description: $localize`Precio de cada agente de IA en dólares: qué pagas una vez, qué pagas cada mes y qué pagas a otras empresas. Qué incluye, qué no y cuánto tarda.`,
+      description: $localize`Precio de cada agente de IA en dólares: qué pagas por el paquete, qué pagas cada mes y qué pagas a otras empresas. Qué incluye, qué no y cuánto tarda.`,
       heading: $localize`Precios claros, antes de que nos escribas`,
       intro: $localize`Tres paquetes, cada uno para una tarea, con su precio y su plazo.`,
     },
@@ -109,11 +109,11 @@ export const SITE_CONTENT: SiteContent = {
       },
       {
         name: $localize`Lo pruebas`,
-        detail: $localize`Lo usas con casos reales y tienes ${CHANGE_ROUNDS}:rounds: rondas de cambios.`,
+        detail: $localize`Te lo damos en modo de prueba, sin tus clientes. Tienes ${CHANGE_ROUNDS}:rounds: rondas de cambios.`,
       },
       {
         name: $localize`Queda funcionando`,
-        detail: $localize`Pagas la otra mitad en la entrega. El agente se activa cuando la recibimos.`,
+        detail: $localize`Cuando lo aceptas pagas la otra mitad. El agente se activa y empieza el mes incluido.`,
       },
     ],
   },

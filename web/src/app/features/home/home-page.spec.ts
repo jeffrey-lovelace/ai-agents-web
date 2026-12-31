@@ -70,7 +70,7 @@ describe('HomePage', () => {
       );
     });
     expect(page.querySelector('#prices .terms')?.textContent).toContain(
-      'el agente se activa con la segunda',
+      'Con la segunda se activa el agente',
     );
   });
 
