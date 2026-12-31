@@ -17,3 +17,5 @@ Do not promise any of these to a customer until the owner decides. Record each d
 - Legal review of the no-refund terms: consumer law may require returning money when work is not delivered.
 - Whether to accept clinic customers who handle patient data, after legal advice.
 - AI provider account for each customer: who opens it and how the key is handed over.
+- Condition before the first customer: the first agent uses OpenAI (#75), so the terms and privacy information
+  for that customer say that OpenAI processes the messages, checked by a lawyer.

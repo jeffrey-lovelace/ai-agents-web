@@ -182,15 +182,57 @@ and `main: checks and history`.
 
 - Name: the site says MyAgentHere. The trademark risk is medium: search and register it before filing or printing
   anything. `docs/brand/README.md` explains the wordmark.
-- Prices: the three plans show "Precio según alcance" until you set them.
-- Texts: the services, the work process and the plans are a draft. Check that they describe what you will offer.
+- Prices are set (`package-catalog.ts`) for the enquiry agent, the appointment agent and document reading, plus
+  the monthly support. Their terms are in `docs/context/business.md`.
 - Translations: before the first prod release, a fluent reader checks `web/src/locale/messages.en.xlf` and
   `messages.pt.xlf`, above all prices and legal text, and changes `state="translated"` to `state="reviewed"`
   on each target that is right. Until then the prod deployment stops at "Check reviewed translations".
-- Niche of the first package.
 - Domain: add it to the Static Web App, and to `customWebOrigins` in `infra/prod.bicepparam`.
-- How long to keep contact requests, and a privacy policy that says so.
 - License: "all rights reserved" for now.
+
+### Privacy page and terms of sale
+
+`/privacidad` and `/terminos` are drafts. The prod deployment stops until every `[[...]]` placeholder is filled
+and both are off `DRAFT_PAGES` (`site-addresses.ts`). Do it in `content/legal-content.ts`,
+`content/terms-content.ts` and both translations.
+
+The owner decides and fills in:
+
+- Legal name, address, country, tax number and contact email of who sells and answers for the data.
+- The mail provider used to answer requests, and where it keeps them.
+- What you keep about customers outside the form (your mail), and for how long.
+- Who answers access and deletion requests, and in how long. Whether the form gets a "privacy" reason.
+
+A lawyer adds or checks:
+
+- The 12 months that contact requests are kept (you approved them on 2026-12-31).
+- Governing law and jurisdiction, and liability limits.
+- Consumer rights against the no-refund rule.
+- Taxes and invoices.
+- Legal basis, visitors' rights, international transfers (Chile, United States), minors, policy changes.
+- Data processing for customers' own end users, above all clinics.
+
+### Deletion of old contact requests
+
+`param contactRetentionMonths = 12` in `infra/prod.bicepparam` makes the prod API delete older requests at start and
+daily, from its first release. Dev does the same. Deletion cannot be undone. The retention sentence of the privacy page states the
+same number, in months and digits: the prod check compares them.
+
+Your step, before the first release to prod: a failed or missing run alerts nobody, so create a monthly reminder in
+your calendar to open the `ContactSubmissions` table (section 2) and read the row `retention` / `last-run`. `RanAt`
+(UTC) must be less than two days old. Check it also the day after the release. If it is older or missing, search the
+API logs for "Contact retention failed" and check that the app is running.
+
+The row costs one write a day: USD 0.000503 per 10,000 writes in Chile Central, under one cent a year
+([Azure Retail Prices API](https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20'Storage'%20and%20productName%20eq%20'Tables'%20and%20armRegionName%20eq%20'chilecentral'),
+read on 31 December 2026).
+
+### An urgent fix while the pages are drafts
+
+Do not merge a release of `develop` into `main`: the deployment would stop, and `main` would keep the check.
+Production does not serve this site yet. A fix merged to `develop` reaches dev as always. For what prod does
+serve, use the [urgent fix path](contributing.md#release-to-production): branch from `main`, which does not have
+the check, and bring the commit to `develop` afterwards.
 
 ## 6. Live demo agent
 
@@ -205,7 +247,7 @@ model deployment and the role. Before the first deployment of the demo:
    `rg-aiagents-dev` was made by hand and is not used: delete it when you like, so nobody pays for it by mistake.
 4. Let the deployment identities of section 1.2 also grant "Cognitive Services OpenAI User", so Bicep can give
    it to the API. Create the new assignment before you delete the old one (`az role assignment list --scope
-   <group>`), or the identity is left without it:
+<group>`), or the identity is left without it:
 
    ```bash
    set +H
@@ -217,6 +259,7 @@ model deployment and the role. Before the first deployment of the demo:
    ```
 
    Done for dev and prod on 2026-12-18.
+
 5. In Cost Management, add a monthly budget of 40 USD on `rg-aiagents-prod` and 10 USD on `rg-aiagents-dev`,
    with email alerts at 50% and 100%. A budget only warns; the API's daily limit is what stops spending.
 6. Read the page text that names Microsoft as the processor of what visitors type.

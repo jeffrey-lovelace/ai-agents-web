@@ -12,7 +12,7 @@ flowchart LR
   api -- managed identity --> ai[Foundry in eastus2: gpt-5.4-mini]
 ```
 
-The browser calls the API on another origin: the site CSP (`connect-src`) and the API CORS settings must allow it.
+The API is another origin: the site CSP (`connect-src`) and API CORS must allow it.
 
 ## Web (`web/`)
 
@@ -31,8 +31,8 @@ The browser calls the API on another origin: the site CSP (`connect-src`) and th
 - Home ([ADR 11](../adr/0011-three-and-lenis-on-the-home-page.md)): `[data-scene]` sections over a canvas drawn by
   the lazy chunk in `features/home/scene/`; `HomeStage` leaves a static page where it cannot run.
 - Three languages, one build ([ADR 6](../adr/0006-three-languages.md)): Spanish at `/`, English at `/en`,
-  Portuguese at `/pt`. Seven pages each, with the addresses of `site-addresses.ts`, plus `/no-encontrada`, the one
-  404 page, in the three languages. `npm run build` runs `finish-build.mjs`: it removes the copied config files
+  Portuguese at `/pt`. The pages of `site-addresses.ts` in each, plus one
+  404 page, `/no-encontrada`. `npm run build` runs `finish-build.mjs`: it removes the copied config files
   under `/en` and `/pt`, writes `sitemap.xml` and preloads the main font in every page.
 - `/language.js` sends a first visit to `/` to `/en` or `/pt` by the picker choice in `localStorage`, else the
   device language. Canonical, `hreflang`, the sitemap and the social card tags (`core/seo/social-card.ts`, image `brand/social-share-<language>.png`) use `https://site.invalid` until deploy.
@@ -40,8 +40,9 @@ The browser calls the API on another origin: the site CSP (`connect-src`) and th
   ones. The prod deployment adds `--release`, which also fails on translations nobody reviewed.
 - `SiteLocationStrategy` drops the trailing slash the router adds to the home under `<base href="/en/">`, so it
   is `/en`, not `/en/`.
+- Legal pages: `DRAFT_PAGES`.
 - `/que-automatizar` judges a task with fixed rules in the browser, and leaves a message for the contact form in
-  `ContactDraftStore`, in memory only.
+  `ContactDraftStore`.
 - One build for every environment. `configure-deployment.mjs` writes the API origin in
   `app-config.json` and the CSP, and the site origin in pages, sitemap and `robots.txt`.
   Only `prod` drops `noindex`. JSON-LD: `core/seo/`.
@@ -62,6 +63,7 @@ The browser calls the API on another origin: the site CSP (`connect-src`) and th
   per IP in memory, `DemoSpend` daily limit (reserve what the call can cost, settle after), model. Prices, limits and timeout in `Demo` settings; the clinic and
   rules in `DemoClinicInstructions` (raise its `Version`). Development uses `ScriptedDemoChatClient`, no Azure.
 - Order: CORS, rate limit per IP (5 every 10 minutes), validation, `ISpamRule` checks, store.
+- `ContactStorage:RetentionMonths` (12 in prod): daily deletion.
 - `POST /api/funnel`: closed lists only ([ADR 9](../adr/0009-anonymous-funnel-counters.md)).
 - A message needs a `ContactReason`. Older rows have `Phone`, date and time.
 - `language` is `es`, `en` or `pt`, exactly; `ContactApi` takes it from the build. Stored as `Language`,
@@ -92,4 +94,4 @@ The browser calls the API on another origin: the site CSP (`connect-src`) and th
 
 ## Not built yet
 
-Payments, custom domain, monitoring.
+Payments, domain, monitoring.

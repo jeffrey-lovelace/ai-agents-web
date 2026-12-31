@@ -1,15 +1,16 @@
 // The sitemap of the three sites, from the address table that the routes use.
 import {
   addressOf,
+  isDraft,
   LANGUAGES,
   ORIGIN_PLACEHOLDER,
   PAGE_KEYS,
   SOURCE_LANGUAGE,
 } from '../src/app/core/i18n/site-addresses.ts';
 
-/** Every page in every language, each with its translations. */
+/** Every page in every language, each with its translations. Drafts are left out. */
 export function buildSitemap(origin = ORIGIN_PLACEHOLDER) {
-  const urls = PAGE_KEYS.flatMap((page) =>
+  const urls = PAGE_KEYS.filter((page) => !isDraft(page)).flatMap((page) =>
     LANGUAGES.map((language) => {
       const alternates = [
         ...LANGUAGES.map((other) => [other, addressOf(page, other)]),

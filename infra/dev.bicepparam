@@ -9,4 +9,6 @@ param apiLocation = 'chilecentral'
 param apiSku = 'F1'
 // docs/context/business.md: 1 USD a day in prod, a quarter of it in dev.
 param demoDailyLimitUsd = '0.25'
+// The privacy page is the same in dev, so dev keeps the same promise. It also tries the deletion before prod.
+param contactRetentionMonths = 12
 param contactNoticeEmail = readEnvironmentVariable('CONTACT_NOTICE_EMAIL', '')

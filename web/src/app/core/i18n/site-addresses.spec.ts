@@ -10,6 +10,8 @@ describe('Site addresses', () => {
     ['pricing', '/precios', '/en/pricing', '/pt/precos'],
     ['contact', '/contacto', '/en/contact', '/pt/contato'],
     ['firstTask', '/que-automatizar', '/en/what-to-automate', '/pt/o-que-automatizar'],
+    ['privacy', '/privacidad', '/en/privacy', '/pt/privacidade'],
+    ['terms', '/terminos', '/en/terms', '/pt/termos'],
     [
       'priceGuide',
       '/cuanto-cuesta-agente-ia-whatsapp',

@@ -27,6 +27,9 @@ param demoDailyLimitUsd string
 @description('Extra origins that may call the API, such as https://www.example.com.')
 param customWebOrigins string[] = []
 
+@description('Months a contact request is kept. 0 deletes nothing. The privacy page must state the same period.')
+param contactRetentionMonths int = 0
+
 @description('Address that hears about new contact requests. Empty turns the notice off.')
 @secure()
 param contactNoticeEmail string = ''
@@ -69,6 +72,7 @@ module api 'modules/api.bicep' = {
     storageAccountName: storage.outputs.name
     tableServiceUri: storage.outputs.tableServiceUri
     tableName: storage.outputs.tableName
+    contactRetentionMonths: contactRetentionMonths
     allowedOrigins: concat([web.outputs.origin], customWebOrigins)
     demo: {
       // Known before the resource exists, because the resource needs the API's identity first.

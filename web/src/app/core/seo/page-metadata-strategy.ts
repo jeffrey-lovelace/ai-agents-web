@@ -2,6 +2,7 @@ import { inject, Injectable } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { RouterStateSnapshot, TitleStrategy } from '@angular/router';
 import { SITE_CONTENT } from '../../content/site-content';
+import { isDraft } from '../i18n/site-addresses';
 import { deepestRoute, pageOf } from '../routing/current-page';
 import { SearchLinks } from './search-links';
 import { SocialCard } from './social-card';
@@ -27,10 +28,10 @@ export class PageMetadataStrategy extends TitleStrategy {
     this.socialCard.update({ title: fullTitle, description: content, page });
     this.searchLinks.update(page);
     this.structuredData.update(page);
-    this.keepOutOfSearch(page === undefined);
+    this.keepOutOfSearch(page === undefined || isDraft(page));
   }
 
-  /** The not-found page is not a result anyone should land on. */
+  /** Neither the not-found page nor a draft is a result anyone should land on. */
   private keepOutOfSearch(hidden: boolean): void {
     if (hidden) {
       this.meta.updateTag({ name: 'robots', content: 'noindex' });

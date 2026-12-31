@@ -37,6 +37,8 @@ translations before launch, above all prices and legal texts.
 | `/contacto`                         | `/en/contact`                | `/pt/contato`                         |
 | `/que-automatizar`                  | `/en/what-to-automate`       | `/pt/o-que-automatizar`               |
 | `/cuanto-cuesta-agente-ia-whatsapp` | `/en/whatsapp-ai-agent-cost` | `/pt/quanto-custa-agente-ia-whatsapp` |
+| `/privacidad`                       | `/en/privacy`                | `/pt/privacidade`                     |
+| `/terminos`                         | `/en/terms`                  | `/pt/termos`                          |
 
 One typed table holds them, and routes, links, picker, `hreflang` and sitemap read it. It is data and not
 `$localize`, because each page needs its address in the other languages too.

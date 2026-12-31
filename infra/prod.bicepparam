@@ -7,4 +7,6 @@ param location = 'chilecentral'
 param apiSku = 'B1'
 // docs/context/business.md: 1 USD a day in prod, a quarter of it in dev.
 param demoDailyLimitUsd = '1'
+// The privacy page states the same period, and the prod check compares them. Deletion cannot be undone.
+param contactRetentionMonths = 12
 param contactNoticeEmail = readEnvironmentVariable('CONTACT_NOTICE_EMAIL', '')

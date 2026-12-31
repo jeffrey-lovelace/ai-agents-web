@@ -26,11 +26,13 @@ import {
   MAX_VISITOR_MESSAGES,
   MAX_VISITOR_TEXT_LENGTH,
 } from './demo-conversation';
+import { PrivacyLink } from '../../shared/ui/privacy-link/privacy-link';
 
 /** The live demo agent: a chat with an invented dental clinic and its sample week (issue 15). */
+
 @Component({
   selector: 'app-demo-chat',
-  imports: [Alert, Button, Icon, PageLinkPipe, RouterLink],
+  imports: [PrivacyLink, Alert, Button, Icon, PageLinkPipe, RouterLink],
   templateUrl: './demo-chat.html',
   styleUrl: './demo-chat.css',
 })
