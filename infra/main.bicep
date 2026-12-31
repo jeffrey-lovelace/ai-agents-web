@@ -31,13 +31,6 @@ param customWebOrigins string[] = []
 @secure()
 param contactNoticeEmail string = ''
 
-@description('Customer agents (ADR 13). off creates nothing, prepared creates their storage and vault so they can be filled, and on adds the app. Going back does not delete anything: see docs/manual-steps.md.')
-@allowed(['off', 'prepared', 'on'])
-param agentsStage string = 'off'
-
-@description('Address of the published privacy text by language, such as { es: https://www.example.com/privacidad }.')
-param agentsPrivacyUrls object = {}
-
 var workload = 'aiagents'
 var suffix = uniqueString(resourceGroup().id)
 var tags = {
@@ -120,40 +113,7 @@ module contactNotice 'modules/contact-notice.bicep' = {
   }
 }
 
-module agentsData 'modules/agents-data.bicep' = if (agentsStage != 'off') {
-  name: 'agents-data'
-  params: {
-    name: 'agents-${environmentName}-${suffix}'
-    storageAccountName: 'stagents${environmentName}${take(suffix, 10)}'
-    vaultName: 'kv-agents-${environmentName}-${take(suffix, 9)}'
-    location: apiLocation
-    tags: tags
-  }
-}
-
-module agentsApp 'modules/agents-app.bicep' = if (agentsStage == 'on') {
-  name: 'agents-app'
-  params: {
-    name: 'app-agents-${environmentName}-${suffix}'
-    location: apiLocation
-    tags: tags
-    planId: api.outputs.planId
-    sku: apiSku
-    identityId: agentsData!.outputs.identityId
-    identityClientId: agentsData!.outputs.identityClientId
-    blobServiceUri: agentsData!.outputs.blobServiceUri
-    containerName: agentsData!.outputs.containerName
-    tableServiceUri: agentsData!.outputs.tableServiceUri
-    tableName: agentsData!.outputs.tableName
-    vaultUri: agentsData!.outputs.vaultUri
-    privacyUrls: agentsPrivacyUrls
-  }
-}
-
 output webName string = web.outputs.name
 output webOrigin string = web.outputs.origin
 output apiName string = api.outputs.name
 output apiOrigin string = api.outputs.origin
-// Empty unless the stage is on: the workflow deploys the agent app only when they are not.
-output agentsName string = agentsStage == 'on' ? agentsApp!.outputs.name : ''
-output agentsOrigin string = agentsStage == 'on' ? agentsApp!.outputs.origin : ''

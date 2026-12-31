@@ -1,11 +1,13 @@
-// The fixture has the shape of the compiled infra/main.bicep. CI runs the same check on the real one.
+// The fixtures have the shape of the compiled infra/main.bicep and infra/agents.bicep. CI checks the real ones.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { findAccessProblems } from '../agents-access.mjs';
+import { findAgentsProblems, findWebsiteProblems } from '../agents-access.mjs';
 
 const OWN_IDENTITY =
-  "[reference(resourceId('Microsoft.ManagedIdentity/userAssignedIdentities', 'id'), '2023-01-31').principalId]";
+  "[reference(resourceId('Microsoft.ManagedIdentity/userAssignedIdentities', format('id-{0}', parameters('name'))), '2023-01-31').principalId]";
+const API_IDENTITY = "[reference('app', '2024-04-01', 'full').identity.principalId]";
+const VAULT = "[resourceId('Microsoft.KeyVault/vaults', parameters('vaultName'))]";
 const role = (name, scope, principalId = OWN_IDENTITY) => ({
   type: 'Microsoft.Authorization/roleAssignments',
   scope,
@@ -14,123 +16,149 @@ const role = (name, scope, principalId = OWN_IDENTITY) => ({
     roleDefinitionId: `[subscriptionResourceId('Microsoft.Authorization/roleDefinitions', variables('${name}'))]`,
   },
 });
-const VAULT = "[resourceId('Microsoft.KeyVault/vaults', parameters('vaultName'))]";
+const module = (resources, rest = {}) => ({
+  type: 'Microsoft.Resources/deployments',
+  properties: { template: { resources } },
+  ...rest,
+});
 
-function compiled() {
+const website = () => ({
+  resources: {
+    api: module({
+      app: { type: 'Microsoft.Web/sites', properties: {} },
+      tableAccess: role(
+        'tableDataContributorRoleId',
+        "[resourceId('Microsoft.Storage/storageAccounts', parameters('storageAccountName'))]",
+        API_IDENTITY,
+      ),
+    }),
+  },
+});
+
+function agents() {
+  const agentsData = module(
+    {
+      identity: { type: 'Microsoft.ManagedIdentity/userAssignedIdentities' },
+      vault: {
+        type: 'Microsoft.KeyVault/vaults',
+        properties: { enablePurgeProtection: true, enableRbacAuthorization: true },
+      },
+      account: {
+        type: 'Microsoft.Storage/storageAccounts',
+        properties: { allowSharedKeyAccess: false, allowBlobPublicAccess: false },
+      },
+      audit: {
+        type: 'Microsoft.Insights/diagnosticSettings',
+        scope: VAULT,
+        properties: { logs: [{ categoryGroup: 'audit', enabled: true }] },
+      },
+      readAgents: role(
+        'blobDataReaderRoleId',
+        "[resourceId('Microsoft.Storage/storageAccounts/blobServices/containers', 'a')]",
+      ),
+      writeUsage: role(
+        'tableDataContributorRoleId',
+        "[resourceId('Microsoft.Storage/storageAccounts/tableServices/tables', 'a')]",
+      ),
+      readSecrets: role('vaultSecretsUserRoleId', VAULT),
+    },
+    { name: 'agents-data', condition: "[not(equals(parameters('agentsStage'), 'off'))]" },
+  );
+  agentsData.properties.template.variables = {
+    blobDataReaderRoleId: '2a2b9908-6ea1-4ae2-8e65-a410df84e7d1',
+    tableDataContributorRoleId: '0a9a7e1f-b9d0-4cc4-a60d-0319b160aaa3',
+    vaultSecretsUserRoleId: '4633458b-17de-408a-b874-0445c86b69e6',
+  };
+  const agentsApp = module(
+    { app: { type: 'Microsoft.Web/sites', properties: {} } },
+    { name: 'agents-app', condition: "[equals(parameters('agentsStage'), 'on')]" },
+  );
   return {
     parameters: { agentsStage: { defaultValue: 'off' } },
-    resources: {
-      api: {
-        properties: {
-          parameters: {
-            storageAccountName: { value: "[reference('storage').outputs.name.value]" },
-          },
-          template: {
-            resources: {
-              tableAccess: role(
-                'tableDataContributorRoleId',
-                "[resourceId('Microsoft.Storage/storageAccounts', parameters('storageAccountName'))]",
-                "[reference('app', '2024-04-01', 'full').identity.principalId]",
-              ),
-            },
-          },
-        },
-      },
-      agentsData: {
-        condition: "[not(equals(parameters('agentsStage'), 'off'))]",
-        properties: {
-          template: {
-            variables: {
-              blobDataReaderRoleId: '2a2b9908-6ea1-4ae2-8e65-a410df84e7d1',
-              tableDataContributorRoleId: '0a9a7e1f-b9d0-4cc4-a60d-0319b160aaa3',
-              vaultSecretsUserRoleId: '4633458b-17de-408a-b874-0445c86b69e6',
-            },
-            resources: {
-              vault: {
-                type: 'Microsoft.KeyVault/vaults',
-                properties: { enablePurgeProtection: true, enableRbacAuthorization: true },
-              },
-              account: {
-                type: 'Microsoft.Storage/storageAccounts',
-                properties: { allowSharedKeyAccess: false, allowBlobPublicAccess: false },
-              },
-              audit: {
-                type: 'Microsoft.Insights/diagnosticSettings',
-                scope: VAULT,
-                properties: { logs: [{ categoryGroup: 'audit', enabled: true }] },
-              },
-              readAgents: role(
-                'blobDataReaderRoleId',
-                "[resourceId('Microsoft.Storage/storageAccounts/blobServices/containers', 'a')]",
-              ),
-              writeUsage: role(
-                'tableDataContributorRoleId',
-                "[resourceId('Microsoft.Storage/storageAccounts/tableServices/tables', 'a')]",
-              ),
-              readSecrets: role('vaultSecretsUserRoleId', VAULT),
-            },
-          },
-        },
-      },
-      agentsApp: {
-        condition: "[equals(parameters('agentsStage'), 'on')]",
-        properties: {
-          parameters: { vaultUri: { value: "[reference('agentsData').outputs.vaultUri.value]" } },
-          template: { resources: {} },
-        },
-      },
-    },
+    resources: { agentsData, agentsApp },
   };
 }
 
+const partsOf = (resource) => resource.properties.template.resources;
+const FEDERATED = {
+  type: 'Microsoft.ManagedIdentity/userAssignedIdentities/federatedIdentityCredentials',
+  properties: { issuer: 'https://example.com', subject: 'anyone' },
+};
+
 test('accepts the infrastructure as it is meant to be', () => {
-  assert.deepEqual(findAccessProblems(compiled()), []);
+  assert.deepEqual(findWebsiteProblems(website()), []);
+  assert.deepEqual(findAgentsProblems(agents()), []);
+
+  const template = agents();
+  template.resources = Object.values(template.resources);
+  assert.deepEqual(findAgentsProblems(template), []);
 });
 
-const mistakes = {
-  'the website API gets the agents vault': ({ resources: { api } }) =>
-    (api.properties.parameters.vault = {
-      value: "[reference('agentsData').outputs.vaultUri.value]",
+const websiteMistakes = {
+  'a role on the whole group': ({ resources: { api } }) => delete partsOf(api).tableAccess.scope,
+  'a role on the whole group in a module inside a module': ({ resources: { api } }) =>
+    (partsOf(api).nested = module({
+      secrets: role('vaultSecretsUserRoleId', undefined, API_IDENTITY),
+    })),
+  'a role on the group by its identifier': ({ resources: { api } }) =>
+    (partsOf(api).tableAccess.scope = '[resourceGroup().id]'),
+  'a role on the group as a resource': ({ resources: { api } }) =>
+    (partsOf(api).tableAccess.scope = "[resourceId('Microsoft.Resources/resourceGroups', 'g')]"),
+  'a role next to the modules': ({ resources }) =>
+    (resources.extra = role('any', undefined, API_IDENTITY)),
+  'a name of the agents': ({ resources: { api } }) =>
+    (api.properties.parameters = {
+      storageAccountName: { value: "[format('stagents{0}', 'dev')]" },
     }),
-  'the website API gets the agents storage by its name': ({ resources: { api } }) =>
-    (api.properties.parameters.storageAccountName.value = "[format('stagents{0}', 'dev')]"),
-  'the website API gets a role on the whole group': ({ resources: { api } }) =>
-    delete api.properties.template.resources.tableAccess.scope,
-  'a role on the group next to the modules': ({ resources }) =>
-    (resources.extra = role('any', undefined, "[reference('api').outputs.principalId.value]")),
-  'another identity in the module of the agents': ({ resources: { agentsData } }) =>
-    (agentsData.properties.template.resources.readSecrets.properties.principalId =
-      "[parameters('apiPrincipalId')]"),
+  'a federated credential': ({ resources: { api } }) => (partsOf(api).door = FEDERATED),
+};
+const agentsMistakes = {
+  'another identity': ({ resources: { agentsData } }) =>
+    (partsOf(agentsData).readSecrets.properties.principalId = "[parameters('apiPrincipalId')]"),
   'a stronger role on the vault': ({ resources: { agentsData } }) =>
     (agentsData.properties.template.variables.vaultSecretsUserRoleId =
       'b86a8fe4-44ce-4948-aee5-eccb2c155cd7'),
   'a role on the whole storage account': ({ resources: { agentsData } }) =>
-    (agentsData.properties.template.resources.readAgents.scope =
+    (partsOf(agentsData).readAgents.scope =
       "[resourceId('Microsoft.Storage/storageAccounts', 'a')]"),
+  'a role on the whole group in a module inside a module': ({ resources: { agentsData } }) =>
+    (partsOf(agentsData).nested = module({
+      secrets: role('vaultSecretsUserRoleId', undefined, "[parameters('someone')]"),
+    })),
+  'a federated credential on the identity': ({ resources: { agentsData } }) =>
+    (partsOf(agentsData).door = FEDERATED),
+  'an access policy': ({ resources: { agentsData } }) =>
+    (partsOf(agentsData).policy = { type: 'Microsoft.KeyVault/vaults/accessPolicies' }),
   'a role in the module of the app': ({ resources: { agentsApp } }) =>
-    (agentsApp.properties.template.resources.more = role('vaultSecretsUserRoleId', VAULT)),
+    (partsOf(agentsApp).more = role('vaultSecretsUserRoleId', VAULT)),
+  'another module': ({ resources }) => (resources.more = module({})),
   'a vault without purge protection': ({ resources: { agentsData } }) =>
-    delete agentsData.properties.template.resources.vault.properties.enablePurgeProtection,
-  'a vault without audit log': ({ resources: { agentsData } }) =>
-    delete agentsData.properties.template.resources.audit,
+    delete partsOf(agentsData).vault.properties.enablePurgeProtection,
+  'a vault without audit log': ({ resources: { agentsData } }) => delete partsOf(agentsData).audit,
   'storage that accepts keys': ({ resources: { agentsData } }) =>
-    delete agentsData.properties.template.resources.account.properties.allowSharedKeyAccess,
+    delete partsOf(agentsData).account.properties.allowSharedKeyAccess,
   'resources that do not wait for the stage': ({ resources: { agentsData } }) =>
     delete agentsData.condition,
   'a stage that is on by default': ({ parameters }) => (parameters.agentsStage.defaultValue = 'on'),
 };
-for (const [mistake, make] of Object.entries(mistakes)) {
-  test(`finds ${mistake}`, () => {
-    const template = compiled();
-    make(template);
-    assert.equal(findAccessProblems(template).length > 0, true);
-  });
+
+for (const [where, make, find, mistakes] of [
+  ['the website', website, findWebsiteProblems, websiteMistakes],
+  ['the agents', agents, findAgentsProblems, agentsMistakes],
+]) {
+  for (const [mistake, change] of Object.entries(mistakes)) {
+    test(`finds in ${where}: ${mistake}`, () => {
+      const template = make();
+      change(template);
+      assert.notDeepEqual(find(template), []);
+    });
+  }
 }
 
-test('CI checks the compiled infrastructure', () => {
+test('CI checks both compiled templates', () => {
   const ci = readFileSync(new URL('../../.github/workflows/ci.yml', import.meta.url), 'utf8');
   assert.match(
     ci,
-    /bicep build --file infra\/main\.bicep --outfile (\S+)[\s\S]*check-agents-access\.mjs \1/,
+    /check-agents-access\.mjs "\$RUNNER_TEMP\/main\.json" "\$RUNNER_TEMP\/agents\.json"/,
   );
 });

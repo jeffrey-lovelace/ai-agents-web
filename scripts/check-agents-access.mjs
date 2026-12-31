@@ -1,8 +1,12 @@
-// Fails when anyone but the agent app gets access to the customer agents' data. Takes the compiled main.bicep.
+// Fails when anyone but the agent app gets access to the customer agents' data. Takes the compiled main.bicep and
+// agents.bicep.
 import { readFileSync } from 'node:fs';
-import { findAccessProblems } from './agents-access.mjs';
+import { findAgentsProblems, findWebsiteProblems } from './agents-access.mjs';
 
-const problems = findAccessProblems(JSON.parse(readFileSync(process.argv[2], 'utf8')));
+const [website, agents] = process.argv
+  .slice(2)
+  .map((path) => JSON.parse(readFileSync(path, 'utf8')));
+const problems = [...findWebsiteProblems(website), ...findAgentsProblems(agents)];
 if (problems.length > 0) {
   console.error(problems.join('\n'));
   process.exit(1);

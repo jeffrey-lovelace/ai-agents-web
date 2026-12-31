@@ -2,8 +2,7 @@
 param name string
 param location string
 param tags object
-param planId string
-param sku string
+param planName string
 param identityId string
 param identityClientId string
 param blobServiceUri string
@@ -33,6 +32,10 @@ var privacySettings = [
   }
 ]
 
+resource plan 'Microsoft.Web/serverfarms@2024-04-01' existing = {
+  name: planName
+}
+
 resource app 'Microsoft.Web/sites@2024-04-01' = {
   name: name
   location: location
@@ -45,12 +48,12 @@ resource app 'Microsoft.Web/sites@2024-04-01' = {
     }
   }
   properties: {
-    serverFarmId: planId
+    serverFarmId: plan.id
     httpsOnly: true
     clientAffinityEnabled: false
     siteConfig: {
       linuxFxVersion: 'DOTNETCORE|10.0'
-      alwaysOn: sku != 'F1'
+      alwaysOn: plan.sku.name != 'F1'
       ftpsState: 'Disabled'
       http20Enabled: true
       minTlsVersion: '1.2'

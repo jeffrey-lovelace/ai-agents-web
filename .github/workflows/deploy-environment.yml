@@ -124,18 +124,41 @@ jobs:
             exit 1
           fi
 
-      # Last, so a problem with the agents never stops the website. Skipped until agentsStage is on.
+      # From here on, only the customer agents (ADR 13): their own deployment, after the website is live and checked.
+      - name: Read the stage of the agents
+        id: agents
+        env:
+          ENVIRONMENT: ${{ inputs.environment }}
+        run: |
+          parameters=$(az bicep build-params --file "infra/agents-${ENVIRONMENT}.bicepparam" --stdout)
+          stage=$(jq -er '.parametersJson | fromjson | .parameters.agentsStage.value' <<< "$parameters")
+          echo "stage=$stage" >> "$GITHUB_OUTPUT"
+
+      - name: Apply agents infrastructure
+        id: agents-infrastructure
+        if: steps.agents.outputs.stage != 'off'
+        env:
+          ENVIRONMENT: ${{ inputs.environment }}
+          RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+        run: |
+          outputs=$(az deployment group create \
+            --resource-group "$RESOURCE_GROUP" \
+            --name "agents-${GITHUB_RUN_ID}" \
+            --parameters "infra/agents-${ENVIRONMENT}.bicepparam" \
+            --query properties.outputs --output json)
+          jq -r 'to_entries[] | "\(.key)=\(.value.value)"' <<< "$outputs" >> "$GITHUB_OUTPUT"
+
       - name: Deploy agents
-        if: steps.infrastructure.outputs.agentsName != ''
+        if: steps.agents.outputs.stage == 'on'
         uses: azure/webapps-deploy@02a81bead70021f5284939794bcec79c271ab383 # v3.0.8
         with:
-          app-name: ${{ steps.infrastructure.outputs.agentsName }}
+          app-name: ${{ steps.agents-infrastructure.outputs.agentsName }}
           package: artifacts/agents
 
       - name: Smoke test agents
-        if: steps.infrastructure.outputs.agentsName != ''
+        if: steps.agents.outputs.stage == 'on'
         env:
-          AGENTS_ORIGIN: ${{ steps.infrastructure.outputs.agentsOrigin }}
+          AGENTS_ORIGIN: ${{ steps.agents-infrastructure.outputs.agentsOrigin }}
         run: |
           headers=$(curl --fail --silent --show-error --retry 10 --retry-delay 10 --retry-all-errors --dump-header - --output /dev/null "$AGENTS_ORIGIN/health")
           if ! grep -qi '^x-robots-tag:.*noindex' <<< "$headers"; then
@@ -144,6 +167,11 @@ jobs:
           fi
           # The app sends it only when it believes the proxy that says the visitor uses HTTPS.
           if ! grep -qi '^strict-transport-security:' <<< "$headers"; then
-            echo "::error::The agents do not trust the App Service proxy, so all visitors share one limit. Check Agents__TrustedProxies."
+            echo "::error::The agents do not trust the App Service proxy. Check Agents__TrustedProxies."
+            exit 1
+          fi
+          # Answers yes or no, never an address. The forged header must not count: the app would take it for a proxy.
+          if ! curl --fail --silent --show-error --output /dev/null --header 'X-Forwarded-For: 10.0.0.1' "$AGENTS_ORIGIN/health/visitor-address"; then
+            echo "::error::The agents see the address of the proxy or a forged one, so the limits per visitor do not work."
             exit 1
           fi
