@@ -56,7 +56,7 @@ The browser calls the API on another origin: the site CSP (`connect-src`) and th
 
 ## API (`api/`)
 
-- `POST /api/contact`: 202 accepted, 400 invalid, 429 too many. `GET /health`.
+- `POST /api/contact`: 202 accepted (spam too, and it is dropped), 400 invalid, 429 too many. `GET /health`.
 - `POST /api/demo/messages` ([ADR 8](../adr/0008-live-demo-agent-on-foundry.md)): the browser sends the whole
   conversation; refusals are ProblemDetails with a `code`. Order: validation, 12 visitor messages, visitor allowance
   per IP in memory, `DemoSpend` daily limit (reserve what the call can cost, settle after), model. Prices, limits and timeout in `Demo` settings; the clinic and
@@ -69,7 +69,6 @@ The browser calls the API on another origin: the site CSP (`connect-src`) and th
   before it existed have no `Language`.
 - A new required request field takes two releases: optional first, required once that web is live,
   because the API deploys before the web and open tabs keep the old bundle.
-- Spam gets 202 and is dropped.
 - `IContactSubmissionStore`: in memory in Development, Table Storage elsewhere. Outside Development the
   API does not start without `ContactStorage:TableServiceUri`.
 - An Azure Monitor alert emails the owner when a request is stored
@@ -78,28 +77,29 @@ The browser calls the API on another origin: the site CSP (`connect-src`) and th
 
 ## Agent service (`api/src/AiAgentsWeb.Agents`)
 
-[ADR 13](../adr/0013-customer-enquiry-agents.md), slice 1 of #75: runs only in Development.
+[ADR 13](../adr/0013-customer-enquiry-agents.md), slices 1 and 2 of #75. `agentsStage` is off: section 8 of
+`docs/manual-steps.md` turns it on.
 
-- An agent is a folder with `agent.json` and `information.md` (`IAgentSource`), read at start. Invalid ones are left
-  out and logged with why. `Example/` is invented.
-- `AgentContext` is all a request reaches: information, key, ledger and limits.
-- `/test/{id}`: password, signed cookie, chat. `ConversationSigner` signs the history; a restart ends conversations.
-- Without `OpenAi:ApiKey`, `ScriptedModel` answers. Daily spend is in memory.
-- `AiAgentsWeb.AgentCore`: shared with the demo.
+- An agent is a folder with `agent.json` and `information.md` (`IAgentSource`), read at start. Invalid ones are
+  logged and left out.
+- `AgentContext` is all a request reaches: information, key, ledger, limits.
+- `/test/{id}`: password, signed cookie, chat. `ConversationSigner` signs the history.
+- `Storage/`: in Azure, a container, a table and a vault of their own; in Development, a folder and memory, and
+  `ScriptedModel` answers if there is no `OpenAi:ApiKey`.
+- `AiAgentsWeb.AgentCore`: the demo uses it too.
 
 ## Delivery
 
-- Requirements are GitHub issues labeled `requirement`. `product-strategist` proposes them (skill `discover`),
-  the owner adds `accepted`, and the skill `build-next` takes one to a pull request
-  with the model of its `model:` label.
-- Pull request: `ci.yml`, `codeql.yml`, `pr-title.yml`, and `preview.yml` for the web.
+- Requirements are issues labeled `requirement`. `product-strategist` proposes them (skill `discover`), the owner
+  adds `accepted`, and `build-next` takes one to a pull request with the model of its `model:` label.
+- Pull request: `ci.yml`, `codeql.yml`, `pr-title.yml`, `preview.yml` (web).
 - The label `approved-by-ai` starts `merge-bot.yml`: it merges ordinary changes and assigns sensitive ones to the
   owner ([ADR 4](../adr/0004-automatic-delivery-by-agents.md)). A new commit removes the label.
 - Merge to `develop`: `deploy.yml` runs CI, then dev. A release is a pull request from `develop` to `main`, with a
   merge commit: it runs CI, then prod after approval ([ADR 7](../adr/0007-develop-and-releases.md)).
 - Deployments are skipped until the variable `AZURE_DEPLOY_ENABLED` is `true`.
-- Previews cannot send the form, because the API does not allow their origin.
-- `docs/delivery/` holds what delivering each package needs: forms, instructions, tests, handover, time boxes, open decisions. Hours of each delivery go to the log in `docs/business/pricing-study.md`. No customer data goes there.
+- Previews cannot send the form: the API blocks their origin.
+- `docs/delivery/` holds what delivering each package needs: forms, instructions, tests, handover, time boxes, open decisions. Hours go to `docs/business/pricing-study.md`. No customer data there.
 
 ## Not built yet
 

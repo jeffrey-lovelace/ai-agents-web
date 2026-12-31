@@ -237,3 +237,113 @@ Only prod is indexed: every other build sends `X-Robots-Tag: noindex`. None of t
 5. Google Business Profile: do not create one while the business works only online. Google requires
    ["in-person contact with customers during its stated hours"](https://support.google.com/business/answer/13763036)
    and lists "online-only businesses" as not eligible.
+
+## 8. Customer agents
+
+The agent service ([ADR 13](adr/0013-customer-enquiry-agents.md)) is off: `agentsStage` in `infra/dev.bicepparam` and
+`infra/prod.bicepparam`. Merging it created nothing.
+
+### 8.1 Price a month when it is on
+
+| | dev | prod | Source |
+| --- | --- | --- | --- |
+| Compute: a second app on the plan there is | 0 (F1) | 0 more (the B1 is paid already, about 17.4 USD) | [App Service](https://azure.microsoft.com/pricing/details/app-service/linux/) |
+| Storage: a few MB, two or three writes a message | under 0.05 USD | under 0.05 USD | [Table Storage](https://azure.microsoft.com/pricing/details/storage/tables/) |
+| Vault: one read a key at each start, 0.03 USD for 10,000 | under 0.01 USD | under 0.01 USD | [Key Vault](https://azure.microsoft.com/pricing/details/key-vault/) |
+| Audit log: capped at 0.1 GB a day; the first 5 GB a month are free | 0 | 0 | [Azure Monitor](https://azure.microsoft.com/pricing/details/monitor/) |
+| **Azure** | **under 0.10 USD** | **under 0.10 USD** | estimate, not measured |
+
+AI is apart, in the OpenAI account of the key: at most 1 USD a day for each agent.
+
+Dev can run it, for short tries. F1 allows
+[10 apps, 60 minutes of processor a day and 1 GB of memory](https://learn.microsoft.com/azure/azure-resource-manager/management/azure-subscription-service-limits#azure-app-service-limits)
+for the whole plan, so the agents can use up the minutes of the dev API, and the app sleeps when idle. Everything goes to
+`chilecentral`, like the API. That the region gives a vault and a log workspace to this subscription is not verified.
+
+### 8.2 Prepare
+
+In Cloud Shell, once for each environment. The deployment identity gets permission to give two more roles, and only to
+change the condition it already has:
+
+```bash
+set +H
+ENV=dev
+for P in KeyVault OperationalInsights ManagedIdentity; do az provider register --namespace "Microsoft.$P" --wait; done
+TABLE_ROLE=0a9a7e1f-b9d0-4cc4-a60d-0319b160aaa3
+NEW_ROLES='2a2b9908-6ea1-4ae2-8e65-a410df84e7d1, 4633458b-17de-408a-b874-0445c86b69e6' # Blob Data Reader, Secrets User
+SCOPE=$(az group show --name "rg-aiagents-$ENV" --query id -o tsv)
+SP_ID=$(az ad sp list --display-name "github-ai-agents-web-$ENV" --query '[0].id' -o tsv)
+az role assignment list --assignee "$SP_ID" --scope "$SCOPE" --role 'Role Based Access Control Administrator' -o json |
+  jq --arg old "$TABLE_ROLE" --arg new "$TABLE_ROLE, $NEW_ROLES" '.[0] | .condition |= gsub($old; $new)' > ~/assignment.json
+jq -r .condition ~/assignment.json # both lists must show the new roles
+az role assignment update --role-assignment ~/assignment.json
+```
+
+Then change `agentsStage` to `'prepared'` in the file of the environment, in a pull request. To see what it would create before
+merging, without changing anything, run this in a clone of the branch (it also lists the contact notice as off, because the
+address is a secret of GitHub):
+
+```bash
+az deployment group what-if --resource-group "rg-aiagents-$ENV" --parameters "infra/$ENV.bicepparam"
+```
+
+### 8.3 Load the keys and an agent
+
+After that deployment. The keys are typed in Cloud Shell, which does not show or save them. Never send one in a chat, an
+email or a file. For our own test key, use an OpenAI project of its own with a
+[hard limit](https://developers.openai.com/api/docs/guides/spend-limits) of 5 USD.
+
+```bash
+GROUP="rg-aiagents-$ENV"
+VAULT=$(az keyvault list --resource-group "$GROUP" --query '[0].name' -o tsv)
+ACCOUNT=$(az storage account list --resource-group "$GROUP" --query "[?starts_with(name, 'stagents')].name | [0]" -o tsv)
+ME=$(az ad signed-in-user show --query id -o tsv)
+az role assignment create --assignee "$ME" --role 'Key Vault Secrets Officer' --scope "$(az keyvault show --name "$VAULT" --query id -o tsv)"
+az role assignment create --assignee "$ME" --role 'Storage Blob Data Contributor' --scope "$(az storage account show --name "$ACCOUNT" --query id -o tsv)"
+# Wait a few minutes: a new role takes time. Then, once for each environment:
+az keyvault secret set --vault-name "$VAULT" --name signing-key --value "$(openssl rand -base64 32)" --output none
+```
+
+For each agent, on your computer run `new-agent` (see `AGENTS.md`), keep the password it shows, and fill in the two files.
+Upload the folder to Cloud Shell, or run this on the computer after `az login`:
+
+```bash
+NAME='<folder of the agent>'
+AGENT_ID=$(jq -r .id "$NAME/agent.json")
+az storage blob upload-batch --auth-mode login --account-name "$ACCOUNT" --destination agents \
+  --destination-path "$NAME" --source "$NAME" --overwrite
+read -rsp 'OpenAI key: ' KEY && echo
+az keyvault secret set --vault-name "$VAULT" --name "provider-key-$AGENT_ID" --value "$KEY" --output none
+unset KEY
+```
+
+### 8.4 Turn on
+
+1. Publish the privacy text first, and add its address to the file of the environment for each language that has
+   agents. Without it the app starts, but serves no agent of that language:
+   `param agentsPrivacyUrls = { es: 'https://<site>/privacidad' }`
+2. Change `agentsStage` to `'on'` in a pull request. The deployment ends with a test of the agent app. If it fails, the
+   website is already deployed: the reason is in the log below.
+3. Open `/test/<agent id>` on the address of the app `app-agents-...`, type the password and try it.
+
+Agents and keys are read when the app starts, so restart it after a change. The log says which agents were
+rejected and why:
+
+```bash
+APP=$(az webapp list --resource-group "$GROUP" --query "[?starts_with(name, 'app-agents')].name | [0]" -o tsv)
+az webapp log config --resource-group "$GROUP" --name "$APP" --docker-container-logging filesystem --output none
+az webapp restart --resource-group "$GROUP" --name "$APP"
+az webapp log tail --resource-group "$GROUP" --name "$APP"
+```
+
+### 8.5 Turn off
+
+At once: `az webapp stop --resource-group "$GROUP" --name "$APP"`. A later deployment might start it, so to take it away:
+
+1. Change `agentsStage` to `'prepared'` or `'off'` in a pull request, or the next deployment creates the app again.
+2. A deployment never deletes, so delete the app by hand. Keep the option, which protects the plan of the website:
+   `az webapp delete --resource-group "$GROUP" --name "$APP" --keep-empty-plan`
+3. Revoke the test key in OpenAI. That stops it at once, wherever it is stored.
+
+The storage and the vault stay and cost cents. If you delete the vault, Azure keeps it for 90 days and nobody can shorten that:
+its name stays taken, so recover it (`az keyvault recover --name "$VAULT"`) before turning the agents on again.
