@@ -1,8 +1,13 @@
 using System.Net;
 using AiAgentsWeb.Agents.Agents;
+using AiAgentsWeb.Agents.Configuration;
+using AiAgentsWeb.Agents.Models;
 using AiAgentsWeb.Agents.TestPage;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.Extensions.Hosting.Internal;
+using Microsoft.Extensions.Logging.Abstractions;
+using Microsoft.Extensions.Options;
 
 namespace AiAgentsWeb.Agents.Tests;
 
@@ -48,12 +53,10 @@ public sealed class AgentCatalogTests : IDisposable
     public async Task New_agent_starts_from_the_example_with_a_password_that_is_not_written()
     {
         using var output = new StringWriter();
-        var command = new NewAgentCommand(Microsoft.Extensions.Options.Options.Create(
-            new Configuration.AgentsOptions { Folder = _app.Folder }));
+        var command = new NewAgentCommand(Options.Create(new AgentsOptions { Folder = _app.Folder }));
 
         Assert.Equal(0, command.Run("example", output));
         Assert.Equal(1, command.Run("example", output));
-        Assert.Equal(1, command.Run("../outside", output));
 
         var lines = output.ToString().Split(Environment.NewLine);
         var path = lines[1].Split(' ')[^1];
@@ -69,13 +72,95 @@ public sealed class AgentCatalogTests : IDisposable
     }
 
     [Fact]
-    public void App_does_not_start_outside_development()
+    public void App_does_not_start_outside_development() =>
+        Assert.Contains("only in Development", StartFailure("Production", ("Agents:TrustedProxies:0", "10.0.0.0/8")), StringComparison.Ordinal);
+
+    [Fact]
+    public void App_outside_development_needs_its_proxy() =>
+        Assert.Contains("Agents:TrustedProxies is required", StartFailure("Production"), StringComparison.Ordinal);
+
+    [Fact]
+    public void Switch_that_trusts_any_proxy_is_refused() =>
+        Assert.Contains("Agents:TrustedProxies instead", StartFailure("Development", ("ForwardedHeaders_Enabled", "true")), StringComparison.Ordinal);
+
+    [Theory]
+    [InlineData("Production", null, false)]
+    [InlineData("Production", "https://example.com/privacidad", true)]
+    [InlineData("Development", null, true)]
+    public async Task Agent_needs_the_privacy_text_outside_development(string environment, string? privacyUrl, bool isServed)
     {
-        using var production = _app.WithWebHostBuilder(builder => builder.UseEnvironment("Production"));
+        _app.With(_valid);
+        var options = Options.Create(new AgentsOptions
+        {
+            Folder = _app.Folder,
+            PrivacyUrls = privacyUrl is null ? [] : new Dictionary<string, Uri> { ["es"] = new(privacyUrl) },
+        });
+        using var catalog = new AgentCatalog(
+            new FolderAgentSource(options),
+            options,
+            Options.Create(new OpenAiOptions()),
+            new HostingEnvironment { EnvironmentName = environment },
+            NullLogger<AgentCatalog>.Instance);
 
-        var exception = Assert.Throws<InvalidOperationException>(() => production.CreateClient());
+        await catalog.StartAsync(CancellationToken);
 
-        Assert.Contains("only in Development", exception.Message, StringComparison.Ordinal);
+        Assert.Equal(isServed, catalog.Find(_valid.Id) is not null);
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("..")]
+    [InlineData(".")]
+    [InlineData("../outside")]
+    [InlineData("a/b")]
+    [InlineData("a\\b")]
+    [InlineData("/tmp/a")]
+    [InlineData("--Agents:Folder=x")]
+    public void New_agent_needs_a_plain_name(string? name)
+    {
+        using var output = new StringWriter();
+
+        Assert.Equal(1, new NewAgentCommand(Options.Create(new AgentsOptions { Folder = _app.Folder })).Run(name, output));
+
+        Assert.StartsWith("Usage", output.ToString(), StringComparison.Ordinal);
+        Assert.Empty(Directory.EnumerateFileSystemEntries(_app.Folder));
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void New_agent_is_never_made_inside_a_repository(bool isWorktree)
+    {
+        var git = Path.Combine(_app.Folder, ".git");
+        if (isWorktree)
+        {
+            File.WriteAllText(git, "gitdir: elsewhere");
+        }
+        else
+        {
+            Directory.CreateDirectory(git);
+        }
+
+        var inside = Path.Combine(_app.Folder, "deep", "agents");
+        using var output = new StringWriter();
+
+        Assert.Equal(1, new NewAgentCommand(Options.Create(new AgentsOptions { Folder = inside })).Run("example", output));
+
+        Assert.Contains("inside a Git repository", output.ToString(), StringComparison.Ordinal);
+        Assert.False(Directory.Exists(inside));
+    }
+
+    private string StartFailure(string environment, params (string Name, string Value)[] settings)
+    {
+        using var app = _app.WithWebHostBuilder(builder =>
+        {
+            builder.UseEnvironment(environment);
+            foreach (var (name, value) in settings)
+            {
+                builder.UseSetting(name, value);
+            }
+        });
+        return Assert.Throws<InvalidOperationException>(() => app.CreateClient()).Message;
     }
 
     private static async Task<HttpStatusCode> StatusOfAsync(HttpClient client, TestAgent agent)

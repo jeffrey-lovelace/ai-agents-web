@@ -17,8 +17,6 @@ public sealed record ChatRequestBody : IValidatableObject
     [Required, Length(1, (MaxVisitorMessages * 2) + 1)]
     public IReadOnlyList<ChatMessage>? Messages { get; init; }
 
-    public int VisitorMessageCount => (Messages!.Count + 1) / 2;
-
     public bool StartsConversation => Messages!.Count == 1;
 
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)

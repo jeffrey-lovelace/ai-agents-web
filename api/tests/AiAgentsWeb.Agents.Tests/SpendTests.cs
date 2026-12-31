@@ -137,7 +137,16 @@ public sealed class SpendTests : IDisposable
     }
 
     [Fact]
-    public void Writing_to_the_cache_is_the_dearest_input()
+    public void Worst_cost_takes_the_dearer_of_input_and_cache_write()
+    {
+        var prices = new TokenPrices(Input: 0.10m, CachedInput: 0.01m, CacheWrite: 0.125m, Output: 0.50m);
+
+        Assert.Equal(12_700, prices.WorstCostMicroUsd(100_000, 400));
+        Assert.Equal(20_200, (prices with { Input = 0.20m }).WorstCostMicroUsd(100_000, 400));
+    }
+
+    [Fact]
+    public void Writing_to_the_cache_has_its_own_price()
     {
         var prices = new TokenPrices(Input: 0.10m, CachedInput: 0.01m, CacheWrite: 0.125m, Output: 0.50m);
 

@@ -29,6 +29,7 @@ if (args is [NewAgentCommand.Name, ..])
     return app.Services.GetRequiredService<NewAgentCommand>().Run(args.ElementAtOrDefault(1), Console.Out);
 }
 
+app.UseTrustedProxies();
 app.UseSecurityHeaders();
 app.UseExceptionHandler();
 app.UseStatusCodePages();

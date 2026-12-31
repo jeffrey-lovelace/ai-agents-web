@@ -1,4 +1,5 @@
 using AiAgentsWeb.AgentCore;
+using AiAgentsWeb.Agents.Chat;
 using AiAgentsWeb.Agents.Configuration;
 using AiAgentsWeb.Agents.Models;
 using AiAgentsWeb.Agents.TestPage;
@@ -11,6 +12,7 @@ public sealed partial class AgentCatalog(
     IAgentSource source,
     IOptions<AgentsOptions> options,
     IOptions<OpenAiOptions> openAi,
+    IHostEnvironment environment,
     ILogger<AgentCatalog> logger) : IHostedService, IDisposable
 {
     private readonly Dictionary<AgentId, AgentContext> _agents = [];
@@ -52,11 +54,19 @@ public sealed partial class AgentCatalog(
         }
 
         var limits = options.Value;
+        var privacyUrl = limits.PrivacyUrls.GetValueOrDefault(definition.Configuration.Language!);
+        if (privacyUrl is null && !environment.IsDevelopment())
+        {
+            throw new InvalidAgentException("Agents:PrivacyUrls has no address for its language.");
+        }
+
         _agents.Add(definition.Id, new AgentContext(
             definition,
             openAi.Value.ApiKey,
+            privacyUrl,
             new InMemorySpendLedger(),
             new VisitorAllowance(limits.VisitorConversationsPerDay, limits.VisitorMessagesPerDay),
+            new ConversationAllowance(TimeSpan.FromMinutes(limits.ConversationMinutes)),
             new PasswordAttempts()));
     }
 

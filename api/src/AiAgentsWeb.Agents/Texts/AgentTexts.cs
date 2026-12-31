@@ -16,6 +16,7 @@ public sealed record AgentTexts
 
     public required string PasswordWrong { get; init; }
 
+    /// <summary>With the minutes to wait in place of {0}.</summary>
     public required string PasswordTooMany { get; init; }
 
     public required string TestLabel { get; init; }
@@ -23,6 +24,10 @@ public sealed record AgentTexts
     public required string Title { get; init; }
 
     public required string Notice { get; init; }
+
+    public required string PrivacyLink { get; init; }
+
+    public required string PrivacyMissing { get; init; }
 
     public required string MessagesLabel { get; init; }
 
@@ -88,10 +93,12 @@ public sealed record AgentTexts
             PasswordLabel = "Contraseña",
             PasswordButton = "Entrar",
             PasswordWrong = "La contraseña no es correcta.",
-            PasswordTooMany = "Demasiados intentos. Espera unos minutos y vuelve a probar.",
+            PasswordTooMany = "Demasiados intentos. Hasta que pase la espera no se acepta ninguna contraseña, tampoco la correcta. Tiempo de espera: {0} min.",
             TestLabel = "Página de prueba",
             Title = $"{agent.AgentName}, asistente de {agent.BusinessName}",
             Notice = "Soy un asistente automático, no una persona. Las respuestas las genera OpenAI, que recibe lo que escribes. No escribas datos personales.",
+            PrivacyLink = "Cómo usamos tus datos (se abre en otra pestaña)",
+            PrivacyMissing = "El texto de privacidad todavía no está publicado.",
             MessagesLabel = "Conversación",
             VisitorName = "Tú",
             AgentName = agent.AgentName!,
@@ -121,10 +128,12 @@ public sealed record AgentTexts
             PasswordLabel = "Password",
             PasswordButton = "Enter",
             PasswordWrong = "The password is not correct.",
-            PasswordTooMany = "Too many attempts. Wait a few minutes and try again.",
+            PasswordTooMany = "Too many attempts. Until the wait is over no password is accepted, not even the correct one. Time to wait: {0} min.",
             TestLabel = "Test page",
             Title = $"{agent.AgentName}, assistant of {agent.BusinessName}",
             Notice = "I am an automatic assistant, not a person. OpenAI writes the answers and receives what you type. Do not type personal data.",
+            PrivacyLink = "How we use your data (opens in a new tab)",
+            PrivacyMissing = "The privacy text is not published yet.",
             MessagesLabel = "Conversation",
             VisitorName = "You",
             AgentName = agent.AgentName!,
@@ -154,10 +163,12 @@ public sealed record AgentTexts
             PasswordLabel = "Senha",
             PasswordButton = "Entrar",
             PasswordWrong = "A senha não está correta.",
-            PasswordTooMany = "Muitas tentativas. Espere alguns minutos e tente de novo.",
+            PasswordTooMany = "Muitas tentativas. Até terminar a espera nenhuma senha é aceita, nem a correta. Tempo de espera: {0} min.",
             TestLabel = "Página de teste",
             Title = $"{agent.AgentName}, assistente de {agent.BusinessName}",
             Notice = "Sou um assistente automático, não uma pessoa. As respostas são geradas pela OpenAI, que recebe o que você escreve. Não escreva dados pessoais.",
+            PrivacyLink = "Como usamos seus dados (abre em outra aba)",
+            PrivacyMissing = "O texto de privacidade ainda não foi publicado.",
             MessagesLabel = "Conversa",
             VisitorName = "Você",
             AgentName = agent.AgentName!,

@@ -1,14 +1,26 @@
 using System.ComponentModel.DataAnnotations;
+using System.Net;
 
 namespace AiAgentsWeb.Agents.Configuration;
 
 /// <summary>Where the agents are and the limits each of them has (ADR 13).</summary>
-public sealed class AgentsOptions
+public sealed class AgentsOptions : IValidatableObject
 {
     public const string SectionName = "Agents";
 
     [Required(ErrorMessage = "Set Agents:Folder to a folder outside the repository.")]
     public string Folder { get; init; } = "";
+
+    /// <summary>
+    /// Address of the privacy text in each language an agent uses. Empty until that text is published, and then no
+    /// agent is served outside Development.
+    /// </summary>
+    public IReadOnlyDictionary<string, Uri> PrivacyUrls { get; init; } = new Dictionary<string, Uri>();
+
+    /// <summary>
+    /// Networks of the proxy in front of the app, such as 10.0.0.0/8. Only their forwarded headers are believed.
+    /// </summary>
+    public IReadOnlyList<string> TrustedProxies { get; init; } = [];
 
     [Range(typeof(decimal), "0", "100")]
     public decimal DailyLimitUsd { get; init; } = 1m;
@@ -28,4 +40,17 @@ public sealed class AgentsOptions
 
     [Range(1, 10_000)]
     public int VisitorMessagesPerDay { get; init; } = 200;
+
+    public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
+    {
+        if (PrivacyUrls.Values.Any(url => !url.IsAbsoluteUri || url.Scheme != Uri.UriSchemeHttps))
+        {
+            yield return new ValidationResult("Each address in Agents:PrivacyUrls starts with https://.");
+        }
+
+        if (TrustedProxies.Any(network => !IPNetwork.TryParse(network, out _)))
+        {
+            yield return new ValidationResult("Each network in Agents:TrustedProxies looks like 10.0.0.0/8.");
+        }
+    }
 }

@@ -1,9 +1,11 @@
+using System.Net;
 using System.Net.Http.Json;
 using AiAgentsWeb.AgentCore;
 using AiAgentsWeb.Agents.Agents;
 using AiAgentsWeb.Agents.Chat;
 using AiAgentsWeb.Agents.TestPage;
 using AiAgentsWeb.Api.Tests.Demo;
+using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
@@ -16,6 +18,9 @@ namespace AiAgentsWeb.Agents.Tests;
 internal sealed class AgentsApp : WebApplicationFactory<Program>
 {
     public const string ProviderKey = "sk-marker-5f1d2c";
+
+    /// <summary>Where the requests seem to come from.</summary>
+    public IPAddress RemoteAddress { get; set; } = IPAddress.Loopback;
 
     private readonly Dictionary<string, string> _settings = new() { ["OpenAi:ApiKey"] = ProviderKey };
 
@@ -97,6 +102,7 @@ internal sealed class AgentsApp : WebApplicationFactory<Program>
         builder.ConfigureTestServices(services =>
         {
             services.AddSingleton<TimeProvider>(Clock);
+            services.AddSingleton<IStartupFilter>(new RemoteAddressFilter(this));
             services.ConfigureHttpClientDefaults(client => client.ConfigurePrimaryHttpMessageHandler(() => OpenAi));
         });
     }
@@ -109,6 +115,19 @@ internal sealed class AgentsApp : WebApplicationFactory<Program>
             Directory.Delete(Folder, recursive: true);
         }
     }
+}
+
+internal sealed class RemoteAddressFilter(AgentsApp agents) : IStartupFilter
+{
+    public Action<IApplicationBuilder> Configure(Action<IApplicationBuilder> next) => app =>
+    {
+        app.Use((context, following) =>
+        {
+            context.Connection.RemoteIpAddress = agents.RemoteAddress;
+            return following(context);
+        });
+        next(app);
+    };
 }
 
 internal sealed class TestClock : TimeProvider

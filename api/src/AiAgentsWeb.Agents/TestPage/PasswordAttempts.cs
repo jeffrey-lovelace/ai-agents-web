@@ -14,9 +14,10 @@ public sealed class PasswordAttempts : IDisposable
             _ => new FixedWindowRateLimiterOptions { PermitLimit = Limit, Window = Window }));
 
     /// <summary>Takes an attempt before the password is checked, so attempts at the same time count too.</summary>
-    public bool TryTake(string visitor)
+    public bool TryTake(string visitor, out TimeSpan wait)
     {
         using var attempt = _attempts.AttemptAcquire(visitor);
+        wait = attempt.TryGetMetadata(MetadataName.RetryAfter, out var retryAfter) ? retryAfter : TimeSpan.Zero;
         return attempt.IsAcquired;
     }
 

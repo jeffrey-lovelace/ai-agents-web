@@ -25,7 +25,8 @@ public sealed class TestPageSession(Signer signer, TimeProvider timeProvider)
             IsEssential = true,
             Path = TestPageEndpoints.PathOf(agent.Id),
             SameSite = SameSiteMode.Strict,
-            Secure = httpContext.Request.IsHttps,
+            // Browsers may refuse a secure cookie on http://localhost, the only address allowed without HTTPS.
+            Secure = httpContext.Request.IsHttps || httpContext.Request.Host.Host != "localhost",
         });
     }
 

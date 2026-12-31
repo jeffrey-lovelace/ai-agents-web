@@ -31,7 +31,7 @@ public sealed partial class AgentService(
             return Refuse(agent, untrusted);
         }
 
-        if (request.VisitorMessageCount > ChatRequestBody.MaxVisitorMessages)
+        if (!agent.Conversations.TryTake(request.Conversation?.Id, out var messagesLeft))
         {
             return Refuse(agent, ChatRefusal.ConversationLimit);
         }
@@ -51,7 +51,6 @@ public sealed partial class AgentService(
         }
 
         var answer = result.Answer!;
-        var messagesLeft = ChatRequestBody.MaxVisitorMessages - request.VisitorMessageCount;
         return new ChatOutcome(
             answer.IsFiltered
                 ? new ChatReply(agent.Texts.Filtered, Conversation: null, messagesLeft)
@@ -63,12 +62,9 @@ public sealed partial class AgentService(
     {
         var prices = openAi.Value.Prices;
 
-        // The dearest way to bill the input: all of it written to the provider's cache.
-        var input = prompt.InputTokenUpperBound;
-        var worst = new TokenUsage(input, CachedInputTokens: 0, prompt.MaxOutputTokens, CacheWriteTokens: input);
         return new CallBudget(
             DateOnly.FromDateTime(prompt.Now.UtcDateTime),
-            prices.CostMicroUsd(worst),
+            prices.WorstCostMicroUsd(prompt.InputTokenUpperBound, prompt.MaxOutputTokens),
             (long)(options.Value.DailyLimitUsd * MicroUsdPerUsd),
             TimeSpan.FromSeconds(options.Value.TimeoutSeconds),
             prices.CostMicroUsd);

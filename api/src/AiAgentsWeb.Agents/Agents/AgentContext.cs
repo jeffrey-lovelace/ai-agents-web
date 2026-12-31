@@ -1,4 +1,5 @@
 using AiAgentsWeb.AgentCore;
+using AiAgentsWeb.Agents.Chat;
 using AiAgentsWeb.Agents.TestPage;
 using AiAgentsWeb.Agents.Texts;
 
@@ -11,8 +12,10 @@ namespace AiAgentsWeb.Agents.Agents;
 public sealed class AgentContext(
     AgentDefinition definition,
     string providerKey,
+    Uri? privacyUrl,
     ISpendLedger ledger,
     VisitorAllowance allowance,
+    ConversationAllowance conversations,
     PasswordAttempts passwordAttempts) : IDisposable
 {
     public AgentId Id => Definition.Id;
@@ -24,15 +27,21 @@ public sealed class AgentContext(
     /// <summary>Empty when no key is set and the scripted model answers.</summary>
     public string ProviderKey { get; } = providerKey;
 
+    /// <summary>Null only in Development, while the privacy text is not published.</summary>
+    public Uri? PrivacyUrl { get; } = privacyUrl;
+
     public ISpendLedger Ledger { get; } = ledger;
 
     public VisitorAllowance Allowance { get; } = allowance;
+
+    public ConversationAllowance Conversations { get; } = conversations;
 
     public PasswordAttempts PasswordAttempts { get; } = passwordAttempts;
 
     public void Dispose()
     {
         Allowance.Dispose();
+        Conversations.Dispose();
         PasswordAttempts.Dispose();
     }
 }

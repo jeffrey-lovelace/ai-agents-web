@@ -17,4 +17,8 @@ public sealed record TokenPrices(decimal Input, decimal CachedInput, decimal Cac
             + (usage.OutputTokens * Output);
         return (long)Math.Ceiling(cost);
     }
+
+    /// <summary>The most a call can cost: all its input at the dearest price for tokens that are not cached yet.</summary>
+    public long WorstCostMicroUsd(int inputTokens, int outputTokens) =>
+        (long)Math.Ceiling((inputTokens * Math.Max(Input, CacheWrite)) + (outputTokens * Output));
 }

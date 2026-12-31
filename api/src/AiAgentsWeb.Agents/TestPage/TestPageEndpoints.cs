@@ -1,3 +1,4 @@
+using System.Globalization;
 using AiAgentsWeb.AgentCore;
 using AiAgentsWeb.Agents.Agents;
 using AiAgentsWeb.Agents.Chat;
@@ -46,9 +47,12 @@ public static class TestPageEndpoints
             return TypedResults.StatusCode(StatusCodes.Status415UnsupportedMediaType);
         }
 
-        if (!agent.PasswordAttempts.TryTake(VisitorOf(httpContext)))
+        if (!agent.PasswordAttempts.TryTake(VisitorOf(httpContext), out var wait))
         {
-            return PasswordPageOf(agent, StatusCodes.Status429TooManyRequests, agent.Texts.PasswordTooMany);
+            httpContext.Response.Headers.RetryAfter = Math.Ceiling(wait.TotalSeconds).ToString(CultureInfo.InvariantCulture);
+            var minutes = Math.Ceiling(wait.TotalMinutes);
+            var error = string.Format(CultureInfo.InvariantCulture, agent.Texts.PasswordTooMany, minutes);
+            return PasswordPageOf(agent, StatusCodes.Status429TooManyRequests, error);
         }
 
         var form = await httpContext.Request.ReadFormAsync(cancellationToken);

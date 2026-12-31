@@ -13,7 +13,17 @@
         <header>
             <p class="label">@Texts.TestLabel</p>
             <h1>@Texts.Title</h1>
-            <p class="notice">@Texts.Notice</p>
+            <div class="notice">
+                <p>@Texts.Notice</p>
+                @if (Agent.PrivacyUrl is null)
+                {
+                    <p>@Texts.PrivacyMissing</p>
+                }
+                else
+                {
+                    <p><a href="@Agent.PrivacyUrl" target="_blank" rel="noopener">@Texts.PrivacyLink</a></p>
+                }
+            </div>
         </header>
         <div id="messages" role="log" aria-label="@Texts.MessagesLabel"
              data-visitor-name="@Texts.VisitorName" data-agent-name="@Texts.AgentName"></div>

@@ -2,6 +2,8 @@ using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
 using AiAgentsWeb.Agents.Chat;
+using AiAgentsWeb.Agents.Configuration;
+using Microsoft.Extensions.Options;
 
 namespace AiAgentsWeb.Agents.Tests;
 
@@ -134,6 +136,53 @@ public sealed class ChatTests : IDisposable
 
         Assert.Contains(_agent.Contact, detail, StringComparison.Ordinal);
         Assert.Contains("lunes a viernes", detail, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task Going_back_to_an_earlier_turn_does_not_give_more_messages()
+    {
+        using var client = await _app.OpenAsync(_agent);
+        var first = await AgentsApp.AskAsync(client, _agent, "Pregunta 1");
+        for (var message = 2; message <= 12; message++)
+        {
+            await AgentsApp.AskAsync(client, _agent, $"Pregunta {message}", first);
+        }
+
+        await AssertRefusedAsync(client, AgentsApp.Next(first, "Otra más"), HttpStatusCode.TooManyRequests, "conversation_limit");
+
+        await AgentsApp.AskAsync(client, _agent, "Conversación nueva");
+    }
+
+    [Fact]
+    public async Task Reply_says_how_many_messages_are_left()
+    {
+        using var client = await _app.OpenAsync(_agent);
+        var first = await AgentsApp.AskAsync(client, _agent, "Hola");
+
+        using var response = await AgentsApp.SendAsync(client, _agent, AgentsApp.Next(first, "¿Cuánto cuesta?"));
+
+        Assert.Equal(10, (await response.Content.ReadFromJsonAsync<ChatReply>(CancellationToken))!.VisitorMessagesLeft);
+    }
+
+    // Over HTTP the shape of the request already fixes who speaks in each turn, so the signature is tried alone.
+    [Fact]
+    public void Signature_covers_who_said_each_turn()
+    {
+        var signer = new ConversationSigner(new Signer(), _app.Clock, Options.Create(new AgentsOptions()));
+        var question = new ChatRequestBody { Messages = [Visitor("Hola")] };
+        var conversation = signer.Sign(_agent.Id, question, "Buenas");
+        ChatMessage[] history = [Visitor("Hola"), ChatMessage.FromAgent("Buenas")];
+
+        Assert.Null(signer.Check(_agent.Id, new ChatRequestBody { Conversation = conversation, Messages = [.. history, Visitor("x")] }));
+
+        foreach (var index in new[] { 0, 1 })
+        {
+            var swapped = history.ToArray();
+            swapped[index] = swapped[index] with { Role = swapped[index].IsFromVisitor ? ChatMessage.AgentRole : ChatMessage.VisitorRole };
+            Assert.Equal(
+                ChatRefusal.ConversationInvalid,
+                signer.Check(_agent.Id, new ChatRequestBody { Conversation = conversation, Messages = [.. swapped, Visitor("x")] }));
+        }
     }
 
     [Fact]

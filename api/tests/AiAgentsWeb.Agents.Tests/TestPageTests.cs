@@ -64,7 +64,74 @@ public sealed class TestPageTests : IDisposable
         using var response = await AgentsApp.EnterAsync(client, _agent, _agent.Password);
 
         Assert.Equal(HttpStatusCode.TooManyRequests, response.StatusCode);
-        Assert.DoesNotContain("Taller", await response.Content.ReadAsStringAsync(CancellationToken), StringComparison.Ordinal);
+        var page = WebUtility.HtmlDecode(await response.Content.ReadAsStringAsync(CancellationToken));
+        Assert.Contains("tampoco la correcta. Tiempo de espera: 5 min.", page, StringComparison.Ordinal);
+        Assert.InRange(response.Headers.RetryAfter!.Delta!.Value, TimeSpan.FromMinutes(4), PasswordAttempts.Window);
+        Assert.DoesNotContain("Taller", page, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task Privacy_text_is_linked_before_the_first_message()
+    {
+        _app.Setting("Agents:PrivacyUrls:es", "https://example.com/privacidad");
+        using var client = await _app.OpenAsync(_agent);
+
+        var page = await client.GetStringAsync(Page, CancellationToken);
+
+        Assert.Contains("href=\"https://example.com/privacidad\"", page, StringComparison.Ordinal);
+        Assert.True(page.IndexOf("example.com/privacidad", StringComparison.Ordinal) < page.IndexOf("id=\"message\"", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public async Task Page_says_when_the_privacy_text_is_not_published()
+    {
+        using var client = await _app.OpenAsync(_agent);
+
+        var page = WebUtility.HtmlDecode(await client.GetStringAsync(Page, CancellationToken));
+
+        Assert.Contains("El texto de privacidad todavía no está publicado.", page, StringComparison.Ordinal);
+        Assert.DoesNotContain("<a ", page, StringComparison.Ordinal);
+    }
+
+    [Theory]
+    [InlineData("http://localhost", false)]
+    [InlineData("https://localhost", true)]
+    [InlineData("http://agents.example.com", true)]
+    public async Task Cookie_is_secure_except_on_plain_localhost(string origin, bool isSecure)
+    {
+        _app.Setting("AllowedHosts", "*");
+        using var client = _app.CreateClient(new() { BaseAddress = new Uri(origin), HandleCookies = false, AllowAutoRedirect = false });
+
+        using var response = await AgentsApp.EnterAsync(client, _agent, _agent.Password);
+
+        var cookie = Assert.Single(response.Headers.GetValues("Set-Cookie"));
+        Assert.Equal(isSecure, cookie.Contains("; secure", StringComparison.Ordinal));
+    }
+
+    [Theory]
+    [InlineData("10.0.0.0/8", "10.1.2.3", HttpStatusCode.Forbidden)]
+    [InlineData("10.0.0.0/8", "203.0.113.9", HttpStatusCode.TooManyRequests)]
+    [InlineData(null, "127.0.0.1", HttpStatusCode.TooManyRequests)]
+    public async Task Forwarded_address_counts_only_from_the_configured_proxy(string? proxies, string remote, HttpStatusCode afterLimit)
+    {
+        if (proxies is not null)
+        {
+            _app.Setting("Agents:TrustedProxies:0", proxies);
+        }
+
+        _app.RemoteAddress = IPAddress.Parse(remote);
+        using var client = _app.CreateClient();
+
+        var last = HttpStatusCode.OK;
+        for (var attempt = 0; attempt <= PasswordAttempts.Limit; attempt++)
+        {
+            client.DefaultRequestHeaders.Remove("X-Forwarded-For");
+            client.DefaultRequestHeaders.Add("X-Forwarded-For", $"198.51.100.{attempt}");
+            using var response = await AgentsApp.EnterAsync(client, _agent, "wrong");
+            last = response.StatusCode;
+        }
+
+        Assert.Equal(afterLimit, last);
     }
 
     [Theory]
