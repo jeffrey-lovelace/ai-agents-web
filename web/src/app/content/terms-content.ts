@@ -5,6 +5,7 @@ export const TERMS_TEXTS = {
     text: $localize`[[Por completar: nombre legal del vendedor, dirección, país, número de identificación tributaria y correo de contacto.]]`,
   },
   reminder: $localize`Si falta el formulario, te enviamos un recordatorio al tercer día.`,
+  unpaid: $localize`Si no pagas la segunda mitad, el agente no se activa y la primera mitad no se devuelve.`,
   testing: $localize`Prueba y cambios`,
   pending: {
     heading: $localize`Pendiente de revisión legal`,

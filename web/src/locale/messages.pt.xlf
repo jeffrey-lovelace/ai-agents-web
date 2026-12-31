@@ -144,6 +144,12 @@
         <target>Como peço ajuda com o meu agente?</target>
       </segment>
     </unit>
+    <unit id="133799058108057396">
+      <segment state="translated">
+        <source>[[Propuesta por decidir: borramos tu mensaje del formulario 12 meses después de recibirlo.]]</source>
+        <target>[[Proposta a decidir: apagamos sua mensagem do formulário 12 meses depois de recebê-la.]]</target>
+      </segment>
+    </unit>
     <unit id="1352585648271106803">
       <segment state="translated">
         <source>Hoy no tenemos un paquete para esto</source>
@@ -1572,6 +1578,12 @@
         <target>Preço a definir</target>
       </segment>
     </unit>
+    <unit id="6248082066036227073">
+      <segment state="translated">
+        <source>Escríbenos con el formulario de contacto, con el correo por el que preguntas: elige cualquier motivo y di si quieres ver, corregir o borrar tus datos. El formulario no comprueba el correo, así que primero respondemos a esa dirección para confirmar que el pedido es tuyo. Ese pedido también se guarda como un mensaje.</source>
+        <target>Escreva pelo formulário de contato, com o e-mail sobre o qual pergunta: escolha qualquer motivo e diga se quer ver, corrigir ou apagar seus dados. O formulário não verifica o e-mail, então primeiro respondemos a esse endereço para confirmar que o pedido é seu. Esse pedido também é guardado como uma mensagem.</target>
+      </segment>
+    </unit>
     <unit id="6258081904175330893">
       <segment state="translated">
         <source>Te decimos por escrito qué paquete te sirve y cuánto cuesta.</source>
@@ -1708,6 +1720,12 @@
       <segment state="translated">
         <source>El soporte se paga por mes adelantado y no es reembolsable. El mes ya pagado corre hasta su fin, y ahí el agente deja de funcionar. Te confirmamos la fecha por correo.</source>
         <target>O suporte é pago por mês adiantado e não é reembolsável. O mês já pago vai até o fim, e então o agente deixa de funcionar. Confirmamos a data por e-mail.</target>
+      </segment>
+    </unit>
+    <unit id="6572531363584899862">
+      <segment state="translated">
+        <source>Si no pagas la segunda mitad, el agente no se activa y la primera mitad no se devuelve.</source>
+        <target>Se você não pagar a segunda metade, o agente não é ativado e a primeira metade não é devolvida.</target>
       </segment>
     </unit>
     <unit id="65806099342243534">
@@ -2334,12 +2352,6 @@
         <target>O que muda o valor</target>
       </segment>
     </unit>
-    <unit id="8755159944644827724">
-      <segment state="translated">
-        <source>Escríbenos con el formulario de contacto, desde el correo por el que preguntas: elige cualquier motivo y di si quieres ver, corregir o borrar tus datos. Ese pedido también se guarda como un mensaje.</source>
-        <target>Escreva pelo formulário de contato, com o e-mail sobre o qual pergunta: escolha qualquer motivo e diga se quer ver, corrigir ou apagar seus dados. Esse pedido também é guardado como uma mensagem.</target>
-      </segment>
-    </unit>
     <unit id="8757536177028910400">
       <segment state="translated">
         <source>Cuántas respuestas envía el agente cada mes.</source>
@@ -2392,12 +2404,6 @@
       <segment state="translated">
         <source>Cómo decidimos</source>
         <target>Como decidimos</target>
-      </segment>
-    </unit>
-    <unit id="8858942893910784842">
-      <segment state="translated">
-        <source>[[Propuesta por decidir: conservamos tu mensaje 12 meses, o mientras seas cliente.]]</source>
-        <target>[[Proposta a decidir: guardamos sua mensagem por 12 meses, ou enquanto você for cliente.]]</target>
       </segment>
     </unit>
     <unit id="8871734164121549542">

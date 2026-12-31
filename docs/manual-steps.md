@@ -200,8 +200,10 @@ The owner decides and fills in:
 
 - Legal name, address, country, tax number and contact email of who sells and answers for the data.
 - The mail provider used to answer requests, and where it keeps them.
-- How long contact requests are kept. Proposal: 12 months, or while the person is a customer. Nothing deletes
-  them today: it needs a routine by hand or code.
+- How long contact requests are kept. Proposal: 12 months from reception. Nothing is deleted until you set
+  `param contactRetentionMonths` in `infra/prod.bicepparam`; then the API deletes older ones daily. State the
+  same number, in months and digits, on the privacy page: the prod check compares them. Deletion cannot be undone.
+- What you keep about customers outside the form (your mail), and for how long.
 - Who answers access and deletion requests, and in how long. Whether the form gets a "privacy" reason.
 
 A lawyer adds or checks:
@@ -211,6 +213,13 @@ A lawyer adds or checks:
 - Taxes and invoices.
 - Legal basis, visitors' rights, international transfers (Chile, United States), minors, policy changes.
 - Data processing for customers' own end users, above all clinics.
+
+### An urgent fix while the pages are drafts
+
+Do not merge a release of `develop` into `main`: the deployment would stop, and `main` would keep the check.
+Production does not serve this site yet. A fix merged to `develop` reaches dev as always. For what prod does
+serve, use the [urgent fix path](contributing.md#release-to-production): branch from `main`, which does not have
+the check, and bring the commit to `develop` afterwards.
 
 ## 6. Live demo agent
 

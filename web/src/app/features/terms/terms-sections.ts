@@ -25,7 +25,7 @@ export function termsSections(packages: readonly PackageView[]): LegalSection[] 
     {
       heading: texts.terms.paymentsLabel,
       paragraphs: [texts.payment],
-      lists: [{ items: [...texts.terms.payments, TERMS_TEXTS.reminder] }],
+      lists: [{ items: [...texts.terms.payments, TERMS_TEXTS.unpaid, TERMS_TEXTS.reminder] }],
     },
     {
       heading: TERMS_TEXTS.testing,

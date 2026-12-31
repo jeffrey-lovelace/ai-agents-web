@@ -12,7 +12,7 @@ flowchart LR
   api -- managed identity --> ai[Foundry in eastus2: gpt-5.4-mini]
 ```
 
-The browser calls the API on another origin: the site CSP (`connect-src`) and the API CORS settings must allow it.
+The API is another origin: the site CSP (`connect-src`) and API CORS must allow it.
 
 ## Web (`web/`)
 
@@ -40,9 +40,9 @@ The browser calls the API on another origin: the site CSP (`connect-src`) and th
   ones. The prod deployment adds `--release`, which also fails on translations nobody reviewed.
 - `SiteLocationStrategy` drops the trailing slash the router adds to the home under `<base href="/en/">`, so it
   is `/en`, not `/en/`.
-- Legal pages: drafts (`DRAFT_PAGES`).
+- Legal pages: `DRAFT_PAGES`.
 - `/que-automatizar` judges a task with fixed rules in the browser, and leaves a message for the contact form in
-  `ContactDraftStore`, in memory.
+  `ContactDraftStore`.
 - One build for every environment. `configure-deployment.mjs` writes the API origin in
   `app-config.json` and the CSP, and the site origin in pages, sitemap and `robots.txt`.
   Only `prod` drops `noindex`. JSON-LD: `core/seo/`.
@@ -62,6 +62,7 @@ The browser calls the API on another origin: the site CSP (`connect-src`) and th
   per IP in memory, `DemoSpend` daily limit (reserve what the call can cost, settle after), model. Prices, limits and timeout in `Demo` settings; the clinic and
   rules in `DemoClinicInstructions` (raise its `Version`). Development uses `ScriptedDemoChatClient`, no Azure.
 - Order: CORS, rate limit per IP (5 every 10 minutes), validation, `ISpamRule` checks, store.
+- `ContactStorage:RetentionMonths` (unset): daily deletion.
 - `POST /api/funnel`: closed lists only ([ADR 9](../adr/0009-anonymous-funnel-counters.md)).
 - A message needs a `ContactReason`. Older rows have `Phone`, date and time.
 - `language` is `es`, `en` or `pt`, exactly, and `ContactApi` takes it from the build. It is stored in `Language`,
@@ -92,4 +93,4 @@ The browser calls the API on another origin: the site CSP (`connect-src`) and th
 
 ## Not built yet
 
-Payments, custom domain, monitoring.
+Payments, domain, monitoring.

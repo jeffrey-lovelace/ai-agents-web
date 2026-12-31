@@ -32,11 +32,13 @@ public static class ContactServiceCollectionExtensions
         var options = configuration.GetSection(ContactStorageOptions.SectionName).Get<ContactStorageOptions>()
             ?? new ContactStorageOptions();
 
+        services.AddContactRetention(options.RetentionMonths);
+
         if (options.TableServiceUri is { } tableServiceUri)
         {
             return services
                 .AddSingleton(new TableClient(tableServiceUri, options.TableName, new DefaultAzureCredential()))
-                .AddSingleton<IContactSubmissionStore, TableContactSubmissionStore>();
+                .AddContactStore<TableContactSubmissionStore>();
         }
 
         if (!environment.IsDevelopment())
@@ -46,6 +48,30 @@ public static class ContactServiceCollectionExtensions
                 $"{ContactStorageOptions.SectionName}:{nameof(ContactStorageOptions.TableServiceUri)} is required outside Development.");
         }
 
-        return services.AddSingleton<IContactSubmissionStore, InMemoryContactSubmissionStore>();
+        return services.AddContactStore<InMemoryContactSubmissionStore>();
+    }
+
+    private static IServiceCollection AddContactStore<TStore>(this IServiceCollection services)
+        where TStore : class, IContactSubmissionStore, IExpiringContactStore =>
+        services
+            .AddSingleton<TStore>()
+            .AddSingleton<IContactSubmissionStore>(provider => provider.GetRequiredService<TStore>())
+            .AddSingleton<IExpiringContactStore>(provider => provider.GetRequiredService<TStore>());
+
+    private static void AddContactRetention(this IServiceCollection services, int? retentionMonths)
+    {
+        if (retentionMonths is not { } months)
+        {
+            return;
+        }
+
+        if (months < 1)
+        {
+            // Zero or less would delete every request.
+            throw new InvalidOperationException(
+                $"{ContactStorageOptions.SectionName}:{nameof(ContactStorageOptions.RetentionMonths)} must be 1 or more.");
+        }
+
+        services.AddHostedService(provider => ActivatorUtilities.CreateInstance<ContactRetentionWorker>(provider, months));
     }
 }

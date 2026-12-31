@@ -48,5 +48,6 @@ describe('Legal pages', () => {
       expect(text).toContain(`USD${price}`);
     }
     expect(text).toContain('Lospagosnosonreembolsables');
+    expect(text).toContain('Sinopagaslasegundamitad');
   });
 });

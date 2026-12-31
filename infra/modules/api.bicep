@@ -8,6 +8,9 @@ param tableServiceUri string
 param tableName string
 param allowedOrigins string[]
 
+@description('Months a contact request is kept. 0 deletes nothing.')
+param contactRetentionMonths int
+
 @description('Where the demo agent model is, and how much it may spend a day.')
 param demo {
   endpoint: string
@@ -18,6 +21,15 @@ param demo {
 
 // Built-in role: Storage Table Data Contributor.
 var tableDataContributorRoleId = '0a9a7e1f-b9d0-4cc4-a60d-0319b160aaa3'
+
+var retentionSettings = contactRetentionMonths > 0
+  ? [
+      {
+        name: 'ContactStorage__RetentionMonths'
+        value: string(contactRetentionMonths)
+      }
+    ]
+  : []
 
 var corsSettings = [
   for (origin, index) in allowedOrigins: {
@@ -94,7 +106,8 @@ resource app 'Microsoft.Web/sites@2024-04-01' = {
             value: demo.dailyLimitUsd
           }
         ],
-        corsSettings
+        corsSettings,
+        retentionSettings
       )
     }
   }

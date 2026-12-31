@@ -28,7 +28,7 @@ export const PRIVACY_SECTIONS: readonly LegalSection[] = [
   {
     heading: $localize`Cuánto tiempo los guardamos`,
     paragraphs: [
-      $localize`[[Propuesta por decidir: conservamos tu mensaje 12 meses, o mientras seas cliente.]]`,
+      $localize`[[Propuesta por decidir: borramos tu mensaje del formulario 12 meses después de recibirlo.]]`,
     ],
   },
   {
@@ -75,7 +75,7 @@ export const PRIVACY_SECTIONS: readonly LegalSection[] = [
   {
     heading: $localize`Cómo pedir acceso o borrado`,
     paragraphs: [
-      $localize`Escríbenos con el formulario de contacto, desde el correo por el que preguntas: elige cualquier motivo y di si quieres ver, corregir o borrar tus datos. Ese pedido también se guarda como un mensaje.`,
+      $localize`Escríbenos con el formulario de contacto, con el correo por el que preguntas: elige cualquier motivo y di si quieres ver, corregir o borrar tus datos. El formulario no comprueba el correo, así que primero respondemos a esa dirección para confirmar que el pedido es tuyo. Ese pedido también se guarda como un mensaje.`,
     ],
   },
   {

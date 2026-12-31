@@ -144,6 +144,12 @@
         <target>How do I ask for help with my agent?</target>
       </segment>
     </unit>
+    <unit id="133799058108057396">
+      <segment state="translated">
+        <source>[[Propuesta por decidir: borramos tu mensaje del formulario 12 meses después de recibirlo.]]</source>
+        <target>[[Proposal to decide: we delete your form message 12 months after receiving it.]]</target>
+      </segment>
+    </unit>
     <unit id="1352585648271106803">
       <segment state="translated">
         <source>Hoy no tenemos un paquete para esto</source>
@@ -1572,6 +1578,12 @@
         <target>Price to be defined</target>
       </segment>
     </unit>
+    <unit id="6248082066036227073">
+      <segment state="translated">
+        <source>Escríbenos con el formulario de contacto, con el correo por el que preguntas: elige cualquier motivo y di si quieres ver, corregir o borrar tus datos. El formulario no comprueba el correo, así que primero respondemos a esa dirección para confirmar que el pedido es tuyo. Ese pedido también se guarda como un mensaje.</source>
+        <target>Write to us with the contact form, giving the email you are asking about: choose any reason and say whether you want to see, correct or delete your data. The form does not check the email, so we first reply to that address to confirm that the request is yours. That request is also stored as a message.</target>
+      </segment>
+    </unit>
     <unit id="6258081904175330893">
       <segment state="translated">
         <source>Te decimos por escrito qué paquete te sirve y cuánto cuesta.</source>
@@ -1708,6 +1720,12 @@
       <segment state="translated">
         <source>El soporte se paga por mes adelantado y no es reembolsable. El mes ya pagado corre hasta su fin, y ahí el agente deja de funcionar. Te confirmamos la fecha por correo.</source>
         <target>Support is paid monthly in advance and is not refundable. The month already paid runs to its end, and then the agent stops working. We confirm the date by email.</target>
+      </segment>
+    </unit>
+    <unit id="6572531363584899862">
+      <segment state="translated">
+        <source>Si no pagas la segunda mitad, el agente no se activa y la primera mitad no se devuelve.</source>
+        <target>If you do not pay the second half, the agent is not activated and the first half is not returned.</target>
       </segment>
     </unit>
     <unit id="65806099342243534">
@@ -2334,12 +2352,6 @@
         <target>What changes it</target>
       </segment>
     </unit>
-    <unit id="8755159944644827724">
-      <segment state="translated">
-        <source>Escríbenos con el formulario de contacto, desde el correo por el que preguntas: elige cualquier motivo y di si quieres ver, corregir o borrar tus datos. Ese pedido también se guarda como un mensaje.</source>
-        <target>Write to us with the contact form, from the email you are asking about: choose any reason and say whether you want to see, correct or delete your data. That request is also stored as a message.</target>
-      </segment>
-    </unit>
     <unit id="8757536177028910400">
       <segment state="translated">
         <source>Cuántas respuestas envía el agente cada mes.</source>
@@ -2392,12 +2404,6 @@
       <segment state="translated">
         <source>Cómo decidimos</source>
         <target>How we decide</target>
-      </segment>
-    </unit>
-    <unit id="8858942893910784842">
-      <segment state="translated">
-        <source>[[Propuesta por decidir: conservamos tu mensaje 12 meses, o mientras seas cliente.]]</source>
-        <target>[[Proposal to decide: we keep your message for 12 months, or while you are a customer.]]</target>
       </segment>
     </unit>
     <unit id="8871734164121549542">

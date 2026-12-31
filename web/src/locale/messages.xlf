@@ -121,6 +121,11 @@
         <source>¿Cómo pido ayuda con mi agente?</source>
       </segment>
     </unit>
+    <unit id="133799058108057396">
+      <segment>
+        <source>[[Propuesta por decidir: borramos tu mensaje del formulario 12 meses después de recibirlo.]]</source>
+      </segment>
+    </unit>
     <unit id="1352585648271106803">
       <segment>
         <source>Hoy no tenemos un paquete para esto</source>
@@ -1311,6 +1316,11 @@
         <source>Precio por definir</source>
       </segment>
     </unit>
+    <unit id="6248082066036227073">
+      <segment>
+        <source>Escríbenos con el formulario de contacto, con el correo por el que preguntas: elige cualquier motivo y di si quieres ver, corregir o borrar tus datos. El formulario no comprueba el correo, así que primero respondemos a esa dirección para confirmar que el pedido es tuyo. Ese pedido también se guarda como un mensaje.</source>
+      </segment>
+    </unit>
     <unit id="6258081904175330893">
       <segment>
         <source>Te decimos por escrito qué paquete te sirve y cuánto cuesta.</source>
@@ -1424,6 +1434,11 @@
     <unit id="657141827453247920">
       <segment>
         <source>El soporte se paga por mes adelantado y no es reembolsable. El mes ya pagado corre hasta su fin, y ahí el agente deja de funcionar. Te confirmamos la fecha por correo.</source>
+      </segment>
+    </unit>
+    <unit id="6572531363584899862">
+      <segment>
+        <source>Si no pagas la segunda mitad, el agente no se activa y la primera mitad no se devuelve.</source>
       </segment>
     </unit>
     <unit id="65806099342243534">
@@ -1946,11 +1961,6 @@
         <source>Qué lo cambia</source>
       </segment>
     </unit>
-    <unit id="8755159944644827724">
-      <segment>
-        <source>Escríbenos con el formulario de contacto, desde el correo por el que preguntas: elige cualquier motivo y di si quieres ver, corregir o borrar tus datos. Ese pedido también se guarda como un mensaje.</source>
-      </segment>
-    </unit>
     <unit id="8757536177028910400">
       <segment>
         <source>Cuántas respuestas envía el agente cada mes.</source>
@@ -1994,11 +2004,6 @@
     <unit id="8836899712024124276">
       <segment>
         <source>Cómo decidimos</source>
-      </segment>
-    </unit>
-    <unit id="8858942893910784842">
-      <segment>
-        <source>[[Propuesta por decidir: conservamos tu mensaje 12 meses, o mientras seas cliente.]]</source>
       </segment>
     </unit>
     <unit id="8871734164121549542">
