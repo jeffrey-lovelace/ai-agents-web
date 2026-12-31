@@ -200,28 +200,28 @@ The owner decides and fills in:
 
 - Legal name, address, country, tax number and contact email of who sells and answers for the data.
 - The mail provider used to answer requests, and where it keeps them.
-- How long contact requests are kept. Proposal: 12 months from reception. Turning the deletion on is below.
 - What you keep about customers outside the form (your mail), and for how long.
 - Who answers access and deletion requests, and in how long. Whether the form gets a "privacy" reason.
 
 A lawyer adds or checks:
 
+- The 12 months that contact requests are kept (you approved them on 2026-12-31).
 - Governing law and jurisdiction, and liability limits.
 - Consumer rights against the no-refund rule.
 - Taxes and invoices.
 - Legal basis, visitors' rights, international transfers (Chile, United States), minors, policy changes.
 - Data processing for customers' own end users, above all clinics.
 
-### Turning on the deletion of old contact requests
+### Deletion of old contact requests
 
-Nothing is deleted until you set `param contactRetentionMonths` in `infra/prod.bicepparam`; then the API deletes
-older ones at start and daily. Deletion cannot be undone. State the same number, in months and digits, in the
-retention sentence of the privacy page: the prod check compares them.
+`param contactRetentionMonths = 12` in `infra/prod.bicepparam` makes the prod API delete older requests at start and
+daily, from its first release. Deletion cannot be undone. The retention sentence of the privacy page states the
+same number, in months and digits: the prod check compares them.
 
-Condition to turn it on: a failed or missing run alerts nobody, so first create a monthly reminder in your
-calendar to open the `ContactSubmissions` table (section 2) and read the row `retention` / `last-run`. `RanAt`
-(UTC) must be less than two days old. Check it also the day after turning it on. If it is older or missing,
-search the API logs for "Contact retention failed" and check that the app is running.
+Your step, before the first release to prod: a failed or missing run alerts nobody, so create a monthly reminder in
+your calendar to open the `ContactSubmissions` table (section 2) and read the row `retention` / `last-run`. `RanAt`
+(UTC) must be less than two days old. Check it also the day after the release. If it is older or missing, search the
+API logs for "Contact retention failed" and check that the app is running.
 
 The row costs one write a day: USD 0.000503 per 10,000 writes in Chile Central, under one cent a year
 ([Azure Retail Prices API](https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20'Storage'%20and%20productName%20eq%20'Tables'%20and%20armRegionName%20eq%20'chilecentral'),

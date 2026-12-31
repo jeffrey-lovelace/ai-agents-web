@@ -1,24 +1,24 @@
 # Business decisions
 
-For #14 (packages and prices) and #15 (live demo); sources and dates in `docs/business/pricing-study.md`.
+For #14 (prices) and #15 (demo); sources and dates in `docs/business/pricing-study.md`.
 Amounts in USD. The lead decides from this file. The owner keeps payment and AI accounts, and legal terms.
 
 ## Packages (#14)
 
 One USD price for every customer. Through BNB it is paid in Bs at the official BCB rate of the payment day.
 The site does not say this: it says one USD price, payable from any country, and no method until the checkout
-(#16) exists. Market: marketplaces 30-330, LATAM small providers 300-2,500 setup and 80-500 a month, US/EU
-agencies 1,000-15,000.
+(#16) exists. Market: marketplaces 30-330, LATAM 0-8,957 setup and 0-448 a month (19 of 29 providers install
+below 690), US/EU agencies 1,000-15,000.
 
-|                   | Enquiry agent                                                                             | Appointment agent                                                                                | Document reading                                                                                                      |
-| ----------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
-| Price, one time   | **690**                                                                                   | **1,090**                                                                                        | **550**                                                                                                               |
-| For               | Answers frequent questions with the customer's own information                            | Enquiries plus proposing free times, booking and confirming                                      | PDFs or photos of one document type, saved in a shared folder, into a spreadsheet                                     |
-| Includes          | One channel (WhatsApp or web chat); information up to 20 pages; tells whom to contact     | One channel, one calendar (Google or Outlook), up to 5 services; everything in the enquiry agent | One document type (invoices or one form), up to 15 fields, Google Sheets or Excel online, up to 500 documents a month |
-| Excludes          | Payments, sales systems, other channels, other languages                                  | Payments, reminders campaigns, several calendars or branches, moving or cancelling bookings      | Handwriting, several document types, accounting systems                                                               |
-| Customer provides | Information, a phone number for WhatsApp, a payment method at Meta and at the AI provider | Same, plus calendar access by invitation                                                         | 20 samples, the target sheet, invitation to a Google Drive or OneDrive folder                                         |
-| Delivery          | 10 business days                                                                          | 15 business days                                                                                 | 7 business days                                                                                                       |
-| Hours, estimate   | 10 (18 the first time)                                                                    | 16 (26 the first time)                                                                           | 8 (14 the first time)                                                                                                 |
+|                   | Enquiry agent                                                                             | Appointment agent                                                                                | Document reading                                                                                               |
+| ----------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| Price, one time   | **690**                                                                                   | **1,090**                                                                                        | **550**                                                                                                        |
+| For               | Answers frequent questions with the customer's own information                            | Enquiries plus proposing free times, booking and confirming                                      | PDFs or photos of one document type, saved in a shared folder, into a spreadsheet                              |
+| Includes          | One channel (WhatsApp or web chat); information up to 20 pages; tells whom to contact     | One channel, one calendar (Google or Outlook), up to 5 services; everything in the enquiry agent | One document type (invoices or one form), up to 15 fields, Sheets or Excel online, up to 500 documents a month |
+| Excludes          | Payments, sales systems, other channels, other languages                                  | Payments, reminders campaigns, several calendars or branches, moving or cancelling bookings      | Handwriting, several document types, accounting systems                                                        |
+| Customer provides | Information, a phone number for WhatsApp, a payment method at Meta and at the AI provider | Same, plus calendar access by invitation                                                         | 20 samples, the target sheet, invitation to a Google Drive or OneDrive folder                                  |
+| Delivery          | 10 business days                                                                          | 15 business days                                                                                 | 7 business days                                                                                                |
+| Hours, estimate   | 10 (18 the first time)                                                                    | 16 (26 the first time)                                                                           | 8 (14 the first time)                                                                                          |
 
 Delivery counts from a complete onboarding form, because Meta's business verification can take days. WhatsApp
 needs (Meta docs, 2026-12-18) a number the business owns that gets codes by SMS or voice
@@ -40,6 +40,7 @@ conversation on a small model, about 3 a month for 500.
 - The appointment agent does not move or cancel bookings in this version: it says whom to contact.
 - Build and test before promising: unreadable, repeated or handwritten documents are marked "Revisar" in the
   sheet; at 500 documents in a month the agent stops and tells the customer, with no extra charge.
+- Contact form requests are deleted after 12 months (lawyer to check).
 - Open: `docs/delivery/open-decisions.md`.
 
 ## Payment rule

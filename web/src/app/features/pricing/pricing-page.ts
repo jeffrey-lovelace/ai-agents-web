@@ -76,6 +76,9 @@ import { SupportReport } from './support-report';
         }
       </div>
       <app-shared-terms class="container" [packages]="packages" />
+      <p class="note container">
+        <a [routerLink]="'priceGuide' | pageLink">{{ packages.marketGuideLink }}</a>
+      </p>
     </div>
     <div class="band">
       <div class="container" [id]="costsSection">

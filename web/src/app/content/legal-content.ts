@@ -27,7 +27,7 @@ export const PRIVACY_SECTIONS: readonly LegalSection[] = [
   },
   {
     heading: $localize`Cuánto tiempo los guardamos`,
-    retention: $localize`[[Propuesta por decidir: borramos tu mensaje del formulario 12 meses después de recibirlo.]]`,
+    retention: $localize`Borramos tu mensaje del formulario 12 meses después de recibirlo.`,
   },
   {
     heading: $localize`La demo con inteligencia artificial`,

@@ -9,6 +9,7 @@ import { CONTACT_CONTENT } from './contact-content';
 import { FIRST_TASK_CONTENT } from './first-task-content';
 import { MONTHLY_COSTS_CONTENT } from './monthly-costs-content';
 import { PACKAGES_CONTENT } from './packages-content';
+import { PRICE_GUIDE_CONTENT } from './price-guide-content';
 import { SiteContent } from './site-content.model';
 import { SUPPORT_REPORT_CONTENT } from './support-report-content';
 
@@ -94,6 +95,13 @@ export const SITE_CONTENT: SiteContent = {
       heading: $localize`Términos de venta`,
       intro: $localize`Las condiciones de los tres paquetes y del soporte mensual.`,
     },
+    priceGuide: {
+      name: $localize`Guía de precios`,
+      title: $localize`Cuánto cuesta un agente de IA para WhatsApp`,
+      description: $localize`Precio de un agente de IA para WhatsApp: nuestros paquetes con su cuota mensual, los rangos del mercado y qué preguntar antes de pagar.`,
+      heading: $localize`¿Cuánto cuesta un agente de\u00a0IA para\u00a0WhatsApp?`,
+      intro: $localize`Nuestros precios primero, después lo que cobra el mercado.`,
+    },
   },
   services: {
     enquiry: {
@@ -156,4 +164,5 @@ export const SITE_CONTENT: SiteContent = {
     supportReport: SUPPORT_REPORT_CONTENT,
   },
   contact: CONTACT_CONTENT,
+  priceGuide: PRICE_GUIDE_CONTENT,
 };

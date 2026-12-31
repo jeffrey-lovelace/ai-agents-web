@@ -121,11 +121,6 @@
         <source>¿Cómo pido ayuda con mi agente?</source>
       </segment>
     </unit>
-    <unit id="133799058108057396">
-      <segment>
-        <source>[[Propuesta por decidir: borramos tu mensaje del formulario 12 meses después de recibirlo.]]</source>
-      </segment>
-    </unit>
     <unit id="1352585648271106803">
       <segment>
         <source>Hoy no tenemos un paquete para esto</source>
@@ -474,6 +469,11 @@
     <unit id="2724837417524192509">
       <segment>
         <source>Responde las preguntas frecuentes con la información de tu negocio.</source>
+      </segment>
+    </unit>
+    <unit id="2731849660313134029">
+      <segment>
+        <source>Borramos tu mensaje del formulario 12 meses después de recibirlo.</source>
       </segment>
     </unit>
     <unit id="2783381623033621968">
@@ -2139,6 +2139,271 @@
     <unit id="995240187455727268">
       <segment>
         <source>Resultado de la guía</source>
+      </segment>
+    </unit>
+    <unit id="3493265798775252560">
+      <segment>
+        <source>Sale de <ph id="0" equiv="count" disp="count"/> ofertas publicadas.</source>
+      </segment>
+    </unit>
+    <unit id="4933348234358123260">
+      <segment>
+        <source>Reembolsos: los pagos no son reembolsables.</source>
+      </segment>
+    </unit>
+    <unit id="7880161727844701063">
+      <segment>
+        <source>Instalar</source>
+      </segment>
+    </unit>
+    <unit id="7105823905178391615">
+      <segment>
+        <source>Agencias de EE. UU. y Europa</source>
+      </segment>
+    </unit>
+    <unit id="5390828278942309747">
+      <segment>
+        <source>Sin el pago de <ph id="0" equiv="support" disp="support"/> al mes, el agente se apaga. Te avisamos <ph id="1" equiv="days" disp="noticeDays"/> días antes y puedes cancelar cuando quieras.</source>
+      </segment>
+    </unit>
+    <unit id="7583108290100211977">
+      <segment>
+        <source>¿A nombre de quién quedan las cuentas y el número?</source>
+      </segment>
+    </unit>
+    <unit id="5010282345448501035">
+      <segment>
+        <source>Los precios en monedas locales están convertidos a dólares al cambio del <ph id="0" equiv="date" disp="date"/>.</source>
+      </segment>
+    </unit>
+    <unit id="4929096545289981326">
+      <segment>
+        <source>¿Qué pasa si dejo de pagar cada mes?</source>
+      </segment>
+    </unit>
+    <unit id="9072157640490418259">
+      <segment>
+        <source>¿Cuánto pago para empezar y cuánto cada mes?</source>
+      </segment>
+    </unit>
+    <unit id="4870768048253153522">
+      <segment>
+        <source>Guía de precios</source>
+      </segment>
+    </unit>
+    <unit id="5899583824162530323">
+      <segment>
+        <source>Incluye</source>
+      </segment>
+    </unit>
+    <unit id="8592968690354608818">
+      <segment>
+        <source>Freelancers</source>
+      </segment>
+    </unit>
+    <unit id="9123841924563127068">
+      <segment>
+        <source>¿Puedo tener el agente sin WhatsApp?</source>
+      </segment>
+    </unit>
+    <unit id="5393907199609122660">
+      <segment>
+        <source>No somos los más baratos: la mayoría de los proveedores pequeños que leímos publica una instalación desde menos que la nuestra, y algunos no la cobran.</source>
+      </segment>
+    </unit>
+    <unit id="2331059385726985966">
+      <segment>
+        <source>Una sola oferta publicada: no es un rango del mercado.</source>
+      </segment>
+    </unit>
+    <unit id="4514788093887330793">
+      <segment>
+        <source>Algunos publican sus precios sin impuestos.</source>
+      </segment>
+    </unit>
+    <unit id="527823364075797115">
+      <segment>
+        <source>¿Quién paga la IA y los mensajes de WhatsApp?</source>
+      </segment>
+    </unit>
+    <unit id="8508686170389163100">
+      <segment>
+        <source>Ver los paquetes</source>
+      </segment>
+    </unit>
+    <unit id="6015757999457276568">
+      <segment>
+        <source>Con nosotros, el agente de consultas cuesta <ph id="0" equiv="enquiry" disp="enquiry"/> y el de citas <ph id="1" equiv="appointment" disp="appointment"/>, más <ph id="2" equiv="support" disp="support"/> al mes desde el segundo. El paquete se paga en dos mitades, y el uso de IA y WhatsApp, aparte.</source>
+      </segment>
+    </unit>
+    <unit id="7172691091696642443">
+      <segment>
+        <source>¿Devuelven el dinero? ¿En qué casos?</source>
+      </segment>
+    </unit>
+    <unit id="6242411347468431021">
+      <segment>
+        <source>Si la cuota de cada mes incluye la IA o la pagas aparte.</source>
+      </segment>
+    </unit>
+    <unit id="1354190144669976041">
+      <segment>
+        <source>Nuestros precios</source>
+      </segment>
+    </unit>
+    <unit id="6227915139481185688">
+      <segment>
+        <source>Menos de la mitad de sus ofertas dice que agenda citas.</source>
+      </segment>
+    </unit>
+    <unit id="1060214334427062339">
+      <segment>
+        <source>Lo que cobra el mercado</source>
+      </segment>
+    </unit>
+    <unit id="7382565447242032534">
+      <segment>
+        <source>Sí. Los agentes de consultas y de citas funcionan en WhatsApp o el chat de tu web: eliges uno. Con el chat de tu web no hay cobro de WhatsApp.</source>
+      </segment>
+    </unit>
+    <unit id="3763947657054875473">
+      <segment>
+        <source>Qué preguntar antes de pagar</source>
+      </segment>
+    </unit>
+    <unit id="5057070927775759603">
+      <segment>
+        <source>Cuánto trabajo a medida y cuántos cambios entran en el precio.</source>
+      </segment>
+    </unit>
+    <unit id="2463548357862834231">
+      <segment>
+        <source>Configurarlo con la información de tu negocio, conectarlo y probarlo contigo.</source>
+      </segment>
+    </unit>
+    <unit id="663717335527773568">
+      <segment>
+        <source>De ellas, <ph id="0" equiv="count" disp="count"/> son estimaciones del mercado que publica una empresa, no su precio.</source>
+      </segment>
+    </unit>
+    <unit id="6470241440206758356">
+      <segment>
+        <source>¿Cuánto cuesta un agente de IA para WhatsApp?</source>
+      </segment>
+    </unit>
+    <unit id="8691012300137428912">
+      <segment>
+        <source>entre <ph id="0" equiv="from" disp="from"/> y <ph id="1" equiv="to" disp="to"/>, o más</source>
+      </segment>
+    </unit>
+    <unit id="3600226311080190946">
+      <segment>
+        <source>Las cuentas a tu nombre y el primer mes funcionando.</source>
+      </segment>
+    </unit>
+    <unit id="7166290093898739470">
+      <segment>
+        <source><ph id="0" equiv="rounds" disp="CHANGE_ROUNDS"/> rondas de cambios dentro de lo acordado.</source>
+      </segment>
+    </unit>
+    <unit id="4434317955182078483">
+      <segment>
+        <source>El uso de IA ni los mensajes de WhatsApp: se pagan desde tu cuenta.</source>
+      </segment>
+    </unit>
+    <unit id="6001379098806518574">
+      <segment>
+        <source>Trabajo fuera de los tres paquetes.</source>
+      </segment>
+    </unit>
+    <unit id="7834493736762688624">
+      <segment>
+        <source>Nuestros precios primero, después lo que cobra el mercado.</source>
+      </segment>
+    </unit>
+    <unit id="4040155648273568707">
+      <segment>
+        <source>Cuántos canales atiende y cuánta información tiene que saber.</source>
+      </segment>
+    </unit>
+    <unit id="8329810726679139923">
+      <segment>
+        <source>¿Cuántos cambios entran en el precio?</source>
+      </segment>
+    </unit>
+    <unit id="2120515285226677040">
+      <segment>
+        <source>Proveedores pequeños de América Latina</source>
+      </segment>
+    </unit>
+    <unit id="8961578970591024693">
+      <segment>
+        <source>Compara con los precios del mercado</source>
+      </segment>
+    </unit>
+    <unit id="7646218820860279418">
+      <segment>
+        <source>¿Cuánto cuesta un agente de IA para WhatsApp?</source>
+      </segment>
+    </unit>
+    <unit id="3794286939641125313">
+      <segment>
+        <source>desde <ph id="0" equiv="from" disp="from"/></source>
+      </segment>
+    </unit>
+    <unit id="2196029704326315060">
+      <segment>
+        <source>Por qué los precios cambian tanto</source>
+      </segment>
+    </unit>
+    <unit id="7248898424628874441">
+      <segment>
+        <source>Cuánto cuesta un agente de IA para WhatsApp</source>
+      </segment>
+    </unit>
+    <unit id="4484178359067003245">
+      <segment>
+        <source>Precios publicados por otras empresas, leídos el <ph id="0" equiv="date" disp="date"/> en la web. No están todas.</source>
+      </segment>
+    </unit>
+    <unit id="4470776299612057980">
+      <segment>
+        <source>No incluye</source>
+      </segment>
+    </unit>
+    <unit id="1198116645341957156">
+      <segment>
+        <source>entre <ph id="0" equiv="from" disp="from"/> y <ph id="1" equiv="to" disp="to"/></source>
+      </segment>
+    </unit>
+    <unit id="2719361436353176913">
+      <segment>
+        <source>por el paquete</source>
+      </segment>
+    </unit>
+    <unit id="4852781678926230881">
+      <segment>
+        <source>La mayoría de sus ofertas no dice quién paga el uso de IA.</source>
+      </segment>
+    </unit>
+    <unit id="2003447078558159009">
+      <segment>
+        <source>Actualizado el <ph id="0" equiv="date" disp="date"/></source>
+      </segment>
+    </unit>
+    <unit id="969702774664329925">
+      <segment>
+        <source>Si solo responde o además agenda citas o se conecta con otros programas.</source>
+      </segment>
+    </unit>
+    <unit id="3967189471158263543">
+      <segment>
+        <source>Qué incluye el nuestro y qué no</source>
+      </segment>
+    </unit>
+    <unit id="2933759488528484487">
+      <segment>
+        <source>Precio de un agente de IA para WhatsApp: nuestros paquetes con su cuota mensual, los rangos del mercado y qué preguntar antes de pagar.</source>
       </segment>
     </unit>
   </file>

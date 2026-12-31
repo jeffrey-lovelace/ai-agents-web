@@ -34,11 +34,11 @@ describe('Legal pages', () => {
     expect(element.textContent).toContain('[[');
   });
 
-  it('says retention only as a proposal to decide', async () => {
-    const text = (await show('privacy')).textContent;
+  it('says once how long contact requests are kept, in the sentence the prod check reads', async () => {
+    const page = await show('privacy');
 
-    expect(text).toMatch(/\[\[Propuesta por decidir:[^\]]*12 meses/);
-    expect(text?.match(/12 meses/g)?.length).toBe(1);
+    expect(page.querySelector('[data-retention]')?.textContent).toContain('12 meses');
+    expect(page.textContent?.match(/12 meses/g)?.length).toBe(1);
   });
 
   it('sells at the prices of the catalog, with no refunds', async () => {

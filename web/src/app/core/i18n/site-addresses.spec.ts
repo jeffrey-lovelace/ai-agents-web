@@ -12,6 +12,12 @@ describe('Site addresses', () => {
     ['firstTask', '/que-automatizar', '/en/what-to-automate', '/pt/o-que-automatizar'],
     ['privacy', '/privacidad', '/en/privacy', '/pt/privacidade'],
     ['terms', '/terminos', '/en/terms', '/pt/termos'],
+    [
+      'priceGuide',
+      '/cuanto-cuesta-agente-ia-whatsapp',
+      '/en/whatsapp-ai-agent-cost',
+      '/pt/quanto-custa-agente-ia-whatsapp',
+    ],
   ])('keeps the addresses of %s', (page, spanish, english, portuguese) => {
     expect(addressOf(page, 'es')).toBe(spanish);
     expect(addressOf(page, 'en')).toBe(english);

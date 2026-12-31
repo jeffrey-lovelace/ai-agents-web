@@ -1,6 +1,7 @@
 import { DOCUMENT } from '@angular/common';
 import { PLATFORM_ID } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { SITE_CONTENT } from '../../content/site-content';
 import { LANGUAGE } from '../i18n/language';
 import { ORIGIN_PLACEHOLDER, PageKey } from '../i18n/site-addresses';
 import { MONTHLY_SUPPORT, PACKAGE_CATALOG, PackageTerms } from '../pricing/package-catalog';
@@ -72,6 +73,22 @@ describe('Structured data', () => {
     for (const offer of offers) {
       expect(offer).not.toHaveProperty('price');
     }
+  });
+
+  it('describes the price guide with its title, description and questions', () => {
+    configure();
+
+    const [guide] = graphOf('priceGuide');
+
+    expect(guide).toEqual(
+      expect.objectContaining({
+        '@type': 'FAQPage',
+        name: SITE_CONTENT.pages.priceGuide.title,
+        description: SITE_CONTENT.pages.priceGuide.description,
+        url: `${ORIGIN_PLACEHOLDER}/pt/quanto-custa-agente-ia-whatsapp`,
+      }),
+    );
+    expect(guide['mainEntity']).toHaveLength(2);
   });
 
   it('leaves out a package without a price', () => {

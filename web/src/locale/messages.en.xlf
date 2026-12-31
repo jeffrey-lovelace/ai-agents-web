@@ -144,12 +144,6 @@
         <target>How do I ask for help with my agent?</target>
       </segment>
     </unit>
-    <unit id="133799058108057396">
-      <segment state="translated">
-        <source>[[Propuesta por decidir: borramos tu mensaje del formulario 12 meses después de recibirlo.]]</source>
-        <target>[[Proposal to decide: we delete your form message 12 months after receiving it.]]</target>
-      </segment>
-    </unit>
     <unit id="1352585648271106803">
       <segment state="translated">
         <source>Hoy no tenemos un paquete para esto</source>
@@ -568,6 +562,12 @@
       <segment state="translated">
         <source>Responde las preguntas frecuentes con la información de tu negocio.</source>
         <target>Answers frequent questions with your business information.</target>
+      </segment>
+    </unit>
+    <unit id="2731849660313134029">
+      <segment state="translated">
+        <source>Borramos tu mensaje del formulario 12 meses después de recibirlo.</source>
+        <target>We delete your form message 12 months after we receive it.</target>
       </segment>
     </unit>
     <unit id="2783381623033621968">
@@ -2566,6 +2566,324 @@
       <segment state="translated">
         <source>Resultado de la guía</source>
         <target>Guide result</target>
+      </segment>
+    </unit>
+    <unit id="3493265798775252560">
+      <segment state="translated">
+        <source>Sale de <ph id="0" equiv="count" disp="count"/> ofertas publicadas.</source>
+        <target>Taken from <ph id="0" equiv="count" disp="count"/> published offers.</target>
+      </segment>
+    </unit>
+    <unit id="4933348234358123260">
+      <segment state="translated">
+        <source>Reembolsos: los pagos no son reembolsables.</source>
+        <target>Refunds: payments are non-refundable.</target>
+      </segment>
+    </unit>
+    <unit id="7880161727844701063">
+      <segment state="translated">
+        <source>Instalar</source>
+        <target>Setup</target>
+      </segment>
+    </unit>
+    <unit id="7105823905178391615">
+      <segment state="translated">
+        <source>Agencias de EE. UU. y Europa</source>
+        <target>Agencies in the US and Europe</target>
+      </segment>
+    </unit>
+    <unit id="5390828278942309747">
+      <segment state="translated">
+        <source>Sin el pago de <ph id="0" equiv="support" disp="support"/> al mes, el agente se apaga. Te avisamos <ph id="1" equiv="days" disp="noticeDays"/> días antes y puedes cancelar cuando quieras.</source>
+        <target>Without the <ph id="0" equiv="support" disp="support"/> monthly payment, the agent is switched off. We tell you <ph id="1" equiv="days" disp="noticeDays"/> days before, and you can cancel whenever you want.</target>
+      </segment>
+    </unit>
+    <unit id="7583108290100211977">
+      <segment state="translated">
+        <source>¿A nombre de quién quedan las cuentas y el número?</source>
+        <target>Whose name are the accounts and the number in?</target>
+      </segment>
+    </unit>
+    <unit id="5010282345448501035">
+      <segment state="translated">
+        <source>Los precios en monedas locales están convertidos a dólares al cambio del <ph id="0" equiv="date" disp="date"/>.</source>
+        <target>Prices in local currencies are converted to dollars at the rate of <ph id="0" equiv="date" disp="date"/>.</target>
+      </segment>
+    </unit>
+    <unit id="4929096545289981326">
+      <segment state="translated">
+        <source>¿Qué pasa si dejo de pagar cada mes?</source>
+        <target>What happens if I stop paying each month?</target>
+      </segment>
+    </unit>
+    <unit id="9072157640490418259">
+      <segment state="translated">
+        <source>¿Cuánto pago para empezar y cuánto cada mes?</source>
+        <target>How much do I pay to start and how much each month?</target>
+      </segment>
+    </unit>
+    <unit id="4870768048253153522">
+      <segment state="translated">
+        <source>Guía de precios</source>
+        <target>Price guide</target>
+      </segment>
+    </unit>
+    <unit id="5899583824162530323">
+      <segment state="translated">
+        <source>Incluye</source>
+        <target>Included</target>
+      </segment>
+    </unit>
+    <unit id="8592968690354608818">
+      <segment state="translated">
+        <source>Freelancers</source>
+        <target>Freelancers</target>
+      </segment>
+    </unit>
+    <unit id="9123841924563127068">
+      <segment state="translated">
+        <source>¿Puedo tener el agente sin WhatsApp?</source>
+        <target>Can I have the agent without WhatsApp?</target>
+      </segment>
+    </unit>
+    <unit id="5393907199609122660">
+      <segment state="translated">
+        <source>No somos los más baratos: la mayoría de los proveedores pequeños que leímos publica una instalación desde menos que la nuestra, y algunos no la cobran.</source>
+        <target>We are not the cheapest: most of the small providers we read publish a setup price that starts below ours, and some charge none.</target>
+      </segment>
+    </unit>
+    <unit id="2331059385726985966">
+      <segment state="translated">
+        <source>Una sola oferta publicada: no es un rango del mercado.</source>
+        <target>A single published offer: it is not a market range.</target>
+      </segment>
+    </unit>
+    <unit id="4514788093887330793">
+      <segment state="translated">
+        <source>Algunos publican sus precios sin impuestos.</source>
+        <target>Some publish their prices without taxes.</target>
+      </segment>
+    </unit>
+    <unit id="527823364075797115">
+      <segment state="translated">
+        <source>¿Quién paga la IA y los mensajes de WhatsApp?</source>
+        <target>Who pays for the AI and the WhatsApp messages?</target>
+      </segment>
+    </unit>
+    <unit id="8508686170389163100">
+      <segment state="translated">
+        <source>Ver los paquetes</source>
+        <target>See the packages</target>
+      </segment>
+    </unit>
+    <unit id="6015757999457276568">
+      <segment state="translated">
+        <source>Con nosotros, el agente de consultas cuesta <ph id="0" equiv="enquiry" disp="enquiry"/> y el de citas <ph id="1" equiv="appointment" disp="appointment"/>, más <ph id="2" equiv="support" disp="support"/> al mes desde el segundo. El paquete se paga en dos mitades, y el uso de IA y WhatsApp, aparte.</source>
+        <target>With us, the enquiry agent costs <ph id="0" equiv="enquiry" disp="enquiry"/> and the appointment agent <ph id="1" equiv="appointment" disp="appointment"/>, plus <ph id="2" equiv="support" disp="support"/> a month from the second one. The package is paid in two halves, and AI and WhatsApp usage is paid separately.</target>
+      </segment>
+    </unit>
+    <unit id="7172691091696642443">
+      <segment state="translated">
+        <source>¿Devuelven el dinero? ¿En qué casos?</source>
+        <target>Do you give the money back? In which cases?</target>
+      </segment>
+    </unit>
+    <unit id="6242411347468431021">
+      <segment state="translated">
+        <source>Si la cuota de cada mes incluye la IA o la pagas aparte.</source>
+        <target>Whether the monthly fee includes the AI or you pay it separately.</target>
+      </segment>
+    </unit>
+    <unit id="1354190144669976041">
+      <segment state="translated">
+        <source>Nuestros precios</source>
+        <target>Our prices</target>
+      </segment>
+    </unit>
+    <unit id="6227915139481185688">
+      <segment state="translated">
+        <source>Menos de la mitad de sus ofertas dice que agenda citas.</source>
+        <target>Fewer than half of their offers say they book appointments.</target>
+      </segment>
+    </unit>
+    <unit id="1060214334427062339">
+      <segment state="translated">
+        <source>Lo que cobra el mercado</source>
+        <target>What the market charges</target>
+      </segment>
+    </unit>
+    <unit id="7382565447242032534">
+      <segment state="translated">
+        <source>Sí. Los agentes de consultas y de citas funcionan en WhatsApp o el chat de tu web: eliges uno. Con el chat de tu web no hay cobro de WhatsApp.</source>
+        <target>Yes. The enquiry and appointment agents work on WhatsApp or the chat on your website: you choose one. With the website chat there is no WhatsApp charge.</target>
+      </segment>
+    </unit>
+    <unit id="3763947657054875473">
+      <segment state="translated">
+        <source>Qué preguntar antes de pagar</source>
+        <target>What to ask before you pay</target>
+      </segment>
+    </unit>
+    <unit id="5057070927775759603">
+      <segment state="translated">
+        <source>Cuánto trabajo a medida y cuántos cambios entran en el precio.</source>
+        <target>How much custom work and how many changes the price covers.</target>
+      </segment>
+    </unit>
+    <unit id="2463548357862834231">
+      <segment state="translated">
+        <source>Configurarlo con la información de tu negocio, conectarlo y probarlo contigo.</source>
+        <target>Setting it up with your business information, connecting it and testing it with you.</target>
+      </segment>
+    </unit>
+    <unit id="663717335527773568">
+      <segment state="translated">
+        <source>De ellas, <ph id="0" equiv="count" disp="count"/> son estimaciones del mercado que publica una empresa, no su precio.</source>
+        <target>Of these, <ph id="0" equiv="count" disp="count"/> are market estimates that a company publishes, not its price.</target>
+      </segment>
+    </unit>
+    <unit id="6470241440206758356">
+      <segment state="translated">
+        <source>¿Cuánto cuesta un agente de IA para WhatsApp?</source>
+        <target>How much does an AI agent for WhatsApp cost?</target>
+      </segment>
+    </unit>
+    <unit id="8691012300137428912">
+      <segment state="translated">
+        <source>entre <ph id="0" equiv="from" disp="from"/> y <ph id="1" equiv="to" disp="to"/>, o más</source>
+        <target>between <ph id="0" equiv="from" disp="from"/> and <ph id="1" equiv="to" disp="to"/>, or more</target>
+      </segment>
+    </unit>
+    <unit id="3600226311080190946">
+      <segment state="translated">
+        <source>Las cuentas a tu nombre y el primer mes funcionando.</source>
+        <target>Accounts in your name and the first month running.</target>
+      </segment>
+    </unit>
+    <unit id="7166290093898739470">
+      <segment state="translated">
+        <source><ph id="0" equiv="rounds" disp="CHANGE_ROUNDS"/> rondas de cambios dentro de lo acordado.</source>
+        <target><ph id="0" equiv="rounds" disp="CHANGE_ROUNDS"/> rounds of changes within what was agreed.</target>
+      </segment>
+    </unit>
+    <unit id="4434317955182078483">
+      <segment state="translated">
+        <source>El uso de IA ni los mensajes de WhatsApp: se pagan desde tu cuenta.</source>
+        <target>AI use and WhatsApp messages: you pay them from your own account.</target>
+      </segment>
+    </unit>
+    <unit id="6001379098806518574">
+      <segment state="translated">
+        <source>Trabajo fuera de los tres paquetes.</source>
+        <target>Work outside the three packages.</target>
+      </segment>
+    </unit>
+    <unit id="7834493736762688624">
+      <segment state="translated">
+        <source>Nuestros precios primero, después lo que cobra el mercado.</source>
+        <target>Our prices first, then what the market charges.</target>
+      </segment>
+    </unit>
+    <unit id="4040155648273568707">
+      <segment state="translated">
+        <source>Cuántos canales atiende y cuánta información tiene que saber.</source>
+        <target>How many channels it serves and how much information it has to know.</target>
+      </segment>
+    </unit>
+    <unit id="8329810726679139923">
+      <segment state="translated">
+        <source>¿Cuántos cambios entran en el precio?</source>
+        <target>How many changes does the price include?</target>
+      </segment>
+    </unit>
+    <unit id="2120515285226677040">
+      <segment state="translated">
+        <source>Proveedores pequeños de América Latina</source>
+        <target>Small providers in Latin America</target>
+      </segment>
+    </unit>
+    <unit id="8961578970591024693">
+      <segment state="translated">
+        <source>Compara con los precios del mercado</source>
+        <target>Compare with market prices</target>
+      </segment>
+    </unit>
+    <unit id="7646218820860279418">
+      <segment state="translated">
+        <source>¿Cuánto cuesta un agente de IA para WhatsApp?</source>
+        <target>How much does an AI agent for WhatsApp cost?</target>
+      </segment>
+    </unit>
+    <unit id="3794286939641125313">
+      <segment state="translated">
+        <source>desde <ph id="0" equiv="from" disp="from"/></source>
+        <target>from <ph id="0" equiv="from" disp="from"/></target>
+      </segment>
+    </unit>
+    <unit id="2196029704326315060">
+      <segment state="translated">
+        <source>Por qué los precios cambian tanto</source>
+        <target>Why prices vary so much</target>
+      </segment>
+    </unit>
+    <unit id="7248898424628874441">
+      <segment state="translated">
+        <source>Cuánto cuesta un agente de IA para WhatsApp</source>
+        <target>How much an AI agent for WhatsApp costs</target>
+      </segment>
+    </unit>
+    <unit id="4484178359067003245">
+      <segment state="translated">
+        <source>Precios publicados por otras empresas, leídos el <ph id="0" equiv="date" disp="date"/> en la web. No están todas.</source>
+        <target>Prices published by other companies, read on the web on <ph id="0" equiv="date" disp="date"/>. Not all of them are here.</target>
+      </segment>
+    </unit>
+    <unit id="4470776299612057980">
+      <segment state="translated">
+        <source>No incluye</source>
+        <target>Not included</target>
+      </segment>
+    </unit>
+    <unit id="1198116645341957156">
+      <segment state="translated">
+        <source>entre <ph id="0" equiv="from" disp="from"/> y <ph id="1" equiv="to" disp="to"/></source>
+        <target>between <ph id="0" equiv="from" disp="from"/> and <ph id="1" equiv="to" disp="to"/></target>
+      </segment>
+    </unit>
+    <unit id="2719361436353176913">
+      <segment state="translated">
+        <source>por el paquete</source>
+        <target>for the package</target>
+      </segment>
+    </unit>
+    <unit id="4852781678926230881">
+      <segment state="translated">
+        <source>La mayoría de sus ofertas no dice quién paga el uso de IA.</source>
+        <target>Most of their offers do not say who pays for the AI use.</target>
+      </segment>
+    </unit>
+    <unit id="2003447078558159009">
+      <segment state="translated">
+        <source>Actualizado el <ph id="0" equiv="date" disp="date"/></source>
+        <target>Updated on <ph id="0" equiv="date" disp="date"/></target>
+      </segment>
+    </unit>
+    <unit id="969702774664329925">
+      <segment state="translated">
+        <source>Si solo responde o además agenda citas o se conecta con otros programas.</source>
+        <target>Whether it only answers or also books appointments or connects to other programs.</target>
+      </segment>
+    </unit>
+    <unit id="3967189471158263543">
+      <segment state="translated">
+        <source>Qué incluye el nuestro y qué no</source>
+        <target>What ours includes and what it does not</target>
+      </segment>
+    </unit>
+    <unit id="2933759488528484487">
+      <segment state="translated">
+        <source>Precio de un agente de IA para WhatsApp: nuestros paquetes con su cuota mensual, los rangos del mercado y qué preguntar antes de pagar.</source>
+        <target>Price of an AI agent for WhatsApp: our packages with their monthly fee, market ranges and what to ask before you pay.</target>
       </segment>
     </unit>
   </file>

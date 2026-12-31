@@ -77,10 +77,12 @@ test('fails when the privacy page marks no retention sentence', async () => {
   assert.match((await findUnfinishedLegalText(site, [], 12))[0], /data-retention/);
 });
 
-test('reads the period of the prod API from its parameters, unset by default', async () => {
+test('reads the period of the prod API from its parameters, 0 when unset', async () => {
   const file = join(await mkdtemp(join(tmpdir(), 'legal-')), 'prod.bicepparam');
   await writeFile(file, "using 'main.bicep'\nparam contactRetentionMonths = 12\n");
 
   assert.equal(await prodRetentionMonths(file), 12);
-  assert.equal(await prodRetentionMonths(), 0);
+  await writeFile(file, "using 'main.bicep'\n");
+  assert.equal(await prodRetentionMonths(file), 0);
+  assert.equal(await prodRetentionMonths(), 12);
 });
