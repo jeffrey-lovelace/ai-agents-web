@@ -451,11 +451,6 @@
         <source>Cumple lo que hace falta.</source>
       </segment>
     </unit>
-    <unit id="2550400429643869224">
-      <segment>
-        <source>Copia hasta <ph id="0" equiv="fields" disp="DOCUMENT_FIELDS_LIMIT"/> datos que elijas, como proveedor, fecha y total, a tu Google Sheets o Excel en línea.</source>
-      </segment>
-    </unit>
     <unit id="2557454442563794981">
       <segment>
         <source>Escribe tu nombre, entre 2 y 100 caracteres.</source>
@@ -964,6 +959,11 @@
     <unit id="47238868555437265">
       <segment>
         <source>Con lo que nos cuentas, te recomendamos empezar por otra tarea:</source>
+      </segment>
+    </unit>
+    <unit id="4728138414550510921">
+      <segment>
+        <source>Acceso por invitación a una carpeta compartida de tu Google Drive o OneDrive, donde guardas cada documento (PDF o foto)</source>
       </segment>
     </unit>
     <unit id="4746105480025469286">
@@ -1581,6 +1581,11 @@
         <source><ph id="0" equiv="name" disp="packageName"/>: total en USD según los meses de uso, ordenado por el de 12 meses</source>
       </segment>
     </unit>
+    <unit id="5143611992604955607">
+      <segment>
+        <source>La guardas, en PDF o foto, en una carpeta de tu Google Drive o OneDrive. Hasta <ph id="0" equiv="fields" disp="DOCUMENT_FIELDS_LIMIT"/> datos que elijas, como proveedor y total, quedan en tu planilla.</source>
+      </segment>
+    </unit>
     <unit id="7156746102901236405">
       <segment>
         <source>Un método de pago en Meta y en el proveedor de IA: Meta cobra algunos mensajes según sus tarifas vigentes</source>
@@ -1629,6 +1634,11 @@
     <unit id="7319707050996116497">
       <segment>
         <source>la IA y los mensajes de WhatsApp, que pagas directo a esas empresas.</source>
+      </segment>
+    </unit>
+    <unit id="7323890706091048770">
+      <segment>
+        <source>Guardas la factura de un proveedor, en PDF o foto, en una carpeta compartida de tu Google Drive o OneDrive. Sus datos quedan en una fila de tu planilla para que los revises.</source>
       </segment>
     </unit>
     <unit id="7332750694780531538">
@@ -2034,11 +2044,6 @@
     <unit id="8836899712024124276">
       <segment>
         <source>Cómo decidimos</source>
-      </segment>
-    </unit>
-    <unit id="4827201802039109633">
-      <segment>
-        <source>Llega la factura de un proveedor y sus datos quedan en una fila de tu planilla para que los revises.</source>
       </segment>
     </unit>
     <unit id="8871734164121549542">

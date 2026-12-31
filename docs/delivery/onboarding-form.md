@@ -36,14 +36,16 @@ Work starts when we accept the form as complete. Delivery takes 10 business days
    verification.
 9. Meta Business account: we guide you to create it, and you stay the owner.
 10. AI provider account: we guide you to create it, and you stay the owner. Running costs go to Meta and the
-    provider directly. The AI costs about 3 USD a month for 500 conversations (estimate). Meta charges its own
-    per-conversation fees, also paid by you; we show you Meta's current rate card before you start.
+    provider directly. What the AI costs depends on how much the agent is used; we measure it during the test.
+    Meta charges per message: your customers' messages are free, and each number has 1,000 free replies a month.
+    Replies past that are charged. We show you Meta's current rate card before you start.
 11. Add your own payment method inside Meta and the provider. Never send us card numbers, passwords or codes
     by message. Send keys only through the way we tell you.
 
 ## 4. Handoff to a person
 
-12. Who receives the conversations the agent cannot answer: a name and one contact (WhatsApp number or email).
+12. Whom the agent tells visitors to contact when it cannot answer: a name and one contact (WhatsApp number or
+    email). The agent does not notify that person.
 13. Days and hours when that person answers, and what the agent tells the visitor outside those hours.
 
 ## 5. Check before you send

@@ -126,13 +126,13 @@ describe('PriceGuidePage', () => {
     const [enquiry, appointment] = comparisons(element).map((node) => node.textContent);
 
     expect(enquiry).toContain(words.installDearer(29, 19, formatPrice(690, 'es')));
-    expect(enquiry).toContain(words.summary(3, formatPrice(888, 'es'), counts(25, 6, 8, 11)));
-    expect(enquiry).toContain(words.summary(12, formatPrice(1779, 'es'), counts(25, 5, 8, 12)));
-    expect(enquiry).toContain(words.summary(24, formatPrice(2967, 'es'), counts(25, 4, 8, 13)));
+    expect(enquiry).toContain(words.summary(3, formatPrice(888, 'es'), counts(24, 5, 8, 11)));
+    expect(enquiry).toContain(words.summary(12, formatPrice(1779, 'es'), counts(24, 4, 8, 12)));
+    expect(enquiry).toContain(words.summary(24, formatPrice(2967, 'es'), counts(24, 3, 8, 13)));
     expect(appointment).toContain(words.installDearer(15, 11, formatPrice(1090, 'es')));
-    expect(appointment).toContain(words.summary(3, formatPrice(1288, 'es'), counts(12, 6, 3, 3)));
-    expect(appointment).toContain(words.summary(12, formatPrice(2179, 'es'), counts(12, 3, 3, 6)));
-    expect(appointment).toContain(words.summary(24, formatPrice(3367, 'es'), counts(12, 3, 3, 6)));
+    expect(appointment).toContain(words.summary(3, formatPrice(1288, 'es'), counts(11, 5, 3, 3)));
+    expect(appointment).toContain(words.summary(12, formatPrice(2179, 'es'), counts(11, 2, 3, 6)));
+    expect(appointment).toContain(words.summary(24, formatPrice(3367, 'es'), counts(11, 2, 3, 6)));
   });
 
   it('says in each row who pays the AI', () => {

@@ -22,7 +22,7 @@ The browser calls the API on another origin: the site CSP (`connect-src`) and th
 | `src/locale/`        | `messages.xlf` (extracted) and its translations `messages.en.xlf`, `messages.pt.xlf`                                                   |
 | `src/app/core/`      | Header, footer, language picker, addresses, metadata, config, drafts, typed values, demo week                                          |
 | `src/app/shared/ui/` | Button, icon, alert, page header, section heading, package card (`price-card`), call to action, guide invitation                       |
-| `src/app/features/`  | One folder per page: home, services, demos, pricing, contact, first-task, price-guide, not-found                                                   |
+| `src/app/features/`  | One folder per page: home, services, demos, pricing, contact, first-task, price-guide, not-found                                       |
 | `src/styles/`        | Tokens, base and global component styles                                                                                               |
 | `public/`            | Logos, icon sprite, `language.js`, `robots.txt`, `app-config.json`, `staticwebapp.config.json` (headers and 404)                       |
 | `scripts/`           | Icon sprite, CSP and language checks, sitemap and post-build step, deployment configuration, and their tests                           |
@@ -44,13 +44,12 @@ The browser calls the API on another origin: the site CSP (`connect-src`) and th
   `ContactDraftStore`, in memory only.
 - One build serves every environment. `configure-deployment.mjs` writes the API origin in
   `app-config.json` and in the CSP, and the site origin in pages, sitemap and `robots.txt`, at deploy time.
-- The price guide compares totals (`core/pricing/total-cost.ts`, `market-bands.ts`; reread quarterly)
-  and writes JSON-LD (`core/seo/structured-data.ts`).
-- `core/funnel/` counts views and steps. Report: `scripts/funnel-report.mjs`.
+- The price guide compares totals (`core/pricing/`, reread quarterly) and writes JSON-LD.
+- `core/funnel/` counts views and steps (`scripts/funnel-report.mjs`).
 - `/contacto` is the only support channel, always in writing. `ANSWER_TIME` in the content is the answer time the site
   promises. `written-only.spec.ts` fails if a page or a translation offers a call.
 - Prices live in one file, `web/src/app/core/pricing/package-catalog.ts`: USD price, delivery days, change rounds,
-  support price. It has no text or framework code, so the checkout (#16) and the API can read it. The texts of
+  support price. It has no text or framework code. The texts of
   each package are in `content/packages-content.ts`. A package with `price: null` shows only in development:
   `publishedPackages` drops it when the token `PRODUCTION_BUILD` (`!isDevMode()`) is true. "Pedir este paquete" leaves a message in `ContactDraftStore`.
 
@@ -64,12 +63,12 @@ The browser calls the API on another origin: the site CSP (`connect-src`) and th
 - Order: CORS, rate limit per IP (5 every 10 minutes), validation, `ISpamRule` checks, store.
 - `POST /api/funnel`: closed lists only ([ADR 9](../adr/0009-anonymous-funnel-counters.md)).
 - A message needs a `ContactReason`. Older rows have `Phone`, date and time.
-- `language` is `es`, `en` or `pt`, exactly, and `ContactApi` takes it from the build. It is stored in `Language`,
-  the language to answer in. It is required: a request without it gets a 400 that names `Language`. Rows stored
+- `language` is `es`, `en` or `pt`, exactly; `ContactApi` takes it from the build. Stored as `Language`,
+  the one to answer in. It is required: a request without it gets a 400 that names `Language`. Rows stored
   before it existed have no `Language`.
-- A new required request field takes two releases: accept it as optional first, require it once that web is live,
+- A new required request field takes two releases: optional first, required once that web is live,
   because the API deploys before the web and open tabs keep the old bundle.
-- Spam gets 202 and is dropped, so bots learn nothing.
+- Spam gets 202 and is dropped.
 - `IContactSubmissionStore`: in memory in Development, Table Storage elsewhere. Outside Development the
   API does not start without `ContactStorage:TableServiceUri`.
 - An Azure Monitor alert emails the owner when a request is stored

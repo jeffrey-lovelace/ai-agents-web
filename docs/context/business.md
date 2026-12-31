@@ -1,6 +1,6 @@
 # Business decisions
 
-Recommendations for #14 (packages and prices) and #15 (live demo), from the market study in
+For #14 (packages and prices) and #15 (live demo), from the market study in
 `docs/business/pricing-study.md`, which has every source and date. Amounts in USD. Estimates are marked.
 The lead decides from this file. The owner keeps payment and AI provider accounts, and legal terms.
 
@@ -15,10 +15,10 @@ no method until the checkout (#16) exists. Market: marketplaces 30-330, LATAM 0-
 |                   | Enquiry agent                                                                             | Appointment agent                                                                                | Document reading                                                                                                      |
 | ----------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
 | Price, one time   | **690**                                                                                   | **1,090**                                                                                        | **550**                                                                                                               |
-| For               | Answers frequent questions with the customer's own information                            | Enquiries plus proposing free times, booking and confirming                                      | Data from one document type into a spreadsheet                                                                        |
+| For               | Answers frequent questions with the customer's own information                            | Enquiries plus proposing free times, booking and confirming                                      | PDFs or photos of one document type, saved in a shared folder, into a spreadsheet                                     |
 | Includes          | One channel (WhatsApp or web chat); information up to 20 pages; tells whom to contact     | One channel, one calendar (Google or Outlook), up to 5 services; everything in the enquiry agent | One document type (invoices or one form), up to 15 fields, Google Sheets or Excel online, up to 500 documents a month |
 | Excludes          | Payments, sales systems, other channels, other languages                                  | Payments, reminders campaigns, several calendars or branches                                     | Handwriting, several document types, accounting systems                                                               |
-| Customer provides | Information, a phone number for WhatsApp, a payment method at Meta and at the AI provider | Same, plus calendar access by invitation                                                         | 20 sample documents and the target sheet                                                                              |
+| Customer provides | Information, a phone number for WhatsApp, a payment method at Meta and at the AI provider | Same, plus calendar access by invitation                                                         | 20 samples, the target sheet, invitation to a Google Drive or OneDrive folder                                         |
 | Delivery          | 10 business days                                                                          | 15 business days                                                                                 | 7 business days                                                                                                       |
 | Hours, estimate   | 10 (18 the first time)                                                                    | 16 (26 the first time)                                                                           | 8 (14 the first time)                                                                                                 |
 
@@ -29,7 +29,7 @@ a number in the WhatsApp Business app can stay there (coexistence). We help crea
 The limits in the table (pages, fields, documents, services) are our proposal, not market data.
 
 All packages: **2 rounds of changes** within the scope, then 7 days to report defects; with no report, the
-delivery is accepted. Running costs (Meta, AI) are paid by the customer directly (#10). AI estimate: about
+delivery is accepted. Running costs (Meta, AI) are paid by the customer directly (#10). AI estimate, not measured: about
 0.006 per conversation on a small model, so about 3 a month for 500 conversations.
 
 ## Payment rule

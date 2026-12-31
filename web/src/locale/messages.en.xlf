@@ -543,12 +543,6 @@
         <target>It has what it takes.</target>
       </segment>
     </unit>
-    <unit id="2550400429643869224">
-      <segment state="translated">
-        <source>Copia hasta <ph id="0" equiv="fields" disp="DOCUMENT_FIELDS_LIMIT"/> datos que elijas, como proveedor, fecha y total, a tu Google Sheets o Excel en línea.</source>
-        <target>Copies up to <ph id="0" equiv="fields" disp="DOCUMENT_FIELDS_LIMIT"/> details you choose, such as supplier, date and total, to your Google Sheets or Excel online.</target>
-      </segment>
-    </unit>
     <unit id="2557454442563794981">
       <segment state="translated">
         <source>Escribe tu nombre, entre 2 y 100 caracteres.</source>
@@ -1161,6 +1155,12 @@
       <segment state="translated">
         <source>Con lo que nos cuentas, te recomendamos empezar por otra tarea:</source>
         <target>From what you tell us, we recommend starting with another task:</target>
+      </segment>
+    </unit>
+    <unit id="4728138414550510921">
+      <segment state="translated">
+        <source>Acceso por invitación a una carpeta compartida de tu Google Drive o OneDrive, donde guardas cada documento (PDF o foto)</source>
+        <target>Access by invitation to a shared folder of your Google Drive or OneDrive, where you save each document (PDF or photo)</target>
       </segment>
     </unit>
     <unit id="4746105480025469286">
@@ -1908,6 +1908,12 @@
         <target><ph id="0" equiv="name" disp="packageName"/>: total in USD by months of use, ordered by the 12-month one</target>
       </segment>
     </unit>
+    <unit id="5143611992604955607">
+      <segment state="translated">
+        <source>La guardas, en PDF o foto, en una carpeta de tu Google Drive o OneDrive. Hasta <ph id="0" equiv="fields" disp="DOCUMENT_FIELDS_LIMIT"/> datos que elijas, como proveedor y total, quedan en tu planilla.</source>
+        <target>You save it, as a PDF or photo, in a folder of your Google Drive or OneDrive. Up to <ph id="0" equiv="fields" disp="DOCUMENT_FIELDS_LIMIT"/> details you choose, such as supplier and total, land in your spreadsheet.</target>
+      </segment>
+    </unit>
     <unit id="7156746102901236405">
       <segment state="translated">
         <source>Un método de pago en Meta y en el proveedor de IA: Meta cobra algunos mensajes según sus tarifas vigentes</source>
@@ -1966,6 +1972,12 @@
       <segment state="translated">
         <source>la IA y los mensajes de WhatsApp, que pagas directo a esas empresas.</source>
         <target>the AI and the WhatsApp messages, which you pay straight to those companies.</target>
+      </segment>
+    </unit>
+    <unit id="7323890706091048770">
+      <segment state="translated">
+        <source>Guardas la factura de un proveedor, en PDF o foto, en una carpeta compartida de tu Google Drive o OneDrive. Sus datos quedan en una fila de tu planilla para que los revises.</source>
+        <target>You save a supplier&apos;s invoice, as a PDF or photo, in a shared folder of your Google Drive or OneDrive. Its details end up in a row of your spreadsheet for you to check.</target>
       </segment>
     </unit>
     <unit id="7332750694780531538">
@@ -2453,12 +2465,6 @@
       <segment state="translated">
         <source>Cómo decidimos</source>
         <target>How we decide</target>
-      </segment>
-    </unit>
-    <unit id="4827201802039109633">
-      <segment state="translated">
-        <source>Llega la factura de un proveedor y sus datos quedan en una fila de tu planilla para que los revises.</source>
-        <target>A supplier&apos;s invoice arrives and its details end up in a row of your spreadsheet for you to check.</target>
       </segment>
     </unit>
     <unit id="8871734164121549542">

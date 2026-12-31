@@ -16,18 +16,17 @@ const { notes } = SITE_CONTENT.priceGuide.market;
 type Published = readonly [name: string, totals: readonly string[], notes: readonly string[]];
 
 const ENQUIRY: readonly Published[] = [
-  ['HojaCero', [from('296'), from('296'), from('296')], [ai.unstated, notes.optional]],
   ['Orion AI', [from('431'), from('431'), from('431')], [ai.unstated]],
   ['Cimaverso', [from('353'), from('587'), from('899')], [ai.unstated]],
   ['Semillas Digitales', [from('361'), from('752'), from('1.272')], [ai.unstated]],
-  ['AsistChat', ['326', '857', '1.565'], [ai.unstated]],
+  ['AsistChat', [from('326'), from('857'), from('1.565')], [ai.unstated]],
   ['ASV Mídia Lagos', ['423', '898', '1.533'], [ai.unstated]],
   ['Cimaverso', [from('564'), from('954'), from('1.474')], [ai.unstated]],
   ['UmanoAI', ['240', '960', '1.920'], [ai.unstated]],
   ['Sinerg-IA', [from('995'), from('995'), from('995')], [ai.unstated]],
+  ['Orion AI', [from('358'), from('1.006'), from('1.869')], [ai.included]],
   ['FALC', [from('640'), from('1.090'), from('1.690')], [ai.unstated]],
-  ['AsistChat', ['516', '1.317', '2.385'], [ai.unstated]],
-  ['Orion AI', [from('415'), from('1.324'), from('2.534')], [ai.included]],
+  ['AsistChat', [from('516'), from('1.317'), from('2.385')], [ai.unstated]],
   ['WiiChat', [from('729'), from('1.329'), from('2.131')], [ai.unstated]],
   ['Assistente Smart', [from('421'), from('1.368'), from('2.630')], [ai.included]],
   ['Ventiva.ia', ['460', '1.474', '2.827'], [ai.unstated]],
@@ -52,10 +51,9 @@ const ENQUIRY: readonly Published[] = [
 ];
 
 const APPOINTMENT: readonly Published[] = [
-  ['HojaCero', [from('296'), from('296'), from('296')], [ai.unstated, notes.optional]],
   ['Cimaverso', [from('564'), from('954'), from('1.474')], [ai.unstated]],
   ['Sinerg-IA', [from('995'), from('995'), from('995')], [ai.unstated]],
-  ['AsistChat', ['516', '1.317', '2.385'], [ai.unstated]],
+  ['AsistChat', [from('516'), from('1.317'), from('2.385')], [ai.unstated]],
   ['Lirotweb', ['604', '1.768', '3.321'], [ai.included]],
   ['ASV Mídia Lagos', ['846', '1.797', '3.065'], [ai.unstated]],
   [us, ['1.288', '2.179', '3.367'], []],

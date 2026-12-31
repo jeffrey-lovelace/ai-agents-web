@@ -21,7 +21,7 @@ are our own reasoning, not market data. Amounts are USD.
 No public prices from large Bolivian vendors were found, for example
 [Datec "Lucy", Los Tiempos, 2026-04-30](https://www.lostiempos.com/actualidad/economia/20260430/datec-lanza-lucy-ecosistema-ia-vender-whatsapp-interrupciones).
 
-#### Providers' own pages (read 2026-12-22)
+#### Providers' own pages (read again 2026-12-30 and 31)
 
 Rule for the price guide: from each provider, the cheapest plan with an AI agent on WhatsApp that it installs,
 the cheapest one whose page includes booking appointments, and both ways of paying when it sells them. Amounts as
@@ -46,12 +46,12 @@ apart; a fee that includes AI cannot be split. Optional monthly fees are not add
 | [Welister](https://welister.com.br/agente-ia-whatsapp/) (BR)                                  | BRL 2,500           | BRL 1,200         | apart    |       |                                 |
 | [Sova](https://sova.cl/blog/cuanto-cuesta-agente-ia-whatsapp-chile) (CL)                      | CLP 390,000+        | CLP 200,000+      | not said |       |                                 |
 | [Cercai](https://cercai.cl/servicios/chatbots-ia/) (CL)                                       | CLP 1,500,000 + IVA | CLP 300,000 + IVA | included | yes   |                                 |
-| [HojaCero](https://www.hojacero.cl/blog/cuanto-cuesta-agente-ia-whatsapp-chile) (CL)          | CLP 300,000+        | optional          | not said | yes   | maintenance optional            |
+| [HojaCero](https://www.hojacero.cl/blog/cuanto-cuesta-agente-ia-whatsapp-chile) (CL)          | CLP 300,000+        | by quote          | not said | yes   | no total                        |
 | [NetGenius](https://netgenius.cl/chatbot-ia-whatsapp/) (CL)                                   | CLP 850,000         | CLP 150,000       | not said | yes   | cheaper plan has no AI          |
-| [AsistChat](https://asistchat.com/precios) (CO)                                               | 149                 | 59                | not said |       |                                 |
-| AsistChat, booking                                                                            | 249                 | 89                | not said | yes   |                                 |
+| [AsistChat](https://asistchat.com/precios) (CO)                                               | 149+                | 59                | not said |       |                                 |
+| AsistChat, booking                                                                            | 249+                | 89                | not said | yes   |                                 |
 | [Mentora](https://mentoracolombia.com/agente-ia-whatsapp-empresas-precio-colombia) (CO), Pro  | COP 4,890,000+      | COP 290,000+      | apart    |       | 190,000 plan has no AI          |
-| [Orion AI](https://orionai.com.co/servicios/automatizacion/agente-ia-whatsapp/) (CO), managed | COP 390,000+        | COP 349,000+      | included |       |                                 |
+| [Orion AI](https://orionai.com.co/servicios/automatizacion/agente-ia-whatsapp/) (CO), managed | COP 490,000+        | COP 249,000+      | included |       | 300 conversations               |
 | Orion AI, one payment                                                                         | COP 1,490,000+      | 0                 | not said |       |                                 |
 | [Simphony](https://simphony.com.co/agentes-de-ia/cuanto-cuesta/) (CO), launch price           | 1,500               | 299               | included |       | first 90 days free              |
 | [TecnoWeb2](https://tecnoweb2.com/chatbot-whatsapp-business-colombia) (CO), Starter           | COP 1,980,000       | COP 360,000       | included |       | no total (1)                    |
@@ -88,11 +88,11 @@ Total paid, our package plus support from month 2 against each provider. A total
 the low end of a range is only where that offer starts. Cells read: cost less / start lower but may cost more /
 cost more.
 
-| Months | Enquiry agent, ours | Against 25 providers | Appointment agent, ours | Against 12 providers |
+| Months | Enquiry agent, ours | Against 24 providers | Appointment agent, ours | Against 11 providers |
 | ------ | ------------------- | -------------------- | ----------------------- | -------------------- |
-| 3      | 888                 | 6 / 8 / 11           | 1,288                   | 6 / 3 / 3            |
-| 12     | 1,779               | 5 / 8 / 12           | 2,179                   | 3 / 3 / 6            |
-| 24     | 2,967               | 4 / 8 / 13           | 3,367                   | 3 / 3 / 6            |
+| 3      | 888                 | 5 / 8 / 11           | 1,288                   | 5 / 3 / 3            |
+| 12     | 1,779               | 4 / 8 / 12           | 2,179                   | 2 / 3 / 6            |
+| 24     | 2,967               | 3 / 8 / 13           | 3,367                   | 2 / 3 / 6            |
 
 **How the sample was found, and how it can be skewed.** Web searches by country (price of a WhatsApp AI agent,
 in Spanish and Portuguese), then searches for high-priced providers and for names that a competitor's table
@@ -155,7 +155,7 @@ its price. Its own WhatsApp product is USD 200 a month with no setup.
 | Offer                                                          | Price                         | Delivery | Revisions  | Source                                                                                                                     |
 | -------------------------------------------------------------- | ----------------------------- | -------- | ---------- | -------------------------------------------------------------------------------------------------------------------------- |
 | WhatsApp AI support chatbot                                    | 195 (+ hosting from 50/month) | 3 days   | 2          | [Fiverr gig](https://fiverr.com/sashanclrp/build-your-whatsapp-ai-customer-support-agent)                                  |
-| AI appointment booking bot                                     | 90                            | 2 days   | 1          | [Fiverr gig](https://fiverr.com/hyperbuild/build-an-ai-appointment-booking-system-for-your-business)                       |
+| AI appointment booking bot (gig on hold)                       | 90                            | 2 days   | 1          | [Fiverr gig](https://fiverr.com/hyperbuild/build-an-ai-appointment-booking-system-for-your-business)                       |
 | AI booking assistant, add-ons +57 to +128 each (WhatsApp +121) | 330                           | 4 days   | not stated | [PeoplePerHour](https://www.peopleperhour.com/hourlie/build-an-ai-appointment-booking-assistant-for-your-business/1122758) |
 | Invoice processing, AI to Google Sheets                        | 195                           | 3 days   | 1          | [Fiverr gig](https://fiverr.com/cuntsis/automate-your-invoice-processing-using-ai-n8n-and-google-sheets)                   |
 | PDF to Google Sheets, 10 fields (gig on hold)                  | 30                            | 2 days   | 1          | [Fiverr gig](https://fiverr.com/arman_n8n/automate-invoice-data-extraction-from-pdf-to-google-sheets)                      |
