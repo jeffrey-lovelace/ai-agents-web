@@ -30,6 +30,11 @@ if (args is [NewAgentCommand.Name, ..])
 }
 
 app.UseTrustedProxies();
+if (!app.Environment.IsDevelopment())
+{
+    app.UseHsts();
+}
+
 app.UseSecurityHeaders();
 app.UseExceptionHandler();
 app.UseStatusCodePages();

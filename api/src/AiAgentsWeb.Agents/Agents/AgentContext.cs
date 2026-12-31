@@ -11,11 +11,12 @@ namespace AiAgentsWeb.Agents.Agents;
 /// </summary>
 public sealed class AgentContext(
     AgentDefinition definition,
+    Signer signer,
     string providerKey,
     Uri? privacyUrl,
     ISpendLedger ledger,
     VisitorAllowance allowance,
-    ConversationAllowance conversations,
+    IConversationAllowance conversations,
     PasswordAttempts passwordAttempts) : IDisposable
 {
     public AgentId Id => Definition.Id;
@@ -23,6 +24,8 @@ public sealed class AgentContext(
     public AgentDefinition Definition { get; } = definition;
 
     public AgentTexts Texts { get; } = AgentTexts.For(definition.Configuration);
+
+    public Signer Signer { get; } = signer;
 
     /// <summary>Empty when no key is set and the scripted model answers.</summary>
     public string ProviderKey { get; } = providerKey;
@@ -34,14 +37,13 @@ public sealed class AgentContext(
 
     public VisitorAllowance Allowance { get; } = allowance;
 
-    public ConversationAllowance Conversations { get; } = conversations;
+    public IConversationAllowance Conversations { get; } = conversations;
 
     public PasswordAttempts PasswordAttempts { get; } = passwordAttempts;
 
     public void Dispose()
     {
         Allowance.Dispose();
-        Conversations.Dispose();
         PasswordAttempts.Dispose();
     }
 }

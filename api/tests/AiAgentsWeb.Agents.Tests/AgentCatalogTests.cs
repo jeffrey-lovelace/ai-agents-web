@@ -2,12 +2,15 @@ using System.Net;
 using AiAgentsWeb.Agents.Agents;
 using AiAgentsWeb.Agents.Configuration;
 using AiAgentsWeb.Agents.Models;
+using AiAgentsWeb.Agents.Storage;
 using AiAgentsWeb.Agents.TestPage;
-using Microsoft.AspNetCore.Hosting;
-using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting.Internal;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
+using Xunit.Sdk;
 
 namespace AiAgentsWeb.Agents.Tests;
 
@@ -71,17 +74,39 @@ public sealed class AgentCatalogTests : IDisposable
         Assert.Contains("negocio inventado", await response.Content.ReadAsStringAsync(CancellationToken), StringComparison.Ordinal);
     }
 
-    [Fact]
-    public void App_does_not_start_outside_development() =>
-        Assert.Contains("only in Development", StartFailure("Production", ("Agents:TrustedProxies:0", "10.0.0.0/8")), StringComparison.Ordinal);
+    [Theory]
+    [InlineData("Agents:TrustedProxies:0", "TrustedProxies is required")]
+    [InlineData("AgentStorage:BlobServiceUri", "BlobServiceUri")]
+    [InlineData("AgentStorage:ContainerName", "ContainerName")]
+    [InlineData("AgentStorage:TableServiceUri", "TableServiceUri")]
+    [InlineData("AgentStorage:TableName", "TableName")]
+    [InlineData("AgentStorage:VaultUri", "VaultUri")]
+    public void App_outside_development_does_not_start_without_all_its_settings(string missing, string reason)
+    {
+        var settings = new[]
+        {
+            ("Agents:TrustedProxies:0", "10.0.0.0/8"),
+            ("AgentStorage:BlobServiceUri", "https://account.blob.core.windows.net"),
+            ("AgentStorage:ContainerName", "agents"),
+            ("AgentStorage:TableServiceUri", "https://account.table.core.windows.net"),
+            ("AgentStorage:TableName", "AgentUsage"),
+            ("AgentStorage:VaultUri", "https://vault.vault.azure.net"),
+        };
+
+        // With all of them it is valid, so the one that is missing is the reason.
+        Assert.Throws<ThrowsException>(() => StartFailure<OptionsValidationException>("Production", settings));
+        var failure = StartFailure<OptionsValidationException>("Production", [.. settings.Where(setting => setting.Item1 != missing)]);
+
+        Assert.Contains(reason, failure, StringComparison.Ordinal);
+    }
 
     [Fact]
-    public void App_outside_development_needs_its_proxy() =>
-        Assert.Contains("Agents:TrustedProxies is required", StartFailure("Production"), StringComparison.Ordinal);
+    public void App_in_development_needs_a_folder() =>
+        Assert.Contains("Agents:Folder", StartFailure<OptionsValidationException>("Development", ("Agents:Folder", "")), StringComparison.Ordinal);
 
     [Fact]
     public void Switch_that_trusts_any_proxy_is_refused() =>
-        Assert.Contains("Agents:TrustedProxies instead", StartFailure("Development", ("ForwardedHeaders_Enabled", "true")), StringComparison.Ordinal);
+        Assert.Contains("Agents:TrustedProxies instead", StartFailure<InvalidOperationException>("Development", ("ForwardedHeaders_Enabled", "true")), StringComparison.Ordinal);
 
     [Theory]
     [InlineData("Production", null, false)]
@@ -97,8 +122,9 @@ public sealed class AgentCatalogTests : IDisposable
         });
         using var catalog = new AgentCatalog(
             new FolderAgentSource(options),
+            new LocalAgentSecrets(Options.Create(new OpenAiOptions())),
+            new MemoryUsageStore(),
             options,
-            Options.Create(new OpenAiOptions()),
             new HostingEnvironment { EnvironmentName = environment },
             NullLogger<AgentCatalog>.Instance);
 
@@ -150,17 +176,27 @@ public sealed class AgentCatalogTests : IDisposable
         Assert.False(Directory.Exists(inside));
     }
 
-    private string StartFailure(string environment, params (string Name, string Value)[] settings)
+    // What the app checks when it starts. A test host that fails to start can report its own disposal instead.
+    private static string StartFailure<TException>(string environment, params (string Name, string Value)[] settings)
+        where TException : Exception
     {
-        using var app = _app.WithWebHostBuilder(builder =>
+        var builder = WebApplication.CreateBuilder(new WebApplicationOptions { EnvironmentName = environment });
+        builder.Configuration.AddInMemoryCollection(new Dictionary<string, string?>
         {
-            builder.UseEnvironment(environment);
-            foreach (var (name, value) in settings)
-            {
-                builder.UseSetting(name, value);
-            }
+            ["OpenAi:Model"] = "any",
+            ["OpenAi:InputUsdPerMillionTokens"] = "1",
+            ["OpenAi:CachedInputUsdPerMillionTokens"] = "1",
+            ["OpenAi:CacheWriteUsdPerMillionTokens"] = "1",
+            ["OpenAi:OutputUsdPerMillionTokens"] = "1",
         });
-        return Assert.Throws<InvalidOperationException>(() => app.CreateClient()).Message;
+        builder.Configuration.AddInMemoryCollection(settings.ToDictionary(setting => setting.Name, setting => (string?)setting.Value));
+
+        return Assert.Throws<TException>(() =>
+        {
+            builder.Services.AddAgents(builder.Configuration, builder.Environment);
+            using var services = builder.Services.BuildServiceProvider();
+            services.GetRequiredService<IStartupValidator>().Validate();
+        }).Message;
     }
 
     private static async Task<HttpStatusCode> StatusOfAsync(HttpClient client, TestAgent agent)

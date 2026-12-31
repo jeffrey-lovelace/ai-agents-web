@@ -10,7 +10,10 @@ public sealed class OpenAiOptions
 {
     public const string SectionName = "OpenAi";
 
-    /// <summary>From user secrets or the variable OpenAi__ApiKey, never from a file here. Empty for the scripted model.</summary>
+    /// <summary>
+    /// Development only, from user secrets or the variable OpenAi__ApiKey, never from a file here. Empty for the
+    /// scripted model. Elsewhere each agent has its own key in the vault.
+    /// </summary>
     public string ApiKey { get; init; } = "";
 
     [Required]

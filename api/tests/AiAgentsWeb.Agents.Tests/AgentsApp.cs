@@ -5,6 +5,8 @@ using AiAgentsWeb.Agents.Agents;
 using AiAgentsWeb.Agents.Chat;
 using AiAgentsWeb.Agents.TestPage;
 using AiAgentsWeb.Api.Tests.Demo;
+using Azure.Security.KeyVault.Secrets;
+using Azure.Storage.Blobs;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
@@ -18,6 +20,9 @@ namespace AiAgentsWeb.Agents.Tests;
 internal sealed class AgentsApp : WebApplicationFactory<Program>
 {
     public const string ProviderKey = "sk-marker-5f1d2c";
+
+    /// <summary>Runs the app as in production, over these stand-ins.</summary>
+    public FakeAzure? Azure { get; init; }
 
     /// <summary>Where the requests seem to come from.</summary>
     public IPAddress RemoteAddress { get; set; } = IPAddress.Loopback;
@@ -92,6 +97,7 @@ internal sealed class AgentsApp : WebApplicationFactory<Program>
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.UseSetting("Agents:Folder", Folder);
+        builder.UseEnvironment(Azure is null ? "Development" : "Production");
         foreach (var (name, value) in _settings)
         {
             builder.UseSetting(name, value);
@@ -103,6 +109,13 @@ internal sealed class AgentsApp : WebApplicationFactory<Program>
         {
             services.AddSingleton<TimeProvider>(Clock);
             services.AddSingleton<IStartupFilter>(new RemoteAddressFilter(this));
+            if (Azure is not null)
+            {
+                services.AddSingleton<BlobContainerClient>(Azure.Container);
+                services.AddSingleton<SecretClient>(Azure.Vault);
+                services.AddSingleton(new CounterTable(Azure.Table));
+            }
+
             services.ConfigureHttpClientDefaults(client => client.ConfigurePrimaryHttpMessageHandler(() => OpenAi));
         });
     }

@@ -8,7 +8,7 @@ public sealed class AgentsOptions : IValidatableObject
 {
     public const string SectionName = "Agents";
 
-    [Required(ErrorMessage = "Set Agents:Folder to a folder outside the repository.")]
+    /// <summary>Where the agents are in Development. Elsewhere they come from the agents' storage.</summary>
     public string Folder { get; init; } = "";
 
     /// <summary>

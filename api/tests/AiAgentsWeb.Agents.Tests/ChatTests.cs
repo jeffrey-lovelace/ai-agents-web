@@ -1,9 +1,9 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
+using AiAgentsWeb.Agents.Agents;
 using AiAgentsWeb.Agents.Chat;
-using AiAgentsWeb.Agents.Configuration;
-using Microsoft.Extensions.Options;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace AiAgentsWeb.Agents.Tests;
 
@@ -168,12 +168,13 @@ public sealed class ChatTests : IDisposable
     [Fact]
     public void Signature_covers_who_said_each_turn()
     {
-        var signer = new ConversationSigner(new Signer(), _app.Clock, Options.Create(new AgentsOptions()));
-        var question = new ChatRequestBody { Messages = [Visitor("Hola")] };
-        var conversation = signer.Sign(_agent.Id, question, "Buenas");
+        _app.CreateClient().Dispose();
+        var agent = _app.Services.GetRequiredService<AgentCatalog>().Find(_agent.Id)!;
+        var signer = _app.Services.GetRequiredService<ConversationSigner>();
+        var conversation = signer.Sign(agent, new ChatRequestBody { Messages = [Visitor("Hola")] }, "Buenas");
         ChatMessage[] history = [Visitor("Hola"), ChatMessage.FromAgent("Buenas")];
 
-        Assert.Null(signer.Check(_agent.Id, new ChatRequestBody { Conversation = conversation, Messages = [.. history, Visitor("x")] }));
+        Assert.Null(signer.Check(agent, new ChatRequestBody { Conversation = conversation, Messages = [.. history, Visitor("x")] }));
 
         foreach (var index in new[] { 0, 1 })
         {
@@ -181,7 +182,7 @@ public sealed class ChatTests : IDisposable
             swapped[index] = swapped[index] with { Role = swapped[index].IsFromVisitor ? ChatMessage.AgentRole : ChatMessage.VisitorRole };
             Assert.Equal(
                 ChatRefusal.ConversationInvalid,
-                signer.Check(_agent.Id, new ChatRequestBody { Conversation = conversation, Messages = [.. swapped, Visitor("x")] }));
+                signer.Check(agent, new ChatRequestBody { Conversation = conversation, Messages = [.. swapped, Visitor("x")] }));
         }
     }
 
@@ -206,6 +207,43 @@ public sealed class ChatTests : IDisposable
             client, AgentsApp.Next(null, "Hola otra vez"), HttpStatusCode.TooManyRequests, "visitor_limit");
 
         Assert.Contains(_agent.Contact, detail, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task Message_that_never_reached_the_provider_does_not_count()
+    {
+        using var client = await _app.OpenAsync(_agent);
+        var first = await AgentsApp.AskAsync(client, _agent, "Hola");
+        var ledger = _app.LedgerOf(_agent);
+        var today = DateOnly.FromDateTime(_app.Clock.Now.UtcDateTime);
+        await ledger.TryReserveAsync(today, 999_700, 1_000_000, CancellationToken);
+        for (var attempt = 0; attempt < 12; attempt++)
+        {
+            await AssertRefusedAsync(client, AgentsApp.Next(first, "¿Cuánto cuesta?"), HttpStatusCode.ServiceUnavailable, "daily_limit");
+        }
+
+        await ledger.ReleaseAsync(today, 999_700, CancellationToken);
+        for (var message = 2; message <= 12; message++)
+        {
+            await AgentsApp.AskAsync(client, _agent, $"Pregunta {message}", first);
+        }
+
+        await AssertRefusedAsync(client, AgentsApp.Next(first, "Otra más"), HttpStatusCode.TooManyRequests, "conversation_limit");
+    }
+
+    [Fact]
+    public async Task Message_that_failed_at_the_provider_counts()
+    {
+        using var client = await _app.OpenAsync(_agent);
+        var first = await AgentsApp.AskAsync(client, _agent, "Hola");
+        _app.OpenAi.Respond = _ => Task.FromResult(StubOpenAi.Json(HttpStatusCode.InternalServerError, "{}"));
+        for (var message = 2; message <= 12; message++)
+        {
+            using var failed = await AgentsApp.SendAsync(client, _agent, AgentsApp.Next(first, "¿Cuánto cuesta?"));
+            Assert.Equal(HttpStatusCode.BadGateway, failed.StatusCode);
+        }
+
+        await AssertRefusedAsync(client, AgentsApp.Next(first, "Otra más"), HttpStatusCode.TooManyRequests, "conversation_limit");
     }
 
     [Fact]

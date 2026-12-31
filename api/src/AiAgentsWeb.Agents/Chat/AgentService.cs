@@ -9,7 +9,8 @@ namespace AiAgentsWeb.Agents.Chat;
 
 /// <summary>
 /// One turn of one agent. The history is checked first, then the limits: conversation, visitor, day. The request has
-/// a valid shape.
+/// a valid shape. A message refused by a later limit is given back to its conversation, but one that reached the
+/// provider counts even without an answer, because it may have been charged.
 /// </summary>
 public sealed partial class AgentService(
     IAgentModel model,
@@ -19,6 +20,9 @@ public sealed partial class AgentService(
     IOptions<OpenAiOptions> openAi,
     ILogger<AgentService> logger)
 {
+    // The first message has no conversation yet, so what is counted by conversation is what follows it.
+    private const int MessagesAfterFirst = ChatRequestBody.MaxVisitorMessages - 1;
+
     private const decimal MicroUsdPerUsd = 1_000_000m;
 
     public async Task<ChatOutcome> ReplyAsync(
@@ -26,18 +30,34 @@ public sealed partial class AgentService(
     {
         ArgumentNullException.ThrowIfNull(agent);
         ArgumentNullException.ThrowIfNull(request);
-        if (signer.Check(agent.Id, request) is { } untrusted)
+        if (signer.Check(agent, request) is { } untrusted)
         {
             return Refuse(agent, untrusted);
         }
 
-        if (!agent.Conversations.TryTake(request.Conversation?.Id, out var messagesLeft))
+        var conversation = request.Conversation?.Id;
+        int? messagesLeft = MessagesAfterFirst;
+        try
+        {
+            if (conversation is not null)
+            {
+                messagesLeft = await agent.Conversations.TryTakeAsync(conversation, MessagesAfterFirst, cancellationToken);
+            }
+        }
+        catch (SpendLedgerException exception)
+        {
+            LogCountFailed(agent.Id, exception.Message);
+            return Refuse(agent, ChatRefusal.LedgerUnavailable);
+        }
+
+        if (messagesLeft is null)
         {
             return Refuse(agent, ChatRefusal.ConversationLimit);
         }
 
         if (!agent.Allowance.TryTake(visitor, request.StartsConversation))
         {
+            await GiveBackAsync(agent, conversation);
             return Refuse(agent, ChatRefusal.VisitorLimit);
         }
 
@@ -47,15 +67,38 @@ public sealed partial class AgentService(
             BudgetOf(prompt), token => CompleteAsync(agent, prompt, token), cancellationToken);
         if (result.Failure is { } failure)
         {
+            if (failure is CallFailure.DailyLimit or CallFailure.LedgerUnavailable)
+            {
+                await GiveBackAsync(agent, conversation);
+            }
+
             return Refuse(agent, ChatRefusal.From(failure));
         }
 
         var answer = result.Answer!;
         return new ChatOutcome(
             answer.IsFiltered
-                ? new ChatReply(agent.Texts.Filtered, Conversation: null, messagesLeft)
-                : new ChatReply(answer.Text, signer.Sign(agent.Id, request, answer.Text), messagesLeft),
+                ? new ChatReply(agent.Texts.Filtered, Conversation: null, messagesLeft.Value)
+                : new ChatReply(answer.Text, signer.Sign(agent, request, answer.Text), messagesLeft.Value),
             Refusal: null);
+    }
+
+    // If it fails the message stays counted, which gives the visitor one less and never one more.
+    private async Task GiveBackAsync(AgentContext agent, string? conversation)
+    {
+        if (conversation is null)
+        {
+            return;
+        }
+
+        try
+        {
+            await agent.Conversations.GiveBackAsync(conversation, CancellationToken.None);
+        }
+        catch (SpendLedgerException exception)
+        {
+            LogCountFailed(agent.Id, exception.Message);
+        }
     }
 
     private CallBudget BudgetOf(AgentPrompt prompt)
@@ -88,6 +131,9 @@ public sealed partial class AgentService(
     // Outcome, token counts and time only: conversation text is never logged.
     [LoggerMessage(LogLevel.Information, "Agent {Agent} replied (filtered: {Filtered}): {InputTokens} input tokens ({CachedInputTokens} cached, {CacheWriteTokens} written to cache), {OutputTokens} output tokens, {ElapsedMilliseconds} ms.")]
     private partial void LogReplied(AgentId agent, bool filtered, int? inputTokens, int? cachedInputTokens, int? cacheWriteTokens, int? outputTokens, double elapsedMilliseconds);
+
+    [LoggerMessage(LogLevel.Error, "Agent {Agent} could not count a message: {Reason}")]
+    private partial void LogCountFailed(AgentId agent, string reason);
 
     [LoggerMessage(LogLevel.Information, "Agent {Agent} refused: {Code}.")]
     private partial void LogRefused(AgentId agent, string code);
