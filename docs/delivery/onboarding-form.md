@@ -1,6 +1,6 @@
 # Onboarding form: enquiry agent
 
-Send this form to the customer after payment, in the customer's language (Spanish first). A copy filled in
+Send this form to the customer in the customer's language (Spanish first). A copy filled in
 stays outside the repository. It asks only for what the package includes. Anything else is out of scope.
 
 Work starts when we accept the form as complete. Delivery takes 10 business days from that day.
