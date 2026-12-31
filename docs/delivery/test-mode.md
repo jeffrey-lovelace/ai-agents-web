@@ -38,7 +38,7 @@ Check with Meta:
 If Meta does not allow it, test the WhatsApp packages on the private chat page and say that WhatsApp itself is
 tried at activation.
 
-Build and test (none of this exists yet):
+Build and test (the page with a password runs only on our computer: see `AGENTS.md`):
 
 - [ ] The private chat page with a password.
 - [ ] Changing an agent from the test channel, calendar, folder and sheet to the real ones by configuration only.
