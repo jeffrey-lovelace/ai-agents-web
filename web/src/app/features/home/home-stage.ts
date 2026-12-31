@@ -14,6 +14,7 @@ import { HeaderState } from '../../core/layout/header-state';
 import { Icon } from '../../shared/ui/icon/icon';
 import { BrowserSceneHost } from './scene/browser-scene-host';
 import { WIDE } from './scene/framing';
+import { GRAPHICS_SUPPORT } from './scene/graphics-support';
 import { SceneBundle, SceneView } from './scene/scene-contract';
 import { SCENE_LOADER } from './scene/scene-loader';
 import { SceneRunner } from './scene/scene-runner';
@@ -57,6 +58,7 @@ export class HomeStage {
   readonly story = input.required<HTMLElement>();
 
   private readonly loader = inject(SCENE_LOADER);
+  private readonly graphics = inject(GRAPHICS_SUPPORT);
   private readonly errors = inject(ErrorHandler);
   private readonly header = inject(HeaderState);
   private readonly canvas = viewChild.required<ElementRef<HTMLCanvasElement>>('canvas');
@@ -115,8 +117,8 @@ export class HomeStage {
     if (this.failed() || !this.tall?.matches) {
       return;
     }
-    // A browser without WebGL is not made to download the scene.
-    if (!('WebGL2RenderingContext' in window)) {
+    // Where nothing can be drawn the scene is not downloaded, and no renderer fails in the console.
+    if (!this.built && !this.graphics()) {
       this.failed.set(true);
       return;
     }

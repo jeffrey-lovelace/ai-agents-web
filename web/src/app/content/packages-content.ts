@@ -82,6 +82,7 @@ export const PACKAGE_TEXTS: Readonly<Record<PackageId, PackageText>> = {
     provides: [
       $localize`20 documentos de muestra reales del tipo que quieres leer, sin datos que no puedas compartir`,
       $localize`La planilla de destino`,
+      $localize`Acceso por invitación a una carpeta compartida de tu Google Drive o OneDrive, donde guardas cada documento (PDF o foto)`,
       $localize`Un método de pago en el proveedor de IA`,
     ],
     usesWhatsApp: false,

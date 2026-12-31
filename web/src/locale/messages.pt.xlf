@@ -351,7 +351,7 @@
     <unit id="7233776517591722167">
       <segment state="translated">
         <source>Agentes de IA para negocios pequeños: responden mensajes, agendan citas o pasan facturas a una planilla.</source>
-        <target>Agentes de IA para pequenos negócios: respondem mensagens, agendam horários ou passam faturas para uma planilha.</target>
+        <target>Agentes de IA para pequenos negócios: respondem mensagens, agendam horários ou passam notas fiscais para uma planilha.</target>
       </segment>
     </unit>
     <unit id="2197048900919554515">
@@ -442,12 +442,6 @@
       <segment state="translated">
         <source>Cumple lo que hace falta.</source>
         <target>Ela atende ao que é preciso.</target>
-      </segment>
-    </unit>
-    <unit id="2550400429643869224">
-      <segment state="translated">
-        <source>Copia hasta <ph id="0" equiv="fields" disp="DOCUMENT_FIELDS_LIMIT"/> datos que elijas, como proveedor, fecha y total, a tu Google Sheets o Excel en línea.</source>
-        <target>Copia até <ph id="0" equiv="fields" disp="DOCUMENT_FIELDS_LIMIT"/> dados que você escolher, como fornecedor, data e total, para o seu Google Sheets ou Excel on-line.</target>
       </segment>
     </unit>
     <unit id="2557454442563794981">
@@ -988,6 +982,12 @@
       <segment state="translated">
         <source>Con lo que nos cuentas, te recomendamos empezar por otra tarea:</source>
         <target>Pelo que você nos conta, recomendamos começar por outra tarefa:</target>
+      </segment>
+    </unit>
+    <unit id="4728138414550510921">
+      <segment state="translated">
+        <source>Acceso por invitación a una carpeta compartida de tu Google Drive o OneDrive, donde guardas cada documento (PDF o foto)</source>
+        <target>Acesso por convite a uma pasta compartilhada do seu Google Drive ou OneDrive, onde você salva cada documento (PDF ou foto)</target>
       </segment>
     </unit>
     <unit id="4770679911260156871">
@@ -1620,6 +1620,12 @@
         <target>Mensagens que você ainda tem nesta conversa: <ph id="0" equiv="count" disp="count"/></target>
       </segment>
     </unit>
+    <unit id="5143611992604955607">
+      <segment state="translated">
+        <source>La guardas, en PDF o foto, en una carpeta de tu Google Drive o OneDrive. Hasta <ph id="0" equiv="fields" disp="DOCUMENT_FIELDS_LIMIT"/> datos que elijas, como proveedor y total, quedan en tu planilla.</source>
+        <target>Você a salva, em PDF ou foto, em uma pasta do seu Google Drive ou OneDrive. Até <ph id="0" equiv="fields" disp="DOCUMENT_FIELDS_LIMIT"/> dados que você escolher, como fornecedor e total, ficam na sua planilha.</target>
+      </segment>
+    </unit>
     <unit id="7156746102901236405">
       <segment state="translated">
         <source>Un método de pago en Meta y en el proveedor de IA: Meta cobra algunos mensajes según sus tarifas vigentes</source>
@@ -1654,6 +1660,12 @@
       <segment state="translated">
         <source>la IA y los mensajes de WhatsApp, que pagas directo a esas empresas.</source>
         <target>a IA e as mensagens de WhatsApp, que você paga direto a essas empresas.</target>
+      </segment>
+    </unit>
+    <unit id="7323890706091048770">
+      <segment state="translated">
+        <source>Guardas la factura de un proveedor, en PDF o foto, en una carpeta compartida de tu Google Drive o OneDrive. Sus datos quedan en una fila de tu planilla para que los revises.</source>
+        <target>Você salva a nota fiscal de um fornecedor, em PDF ou foto, em uma pasta compartilhada do seu Google Drive ou OneDrive. Os dados ficam em uma linha da sua planilha para você conferir.</target>
       </segment>
     </unit>
     <unit id="7332750694780531538">
@@ -1977,7 +1989,7 @@
     <unit id="8459436247780642906">
       <segment state="translated">
         <source>Un agente que responde tu WhatsApp, agenda citas o pasa facturas a una planilla</source>
-        <target>Um agente que responde seu WhatsApp, agenda horários ou passa faturas para uma planilha</target>
+        <target>Um agente que responde seu WhatsApp, agenda horários ou passa notas fiscais para uma planilha</target>
       </segment>
     </unit>
     <unit id="8513203838160823391">
@@ -2088,12 +2100,6 @@
         <target>Como decidimos</target>
       </segment>
     </unit>
-    <unit id="4827201802039109633">
-      <segment state="translated">
-        <source>Llega la factura de un proveedor y sus datos quedan en una fila de tu planilla para que los revises.</source>
-        <target>Chega a fatura de um fornecedor e os dados ficam em uma linha da sua planilha para você conferir.</target>
-      </segment>
-    </unit>
     <unit id="8871734164121549542">
       <segment state="translated">
         <source>El agente deja de funcionar al terminar el mes incluido. Te avisamos <ph id="0" equiv="days" disp="MONTHLY_SUPPORT.stopNoticeDays"/> días antes.</source>
@@ -2193,7 +2199,7 @@
     <unit id="912271571260484334">
       <segment state="translated">
         <source>El agente lee una factura o un formulario y devuelve los datos ordenados.</source>
-        <target>O agente lê uma fatura ou um formulário e devolve os dados organizados.</target>
+        <target>O agente lê uma nota fiscal ou um formulário e devolve os dados organizados.</target>
       </segment>
     </unit>
     <unit id="3622302406398098793">

@@ -86,7 +86,7 @@ export const SITE_CONTENT: SiteContent = {
     },
     documents: {
       icon: 'file-text',
-      day: $localize`Llega la factura de un proveedor y sus datos quedan en una fila de tu planilla para que los revises.`,
+      day: $localize`Guardas la factura de un proveedor, en PDF o foto, en una carpeta compartida de tu Google Drive o OneDrive. Sus datos quedan en una fila de tu planilla para que los revises.`,
       suits: $localize`Por ejemplo, estudios contables o tiendas que reciben muchas facturas.`,
       result: $localize`Una fila por documento en Google Sheets o Excel en línea, hasta 500 documentos al mes.`,
     },
