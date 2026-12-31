@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using AiAgentsWeb.AgentCore;
 using AiAgentsWeb.Api.Demo.Agent;
 using AiAgentsWeb.Api.Demo.Spend;
 using Microsoft.Extensions.Options;
@@ -10,9 +11,9 @@ namespace AiAgentsWeb.Api.Demo;
 /// </summary>
 public sealed partial class DemoAgentService(
     IDemoChatClient chatClient,
-    IDemoSpendLedger ledger,
+    ISpendLedger ledger,
     DemoPricing pricing,
-    DemoVisitorAllowance allowance,
+    VisitorAllowance allowance,
     TimeProvider timeProvider,
     IOptions<DemoOptions> options,
     ILogger<DemoAgentService> logger)
@@ -35,44 +36,19 @@ public sealed partial class DemoAgentService(
 
         var prompt = DemoPrompt.From(request, options.Value.MaxOutputTokens);
 
-        // The most this call can cost is held before the model runs, so calls running at the same time cannot pass the limit
-        // together. What stays held after a timeout or a cancellation is charged as spent: the model may have run.
-        var reserved = pricing.ReservationMicroUsd(prompt);
-        try
+        var budget = new CallBudget(
+            today,
+            pricing.ReservationMicroUsd(prompt),
+            pricing.DailyLimitMicroUsd(),
+            TimeSpan.FromSeconds(options.Value.TimeoutSeconds),
+            pricing.CostMicroUsd);
+        var result = await new SpendGuard(ledger, logger).RunAsync(budget, token => CompleteAsync(prompt, token), cancellationToken);
+        if (result.Failure is { } failure)
         {
-            if (!await ledger.TryReserveAsync(today, reserved, pricing.DailyLimitMicroUsd(), cancellationToken))
-            {
-                return Refuse(DemoRefusal.DailyLimit);
-            }
-        }
-        catch (DemoLedgerException exception)
-        {
-            LogLedgerFailed(exception.Message);
-            return Refuse(DemoRefusal.LedgerUnavailable);
+            return Refuse(DemoRefusal.From(failure));
         }
 
-        var completion = await CompleteAsync(prompt, cancellationToken);
-        if (completion.Refusal is { } refusal)
-        {
-            if (completion.Usage is { } failedUsage)
-            {
-                await SettleAsync(today, reserved, failedUsage);
-            }
-            else if (!completion.ModelMayHaveRun)
-            {
-                await ReleaseAsync(today, reserved);
-            }
-
-            return Refuse(refusal);
-        }
-
-        var answer = completion.Answer!;
-
-        // A billed turn without token counts keeps the reservation as spent.
-        if (answer.Usage is { } usage)
-        {
-            await SettleAsync(today, reserved, usage);
-        }
+        var answer = result.Answer!;
 
         // The model may name a slot the visitor never had; only a free one counts as booked.
         var bookedSlot = request.FreeSlots!.Contains(answer.BookedSlot) ? answer.BookedSlot : null;
@@ -80,55 +56,13 @@ public sealed partial class DemoAgentService(
             answer.Reply, bookedSlot, DemoMessageRequest.MaxVisitorMessages - visitorMessages, answer.IsFiltered));
     }
 
-    // The model was already paid for, so these never use the request's token: a visitor who leaves must not
-    // leave the ledger behind. If the ledger fails here the reservation stays, which overstates the spend and is safe.
-    private async Task SettleAsync(DateOnly day, long reserved, DemoTokenUsage usage)
+    private async Task<DemoCompletion> CompleteAsync(DemoPrompt prompt, CancellationToken cancellationToken)
     {
-        try
-        {
-            await ledger.SettleAsync(day, reserved, usage, pricing.CostMicroUsd(usage), CancellationToken.None);
-        }
-        catch (DemoLedgerException exception)
-        {
-            LogLedgerFailed(exception.Message);
-        }
-    }
-
-    private async Task ReleaseAsync(DateOnly day, long reserved)
-    {
-        try
-        {
-            await ledger.ReleaseAsync(day, reserved, CancellationToken.None);
-        }
-        catch (DemoLedgerException exception)
-        {
-            LogLedgerFailed(exception.Message);
-        }
-    }
-
-    private async Task<Completion> CompleteAsync(DemoPrompt prompt, CancellationToken cancellationToken)
-    {
-        using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-        timeout.CancelAfter(TimeSpan.FromSeconds(options.Value.TimeoutSeconds));
         var started = Stopwatch.GetTimestamp();
-
-        try
-        {
-            var answer = await chatClient.CompleteAsync(prompt, timeout.Token);
-            LogReplied(DemoClinicInstructions.Version, answer.IsFiltered, answer.Usage?.InputTokens, answer.Usage?.CachedInputTokens,
-                answer.Usage?.OutputTokens, Stopwatch.GetElapsedTime(started).TotalMilliseconds);
-            return new Completion(answer);
-        }
-        catch (OperationCanceledException) when (timeout.IsCancellationRequested && !cancellationToken.IsCancellationRequested)
-        {
-            return new Completion(Refusal: DemoRefusal.ProviderTimeout, ModelMayHaveRun: true);
-        }
-        catch (DemoProviderException exception)
-        {
-            // The message names a status or a shape, never what the visitor wrote.
-            LogProviderFailed(exception.Message);
-            return new Completion(Refusal: DemoRefusal.ProviderFailed, ModelMayHaveRun: exception.ModelMayHaveRun, Usage: exception.Usage);
-        }
+        var answer = await chatClient.CompleteAsync(prompt, cancellationToken);
+        LogReplied(DemoClinicInstructions.Version, answer.IsFiltered, answer.Usage?.InputTokens, answer.Usage?.CachedInputTokens,
+            answer.Usage?.OutputTokens, Stopwatch.GetElapsedTime(started).TotalMilliseconds);
+        return answer;
     }
 
     private DemoOutcome Refuse(DemoRefusal refusal)
@@ -143,14 +77,4 @@ public sealed partial class DemoAgentService(
 
     [LoggerMessage(LogLevel.Information, "Demo agent refused: {Code}.")]
     private partial void LogRefused(string code);
-
-    [LoggerMessage(LogLevel.Error, "Demo spend ledger failed: {Reason}")]
-    private partial void LogLedgerFailed(string reason);
-
-    [LoggerMessage(LogLevel.Warning, "Demo agent provider failed: {Reason}")]
-    private partial void LogProviderFailed(string reason);
-
-    /// <summary>What the call to the model gave: an answer, or why there is none and what it may have cost.</summary>
-    private sealed record Completion(
-        DemoCompletion? Answer = null, DemoRefusal? Refusal = null, bool ModelMayHaveRun = false, DemoTokenUsage? Usage = null);
 }

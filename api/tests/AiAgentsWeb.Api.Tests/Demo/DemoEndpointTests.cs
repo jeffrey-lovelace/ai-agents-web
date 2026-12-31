@@ -1,6 +1,7 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
+using AiAgentsWeb.AgentCore;
 using AiAgentsWeb.Api.Demo;
 using AiAgentsWeb.Api.Demo.Agent;
 using AiAgentsWeb.Api.Demo.Spend;
@@ -192,7 +193,7 @@ public sealed class DemoEndpointTests : IDisposable
     [Fact]
     public async Task Provider_failure_is_reported_and_costs_nothing()
     {
-        _factory.ChatClient.Answer = (_, _) => throw new DemoProviderException("The provider answered 500.");
+        _factory.ChatClient.Answer = (_, _) => throw new ProviderException("The provider answered 500.");
 
         using var response = await PostAsync(DemoRequests.First());
 
@@ -231,7 +232,7 @@ public sealed class DemoEndpointTests : IDisposable
     [Fact]
     public async Task Failed_answer_that_reports_tokens_settles_them()
     {
-        _factory.ChatClient.Answer = (_, _) => throw new DemoProviderException("The answer ended with length.")
+        _factory.ChatClient.Answer = (_, _) => throw new ProviderException("The answer ended with length.")
         {
             ModelMayHaveRun = true,
             Usage = FakeDemoChatClient.Usage,
@@ -247,7 +248,7 @@ public sealed class DemoEndpointTests : IDisposable
     public async Task Failed_answer_without_tokens_keeps_the_reservation_as_spent()
     {
         _factory.ChatClient.Answer = (_, _) =>
-            throw new DemoProviderException("The answer was not JSON.") { ModelMayHaveRun = true };
+            throw new ProviderException("The answer was not JSON.") { ModelMayHaveRun = true };
 
         using var response = await PostAsync(DemoRequests.First());
 
@@ -299,7 +300,7 @@ public sealed class DemoEndpointTests : IDisposable
     public async Task Ledger_that_fails_to_release_after_a_provider_failure_still_reports_the_provider_failure()
     {
         _factory.Flaky.FailRelease = true;
-        _factory.ChatClient.Answer = (_, _) => throw new DemoProviderException("The provider answered 500.");
+        _factory.ChatClient.Answer = (_, _) => throw new ProviderException("The provider answered 500.");
 
         using var response = await PostAsync(DemoRequests.First());
 
@@ -364,7 +365,7 @@ public sealed class DemoEndpointTests : IDisposable
             Task.FromResult(new DemoCompletion("Respuesta con Ana Rojas", null, FakeDemoChatClient.Usage));
 
         using var replied = await PostAsync(DemoRequests.First(secret));
-        _factory.ChatClient.Answer = (_, _) => throw new DemoProviderException("The provider answered 500.");
+        _factory.ChatClient.Answer = (_, _) => throw new ProviderException("The provider answered 500.");
         using var failed = await PostAsync(DemoRequests.WithVisitorMessages(1) with { Messages = [DemoRequests.Visitor(secret)] });
         using var invalid = await PostAsync(DemoRequests.First(secret) with { Language = "fr" });
         _factory.ChatClient.Answer = (prompt, _) => Task.FromResult(DemoCompletion.Filtered(prompt.Language, usage: null));

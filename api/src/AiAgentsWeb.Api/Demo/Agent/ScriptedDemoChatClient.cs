@@ -1,3 +1,4 @@
+using AiAgentsWeb.AgentCore;
 namespace AiAgentsWeb.Api.Demo.Agent;
 
 /// <summary>
@@ -6,7 +7,7 @@ namespace AiAgentsWeb.Api.Demo.Agent;
 /// </summary>
 public sealed class ScriptedDemoChatClient : IDemoChatClient
 {
-    public static readonly DemoTokenUsage UsagePerCall = new(InputTokens: 3_000, CachedInputTokens: 2_000, OutputTokens: 80);
+    public static readonly TokenUsage UsagePerCall = new(InputTokens: 3_000, CachedInputTokens: 2_000, OutputTokens: 80);
 
     public Task<DemoCompletion> CompleteAsync(DemoPrompt prompt, CancellationToken cancellationToken)
     {

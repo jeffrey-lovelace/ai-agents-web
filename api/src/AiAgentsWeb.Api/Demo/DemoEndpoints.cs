@@ -1,3 +1,4 @@
+using AiAgentsWeb.AgentCore;
 using Microsoft.AspNetCore.Mvc;
 
 namespace AiAgentsWeb.Api.Demo;
@@ -24,7 +25,7 @@ public static class DemoEndpoints
         // Behind the Container Apps ingress this is the visitor's address only because the forwarded headers are
         // trusted (ASPNETCORE_FORWARDEDHEADERS_ENABLED in infra/modules/api.bicep); without them every visitor
         // would share the ingress address and its allowance.
-        var visitor = DemoVisitorKey.From(httpContext.Connection.RemoteIpAddress);
+        var visitor = VisitorKey.From(httpContext.Connection.RemoteIpAddress);
         var outcome = await agent.ReplyAsync(request, visitor, cancellationToken);
 
         return outcome.Refusal is { } refusal

@@ -1,4 +1,5 @@
 using System.Text;
+using AiAgentsWeb.AgentCore;
 using AiAgentsWeb.Api.Demo;
 using AiAgentsWeb.Api.Demo.Agent;
 using AiAgentsWeb.Api.Demo.Spend;
@@ -21,19 +22,19 @@ public sealed class DemoPricingTests
     public void Cached_tokens_are_charged_at_their_own_price()
     {
         // 1,000 x 0.825 + 3,000 x 0.0825 + 200 x 4.95 = 825 + 247.5 + 990, rounded up.
-        Assert.Equal(2_063, Pricing.CostMicroUsd(new DemoTokenUsage(4_000, 3_000, 200)));
+        Assert.Equal(2_063, Pricing.CostMicroUsd(new TokenUsage(4_000, 3_000, 200)));
     }
 
     [Fact]
     public void Cached_tokens_never_count_beyond_the_input()
     {
-        Assert.Equal(Pricing.CostMicroUsd(new DemoTokenUsage(100, 100, 0)), Pricing.CostMicroUsd(new DemoTokenUsage(100, 500, 0)));
+        Assert.Equal(Pricing.CostMicroUsd(new TokenUsage(100, 100, 0)), Pricing.CostMicroUsd(new TokenUsage(100, 500, 0)));
     }
 
     [Fact]
     public void Full_conversation_without_cache_costs_about_five_cents()
     {
-        Assert.Equal(51_150, Pricing.CostMicroUsd(new DemoTokenUsage(50_000, 0, 2_000)));
+        Assert.Equal(51_150, Pricing.CostMicroUsd(new TokenUsage(50_000, 0, 2_000)));
     }
 
     [Fact]
@@ -62,6 +63,6 @@ public sealed class DemoPricingTests
             + Encoding.UTF8.GetByteCount(body["response_format"]!.ToJsonString());
 
         Assert.True(prompt.InputTokenUpperBound >= bytesSent);
-        Assert.True(Pricing.ReservationMicroUsd(prompt) >= Pricing.CostMicroUsd(new DemoTokenUsage(bytesSent, 0, 400)));
+        Assert.True(Pricing.ReservationMicroUsd(prompt) >= Pricing.CostMicroUsd(new TokenUsage(bytesSent, 0, 400)));
     }
 }

@@ -1,4 +1,5 @@
 using System.Net;
+using AiAgentsWeb.AgentCore;
 using AiAgentsWeb.Api.Demo;
 using AiAgentsWeb.Api.Demo.Agent;
 using AiAgentsWeb.Api.Demo.Spend;
@@ -11,13 +12,10 @@ namespace AiAgentsWeb.Api.Tests.Demo;
 
 public sealed class DemoAgentServiceTests : IDisposable
 {
-    private readonly InMemoryDemoSpendLedger _ledger = new();
+    private readonly InMemorySpendLedger _ledger = new();
     private readonly FakeDemoChatClient _chat = new();
     private readonly IOptions<DemoOptions> _options = Limits(dailyLimitUsd: 0.25m);
-
-    private readonly DemoVisitorAllowance _allowance;
-
-    public DemoAgentServiceTests() => _allowance = new DemoVisitorAllowance(_options);
+    private readonly VisitorAllowance _allowance = new(1_000, 10_000);
 
     private static CancellationToken CancellationToken => TestContext.Current.CancellationToken;
 
@@ -29,8 +27,6 @@ public sealed class DemoAgentServiceTests : IDisposable
         InputUsdPerMillionTokens = 0.825m,
         CachedInputUsdPerMillionTokens = 0.0825m,
         OutputUsdPerMillionTokens = 4.95m,
-        VisitorConversationsPerDay = 1_000,
-        VisitorMessagesPerDay = 10_000,
     });
 
     public void Dispose() => _allowance.Dispose();
@@ -178,7 +174,7 @@ public sealed class DemoAgentServiceTests : IDisposable
     }
 
     private DemoAgentService Service(
-        IDemoChatClient? chatClient = null, IDemoSpendLedger? ledger = null, IOptions<DemoOptions>? limits = null)
+        IDemoChatClient? chatClient = null, ISpendLedger? ledger = null, IOptions<DemoOptions>? limits = null)
     {
         limits ??= _options;
         return new DemoAgentService(chatClient ?? _chat, ledger ?? _ledger, new DemoPricing(limits), _allowance,

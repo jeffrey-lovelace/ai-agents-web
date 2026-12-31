@@ -1,5 +1,6 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/AiAgentsWeb.AgentCore/AiAgentsWeb.AgentCore.csproj" />
     <Project Path="src/AiAgentsWeb.Api/AiAgentsWeb.Api.csproj" />
   </Folder>
   <Folder Name="/tests/">

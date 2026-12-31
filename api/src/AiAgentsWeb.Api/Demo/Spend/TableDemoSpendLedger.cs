@@ -1,4 +1,5 @@
 using System.Globalization;
+using AiAgentsWeb.AgentCore;
 using AiAgentsWeb.Api.Demo.Agent;
 using Azure;
 using Azure.Core;
@@ -11,13 +12,13 @@ namespace AiAgentsWeb.Api.Demo.Spend;
 /// One row per UTC day in Azure Table Storage, partitioned by month. Several instances or calls may add at once,
 /// so each update carries the ETag it read and starts again when another write got there first.
 /// </summary>
-public sealed class TableDemoSpendLedger(TableClient tableClient) : IDemoSpendLedger
+public sealed class TableDemoSpendLedger(TableClient tableClient) : ISpendLedger
 {
     public const int MaxAttempts = 8;
 
-    private const string InputTokens = nameof(DemoTokenUsage.InputTokens);
-    private const string CachedInputTokens = nameof(DemoTokenUsage.CachedInputTokens);
-    private const string OutputTokens = nameof(DemoTokenUsage.OutputTokens);
+    private const string InputTokens = nameof(TokenUsage.InputTokens);
+    private const string CachedInputTokens = nameof(TokenUsage.CachedInputTokens);
+    private const string OutputTokens = nameof(TokenUsage.OutputTokens);
     private const string CostMicroUsd = nameof(CostMicroUsd);
     private const string Calls = nameof(Calls);
 
@@ -54,7 +55,7 @@ public sealed class TableDemoSpendLedger(TableClient tableClient) : IDemoSpendLe
         }, cancellationToken);
 
     public async Task SettleAsync(
-        DateOnly day, long reservedMicroUsd, DemoTokenUsage usage, long costMicroUsd, CancellationToken cancellationToken)
+        DateOnly day, long reservedMicroUsd, TokenUsage usage, long costMicroUsd, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(usage);
         await UpdateAsync(day, row =>
@@ -148,7 +149,7 @@ public sealed class TableDemoSpendLedger(TableClient tableClient) : IDemoSpendLe
         || (exception is OperationCanceledException && !cancellationToken.IsCancellationRequested);
 
     // Only the status: the exception text of a failed request can quote the row.
-    private static DemoLedgerException Failure(Exception exception) => new(
+    private static SpendLedgerException Failure(Exception exception) => new(
         $"The spend ledger failed with status {(exception as RequestFailedException)?.Status ?? 0}.", exception);
 
     // Another call wrote the row since we read it.

@@ -1,10 +1,11 @@
+using AiAgentsWeb.AgentCore;
 using AiAgentsWeb.Api.Demo.Agent;
 using AiAgentsWeb.Api.Demo.Spend;
 
 namespace AiAgentsWeb.Api.Tests.Demo;
 
 /// <summary>Passes calls to the real ledger, and fails the ones the test names as the store would.</summary>
-internal sealed class FlakyDemoSpendLedger(IDemoSpendLedger inner) : IDemoSpendLedger
+internal sealed class FlakyDemoSpendLedger(ISpendLedger inner) : ISpendLedger
 {
     public bool FailReserve { get; set; }
 
@@ -18,11 +19,11 @@ internal sealed class FlakyDemoSpendLedger(IDemoSpendLedger inner) : IDemoSpendL
     public Task<bool> TryReserveAsync(DateOnly day, long reserveMicroUsd, long limitMicroUsd, CancellationToken cancellationToken) =>
         FailReserve ? throw Failure() : inner.TryReserveAsync(day, reserveMicroUsd, limitMicroUsd, cancellationToken);
 
-    public Task SettleAsync(DateOnly day, long reservedMicroUsd, DemoTokenUsage usage, long costMicroUsd, CancellationToken cancellationToken) =>
+    public Task SettleAsync(DateOnly day, long reservedMicroUsd, TokenUsage usage, long costMicroUsd, CancellationToken cancellationToken) =>
         FailSettle ? throw Failure() : inner.SettleAsync(day, reservedMicroUsd, usage, costMicroUsd, cancellationToken);
 
     public Task ReleaseAsync(DateOnly day, long reservedMicroUsd, CancellationToken cancellationToken) =>
         FailRelease ? throw Failure() : inner.ReleaseAsync(day, reservedMicroUsd, cancellationToken);
 
-    private static DemoLedgerException Failure() => new("The spend ledger failed with status 503.");
+    private static SpendLedgerException Failure() => new("The spend ledger failed with status 503.");
 }

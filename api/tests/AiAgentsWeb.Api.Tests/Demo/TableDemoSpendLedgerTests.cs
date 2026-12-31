@@ -1,6 +1,7 @@
 using System.Net;
 using System.Text;
 using System.Text.Json.Nodes;
+using AiAgentsWeb.AgentCore;
 using AiAgentsWeb.Api.Demo.Agent;
 using AiAgentsWeb.Api.Demo.Spend;
 using Azure;
@@ -14,7 +15,7 @@ namespace AiAgentsWeb.Api.Tests.Demo;
 public sealed class TableDemoSpendLedgerTests
 {
     private static readonly DateOnly Day = new(2026, 12, 18);
-    private static readonly DemoTokenUsage Usage = new(4_000, 1_000, 100);
+    private static readonly TokenUsage Usage = new(4_000, 1_000, 100);
 
     private static CancellationToken CancellationToken => TestContext.Current.CancellationToken;
 
@@ -96,7 +97,7 @@ public sealed class TableDemoSpendLedgerTests
     {
         var table = new FakeTableClient { FailuresLeft = TableDemoSpendLedger.MaxAttempts, FailureStatus = 412 };
 
-        var exception = await Assert.ThrowsAsync<DemoLedgerException>(
+        var exception = await Assert.ThrowsAsync<SpendLedgerException>(
             () => new TableDemoSpendLedger(table).SettleAsync(Day, 0, Usage, 1_000, CancellationToken));
 
         Assert.Equal("The spend ledger failed with status 412.", exception.Message);
@@ -108,7 +109,7 @@ public sealed class TableDemoSpendLedgerTests
     {
         var table = new FakeTableClient { FailuresLeft = 2, FailureStatus = 403 };
 
-        await Assert.ThrowsAsync<DemoLedgerException>(
+        await Assert.ThrowsAsync<SpendLedgerException>(
             () => new TableDemoSpendLedger(table).SettleAsync(Day, 0, Usage, 1_000, CancellationToken));
         Assert.Equal(1, table.FailuresLeft);
     }
@@ -118,7 +119,7 @@ public sealed class TableDemoSpendLedgerTests
     {
         var table = new FakeTableClient { FailWith = new AuthenticationFailedException("secret detail") };
 
-        var exception = await Assert.ThrowsAsync<DemoLedgerException>(
+        var exception = await Assert.ThrowsAsync<SpendLedgerException>(
             () => new TableDemoSpendLedger(table).TryReserveAsync(Day, 1_000, 10_000, CancellationToken));
 
         Assert.DoesNotContain("secret detail", exception.Message, StringComparison.Ordinal);
@@ -129,7 +130,7 @@ public sealed class TableDemoSpendLedgerTests
     {
         var table = new FakeTableClient { FailWith = new RequestFailedException(500, "Simulated.") };
 
-        await Assert.ThrowsAsync<DemoLedgerException>(() => new TableDemoSpendLedger(table).GetSpentMicroUsdAsync(Day, CancellationToken));
+        await Assert.ThrowsAsync<SpendLedgerException>(() => new TableDemoSpendLedger(table).GetSpentMicroUsdAsync(Day, CancellationToken));
     }
 
     [Fact]
@@ -221,7 +222,7 @@ public sealed class TableDemoSpendLedgerTests
         await ledger.TryReserveAsync(Day, 6_000, 10_000, CancellationToken);
 
         service.LoseNextWrite = lost;
-        await Assert.ThrowsAsync<DemoLedgerException>(() => ledger.TryReserveAsync(Day, 2_000, 10_000, CancellationToken));
+        await Assert.ThrowsAsync<SpendLedgerException>(() => ledger.TryReserveAsync(Day, 2_000, 10_000, CancellationToken));
 
         Assert.Equal(8_000, await ledger.GetSpentMicroUsdAsync(Day, CancellationToken));
     }
@@ -238,7 +239,7 @@ public sealed class TableDemoSpendLedgerTests
         await ledger.TryReserveAsync(Day, 6_000, 10_000, CancellationToken);
 
         service.LoseNextWrite = lost;
-        await Assert.ThrowsAsync<DemoLedgerException>(() => ledger.SettleAsync(Day, 4_000, Usage, 1_000, CancellationToken));
+        await Assert.ThrowsAsync<SpendLedgerException>(() => ledger.SettleAsync(Day, 4_000, Usage, 1_000, CancellationToken));
 
         Assert.Equal(3_000, await ledger.GetSpentMicroUsdAsync(Day, CancellationToken));
     }
@@ -255,7 +256,7 @@ public sealed class TableDemoSpendLedgerTests
         await ledger.TryReserveAsync(Day, 6_000, 10_000, CancellationToken);
 
         service.LoseNextWrite = lost;
-        await Assert.ThrowsAsync<DemoLedgerException>(() => ledger.ReleaseAsync(Day, 4_000, CancellationToken));
+        await Assert.ThrowsAsync<SpendLedgerException>(() => ledger.ReleaseAsync(Day, 4_000, CancellationToken));
 
         Assert.Equal(2_000, await ledger.GetSpentMicroUsdAsync(Day, CancellationToken));
     }
