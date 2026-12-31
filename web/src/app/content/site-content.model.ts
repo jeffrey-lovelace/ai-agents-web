@@ -7,8 +7,10 @@ export interface NavigationLink {
   readonly page: PageKey;
 }
 
-/** Title and description are for search engines; heading and intro are shown on the page. */
+/** Title and description are for search engines; name, heading and intro are shown on the site. */
 export interface PageContent {
+  /** The short name, for links and breadcrumbs. */
+  readonly name: string;
   readonly title: string;
   readonly description: string;
   readonly heading: string;

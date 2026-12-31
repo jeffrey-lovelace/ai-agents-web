@@ -219,3 +219,20 @@ model deployment and the role. Before the first deployment of the demo:
 5. In Cost Management, add a monthly budget of 40 USD on `rg-aiagents-prod` and 10 USD on `rg-aiagents-dev`,
    with email alerts at 50% and 100%. A budget only warns; the API's daily limit is what stops spending.
 6. Read the page text that names Microsoft as the processor of what visitors type.
+
+## 7. Appear in search engines (after buying the domain)
+
+Only prod is indexed: every other build sends `X-Robots-Tag: noindex`. None of this guarantees a position.
+
+1. Before anything else, have the domain added to the prod Static Web App and set as its default domain, and the
+   deployment changed to use it as the site origin. Today canonical links and the sitemap use the
+   `azurestaticapps.net` address (`webOrigin` in `infra/`).
+2. [Search Console](https://search.google.com/search-console): add a Domain property and publish the DNS TXT record
+   it shows. Under Sitemaps, submit `https://<domain>/sitemap.xml`.
+3. In Settings, Search generative AI, check that the site is
+   [included](https://support.google.com/webmasters/answer/16908024). Included is the default.
+4. [Bing Webmaster Tools](https://www.bing.com/webmasters): import the site from Search Console
+   ([how](https://www.bing.com/webmasters/help/add-and-verify-site-12184f8b)) and check the sitemap is listed.
+5. Google Business Profile: do not create one while the business works only online. Google requires
+   ["in-person contact with customers during its stated hours"](https://support.google.com/business/answer/13763036)
+   and lists "online-only businesses" as not eligible.

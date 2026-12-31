@@ -80,11 +80,12 @@ jobs:
         id: web
         env:
           API_ORIGIN: ${{ steps.infrastructure.outputs.apiOrigin }}
+          ENVIRONMENT: ${{ inputs.environment }}
           RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
           WEB_NAME: ${{ steps.infrastructure.outputs.webName }}
           WEB_ORIGIN: ${{ steps.infrastructure.outputs.webOrigin }}
         run: |
-          node web/scripts/configure-deployment.mjs artifacts/web "$API_ORIGIN" "$WEB_ORIGIN"
+          node web/scripts/configure-deployment.mjs artifacts/web "$API_ORIGIN" "$WEB_ORIGIN" "$ENVIRONMENT"
           token=$(az staticwebapp secrets list --name "$WEB_NAME" \
             --resource-group "$RESOURCE_GROUP" --query properties.apiKey --output tsv)
           echo "::add-mask::$token"
