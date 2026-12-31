@@ -183,8 +183,8 @@ The offers are the plans chosen by the rule above. Of the 38, 24 do not say who 
 
 **Reading.** Marketplaces (30-330, one or two revisions, days); LATAM entry plans (0-8,957 to install, 0-448 a
 month, 29 providers); US/EU agencies (1,000-15,000, 200-5,000 a month, two sources). Our 690 and 1,090 are above
-the installation price of most providers found. Over 12 months 13 of 25 are or start below the enquiry agent,
-and 6 of 12 below the appointment agent. **Review the package prices against this.**
+the installation price of most providers found. Over 12 months 12 of 24 are or start below the enquiry agent,
+and 5 of 11 below the appointment agent. **Review the package prices against this.**
 
 ### Market reference: refunds and rounds of changes
 
