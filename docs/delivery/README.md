@@ -42,6 +42,29 @@ it. Keep each customer's folder outside the repository, named by order number on
 - Stop and tell the owner when a step passes twice its time box: the price assumes those hours. The first
   delivery (planned 18 h, not 10) is exempt, but its hours are logged.
 
+## Samples and keys
+
+_(Decided by the lead, 2026-12-31.)_
+
+- Samples and documents go in a folder the customer shares with our business account, never as attachments:
+  one place to control and remove access, at no cost.
+- No customer key is received before the key page of #75 exists. After that, only through its one-time link.
+
+## What to build, in order
+
+_(Decided by the lead, 2026-12-31.)_ Aimed at the first sale.
+
+1. The rest of #75, in its order: deployment, test set and cost, key page, website chat, states, records. The
+   first sale cannot be delivered without them.
+2. WhatsApp for the enquiry agent: the channel buyers ask about, and the appointment agent also uses it.
+3. Appointments: the highest price, built on the two above.
+4. Documents: independent of them, and the lowest price.
+5. Owner panel (#64): saves our time once there are customers.
+6. Checkout (#16): the first orders can be taken in writing.
+
+Until a channel or package is built and tested, accept no order that needs it: today that leaves the enquiry
+agent on web chat, so nothing is sold that cannot be delivered in time.
+
 ## Hours log
 
 After each delivery, add one line to the "Hours log" in `docs/business/pricing-study.md` with planned and real
