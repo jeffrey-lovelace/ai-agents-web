@@ -1,10 +1,11 @@
 import { DOCUMENT } from '@angular/common';
-import { inject, Injectable } from '@angular/core';
+import { inject, Injectable, LOCALE_ID } from '@angular/core';
 import { PACKAGE_TEXTS } from '../../content/packages-content';
 import { SITE_CONTENT } from '../../content/site-content';
 import { LANGUAGE } from '../i18n/language';
 import { addressOf, PageKey } from '../i18n/site-addresses';
 import { MONTHLY_SUPPORT, PRICE_CURRENCY, publishedPackages } from '../pricing/package-catalog';
+import { priceGuideQuestions } from '../pricing/price-guide-questions';
 import { PACKAGE_TERMS, PRODUCTION_BUILD } from '../pricing/package-tokens';
 import { SiteOrigin } from './site-origin';
 
@@ -19,6 +20,7 @@ const MONTH_UNIT = 'MON';
 export class StructuredData {
   private readonly document = inject(DOCUMENT);
   private readonly language = inject(LANGUAGE);
+  private readonly locale = inject(LOCALE_ID);
   private readonly origin = inject(SiteOrigin).value;
   private readonly terms = publishedPackages(inject(PACKAGE_TERMS), inject(PRODUCTION_BUILD));
 
@@ -45,7 +47,26 @@ export class StructuredData {
     if (page === 'home') {
       return [this.organization(), this.website()];
     }
+    if (page === 'priceGuide') {
+      return [this.priceGuide()];
+    }
     return page === 'pricing' ? this.services() : [];
+  }
+
+  private priceGuide() {
+    const { title, description } = SITE_CONTENT.pages.priceGuide;
+    return {
+      '@type': 'FAQPage',
+      name: title,
+      description,
+      url: this.urlOf('priceGuide'),
+      inLanguage: this.language,
+      mainEntity: priceGuideQuestions(this.terms, this.locale).map(({ question, answer }) => ({
+        '@type': 'Question',
+        name: question,
+        acceptedAnswer: { '@type': 'Answer', text: answer },
+      })),
+    };
   }
 
   private organization() {
