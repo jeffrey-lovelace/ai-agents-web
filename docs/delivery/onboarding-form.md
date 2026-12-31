@@ -30,6 +30,8 @@ If the second half is not paid, the agent is not activated and the first half is
    customers' data, passwords).
 4. What the agent must never promise or answer (for example discounts, medical or legal advice).
 
+Send documents in a folder shared with our business account, {{BUSINESS_ACCOUNT}}, not as attachments.
+
 ## 2. Channel and language
 
 5. Channel, one only: WhatsApp or chat on your website.
@@ -49,7 +51,7 @@ If the second half is not paid, the agent is not activated and the first half is
     Meta charges per message: your customers' messages are free, and each number has 1,000 free replies a month.
     Replies past that are charged. We show you Meta's current rate card before you start.
 11. Add your own payment method inside Meta and the provider. Never send us card numbers, passwords or codes
-    by message. Send keys only through the way we tell you.
+    by message. For the AI key we send you a one-time link; until you get it, send no key to anyone.
 
 ## 4. Handoff to a person
 

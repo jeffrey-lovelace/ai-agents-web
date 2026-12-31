@@ -3,12 +3,19 @@
 Follow the order of [the README](README.md), with this instead of the enquiry templates. Time box: 8 hours in
 all (14 the first time).
 
+Hours by step _(Decided by the lead, 2026-12-31.)_ No Meta account, and most work is configuring and testing:
+
+| Accounts and access | Fields and instructions | Configuration | Test and fixes | Activation |
+| ------------------- | ----------------------- | ------------- | -------------- | ---------- |
+| 2 h                 | 1 h                     | 2 h           | 2 h            | 1 h        |
+
 ## Build and test before promising
 
 Neither exists yet. Do not tell a customer about them until they are built and tested.
 
 - A document that is unreadable, repeated or handwritten gets a row marked "Revisar" in the sheet.
-- At 500 documents in a month the agent stops and tells the customer. No extra charge.
+- At 500 documents in a support month the agent stops and tells the customer. No extra charge. A support month
+  starts on the activation day, so it matches what they pay (decided by the lead, 2026-12-31).
 
 ## Instructions
 
@@ -32,6 +39,9 @@ unreadable page, the same file twice, a handwritten one, a document of another t
 asks to change the data. No value may be invented. The unreadable,
 repeated and handwritten ones are marked "Revisar", and a test at the limit stops at 500 and tells the
 customer. Results stay outside the repository.
+
+Pass bar before the customer's test: at least 95 of every 100 values in the 20 samples are exactly right, and
+none is invented. It is high enough to save typing while the customer still checks the rows. _(Decided by the lead, 2026-12-31.)_
 
 ## Handover
 

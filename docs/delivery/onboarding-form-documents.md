@@ -29,7 +29,7 @@ If the second half is not paid, the agent is not activated and the first half is
 
 ## 2. Samples
 
-5. 20 real documents of that type, as PDF or photo, sent the way we tell you. Leave out, or cover, anything you
+5. 20 real documents of that type, as PDF or photo, put in the test folder of point 6, never attached to a message. Leave out, or cover, anything you
    may not share: identity numbers, health data, bank or card data, other people's data.
 
 ## 3. Where they arrive and where the data goes

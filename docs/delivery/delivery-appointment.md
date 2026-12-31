@@ -3,6 +3,12 @@
 Use the enquiry [instructions](agent-instructions-template.md), [test set](test-set.md) and
 [handover checklist](handover-checklist.md), with these changes. Time box: 16 hours in all (26 the first time).
 
+Hours by step _(Decided by the lead, 2026-12-31.)_ The enquiry split, plus the calendar in the middle steps:
+
+| Accounts and calendar access | Intake and instructions | Configuration | Test and fixes | Activation |
+| ---------------------------- | ----------------------- | ------------- | -------------- | ---------- |
+| 4 h                          | 3 h                     | 4 h           | 4 h            | 1 h        |
+
 ## Instructions
 
 In "You never", replace "book or change orders" with "change or cancel bookings". Add:
