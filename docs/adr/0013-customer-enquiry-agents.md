@@ -83,12 +83,13 @@ project or key, which can be exceeded slightly because enforcement is not instan
 **Records.** Counts per conversation and day, tokens, cost and errors, and the text of unanswered questions with
 emails and phone numbers masked, deleted after 30 days. No transcripts. Logs carry no text, as today.
 
-**In Azure (slice 2).** The parameter `agentsStage` creates everything or nothing: `off`, `prepared` (identity, storage,
+**In Azure (slice 2).** `infra/agents.bicep` is deployed apart, after the website is live, so it can never stop it. Its
+parameter `agentsStage` decides what exists: `off`, `prepared` (identity, storage,
 vault and audit log, so they can be filled before the app starts) and `on` (the app too). The identity is a user-assigned
 one, because its roles must exist before the app. It reads the container `agents`, writes the table `AgentUsage` and reads the
 vault; `scripts/check-agents-access.mjs` fails in CI if anyone else gets a role there. The table has one row per agent
 and day with the spend, and one per conversation with its number of messages, so a visitor cannot return to an earlier signed
-turn to get more. The limits per visitor and the password attempts stay in memory of each instance.
+turn to get more. That second row is deleted a day after its last message. The limits per visitor and the password attempts stay in memory of each instance.
 
 ## Conditions
 
