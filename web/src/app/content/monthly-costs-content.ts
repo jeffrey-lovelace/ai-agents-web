@@ -24,11 +24,11 @@ export const MONTHLY_COSTS_CONTENT: MonthlyCostsContent = {
     changesWith: $localize`Nada: el precio de cada paquete es cerrado y el soporte mensual tiene un precio fijo.`,
     support: {
       priceLabel: $localize`Precio del soporte`,
-      price: $localize`${MONTHLY_SUPPORT.priceMonthly}:price: USD al mes`,
+      price: $localize`USD ${MONTHLY_SUPPORT.priceMonthly}:price: al mes`,
       coversLabel: $localize`Qué cubre`,
       covers: [
-        $localize`Alojamiento del agente`,
-        $localize`Monitoreo`,
+        $localize`Mantener el agente encendido en nuestros servidores`,
+        $localize`Vigilar que funcione`,
         $localize`Actualización de la información de tu negocio`,
         changeHours(MONTHLY_SUPPORT.includedChangeHours),
       ],

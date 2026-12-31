@@ -10,6 +10,4 @@ export type IconName =
   | 'messages-square'
   | 'pause'
   | 'play'
-  | 'plug'
-  | 'workflow'
   | 'x';

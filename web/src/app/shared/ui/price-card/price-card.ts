@@ -38,6 +38,13 @@ import { PackageView } from './package-view';
       <span class="visually-hidden">{{ priceLabel() }}: </span>
       <span class="price display">{{ view().price }}</span>
       <span class="note">{{ view().priceNote }}</span>
+      <span class="monthly">{{ view().monthlyNote }}</span>
+      <span class="pays-for">{{ view().paysFor }}</span>
+      @if (view().firstYear; as year) {
+        <span class="year">
+          <strong>{{ year.label }} {{ year.total }}</strong> = {{ year.sum }}, {{ year.usage }}.
+        </span>
+      }
     </p>
     <dl>
       @for (item of view().facts; track item.label) {
@@ -98,6 +105,24 @@ import { PackageView } from './package-view';
       gap: 0 var(--space-3);
       padding-top: var(--space-4);
       border-top: 3px solid var(--color-ink);
+    }
+
+    .monthly,
+    .pays-for,
+    .year {
+      flex-basis: 100%;
+    }
+
+    .monthly {
+      color: var(--color-ink);
+      font-weight: 680;
+    }
+
+    .pays-for,
+    .year {
+      margin-top: var(--space-2);
+      color: var(--text-muted);
+      font-size: var(--text-sm);
     }
 
     .price {

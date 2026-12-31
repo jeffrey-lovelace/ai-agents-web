@@ -20,6 +20,7 @@ import {
 import { PriceCard } from '../../shared/ui/price-card/price-card';
 import { SectionHeading } from '../../shared/ui/section-heading/section-heading';
 import { MonthlyCosts } from './monthly-costs';
+import { PaySummary } from './pay-summary';
 import { SharedTerms } from './shared-terms';
 import { SupportReport } from './support-report';
 
@@ -29,6 +30,7 @@ import { SupportReport } from './support-report';
     Button,
     CallToAction,
     MonthlyCosts,
+    PaySummary,
     SharedTerms,
     PageHeader,
     PageLinkPipe,
@@ -61,7 +63,7 @@ import { SupportReport } from './support-report';
       </nav>
     </app-page-header>
     <div class="on-yellow band offer">
-      <app-shared-terms class="container" [packages]="packages" />
+      <app-pay-summary class="container" [packages]="packages" />
       <div class="container packages">
         @for (view of views; track view.id) {
           <app-price-card
@@ -73,6 +75,7 @@ import { SupportReport } from './support-report';
           />
         }
       </div>
+      <app-shared-terms class="container" [packages]="packages" />
     </div>
     <div class="band">
       <div class="container" [id]="costsSection">
@@ -135,8 +138,12 @@ import { SupportReport } from './support-report';
       padding-block: var(--space-4) var(--space-12);
     }
 
-    app-shared-terms {
+    app-pay-summary {
       margin-bottom: var(--space-4);
+    }
+
+    app-shared-terms {
+      margin-top: var(--space-8);
     }
 
     /* Three white pieces of one quote sheet: their rows line up across. */

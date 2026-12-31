@@ -1,3 +1,5 @@
+import { PackageId } from '../../core/pricing/package-catalog';
+
 export type StepStability = 'same' | 'mostly' | 'varies';
 export type DigitalState = 'digital' | 'partly' | 'paper';
 export type AssessmentResult = 'goodFirst' | 'needsPreparation' | 'notYet';
@@ -8,6 +10,17 @@ export interface TaskAnswers {
   readonly hoursPerWeek: number;
   readonly steps: StepStability;
   readonly information: DigitalState;
+}
+
+/** The package that does each task of the guide. The other tasks have none. */
+const PACKAGE_OF_TASK: Readonly<Record<string, PackageId>> = {
+  enquiries: 'enquiry',
+  appointments: 'appointment',
+  invoices: 'documents',
+};
+
+export function packageForTask(task: string): PackageId | null {
+  return PACKAGE_OF_TASK[task] ?? null;
 }
 
 const WEEKS_PER_YEAR = 52;

@@ -1,27 +1,73 @@
-import { Component } from '@angular/core';
+import { Component, inject, LOCALE_ID } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { PACKAGE_TEXTS } from '../../content/packages-content';
 import { SITE_CONTENT } from '../../content/site-content';
+import { PageLinkPipe } from '../../core/i18n/page-link';
+import { PACKAGE_CATALOG } from '../../core/pricing/package-catalog';
+import { PACKAGE_TERMS, PRODUCTION_BUILD } from '../../core/pricing/package-tokens';
+import { Button } from '../../shared/ui/button/button';
 import { CallToAction } from '../../shared/ui/call-to-action/call-to-action';
 import { GuideInvitation } from '../../shared/ui/guide-invitation/guide-invitation';
 import { Icon } from '../../shared/ui/icon/icon';
 import { PageHeader } from '../../shared/ui/page-header/page-header';
+import { publishedViews } from '../../shared/ui/price-card/package-view';
 
 @Component({
   selector: 'app-services-page',
-  imports: [CallToAction, GuideInvitation, Icon, PageHeader],
+  imports: [Button, CallToAction, GuideInvitation, Icon, PageHeader, PageLinkPipe, RouterLink],
   template: `
     <app-page-header [heading]="page.heading" [intro]="page.intro" />
     <ul>
-      @for (service of services; track service.name) {
+      @for (service of services; track service.id) {
         <li class="field-row">
           <div class="container">
-            <h2 class="display"><app-icon [name]="service.icon" />{{ service.name }}</h2>
-            <div>
+            <div class="about">
+              <h2 class="display"><app-icon [name]="service.icon" />{{ service.name }}</h2>
               <p class="summary">{{ service.summary }}</p>
-              <ul class="examples">
-                @for (example of service.examples; track example) {
-                  <li><app-icon name="check" />{{ example }}</li>
-                }
-              </ul>
+              <dl>
+                <div>
+                  <dt i18n>Un día normal</dt>
+                  <dd>{{ service.day }}</dd>
+                </div>
+                <div>
+                  <dt i18n>Para qué negocios</dt>
+                  <dd>{{ service.suits }}</dd>
+                </div>
+              </dl>
+            </div>
+            <div class="facts">
+              <dl>
+                <div>
+                  <dt i18n>Qué ves al final</dt>
+                  <dd>{{ service.result }}</dd>
+                </div>
+                <div>
+                  <dt>{{ labels.excludes }}</dt>
+                  <dd>
+                    <ul class="excluded">
+                      @for (item of service.excludes; track item) {
+                        <li><app-icon name="x" />{{ item }}</li>
+                      }
+                    </ul>
+                  </dd>
+                </div>
+              </dl>
+              @if (service.view; as view) {
+                <div class="price">
+                  <p>
+                    <strong class="display">{{ view.price }}</strong> {{ view.priceNote }}
+                  </p>
+                  <p>{{ view.monthlyNote }}. {{ nonRefundable }}.</p>
+                  <p>{{ view.paysFor }}</p>
+                  <a
+                    appButton
+                    [routerLink]="'pricing' | pageLink"
+                    [fragment]="'package-' + service.id"
+                    ><ng-container i18n>Ver el paquete y sus condiciones</ng-container
+                    ><span class="visually-hidden">: {{ service.name }}</span></a
+                  >
+                </div>
+              }
             </div>
           </div>
         </li>
@@ -31,7 +77,7 @@ import { PageHeader } from '../../shared/ui/page-header/page-header';
     <app-call-to-action />
   `,
   styles: `
-    /* Each service is its own field, and what it does is laid on it as white pieces. */
+    /* Each package is its own field: what it does, what it does not, and its price. */
     .field-row {
       padding-block: var(--space-section);
       background: var(--color-tape-400);
@@ -58,6 +104,7 @@ import { PageHeader } from '../../shared/ui/page-header/page-header';
       display: grid;
       gap: var(--space-4);
       align-content: start;
+      margin-bottom: var(--space-2);
       font-size: clamp(1.75rem, 1rem + 2.6vw, 3.25rem);
       hyphens: auto;
       overflow-wrap: anywhere;
@@ -67,27 +114,51 @@ import { PageHeader } from '../../shared/ui/page-header/page-header';
       font-size: var(--text-lg);
     }
 
-    .examples {
+    .about,
+    .facts,
+    dl {
       display: grid;
-      gap: var(--space-3);
-      justify-items: start;
-      margin-top: var(--space-6);
+      gap: var(--space-4);
+      align-content: start;
     }
 
-    .examples li {
+    dl {
+      margin: 0;
+    }
+
+    dt {
+      font-weight: 750;
+    }
+
+    dd {
+      margin: 0;
+    }
+
+    .excluded li {
       display: flex;
-      gap: var(--space-3);
-      align-items: center;
-      padding: var(--space-3) var(--space-6) var(--space-3) var(--space-4);
+      gap: var(--space-2);
+      align-items: baseline;
+    }
+
+    .excluded app-icon {
+      flex: none;
+    }
+
+    /* The price is a white piece on each field. */
+    .price {
+      --focus: var(--color-pine-500);
+
+      display: grid;
+      gap: var(--space-2);
+      justify-items: start;
+      padding: var(--space-6);
       border-radius: var(--radius-piece);
       background: var(--surface);
       color: var(--text);
-      font-weight: 620;
     }
 
-    .examples app-icon {
-      flex: none;
-      color: var(--color-pine-500);
+    .price strong {
+      font-size: var(--text-section);
     }
 
     .invitation {
@@ -96,12 +167,30 @@ import { PageHeader } from '../../shared/ui/page-header/page-header';
 
     @media (min-width: 52rem) {
       .field-row > .container {
-        grid-template-columns: 1.3fr 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
   `,
 })
 export class ServicesPage {
   protected readonly page = SITE_CONTENT.pages.services;
-  protected readonly services = SITE_CONTENT.services;
+  protected readonly labels = SITE_CONTENT.pricing.packages.labels;
+  protected readonly nonRefundable = SITE_CONTENT.pricing.packages.nonRefundable;
+  protected readonly services = this.describe();
+
+  private describe() {
+    const views = publishedViews(
+      inject(PACKAGE_TERMS),
+      inject(PRODUCTION_BUILD),
+      PACKAGE_TEXTS,
+      SITE_CONTENT.pricing.packages,
+      inject(LOCALE_ID),
+    );
+    return PACKAGE_CATALOG.map(({ id }) => ({
+      id,
+      ...SITE_CONTENT.services[id],
+      ...PACKAGE_TEXTS[id],
+      view: views.find((view) => view.id === id),
+    }));
+  }
 }

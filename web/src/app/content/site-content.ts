@@ -1,3 +1,4 @@
+import { CHANGE_ROUNDS } from '../core/pricing/package-catalog';
 import { ANSWER_TIME } from './answer-time';
 import { CONTACT_CONTENT } from './contact-content';
 import { FIRST_TASK_CONTENT } from './first-task-content';
@@ -15,118 +16,104 @@ export const SITE_CONTENT: SiteContent = {
   // The brand name is not translated.
   brandName: 'Agentes a medida',
   navigation: [
-    { label: $localize`Servicios`, page: 'services' },
+    { label: $localize`Qué hacemos`, page: 'services' },
     { label: $localize`Demos`, page: 'demos' },
     { label: $localize`Precios`, page: 'pricing' },
   ],
   callToAction: {
     label: $localize`Escríbenos`,
-    heading: $localize`Cuéntanos qué tarea te quita más tiempo`,
-    text: $localize`Te decimos por correo si conviene automatizarla y por dónde empezar, en ${ANSWER_TIME}:answerTime: como máximo.`,
+    heading: $localize`Cuéntanos de tu negocio`,
+    text: $localize`Te decimos si alguno de los tres te sirve, por correo y en ${ANSWER_TIME}:answerTime: como máximo.`,
   },
   languagePicker: {
     label: $localize`Idioma`,
     note: $localize`Guardamos tu elección en este navegador.`,
   },
   footer: {
-    tagline: $localize`Agentes de IA y automatización a medida para pequeñas y medianas empresas.`,
+    tagline: $localize`Agentes de IA para negocios pequeños: responden mensajes, agendan citas o pasan facturas a una planilla.`,
     privacy: $localize`Contamos las visitas y los pasos de forma anónima, sin cookies.`,
   },
   pages: {
     home: {
-      title: $localize`Agentes de IA para pymes`,
-      description: $localize`Agentes de IA y automatización a medida para pymes: atención de consultas, citas y documentos, conectados a las herramientas que ya usas.`,
-      heading: $localize`Del desorden a la tarea hecha`,
-      intro: $localize`Responden consultas, agendan citas o leen documentos.`,
+      title: $localize`Agentes de IA para negocios pequeños`,
+      description: $localize`Un programa con IA que responde tu WhatsApp, agenda tus citas o pasa tus facturas a una planilla. Eliges la tarea y lo configuramos con la información de tu negocio.`,
+      heading: $localize`Un agente que responde tu WhatsApp, agenda citas o pasa facturas a una planilla`,
+      intro: $localize`Un agente es un programa con IA que hace una tarea por ti. Eliges una de las tres, lo configuramos con la información de tu negocio y queda funcionando.`,
     },
     services: {
-      title: $localize`Servicios`,
-      description: $localize`Agentes conversacionales, automatización de procesos, lectura de documentos e integraciones para pymes.`,
-      heading: $localize`Qué podemos automatizar`,
-      intro: $localize`Empezamos por una sola tarea, la que más tiempo te quita, y crecemos desde ahí.`,
+      title: $localize`Qué hacemos`,
+      description: $localize`Tres agentes de IA para negocios pequeños: responder consultas, agendar citas o pasar facturas a una planilla. Qué hace cada uno, qué no hace y cuánto cuesta.`,
+      heading: $localize`Tres tareas que un agente hace por ti`,
+      intro: $localize`Un agente es un programa con IA que hace una tarea con la información de tu negocio. Eliges una.`,
     },
     demos: {
       title: $localize`Demos`,
       description: $localize`Prueba en vivo un agente de IA que responde consultas y agenda citas para una clínica dental de ejemplo.`,
-      heading: $localize`Demos para probar antes de decidir`,
-      intro: $localize`Prueba un agente en vivo, sin registrarte. La siguiente demo está en preparación.`,
+      heading: $localize`Pruébalo antes de decidir`,
+      intro: $localize`Escríbele a un agente de ejemplo, sin registrarte. La prueba de lectura de documentos está en preparación.`,
     },
     pricing: {
       title: $localize`Precios`,
-      description: $localize`Paquetes de agentes de IA con precio cerrado en dólares: qué incluyen, qué no, plazo, cambios y pagos.`,
-      heading: $localize`Pagas por lo que tu empresa necesita`,
-      intro: $localize`Hasta tres paquetes, cada uno con su precio, su alcance y su plazo escritos aquí, antes de que nos escribas.`,
+      description: $localize`Precio de cada agente de IA en dólares: qué pagas una vez, qué pagas cada mes y qué pagas a otras empresas. Qué incluye, qué no y cuánto tarda.`,
+      heading: $localize`Precios claros, antes de que nos escribas`,
+      intro: $localize`Tres paquetes, cada uno para una tarea, con su precio y su plazo.`,
     },
     contact: {
       title: $localize`Contacto`,
-      description: $localize`Escríbenos tus preguntas sobre agentes de IA, tu agente o tu facturación. Respondemos por correo.`,
+      description: $localize`Cuéntanos de tu negocio y te decimos si alguno de los tres agentes te sirve. También para pedir ayuda con tu agente o tu factura.`,
       heading: $localize`Escríbenos`,
-      intro: $localize`Respondemos por correo en ${ANSWER_TIME}:answerTime: como máximo.`,
+      intro: $localize`Cuéntanos de tu negocio y te decimos si alguno de los tres te sirve. Respondemos por correo en ${ANSWER_TIME}:answerTime: como máximo.`,
     },
     firstTask: {
-      title: $localize`Qué automatizar primero`,
-      description: $localize`Una guía corta para saber si una tarea de tu empresa es buena para automatizar primero.`,
-      heading: $localize`¿Qué automatizo primero?`,
+      title: $localize`Qué paquete me sirve`,
+      description: $localize`Cuatro preguntas para saber si alguno de los tres agentes hace tu tarea y si conviene empezar por ella.`,
+      heading: $localize`¿Cuál me sirve?`,
       intro: $localize`Piensa en una tarea que se repite y responde cuatro preguntas. Ves el resultado al momento y no guardamos tus respuestas.`,
     },
   },
-  services: [
-    {
+  services: {
+    enquiry: {
       icon: 'messages-square',
-      name: $localize`Agentes conversacionales`,
-      summary: $localize`Responden consultas con la información de tu empresa y pasan a una persona cuando hace falta.`,
-      examples: [
-        $localize`Preguntas frecuentes`,
-        $localize`Citas y recordatorios`,
-        $localize`Seguimiento de consultas`,
-      ],
+      day: $localize`A las 10 de la noche alguien pregunta cuánto cuesta un servicio y si atiendes el sábado. El agente responde al momento con tus datos.`,
+      suits: $localize`Por ejemplo, peluquerías, tiendas o talleres.`,
+      result: $localize`Respuestas por WhatsApp o en el chat de tu web. Con el soporte mensual recibes además un informe con las preguntas que no supo responder.`,
     },
-    {
-      icon: 'workflow',
-      name: $localize`Automatización de procesos`,
-      summary: $localize`Encadenan las tareas que hoy alguien repite a mano entre varias aplicaciones.`,
-      examples: [
-        $localize`Registro de pedidos`,
-        $localize`Avisos internos`,
-        $localize`Reportes periódicos`,
-      ],
+    appointment: {
+      icon: 'calendar-check',
+      day: $localize`Un cliente pide hora mientras estás atendiendo. El agente le muestra los horarios libres, reserva y confirma.`,
+      suits: $localize`Por ejemplo, clínicas dentales, peluquerías o talleres.`,
+      result: $localize`La cita en tu Google Calendar u Outlook.`,
     },
-    {
+    documents: {
       icon: 'file-text',
-      name: $localize`Lectura de documentos`,
-      summary: $localize`Extraen los datos de facturas, formularios o contratos y los dejan listos para revisar.`,
-      examples: [
-        $localize`Facturas de proveedores`,
-        $localize`Formularios escaneados`,
-        $localize`Contratos`,
-      ],
+      day: $localize`Llega la factura de un proveedor y sus datos quedan en una fila de tu planilla para que los revises.`,
+      suits: $localize`Por ejemplo, estudios contables o tiendas que reciben muchas facturas.`,
+      result: $localize`Una fila por documento en Google Sheets o Excel en línea, hasta 500 documentos al mes.`,
     },
-    {
-      icon: 'plug',
-      name: $localize`Integraciones`,
-      summary: $localize`Conectan el agente con tu agenda, tu correo, tus planillas o tu sistema de gestión.`,
-      examples: [$localize`Agenda y correo`, $localize`Planillas`, $localize`Sistemas con API`],
-    },
-  ],
+  },
   process: {
     heading: $localize`Cómo trabajamos`,
-    intro: $localize`Cuatro pasos, y puedes parar después de cualquiera.`,
+    intro: $localize`Cinco pasos, todo por escrito.`,
     steps: [
       {
-        name: $localize`Mensaje`,
-        detail: $localize`Nos escribes qué tarea es, quién la hace hoy y qué herramientas usa.`,
+        name: $localize`Nos escribes`,
+        detail: $localize`Cuéntanos de tu negocio y qué tarea te quita tiempo.`,
       },
       {
-        name: $localize`Respuesta`,
-        detail: $localize`Recibes por escrito el paquete que encaja, con su alcance, plazo y precio.`,
+        name: $localize`Te respondemos`,
+        detail: $localize`Te decimos por escrito qué paquete te sirve y cuánto cuesta.`,
       },
       {
-        name: $localize`Prueba`,
-        detail: $localize`Tu equipo usa el agente con casos reales y ajustamos lo necesario.`,
+        name: $localize`Nos das tus datos`,
+        detail: $localize`Te enviamos un formulario para la información de tu negocio.`,
       },
       {
-        name: $localize`Puesta en marcha`,
-        detail: $localize`El agente entra a trabajar y acompañamos el arranque.`,
+        name: $localize`Lo pruebas`,
+        detail: $localize`Lo usas con casos reales y tienes ${CHANGE_ROUNDS}:rounds: rondas de cambios.`,
+      },
+      {
+        name: $localize`Queda funcionando`,
+        detail: $localize`El agente empieza a trabajar y te acompañamos en el arranque.`,
       },
     ],
   },
@@ -135,7 +122,7 @@ export const SITE_CONTENT: SiteContent = {
     {
       icon: 'file-text',
       name: $localize`Lectura de documentos`,
-      summary: $localize`Subes una factura o un formulario y el agente devuelve los datos ordenados.`,
+      summary: $localize`El agente lee una factura o un formulario y devuelve los datos ordenados.`,
       status: $localize`En preparación`,
     },
   ],

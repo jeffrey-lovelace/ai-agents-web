@@ -25,7 +25,10 @@ describe('PriceCard', () => {
 
     expect(lines.map((line) => [line.textContent?.trim(), line.className])).toEqual([
       ['Todo lo del agente de consultas', ''],
-      ['En total: un canal y un calendario (Google u Outlook)', 'restated'],
+      [
+        'En total: WhatsApp o el chat de tu web (uno) y un calendario (Google u Outlook)',
+        'restated',
+      ],
       ['Hasta 5 servicios', ''],
     ]);
   });

@@ -6,7 +6,7 @@
 }
 
 h1 {
-  max-width: 11em;
+  max-width: 13em;
   font-size: var(--text-stage-hero);
 }
 
@@ -122,11 +122,6 @@ h2 {
   margin-right: var(--space-2);
   font-size: 1.875rem;
   font-stretch: var(--width-stage);
-  letter-spacing: -0.02em;
-}
-
-.once {
-  display: inline-block;
 }
 
 .note {
@@ -271,8 +266,13 @@ app-guide-invitation {
   }
 
   .hero h1 {
-    max-width: 18em;
-    font-size: 1.875rem;
+    max-width: 26em;
+    font-size: 1.625rem;
+  }
+
+  .hero .lead {
+    max-width: none;
+    font-size: var(--text-sm);
   }
 
   .hero .copy {
@@ -284,16 +284,23 @@ app-guide-invitation {
   }
 }
 
-/* A short phone: smaller text leaves the scene room above it. */
-@media (scripting: enabled) and (min-height: 36rem) and (max-height: 44rem) and (max-width: 51.25rem) {
+/* A phone: the act says more than a line, so its title and gaps leave the scene room above. */
+@media (scripting: enabled) and (min-height: 36rem) and (max-width: 51.25rem) {
   :where(.tall) h2 {
-    font-size: 1.875rem;
+    font-size: 1.75rem;
   }
 
   .tall .copy {
     gap: var(--space-2);
   }
 
+  .tall .lead {
+    font-size: var(--text-base);
+  }
+}
+
+/* A short phone: smaller still. */
+@media (scripting: enabled) and (min-height: 36rem) and (max-height: 44rem) and (max-width: 51.25rem) {
   .tall .lead {
     font-size: var(--text-sm);
   }

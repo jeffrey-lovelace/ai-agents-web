@@ -1,4 +1,10 @@
-import { lowestPrice, PACKAGE_CATALOG, PackageTerms, publishedPackages } from './package-catalog';
+import {
+  lowestPrice,
+  PACKAGE_CATALOG,
+  PackageTerms,
+  publishedPackages,
+  firstYearTotal,
+} from './package-catalog';
 
 describe('Package catalog', () => {
   const unpriced: PackageTerms = { id: 'documents', price: null, deliveryBusinessDays: 7 };
@@ -32,5 +38,11 @@ describe('Package catalog', () => {
   it('has no lowest price when no package has one', () => {
     expect(lowestPrice([unpriced])).toBeNull();
     expect(lowestPrice([])).toBeNull();
+  });
+});
+
+describe('firstYearTotal', () => {
+  it('adds eleven months of support, since the first one comes with the package', () => {
+    expect([690, 1090, 550].map(firstYearTotal)).toEqual([1779, 2179, 1639]);
   });
 });

@@ -102,7 +102,8 @@ Sentence case everywhere. Lines of text stay under 65 characters.
 - A 3px ink rule opens a list that is compared (packages, monthly costs, terms), and 1px lines part its rows.
 - Invented examples are labelled as examples and use no real names.
 - The demo chat and its agenda are two white pieces on the pine field, with the notice before the field.
-- Facts shared by every package are said once, above the first request button (`app-shared-terms`), with what stops without support beside its price;
+- What is paid is said in three short lines above the cards (`app-pay-summary`), with what stops without support, and in
+  full below them (`app-shared-terms`), so the first price stays near the top of a phone;
   "payments are not refundable" is also next to each price. Long explanations fold into native `details`
   whose summary says what is inside, and a link to an anchor opens them. Conditions, how to cancel and what
   stops without support stay open.
@@ -122,8 +123,11 @@ invoice data in a sheet, the prices on the yellow that the sphere leaves, and th
   below 72rem. From 360px up the name stays too (the Portuguese action takes two lines). Escape, and
   focus moving on to the page, close the menu. The page on screen, or the part of the home, is underlined. On the home it lies over the story
   and turns yellow over the yellow. It carries no note about the language: the footer and the phone menu do.
-- The first screen of the home says in its first heading what is sold, then the line of the story, then where
-  the prices begin with "no reembolsables", and labels the invented data "Ejemplos".
+- The first screen of the home says in its first heading who it is for and the three tasks, then what an agent
+  is, then the price once and the price each month with "no reembolsables", and labels the invented data
+  "Ejemplos". A one-time price never stands without the monthly one.
+- The first screen and every act fit between the header and the bottom edge in the three languages at 1366x650, 1280x600 and 360x640,
+  and on a phone leaves the scene its room above (`home-short.css`). Check those sizes when an act gets longer.
 - The scene changes between two texts, never while one is pinned: it is never the example of a package other
   than the one being read. On a phone the next picture comes up from under the text that leaves.
 - The yellow of the prices is a plain block that arrives while the sphere grows: no scroll position shows an
@@ -182,5 +186,8 @@ In `web/src/app/shared/ui/`. Field and button styles are in `web/src/styles/comp
 Plain Spanish, with "tú", as one business owner talks to another. Write it in Spanish first, then translate it
 in the same change: plain English with an informal "you", and Brazilian Portuguese with "você". The brand name
 is not translated. Say what the agent does before how it works.
+A shop owner who never used AI must follow it. Do not sell with "automatización", "procesos",
+"integraciones", "canal", "traspaso", "alcance" or "a medida" (the brand name aside), and offer nothing that no
+package covers.
 Buttons name the action: "Enviar mensaje". Errors say what happened and what to do. No invented figures,
 customers or guarantees.

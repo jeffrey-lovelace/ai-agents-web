@@ -4,7 +4,7 @@ import { FirstTaskContent } from './site-content.model';
 export const FIRST_TASK_CONTENT: FirstTaskContent = {
   invitation: {
     text: $localize`¿No sabes por dónde empezar?`,
-    label: $localize`Descubre qué automatizar primero`,
+    label: $localize`Mira si alguno de los tres te sirve`,
   },
   questions: {
     task: {
@@ -37,15 +37,15 @@ export const FIRST_TASK_CONTENT: FirstTaskContent = {
   },
   results: {
     goodFirst: {
-      heading: $localize`Buena primera candidata`,
-      text: $localize`Esta tarea reúne lo que buscamos para empezar.`,
+      heading: $localize`Buena tarea para empezar`,
+      text: $localize`Cumple lo que hace falta.`,
     },
     needsPreparation: {
       heading: $localize`Necesita algo de preparación`,
-      text: $localize`Se puede automatizar, pero antes conviene resolver esto:`,
+      text: $localize`Se puede hacer, pero antes conviene resolver esto:`,
     },
     notYet: {
-      heading: $localize`Todavía no conviene automatizarla`,
+      heading: $localize`Todavía no conviene`,
       text: $localize`Con lo que nos cuentas, te recomendamos empezar por otra tarea:`,
     },
   },
@@ -57,6 +57,11 @@ export const FIRST_TASK_CONTENT: FirstTaskContent = {
     partlyOnPaper: $localize`Parte de la información está en papel: hay que pasarla a digital.`,
     onPaper: $localize`La información está en papel: hay que escanearla o registrarla en digital.`,
   },
+  noPackage: {
+    heading: $localize`Hoy no tenemos un paquete para esto`,
+    text: $localize`Solo vendemos tres paquetes: consultas, citas y lectura de documentos.`,
+  },
+  doneBy: $localize`Lo hace este paquete:`,
   hoursPerYear: {
     label: $localize`Hoy les toma al año`,
     note: $localize`Es una estimación del tiempo actual, con 52 semanas, y no de un ahorro.`,
@@ -70,13 +75,13 @@ export const FIRST_TASK_CONTENT: FirstTaskContent = {
   rules: {
     heading: $localize`Cómo decidimos`,
     items: [
-      $localize`Buena candidata: al menos una hora a la semana, casi siempre los mismos pasos y toda la información digital.`,
+      $localize`Buena para empezar: al menos una hora a la semana, casi siempre los mismos pasos y toda la información digital.`,
       $localize`Todavía no: menos de una hora a la semana, o pasos que cambian cada vez con la información en papel.`,
       $localize`Necesita preparación: todos los demás casos.`,
     ],
   },
   message: {
-    task: $localize`Quiero automatizar`,
+    task: $localize`Mi tarea`,
     hoursPerWeek: $localize`Horas a la semana`,
     steps: $localize`Pasos`,
     information: $localize`Información digital`,

@@ -48,6 +48,18 @@ describe('HomePage', () => {
     }
   });
 
+  it('says in each act and price row what is paid monthly, and what the first year adds up to', () => {
+    const page = render(ALL);
+    const totals = { enquiry: 'USD 1.779', appointment: 'USD 2.179', documents: 'USD 1.639' };
+    const rows = page.querySelectorAll('ul.packages > li');
+
+    Object.entries(totals).forEach(([id, total], index) => {
+      expect(page.querySelector(`#${id}`)?.textContent).toContain('más USD 99 al mes');
+      expect(rows[index].querySelector('.monthly')?.textContent).toContain('más USD 99 al mes');
+      expect(rows[index].querySelector('.year')?.textContent).toContain(`Primer año: ${total}`);
+    });
+  });
+
   it('states no price where no package is published', () => {
     const page = render([{ id: 'enquiry', price: null, deliveryBusinessDays: 10 }]);
 
@@ -128,12 +140,19 @@ describe('HomePage', () => {
     expect(page.querySelectorAll('[data-scene]')).toHaveLength(6);
   });
 
-  it('explains how the work goes after the conditions, in four steps', () => {
+  it('explains how the work goes after the conditions, in five steps', () => {
     const page = render(ALL);
 
     const prices = page.querySelector('#prices');
     expect(prices?.textContent).toContain(SITE_CONTENT.process.intro);
-    expect(prices?.querySelectorAll('app-home-steps li')).toHaveLength(4);
+    expect(prices?.querySelectorAll('app-home-steps li')).toHaveLength(5);
+  });
+
+  it('never gives the price of the first screen without what is paid each month', () => {
+    const offer = render(ALL).querySelector('.hero app-hero-offer')?.textContent;
+
+    expect(offer).toContain('USD 550');
+    expect(offer).toContain('USD 99 al mes');
   });
 
   it('shows our own picture of the opening scene until the scene is drawn', () => {

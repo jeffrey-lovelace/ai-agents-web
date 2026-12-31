@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { SITE_CONTENT } from '../../content/site-content';
 
-/** How the work goes, on the yellow after the conditions: four steps, and the visitor may stop after any. */
+/** How the work goes, on the yellow after the conditions: five steps, and the visitor may stop before paying. */
 @Component({
   selector: 'app-home-steps',
   template: `
@@ -68,7 +68,7 @@ import { SITE_CONTENT } from '../../content/site-content';
 
     @media (min-width: 51.3125rem) {
       ol {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-columns: repeat(5, minmax(0, 1fr));
         border-top: 3px solid var(--color-ink);
       }
 

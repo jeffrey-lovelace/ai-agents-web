@@ -35,6 +35,17 @@ export const PACKAGE_CATALOG: readonly PackageTerms[] = [
   { id: 'documents', price: 550, deliveryBusinessDays: 7 },
 ];
 
+/** Fields that the document package copies from each document. */
+export const DOCUMENT_FIELDS_LIMIT = 15;
+
+/** Months of support paid in the first year: the first one comes with the package. */
+export const FIRST_YEAR_PAID_MONTHS = 12 - 1;
+
+/** A package and its support for a year, without the usage that other companies charge. */
+export function firstYearTotal(price: number): number {
+  return price + MONTHLY_SUPPORT.priceMonthly * FIRST_YEAR_PAID_MONTHS;
+}
+
 /** A package without a price is unfinished: it only shows in development, where the owner can review it. */
 export function publishedPackages(
   catalog: readonly PackageTerms[],
