@@ -60,6 +60,37 @@ public sealed class CounterTable(TableClient tableClient)
         }
     }
 
+    /// <summary>
+    /// Deletes the rows whose key starts with the prefix and that nobody changed since then, and says how many it
+    /// found. Deleting one that is already gone is not an error.
+    /// </summary>
+    public async Task<int> DeleteUnchangedSinceAsync(string rowPrefix, DateTimeOffset cutoff, CancellationToken cancellationToken)
+    {
+        try
+        {
+            // Every key with the prefix sorts from it to the same text with its last character raised by one.
+            var end = rowPrefix[..^1] + (char)(rowPrefix[^1] + 1);
+            var unchanged = tableClient.QueryAsync<TableEntity>(
+                TableClient.CreateQueryFilter(
+                    $"RowKey ge {rowPrefix} and RowKey lt {end} and Timestamp lt {cutoff}"),
+                select: ["PartitionKey", "RowKey"],
+                cancellationToken: cancellationToken);
+
+            var count = 0;
+            await foreach (var row in unchanged)
+            {
+                await tableClient.DeleteEntityAsync(row.PartitionKey, row.RowKey, ETag.All, cancellationToken);
+                count++;
+            }
+
+            return count;
+        }
+        catch (Exception exception) when (IsStoreFailure(exception, cancellationToken))
+        {
+            throw Failure(exception);
+        }
+    }
+
     private static TableClientOptions WithoutRepeatedWrites(TableClientOptions options)
     {
         options.RetryPolicy = new UnrepeatedConditionalWritePolicy();

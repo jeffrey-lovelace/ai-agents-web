@@ -94,6 +94,27 @@ public sealed class TestPageTests : IDisposable
     }
 
     [Theory]
+    [InlineData("10.1.2.3", "198.51.100.7", HttpStatusCode.NoContent)]
+    [InlineData("::ffff:10.1.2.3", "198.51.100.7:51000", HttpStatusCode.NoContent)]
+    [InlineData("10.1.2.3", "10.0.0.1, 198.51.100.7", HttpStatusCode.NoContent)]
+    [InlineData("10.1.2.3", "198.51.100.7, 10.0.0.1", HttpStatusCode.ServiceUnavailable)]
+    [InlineData("10.1.2.3", null, HttpStatusCode.ServiceUnavailable)]
+    [InlineData("127.0.0.1", null, HttpStatusCode.ServiceUnavailable)]
+    public async Task Deployment_can_tell_a_visitor_from_the_proxy_without_an_address(string remote, string? forwarded, HttpStatusCode expected)
+    {
+        _app.Setting("Agents:TrustedProxies:0", "10.0.0.0/8").RemoteAddress = IPAddress.Parse(remote);
+        using var client = _app.CreateClient();
+        client.DefaultRequestHeaders.Add("X-Forwarded-For", forwarded is null ? [] : [forwarded]);
+
+        using var response = await client.GetAsync(new Uri(VisitorAddressCheck.Path, UriKind.Relative), CancellationToken);
+
+        Assert.Equal(expected, response.StatusCode);
+        var answer = response.Headers + await response.Content.ReadAsStringAsync(CancellationToken);
+        Assert.DoesNotContain("198.51.100.7", answer, StringComparison.Ordinal);
+        Assert.DoesNotContain("10.", answer, StringComparison.Ordinal);
+    }
+
+    [Theory]
     [InlineData("http://localhost", false)]
     [InlineData("https://localhost", true)]
     [InlineData("http://agents.example.com", true)]

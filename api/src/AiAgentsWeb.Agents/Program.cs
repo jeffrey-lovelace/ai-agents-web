@@ -41,6 +41,7 @@ app.UseStatusCodePages();
 app.UseStaticFiles();
 
 app.MapHealthChecks("/health");
+app.MapVisitorAddressCheck();
 app.MapTestPageEndpoints();
 
 await app.RunAsync();

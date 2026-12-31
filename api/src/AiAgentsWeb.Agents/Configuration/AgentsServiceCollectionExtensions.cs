@@ -68,6 +68,7 @@ public static class AgentsServiceCollectionExtensions
         services.AddSingleton<IAgentSource, BlobAgentSource>();
         services.AddSingleton<IAgentSecrets, VaultAgentSecrets>();
         services.AddSingleton<IUsageStore, TableUsageStore>();
+        services.AddHostedService<ConversationRetentionWorker>();
         return services.AddOpenAi();
     }
 

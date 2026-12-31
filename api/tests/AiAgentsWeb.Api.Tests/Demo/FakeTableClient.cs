@@ -113,6 +113,30 @@ internal sealed class FakeTableClient : TableClient
         return Task.FromResult<Response>(null!);
     }
 
+    /// <summary>Which rows a query finds. The real filter is tried on what the real client sends.</summary>
+    public Func<TableEntity, bool> QueryFinds { get; set; } = _ => false;
+
+    public override AsyncPageable<T> QueryAsync<T>(
+        string? filter = null, int? maxPerPage = null, IEnumerable<string>? select = null, CancellationToken cancellationToken = default)
+    {
+        if (FailWith is not null)
+        {
+            throw FailWith;
+        }
+
+        using var gate = _gate.EnterScope();
+        var found = Rows.Values.Where(QueryFinds).Select(row => (T)(object)Copy(row)).ToList();
+        return AsyncPageable<T>.FromPages([Page<T>.FromValues(found, null, null!)]);
+    }
+
+    public override Task<Response> DeleteEntityAsync(
+        string partitionKey, string rowKey, ETag ifMatch = default, CancellationToken cancellationToken = default)
+    {
+        using var gate = _gate.EnterScope();
+        Rows.Remove((partitionKey, rowKey));
+        return Task.FromResult<Response>(null!);
+    }
+
     private void FailIfAsked()
     {
         if (FailuresLeft > 0)
