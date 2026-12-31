@@ -75,7 +75,8 @@ public static class DemoServiceCollectionExtensions
         if (tableServiceUri is not null && !string.IsNullOrWhiteSpace(options.SpendTableName))
         {
             return services.AddSingleton<ISpendLedger>(
-                new TableDemoSpendLedger(tableServiceUri, options.SpendTableName, new DefaultAzureCredential()));
+                new TableSpendLedger(
+                new CounterTable(tableServiceUri, options.SpendTableName, new DefaultAzureCredential()), DemoSpendKey.Of));
         }
 
         RequireDevelopment(environment, nameof(DemoOptions.SpendTableName));

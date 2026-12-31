@@ -1,11 +1,11 @@
 using Azure.Core;
 using Azure.Core.Pipeline;
 
-namespace AiAgentsWeb.Api.Demo.Spend;
+namespace AiAgentsWeb.AgentCore;
 
 /// <summary>
 /// The SDK's retries, except for a write conditional on an ETag. One that was committed and then repeated answers
-/// 412, which reads as another caller's write, and the ledger would apply its change twice.
+/// 412, which reads as another caller's write, and the change would be applied twice.
 /// </summary>
 internal sealed class UnrepeatedConditionalWritePolicy : RetryPolicy
 {
