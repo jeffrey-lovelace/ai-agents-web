@@ -245,7 +245,8 @@ The agent service ([ADR 13](adr/0013-customer-enquiry-agents.md)) is off: `agent
 and the website is already updated.
 
 Every command below is for [Cloud Shell](https://shell.azure.com) in Bash mode. Run this first **each time you open it**, because
-a new terminal forgets the variables. Those of things that do not exist yet stay empty.
+a new terminal forgets the variables. Those of things that do not exist yet stay empty. The other commands write
+`${NAME:?}` so that they stop when a variable is empty: Azure takes an empty scope as the whole subscription.
 
 ```bash
 set +H
@@ -285,8 +286,8 @@ has. The first block changes nothing: check that the printed condition shows the
 
 ```bash
 for P in KeyVault OperationalInsights ManagedIdentity; do az provider register --namespace "Microsoft.$P" --wait; done
-az role assignment list --assignee "$SP_ID" --scope "$SCOPE" --role 'Role Based Access Control Administrator' -o json |
-  jq --arg table 0a9a7e1f-b9d0-4cc4-a60d-0319b160aaa3 --arg new "$NEW_ROLES" \
+az role assignment list --assignee "${SP_ID:?}" --scope "${SCOPE:?}" --role 'Role Based Access Control Administrator' -o json |
+  jq --arg table 0a9a7e1f-b9d0-4cc4-a60d-0319b160aaa3 --arg new "${NEW_ROLES:?}" \
     'if length != 1 then error("expected one assignment, found \(length)") else .[0] end
      | if (.condition | contains($new)) then . else .condition |= gsub($table; "\($table), \($new)") end' > ~/condition.json
 jq -r .condition ~/condition.json
@@ -301,7 +302,7 @@ before merging, without changing anything:
 
 ```bash
 git clone --depth 1 --branch '<branch of the pull request>' https://github.com/jeffrey-lovelace/ai-agents-web ~/what-if
-az deployment group what-if --resource-group "$GROUP" --parameters ~/what-if/infra/agents-$ENV.bicepparam
+az deployment group what-if --resource-group "${GROUP:?}" --parameters ~/what-if/infra/agents-${ENV:?}.bicepparam
 rm -rf ~/what-if
 ```
 
@@ -311,17 +312,17 @@ After that deployment. Run the first block of this section again, so `VAULT` and
 while you load things:
 
 ```bash
-VAULT_ID=$(az keyvault show --name "$VAULT" --query id -o tsv)
-ACCOUNT_ID=$(az storage account show --name "$ACCOUNT" --resource-group "$GROUP" --query id -o tsv)
-az role assignment create --assignee-object-id "$ME" --assignee-principal-type User --role 'Key Vault Secrets Officer' --scope "$VAULT_ID" --output none
-az role assignment create --assignee-object-id "$ME" --assignee-principal-type User --role 'Storage Blob Data Contributor' --scope "$ACCOUNT_ID" --output none
+VAULT_ID=$(az keyvault show --name "${VAULT:?}" --query id -o tsv)
+ACCOUNT_ID=$(az storage account show --name "${ACCOUNT:?}" --resource-group "${GROUP:?}" --query id -o tsv)
+az role assignment create --assignee-object-id "${ME:?}" --assignee-principal-type User --role 'Key Vault Secrets Officer' --scope "${VAULT_ID:?}" --output none
+az role assignment create --assignee-object-id "${ME:?}" --assignee-principal-type User --role 'Storage Blob Data Contributor' --scope "${ACCOUNT_ID:?}" --output none
 ```
 
 Wait about five minutes: a new role takes time, and until then the next commands answer Forbidden. The signing key is made once for
 each environment. Doing it again ends every open conversation.
 
 ```bash
-az keyvault secret set --vault-name "$VAULT" --name signing-key --value "$(openssl rand -base64 32)" --output none
+az keyvault secret set --vault-name "${VAULT:?}" --name signing-key --value "$(openssl rand -base64 32)" --output none
 ```
 
 For each agent:
@@ -334,20 +335,20 @@ For each agent:
 
    ```bash
    NAME='<name>'
-   unzip -q ~/"$NAME.zip" -d ~
-   AGENT_ID=$(jq -er .id ~/"$NAME/agent.json") && echo "agent $AGENT_ID"
-   az storage blob upload-batch --auth-mode login --account-name "$ACCOUNT" --destination agents \
+   unzip -q ~/"${NAME:?}.zip" -d ~
+   AGENT_ID=$(jq -er .id ~/"${NAME:?}/agent.json") && echo "agent ${AGENT_ID:?}"
+   az storage blob upload-batch --auth-mode login --account-name "${ACCOUNT:?}" --destination agents \
      --destination-path "${NAME:?}" --source ~/"${NAME:?}" --overwrite --output none
    read -rsp 'OpenAI key: ' KEY; echo
    ```
 
    ```bash
-   az keyvault secret set --vault-name "$VAULT" --name "provider-key-$AGENT_ID" --value "$KEY" --output none
+   az keyvault secret set --vault-name "${VAULT:?}" --name "provider-key-${AGENT_ID:?}" --value "${KEY:?}" --output none
    unset KEY
    ```
 
 4. Delete the copies in Cloud Shell, which keeps files between visits: they are the customer's information.
-   If the terminal was opened again, set `NAME` first: the command stops when it is empty.
+   If the terminal was opened again, set `NAME` first.
 
    ```bash
    rm -r ~/"${NAME:?}" ~/"${NAME:?}.zip"
@@ -356,10 +357,10 @@ For each agent:
 When everything is loaded, take your own access away. Create it again the next time.
 
 ```bash
-VAULT_ID=$(az keyvault show --name "$VAULT" --query id -o tsv)
-ACCOUNT_ID=$(az storage account show --name "$ACCOUNT" --resource-group "$GROUP" --query id -o tsv)
-az role assignment delete --assignee "$ME" --role 'Key Vault Secrets Officer' --scope "$VAULT_ID"
-az role assignment delete --assignee "$ME" --role 'Storage Blob Data Contributor' --scope "$ACCOUNT_ID"
+VAULT_ID=$(az keyvault show --name "${VAULT:?}" --query id -o tsv)
+ACCOUNT_ID=$(az storage account show --name "${ACCOUNT:?}" --resource-group "${GROUP:?}" --query id -o tsv)
+az role assignment delete --assignee "${ME:?}" --role 'Key Vault Secrets Officer' --scope "${VAULT_ID:?}"
+az role assignment delete --assignee "${ME:?}" --role 'Storage Blob Data Contributor' --scope "${ACCOUNT_ID:?}"
 ```
 
 ### 8.4 Turn on
@@ -372,32 +373,32 @@ az role assignment delete --assignee "$ME" --role 'Storage Blob Data Contributor
    this section again before it, so `APP` has a value.
 
    ```bash
-   az webapp show --resource-group "$GROUP" --name "$APP" --query "join('', ['https://', defaultHostName])" -o tsv
+   az webapp show --resource-group "${GROUP:?}" --name "${APP:?}" --query "join('', ['https://', defaultHostName])" -o tsv
    ```
 
 Agents and keys are read when the app starts, so restart it after a change. The log says which agents were
 rejected and why. Stop it with Ctrl + C.
 
 ```bash
-az webapp log config --resource-group "$GROUP" --name "$APP" --docker-container-logging filesystem --output none
-az webapp restart --resource-group "$GROUP" --name "$APP"
-az webapp log tail --resource-group "$GROUP" --name "$APP"
+az webapp log config --resource-group "${GROUP:?}" --name "${APP:?}" --docker-container-logging filesystem --output none
+az webapp restart --resource-group "${GROUP:?}" --name "${APP:?}"
+az webapp log tail --resource-group "${GROUP:?}" --name "${APP:?}"
 ```
 
 ### 8.5 Turn off
 
-At once: `az webapp stop --resource-group "$GROUP" --name "$APP"`. A later deployment might start it, so to take it away:
+At once: `az webapp stop --resource-group "${GROUP:?}" --name "${APP:?}"`. A later deployment might start it, so to take it away:
 
 1. Change `agentsStage` to `'off'` in a pull request, or the next deployment creates the app again.
 2. A deployment never deletes, so delete the app by hand. Keep the option, which protects the plan of the website:
-   `az webapp delete --resource-group "$GROUP" --name "$APP" --keep-empty-plan`
+   `az webapp delete --resource-group "${GROUP:?}" --name "${APP:?}" --keep-empty-plan`
 3. Revoke the test key in OpenAI. That stops it at once, wherever it is stored.
 4. Take back what 8.2 gave to the deployment identity. Only with the stage `off`: any other deployment of the agents needs it.
    The first block changes nothing, and the printed condition must not show the two roles.
 
    ```bash
-   az role assignment list --assignee "$SP_ID" --scope "$SCOPE" --role 'Role Based Access Control Administrator' -o json |
-     jq --arg new "$NEW_ROLES" \
+   az role assignment list --assignee "${SP_ID:?}" --scope "${SCOPE:?}" --role 'Role Based Access Control Administrator' -o json |
+     jq --arg new "${NEW_ROLES:?}" \
        'if length != 1 then error("expected one assignment, found \(length)") else .[0] end
         | .condition |= gsub(", " + $new; "")' > ~/condition.json
    jq -r .condition ~/condition.json
