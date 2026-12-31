@@ -26,7 +26,10 @@ price assumes.
 
 ## Decision
 
-**A.** A new `Agents` module in the existing API serves every customer. Configuration makes an agent; no code does.
+**A, as its own app.** One agent service serves every customer. It is a second app on the production App Service
+plan, with its own managed identity from day one. Only that identity gets roles on the agents' storage account and
+Key Vault, so a break in the website's public API exposes no customer data or key. Configuration makes an agent;
+no code does. The chat client and the spend ledger of the demo move to a library that both apps use.
 
 **Data, never in this repository.** A storage account used only by agents holds, per agent, a private
 configuration file (name, language, never-promise list, handoff contact, hours, allowed domains, state, limits),
@@ -35,21 +38,26 @@ working copy of what a customer sent stays in the folder outside the repository 
 (`docs/delivery/README.md`). The account must not be the contact one: the alert of
 [ADR 5](0005-contact-notice-with-azure-monitor.md) counts every insert there.
 
-**Isolation between customers**, the main condition of A:
+**Isolation between customers**, the main condition of A, proved by tests that go over HTTP:
 
 - A request names one agent by a random public identifier. The service loads one `AgentContext` from it, and
   configuration, information, key, ledger and records are reached only through that context.
 - Table rows are partitioned by agent identifier, and the identifier is a type, not a free string.
 - The provider client gets the key with each call. No shared default header, no cache of prompts or answers across
   agents.
-- Limits and spend are per agent. An invalid configuration or a failing key disables that agent only.
-- Tests run two agents side by side and fail if either sees the other's information, key, spend or records.
+- Limits and spend are per agent, and the daily limit is reserved before each model call. An invalid configuration
+  or a failing key disables that agent only.
+- HTTP tests run two agents side by side and fail if either sees the other's information, key, spend or records.
+- No key reaches an error, a response or a log: a test plants a marker key and searches for it. The vault records
+  every access in its audit log.
 - The browser allows the chat frame only on that agent's domains (`frame-ancestors`). This stops copying the chat to
   another site, not scripted calls: rate and spend limits are the guard against those.
 
-**Chat.** One script tag on the customer's site adds a button and a frame served by the API, so the customer's page
-cannot read or restyle the conversation and the API's CORS list does not grow. As in ADR 8, the browser sends the
-conversation each turn and the server keeps no transcript.
+**Chat.** One script tag on the customer's site adds a button and a frame served by the agent app, so the
+customer's page cannot read or restyle the conversation. The frame has a strict Content Security Policy and renders
+every message as plain text. As in ADR 8, the browser sends the conversation each turn and the server keeps no
+transcript. The server signs each agent turn, bound to its agent, conversation and position, and rejects unsigned
+or altered ones, so a visitor cannot invent what the agent said.
 
 **Test mode.** A page served by the API for one agent, behind a password generated per agent and stored hashed,
 with `noindex`. In the test state the public frame does not answer.
@@ -58,24 +66,28 @@ with `noindex`. In the test state the public frame does not answer.
 a script, and take effect within a minute.
 
 **Provider.** An interface with one implementation at first. The one proposed is the OpenAI API: the demo client
-already speaks its chat completions format, a project can have a
-[hard spend limit](https://developers.openai.com/api/docs/guides/spend-limits), and API data is
+already speaks its chat completions format, and API data is
 [not used for training by default](https://developers.openai.com/api/docs/guides/your-data). The owner decides.
 
-**Keys.** The customer types the key in a single-use page that expires, and the service writes it to the vault. The
-API's identity gets only the rights to read secrets of that vault and to set them; keys are never logged, shown
-again or sent by message.
+**Keys.** No customer key is received by message, and none before the key page exists, which is before the first
+customer. The customer types it in a single-use page that expires after one hour. The key stays pending until the
+customer confirms in writing, from the contact on the form, its last four characters; we then activate it, so a
+stolen link cannot plant another key. Until that page, the app's identity only reads secrets; the page adds the
+right to set them, never to delete. Keys are never logged or shown again.
+
+**Provider limit.** Besides our reservation, the customer sets a project spend limit and an alert at the provider.
+OpenAI documents a [hard limit](https://developers.openai.com/api/docs/guides/spend-limits) per organization,
+project or key, which can be exceeded slightly because enforcement is not instantaneous.
 
 **Records.** Counts per conversation and day, tokens, cost and errors, and the text of unanswered questions with
 emails and phone numbers masked, deleted after 30 days. No transcripts. Logs carry no text, as today.
 
 ## Consequences
 
-- A customer costs under 1 USD a month to host (estimate from list prices, not measured), and 17.4 USD shared among
-  all of them is already paid for the website.
-- One outage, or one mistake in scoping, affects every customer and the website's own API. The isolation tests are
-  part of every change to the module.
-- The identity of a public API can reach customer keys. Move the module to its own app on the same plan, with its
-  own identity, at five customers or with the first customer who handles sensitive data.
+- A customer costs under 1 USD a month to host (estimate from list prices, not measured). The second app adds no
+  compute fee on the plan already paid; that one B1 holds both is not verified. The estimate leaves out our hours:
+  the included hour of changes, monitoring, information updates and the report.
+- One more app to deploy and watch. An outage or a scoping mistake in it affects every customer.
+- Both apps share the plan's memory and processor, and whoever can deploy the agent app can reach its data.
 - One instance keeps limits in memory, as ADR 8 does. A second instance needs a shared store first.
 - Data is stored in chilecentral and processed by the AI provider outside Bolivia; the chat notice says so.
