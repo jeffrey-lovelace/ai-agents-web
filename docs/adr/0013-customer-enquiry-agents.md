@@ -1,6 +1,6 @@
 # 13. Customer enquiry agents on one shared service
 
-Status: proposed, 2026-12-31. The owner accepts it. Number 12 is taken by the owner panel proposal.
+Status: accepted by the owner on 2026-12-31, with issue #75. Number 12 is taken by the owner panel proposal.
 
 ## Context
 
