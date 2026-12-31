@@ -16,16 +16,16 @@ The browser calls the API on another origin: the site CSP (`connect-src`) and th
 
 ## Web (`web/`)
 
-| Path                 | Holds                                                                                                                                  |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/app/content/`   | Every text of the site in Spanish, marked with `$localize`; `multilingual-content.ts` holds the texts shown in three languages at once |
-| `src/locale/`        | `messages.xlf` (extracted) and its translations `messages.en.xlf`, `messages.pt.xlf`                                                   |
-| `src/app/core/`      | Header, footer, language picker, addresses, metadata, config, drafts, typed values, demo week                                          |
-| `src/app/shared/ui/` | Button, icon, alert, page header, section heading, package card (`price-card`), call to action, guide invitation                       |
-| `src/app/features/`  | One folder per page: home, services, demos, pricing, contact, first-task, price-guide, not-found                                       |
-| `src/styles/`        | Tokens, base and global component styles                                                                                               |
-| `public/`            | Logos, icon sprite, `language.js`, `robots.txt`, `app-config.json`, `staticwebapp.config.json` (headers and 404)                       |
-| `scripts/`           | Icon sprite, CSP and language checks, sitemap and post-build step, deployment configuration, and their tests                           |
+| Path | Holds |
+| --- | --- |
+| `src/app/content/` | Every text of the site in Spanish, marked with `$localize`; `multilingual-content.ts` holds the texts shown in three languages at once |
+| `src/locale/` | `messages.xlf` (extracted) and its translations `messages.en.xlf`, `messages.pt.xlf` |
+| `src/app/core/` | Header, footer, language picker, addresses, metadata, config, drafts, typed values, demo week |
+| `src/app/shared/ui/` | Button, icon, alert, page header, section heading, package card (`price-card`), call to action, guide invitation |
+| `src/app/features/` | One folder per page: home, services, demos, pricing, contact, first-task, price-guide, not-found |
+| `src/styles/` | Tokens, base and global component styles |
+| `public/` | Logos, icon sprite, `language.js`, `robots.txt`, `app-config.json`, `staticwebapp.config.json` (headers and 404) |
+| `scripts/` | Icon sprite, CSP and language checks, sitemap and post-build step, deployment configuration, and their tests |
 
 - Live demo chat on `/demos` (`features/demos/`): `DemoConversation` is one immutable conversation, kept in browser memory only; `DemoApi` posts it to `/api/demo/messages` each turn, without the exchanges the content filter blocked, and maps the API's error codes to a `DemoFailure`. The sample week is `core/demo/demo-week.ts`; texts and the recorded example conversation are in `content/demo-chat-content.ts`.
 - Home ([ADR 11](../adr/0011-three-and-lenis-on-the-home-page.md)): `[data-scene]` sections over a canvas drawn by
@@ -75,6 +75,17 @@ The browser calls the API on another origin: the site CSP (`connect-src`) and th
 - An Azure Monitor alert emails the owner when a request is stored
   ([ADR 5](../adr/0005-contact-notice-with-azure-monitor.md)). Each `InsertEntity` of the account counts. The
   email carries no request data.
+
+## Agent service (`api/src/AiAgentsWeb.Agents`)
+
+[ADR 13](../adr/0013-customer-enquiry-agents.md), slice 1 of #75: runs only in Development.
+
+- An agent is a folder with `agent.json` and `information.md` (`IAgentSource`), read at start. Invalid ones are left
+  out and logged with why. `Example/` is invented.
+- `AgentContext` is all a request reaches: information, key, ledger and limits.
+- `/test/{id}`: password, signed cookie, chat. `ConversationSigner` signs the history; a restart ends conversations.
+- Without `OpenAi:ApiKey`, `ScriptedModel` answers. Daily spend is in memory.
+- `AiAgentsWeb.AgentCore`: shared with the demo.
 
 ## Delivery
 

@@ -2,7 +2,8 @@
 
 Copy this text outside the repository for each customer and replace every `{{PLACEHOLDER}}` from the form.
 Never put a customer's text in this file. Delete a section only if its placeholder does not apply (web chat has
-no phone number).
+no phone number). For web chat, `AgentInstructions` in the agent service fills it from the configuration: change both
+together.
 
 ## Instructions to give the AI model
 

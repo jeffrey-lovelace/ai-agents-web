@@ -1,8 +1,6 @@
-using System.Net;
-using System.Net.Http.Headers;
-using System.Net.Http.Json;
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using AiAgentsWeb.AgentCore;
 using Azure;
 using Azure.Core;
 using Azure.Identity;
@@ -21,15 +19,7 @@ public sealed class FoundryDemoChatClient(
 {
     private static readonly string[] Scopes = ["https://cognitiveservices.azure.com/.default"];
 
-    // Statuses that refuse a request before the model runs, so nothing is billed.
-    private static readonly HttpStatusCode[] RejectedUnprocessed =
-    [
-        HttpStatusCode.BadRequest,
-        HttpStatusCode.Unauthorized,
-        HttpStatusCode.Forbidden,
-        HttpStatusCode.NotFound,
-        HttpStatusCode.TooManyRequests,
-    ];
+    private readonly ChatCompletionsClient _completions = new(httpClient);
 
     private static readonly JsonObject AnswerSchema = new()
     {
@@ -49,76 +39,14 @@ public sealed class FoundryDemoChatClient(
         var settings = options.Value;
         var token = await TokenAsync(cancellationToken);
 
-        using var request = new HttpRequestMessage(HttpMethod.Post, new Uri(settings.Endpoint!, "openai/v1/chat/completions"))
-        {
-            Content = JsonContent.Create(Body(prompt, settings.Deployment)),
-        };
-        request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token.Token);
-
-        using var response = await SendAsync(request, cancellationToken);
-        if (response.StatusCode == HttpStatusCode.BadRequest && await IsContentFilterAsync(response, cancellationToken))
-        {
-            // Billed, but no tokens are reported and the model wrote nothing: the input is counted at its bound.
-            return DemoCompletion.Filtered(prompt.Language, new DemoTokenUsage(prompt.InputTokenUpperBound, 0, 0));
-        }
-
-        if (!response.IsSuccessStatusCode)
-        {
-            // The body may quote the prompt, so only the status is kept.
-            throw new DemoProviderException($"The provider answered {(int)response.StatusCode}.")
-            {
-                ModelMayHaveRun = !RejectedUnprocessed.Contains(response.StatusCode),
-            };
-        }
-
-        try
-        {
-            using var document = await JsonDocument.ParseAsync(
-                await response.Content.ReadAsStreamAsync(cancellationToken), cancellationToken: cancellationToken);
-            return Read(document.RootElement, prompt.Language);
-        }
-        catch (JsonException exception)
-        {
-            throw new DemoProviderException("The answer was not JSON.", exception) { ModelMayHaveRun = true };
-        }
-    }
-
-    private async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
-    {
-        try
-        {
-            return await httpClient.SendAsync(request, cancellationToken);
-        }
-        catch (HttpRequestException exception)
-        {
-            // Only these happen before the request leaves. After that the provider may have run and billed it.
-            throw new DemoProviderException($"The call failed: {exception.HttpRequestError}.", exception)
-            {
-                ModelMayHaveRun = exception.HttpRequestError is not (HttpRequestError.NameResolutionError
-                    or HttpRequestError.ConnectionError or HttpRequestError.SecureConnectionError),
-            };
-        }
-    }
-
-    // Only the error code is read: the rest of the body can quote the prompt.
-    private static async Task<bool> IsContentFilterAsync(HttpResponseMessage response, CancellationToken cancellationToken)
-    {
-        try
-        {
-            using var document = await JsonDocument.ParseAsync(
-                await response.Content.ReadAsStreamAsync(cancellationToken), cancellationToken: cancellationToken);
-            return document.RootElement.ValueKind == JsonValueKind.Object
-                && document.RootElement.TryGetProperty("error", out var error)
-                && error.ValueKind == JsonValueKind.Object
-                && error.TryGetProperty("code", out var code)
-                && code.ValueKind == JsonValueKind.String
-                && code.ValueEquals("content_filter");
-        }
-        catch (JsonException)
-        {
-            // Not the documented error shape, so it is reported as any other 400.
-            return false;
-        }
+        var completion = await _completions.CompleteAsync(
+            new ChatRequest(
+                new Uri(settings.Endpoint!, "openai/v1/chat/completions"),
+                token.Token,
+                Body(prompt, settings.Deployment),
+                prompt.InputTokenUpperBound),
+            cancellationToken);
+        return Answer(completion, prompt.Language);
     }
 
     // The messages of these exceptions can quote the token request, so they stay in the inner exception.
@@ -130,21 +58,21 @@ public sealed class FoundryDemoChatClient(
         }
         catch (Exception exception) when (exception is AuthenticationFailedException or RequestFailedException)
         {
-            throw new DemoProviderException("The credential could not get a token.", exception);
+            throw new ProviderException("The credential could not get a token.", exception);
         }
     }
 
     public static JsonObject Body(DemoPrompt prompt, string deployment)
     {
         ArgumentNullException.ThrowIfNull(prompt);
-        var messages = new JsonArray { Message("system", DemoClinicInstructions.Text) };
+        var messages = new JsonArray { ChatCompletionsClient.Message("system", DemoClinicInstructions.Text) };
         foreach (var message in prompt.Messages)
         {
-            messages.Add(Message(message.IsFromVisitor ? "user" : "assistant", message.Text!));
+            messages.Add(ChatCompletionsClient.Message(message.IsFromVisitor ? "user" : "assistant", message.Text!));
         }
 
         // After the history, so the instructions and earlier turns stay a cacheable prefix.
-        messages.Add(Message("system", DemoClinicInstructions.Context(prompt)));
+        messages.Add(ChatCompletionsClient.Message("system", DemoClinicInstructions.Context(prompt)));
 
         return new JsonObject
         {
@@ -165,63 +93,33 @@ public sealed class FoundryDemoChatClient(
         };
     }
 
-    public static DemoCompletion Read(JsonElement root, string language)
+    public static DemoCompletion Read(JsonElement root, string language) => Answer(ChatCompletionsClient.Read(root), language);
+
+    private static DemoCompletion Answer(ChatCompletion completion, string language)
     {
-        // Read first: a call whose answer cannot be shown is billed all the same.
-        var usage = Usage(root);
+        if (completion.IsFiltered)
+        {
+            return DemoCompletion.Filtered(language, completion.Usage);
+        }
+
         try
         {
-            var choice = root.GetProperty("choices")[0];
-            var finishReason = choice.GetProperty("finish_reason").GetString();
-            if (finishReason == "content_filter")
-            {
-                return DemoCompletion.Filtered(language, usage);
-            }
-
-            if (finishReason != "stop")
-            {
-                // "length": there is no complete answer to show.
-                throw Unusable($"The answer ended with {finishReason}.", usage);
-            }
-
-            using var answer = JsonDocument.Parse(choice.GetProperty("message").GetProperty("content").GetString() ?? "");
+            using var answer = JsonDocument.Parse(completion.Content);
             var reply = answer.RootElement.GetProperty("reply").GetString();
             if (string.IsNullOrWhiteSpace(reply))
             {
-                throw Unusable("The answer had no reply.", usage);
+                throw ChatCompletionsClient.Unusable("The answer had no reply.", completion.Usage);
             }
 
             var bookedSlot = answer.RootElement.GetProperty("bookedSlot");
             return new DemoCompletion(
                 reply.Trim(),
                 bookedSlot.ValueKind == JsonValueKind.String ? bookedSlot.GetString() : null,
-                usage ?? throw Unusable("The answer had no usage.", usage));
+                completion.Usage);
         }
-        catch (Exception exception) when (exception is JsonException or KeyNotFoundException or InvalidOperationException or IndexOutOfRangeException)
+        catch (Exception exception) when (exception is JsonException or KeyNotFoundException or InvalidOperationException)
         {
-            throw Unusable("The answer did not have the expected shape.", usage, exception);
+            throw ChatCompletionsClient.Unusable("The answer did not have the expected shape.", completion.Usage, exception);
         }
     }
-
-    private static DemoProviderException Unusable(string message, DemoTokenUsage? usage, Exception? innerException = null) =>
-        new(message, innerException) { ModelMayHaveRun = true, Usage = usage };
-
-    private static DemoTokenUsage? Usage(JsonElement root)
-    {
-        try
-        {
-            var usage = root.GetProperty("usage");
-            var cached = usage.TryGetProperty("prompt_tokens_details", out var details)
-                && details.TryGetProperty("cached_tokens", out var cachedTokens)
-                ? cachedTokens.GetInt32()
-                : 0;
-            return new DemoTokenUsage(usage.GetProperty("prompt_tokens").GetInt32(), cached, usage.GetProperty("completion_tokens").GetInt32());
-        }
-        catch (Exception exception) when (exception is KeyNotFoundException or InvalidOperationException or FormatException)
-        {
-            return null;
-        }
-    }
-
-    private static JsonObject Message(string role, string content) => new() { ["role"] = role, ["content"] = content };
 }

@@ -1,0 +1,17 @@
+{
+  "id": "{{AGENT_ID}}",
+  "businessName": "Taller Bicicletas Colibrí (negocio inventado)",
+  "agentName": "Coli",
+  "language": "es",
+  "neverPromise": [
+    "Descuentos o promociones",
+    "Plazos de reparación más cortos que los publicados",
+    "Si una pieza concreta está disponible hoy"
+  ],
+  "handoffName": "la recepción del taller",
+  "handoffContact": "taller@example.com",
+  "handoffHours": "lunes a viernes de 9:00 a 18:00",
+  "outOfHoursMessage": "Ahora el taller está cerrado. Escribe a taller@example.com y te responderán el siguiente día hábil.",
+  "timeZone": "America/La_Paz",
+  "testPasswordHash": "{{TEST_PASSWORD_HASH}}"
+}

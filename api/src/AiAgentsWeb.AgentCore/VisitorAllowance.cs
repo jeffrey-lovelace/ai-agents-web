@@ -1,24 +1,22 @@
 using System.Threading.RateLimiting;
-using Microsoft.Extensions.Options;
 
-namespace AiAgentsWeb.Api.Demo;
+namespace AiAgentsWeb.AgentCore;
 
 /// <summary>
 /// Conversations and messages a visitor may start in a day, by IP address. Kept in memory, so a restart resets
 /// it; the daily spending limit is the hard guard (ADR 8).
 /// </summary>
-public sealed class DemoVisitorAllowance : IDisposable
+public sealed class VisitorAllowance : IDisposable
 {
     private static readonly TimeSpan Day = TimeSpan.FromDays(1);
 
     private readonly PartitionedRateLimiter<string> _conversations;
     private readonly PartitionedRateLimiter<string> _messages;
 
-    public DemoVisitorAllowance(IOptions<DemoOptions> options)
+    public VisitorAllowance(int conversationsPerDay, int messagesPerDay)
     {
-        ArgumentNullException.ThrowIfNull(options);
-        _conversations = PerVisitor(options.Value.VisitorConversationsPerDay);
-        _messages = PerVisitor(options.Value.VisitorMessagesPerDay);
+        _conversations = PerVisitor(conversationsPerDay);
+        _messages = PerVisitor(messagesPerDay);
     }
 
     /// <summary>Takes one message, and one conversation when the message starts one. Takes nothing when refused.</summary>

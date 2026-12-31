@@ -5,4 +5,8 @@
     <PackageReference Include="Azure.Identity" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\AiAgentsWeb.AgentCore\AiAgentsWeb.AgentCore.csproj" />
+  </ItemGroup>
+
 </Project>

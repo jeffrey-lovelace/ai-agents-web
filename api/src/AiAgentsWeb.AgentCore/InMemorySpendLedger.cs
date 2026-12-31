@@ -1,9 +1,7 @@
-using AiAgentsWeb.Api.Demo.Agent;
-
-namespace AiAgentsWeb.Api.Demo.Spend;
+namespace AiAgentsWeb.AgentCore;
 
 /// <summary>Local development and tests only: everything is lost on restart.</summary>
-public sealed class InMemoryDemoSpendLedger : IDemoSpendLedger
+public sealed class InMemorySpendLedger : ISpendLedger
 {
     private readonly Lock _gate = new();
     private readonly Dictionary<DateOnly, long> _spent = [];
@@ -31,7 +29,7 @@ public sealed class InMemoryDemoSpendLedger : IDemoSpendLedger
         }
     }
 
-    public Task SettleAsync(DateOnly day, long reservedMicroUsd, DemoTokenUsage usage, long costMicroUsd, CancellationToken cancellationToken) =>
+    public Task SettleAsync(DateOnly day, long reservedMicroUsd, TokenUsage usage, long costMicroUsd, CancellationToken cancellationToken) =>
         ReleaseAsync(day, reservedMicroUsd - costMicroUsd, cancellationToken);
 
     public Task ReleaseAsync(DateOnly day, long reservedMicroUsd, CancellationToken cancellationToken)

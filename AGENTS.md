@@ -39,6 +39,8 @@ Open a file only when the task needs it.
 | `web/` | `npx ng extract-i18n` | Add new texts to `src/locale/*.xlf`, then translate them |
 | `web/` | `npm run icons` | Rebuild the icon sprite after editing `scripts/icons.json` |
 | `api/` | `dotnet run --project src/AiAgentsWeb.Api` | API at http://localhost:5080 |
+| `api/` | `dotnet run --project src/AiAgentsWeb.Agents -- new-agent <name> --Agents:Folder=<path>` | Copy the example agent, outside the repository, with a new test password |
+| `api/` | `dotnet run --project src/AiAgentsWeb.Agents -- --Agents:Folder=<path>` | Agent service at http://localhost:5090. The path of each test page is in its log |
 | `api/` | `dotnet format --verify-no-changes && dotnet test` | Checks |
 | root | `node scripts/check-no-emoji.mjs && node scripts/check-context-size.mjs` | Repository rules |
 | root | `node --test scripts/tests/*.test.mjs` | Tests of the hooks and the merge bot rules |

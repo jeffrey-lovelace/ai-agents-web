@@ -1,3 +1,4 @@
+using AiAgentsWeb.AgentCore;
 using AiAgentsWeb.Api.Demo.Agent;
 using AiAgentsWeb.Api.Demo.Spend;
 using Microsoft.AspNetCore.Hosting;
@@ -13,7 +14,7 @@ internal sealed class DemoApiFactory : WebApplicationFactory<Program>
 {
     public FakeDemoChatClient ChatClient { get; } = new();
 
-    public InMemoryDemoSpendLedger Ledger { get; } = new();
+    public InMemorySpendLedger Ledger { get; } = new();
 
     public FlakyDemoSpendLedger Flaky => field ??= new FlakyDemoSpendLedger(Ledger);
 
@@ -26,7 +27,7 @@ internal sealed class DemoApiFactory : WebApplicationFactory<Program>
         builder.ConfigureTestServices(services =>
         {
             services.AddSingleton<IDemoChatClient>(ChatClient);
-            services.AddSingleton<IDemoSpendLedger>(Flaky);
+            services.AddSingleton<ISpendLedger>(Flaky);
         });
     }
 }

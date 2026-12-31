@@ -25,6 +25,10 @@ const sensitive = [
   'api/src/AiAgentsWeb.Api/Configuration/CorsServiceCollectionExtensions.cs',
   'api/src/AiAgentsWeb.Api/Program.cs',
   'api/src/AiAgentsWeb.Api/appsettings.json',
+  'api/src/AiAgentsWeb.Agents/Chat/ConversationSigner.cs',
+  'api/src/AiAgentsWeb.Agents/wwwroot/test-page.js',
+  'api/src/AiAgentsWeb.AgentCore/SpendGuard.cs',
+  'api/tests/AiAgentsWeb.Agents.Tests/IsolationTests.cs',
   'web/src/app/features/contact/contact-form.ts',
   'AGENTS.md',
   'CLAUDE.md',
@@ -35,6 +39,7 @@ const ordinary = [
   'web/src/app/app.ts',
   'web/src/app/features/home/home-page.html',
   'web/public/favicon.svg',
+  'api/src/AiAgentsWeb.Api/Demo/DemoReply.cs',
   'docs/contributing.md',
 ];
 

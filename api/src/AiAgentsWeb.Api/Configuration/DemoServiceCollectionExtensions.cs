@@ -1,3 +1,4 @@
+using AiAgentsWeb.AgentCore;
 using AiAgentsWeb.Api.Contact.Storage;
 using AiAgentsWeb.Api.Demo;
 using AiAgentsWeb.Api.Demo.Agent;
@@ -5,6 +6,7 @@ using AiAgentsWeb.Api.Demo.Spend;
 using Azure.Core;
 using Azure.Identity;
 using Microsoft.Extensions.DependencyInjection.Extensions;
+using Microsoft.Extensions.Options;
 
 namespace AiAgentsWeb.Api.Configuration;
 
@@ -24,7 +26,11 @@ public static class DemoServiceCollectionExtensions
 
         services.TryAddSingleton(TimeProvider.System);
         services.AddSingleton<DemoPricing>();
-        services.AddSingleton<DemoVisitorAllowance>();
+        services.AddSingleton(provider =>
+        {
+            var limits = provider.GetRequiredService<IOptions<DemoOptions>>().Value;
+            return new VisitorAllowance(limits.VisitorConversationsPerDay, limits.VisitorMessagesPerDay);
+        });
         services.AddScoped<DemoAgentService>();
         services.Configure<ProblemDetailsOptions>(problems => problems.CustomizeProblemDetails += AddInvalidCode);
 
@@ -68,12 +74,12 @@ public static class DemoServiceCollectionExtensions
 
         if (tableServiceUri is not null && !string.IsNullOrWhiteSpace(options.SpendTableName))
         {
-            return services.AddSingleton<IDemoSpendLedger>(
+            return services.AddSingleton<ISpendLedger>(
                 new TableDemoSpendLedger(tableServiceUri, options.SpendTableName, new DefaultAzureCredential()));
         }
 
         RequireDevelopment(environment, nameof(DemoOptions.SpendTableName));
-        return services.AddSingleton<IDemoSpendLedger, InMemoryDemoSpendLedger>();
+        return services.AddSingleton<ISpendLedger, InMemorySpendLedger>();
     }
 
     private static void RequireDevelopment(IHostEnvironment environment, string setting)

@@ -1,13 +1,13 @@
 using System.Net;
 using System.Net.Sockets;
 
-namespace AiAgentsWeb.Api.Demo;
+namespace AiAgentsWeb.AgentCore;
 
 /// <summary>
 /// The partition of the visitor limits. One household or device holds a whole IPv6 /64, so grouping by the full
 /// address would give a visitor billions of allowances.
 /// </summary>
-public static class DemoVisitorKey
+public static class VisitorKey
 {
     public const string Unknown = "unknown";
 

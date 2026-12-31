@@ -1,18 +1,18 @@
-namespace AiAgentsWeb.Api.Demo.Agent;
+namespace AiAgentsWeb.AgentCore;
 
 /// <summary>The provider failed or gave an answer that cannot be shown. The message never holds conversation text.</summary>
-public sealed class DemoProviderException : Exception
+public sealed class ProviderException : Exception
 {
-    public DemoProviderException()
+    public ProviderException()
     {
     }
 
-    public DemoProviderException(string message)
+    public ProviderException(string message)
         : base(message)
     {
     }
 
-    public DemoProviderException(string message, Exception? innerException)
+    public ProviderException(string message, Exception? innerException)
         : base(message, innerException)
     {
     }
@@ -21,5 +21,5 @@ public sealed class DemoProviderException : Exception
     public bool ModelMayHaveRun { get; init; }
 
     /// <summary>Tokens of the failed call, when the provider reported them.</summary>
-    public DemoTokenUsage? Usage { get; init; }
+    public TokenUsage? Usage { get; init; }
 }

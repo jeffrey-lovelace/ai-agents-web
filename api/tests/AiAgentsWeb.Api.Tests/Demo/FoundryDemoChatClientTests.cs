@@ -2,6 +2,7 @@ using System.Net;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using AiAgentsWeb.AgentCore;
 using AiAgentsWeb.Api.Demo;
 using AiAgentsWeb.Api.Demo.Agent;
 using Azure;
@@ -40,7 +41,7 @@ public sealed class FoundryDemoChatClientTests
     {
         var completion = FoundryDemoChatClient.Read(Response("""{"reply":" Listo, martes 10:30. ","bookedSlot":"tue-10:30"}"""), "es");
 
-        Assert.Equal(new DemoCompletion("Listo, martes 10:30.", "tue-10:30", new DemoTokenUsage(3_000, 2_048, 60)), completion);
+        Assert.Equal(new DemoCompletion("Listo, martes 10:30.", "tue-10:30", new TokenUsage(3_000, 2_048, 60)), completion);
     }
 
     [Fact]
@@ -58,11 +59,11 @@ public sealed class FoundryDemoChatClientTests
     [InlineData("stop", """{"bookedSlot":null}""")]
     public void Answer_that_cannot_be_shown_is_a_provider_failure(string finishReason, string content)
     {
-        var exception = Assert.Throws<DemoProviderException>(
+        var exception = Assert.Throws<ProviderException>(
             () => FoundryDemoChatClient.Read(Response(content, finishReason), "es"));
 
         Assert.True(exception.ModelMayHaveRun);
-        Assert.Equal(new DemoTokenUsage(3_000, 2_048, 60), exception.Usage);
+        Assert.Equal(new TokenUsage(3_000, 2_048, 60), exception.Usage);
     }
 
     [Fact]
@@ -70,7 +71,7 @@ public sealed class FoundryDemoChatClientTests
     {
         var response = JsonDocument.Parse("""{"choices":[{"finish_reason":"length"}]}""").RootElement;
 
-        var exception = Assert.Throws<DemoProviderException>(() => FoundryDemoChatClient.Read(response, "es"));
+        var exception = Assert.Throws<ProviderException>(() => FoundryDemoChatClient.Read(response, "es"));
 
         Assert.True(exception.ModelMayHaveRun);
         Assert.Null(exception.Usage);
@@ -86,7 +87,7 @@ public sealed class FoundryDemoChatClientTests
     {
         using var handler = new BrokenHandler(error);
 
-        var exception = await Assert.ThrowsAsync<DemoProviderException>(() => Client(handler).CompleteAsync(Prompt, CancellationToken));
+        var exception = await Assert.ThrowsAsync<ProviderException>(() => Client(handler).CompleteAsync(Prompt, CancellationToken));
 
         Assert.Equal($"The call failed: {error}.", exception.Message);
         Assert.Equal(mayHaveRun, exception.ModelMayHaveRun);
@@ -132,7 +133,7 @@ public sealed class FoundryDemoChatClientTests
         Assert.StartsWith(start, completion.Reply, StringComparison.Ordinal);
         Assert.Null(completion.BookedSlot);
         Assert.True(completion.IsFiltered);
-        Assert.Equal(new DemoTokenUsage(3_000, 2_048, 60), completion.Usage);
+        Assert.Equal(new TokenUsage(3_000, 2_048, 60), completion.Usage);
     }
 
     [Fact]
@@ -156,7 +157,7 @@ public sealed class FoundryDemoChatClientTests
 
         var completion = await Client(handler).CompleteAsync(Prompt, CancellationToken);
 
-        Assert.Equal(new DemoTokenUsage(Prompt.InputTokenUpperBound, 0, 0), completion.Usage);
+        Assert.Equal(new TokenUsage(Prompt.InputTokenUpperBound, 0, 0), completion.Usage);
     }
 
     [Theory]
@@ -169,7 +170,7 @@ public sealed class FoundryDemoChatClientTests
     {
         using var handler = new RecordingHandler(HttpStatusCode.BadRequest, body);
 
-        var exception = await Assert.ThrowsAsync<DemoProviderException>(() => Client(handler).CompleteAsync(Prompt, CancellationToken));
+        var exception = await Assert.ThrowsAsync<ProviderException>(() => Client(handler).CompleteAsync(Prompt, CancellationToken));
 
         Assert.Equal("The provider answered 400.", exception.Message);
         Assert.False(exception.ModelMayHaveRun);
@@ -190,7 +191,7 @@ public sealed class FoundryDemoChatClientTests
     {
         using var handler = new RecordingHandler(status, "{}");
 
-        var exception = await Assert.ThrowsAsync<DemoProviderException>(() => Client(handler).CompleteAsync(Prompt, CancellationToken));
+        var exception = await Assert.ThrowsAsync<ProviderException>(() => Client(handler).CompleteAsync(Prompt, CancellationToken));
 
         Assert.Equal(mayHaveRun, exception.ModelMayHaveRun);
     }
@@ -217,7 +218,7 @@ public sealed class FoundryDemoChatClientTests
     {
         using var handler = new RecordingHandler(status, """{"error":"Pregunta 2 was filtered"}""");
 
-        var exception = await Assert.ThrowsAsync<DemoProviderException>(() => Client(handler).CompleteAsync(Prompt, CancellationToken));
+        var exception = await Assert.ThrowsAsync<ProviderException>(() => Client(handler).CompleteAsync(Prompt, CancellationToken));
 
         Assert.Equal($"The provider answered {(int)status}.", exception.Message);
     }
@@ -227,7 +228,7 @@ public sealed class FoundryDemoChatClientTests
     {
         using var handler = new RecordingHandler(HttpStatusCode.OK, "<html>gateway</html>");
 
-        var exception = await Assert.ThrowsAsync<DemoProviderException>(() => Client(handler).CompleteAsync(Prompt, CancellationToken));
+        var exception = await Assert.ThrowsAsync<ProviderException>(() => Client(handler).CompleteAsync(Prompt, CancellationToken));
 
         Assert.True(exception.ModelMayHaveRun);
     }
@@ -241,7 +242,7 @@ public sealed class FoundryDemoChatClientTests
         using var handler = new RecordingHandler(HttpStatusCode.OK, "{}");
         var exception = (Exception)Activator.CreateInstance(failure, "token request for secret-tenant")!;
 
-        var thrown = await Assert.ThrowsAsync<DemoProviderException>(
+        var thrown = await Assert.ThrowsAsync<ProviderException>(
             () => Client(handler, new FakeCredential { Failure = exception }).CompleteAsync(Prompt, CancellationToken));
 
         Assert.DoesNotContain("secret-tenant", thrown.Message, StringComparison.Ordinal);

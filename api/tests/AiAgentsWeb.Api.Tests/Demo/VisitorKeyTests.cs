@@ -1,9 +1,10 @@
 using System.Net;
+using AiAgentsWeb.AgentCore;
 using AiAgentsWeb.Api.Demo;
 
 namespace AiAgentsWeb.Api.Tests.Demo;
 
-public sealed class DemoVisitorKeyTests
+public sealed class VisitorKeyTests
 {
     [Theory]
     [InlineData("203.0.113.7", "203.0.113.7")]
@@ -13,12 +14,12 @@ public sealed class DemoVisitorKeyTests
     [InlineData("2001:db8:1:3::1", "2001:db8:1:3::/64")]
     public void Address_is_the_partition_of_its_visitor(string address, string expected)
     {
-        Assert.Equal(expected, DemoVisitorKey.From(IPAddress.Parse(address)));
+        Assert.Equal(expected, VisitorKey.From(IPAddress.Parse(address)));
     }
 
     [Fact]
     public void Missing_address_shares_one_partition()
     {
-        Assert.Equal("unknown", DemoVisitorKey.From(null));
+        Assert.Equal("unknown", VisitorKey.From(null));
     }
 }

@@ -1,4 +1,4 @@
-using System.Text;
+using AiAgentsWeb.AgentCore;
 
 namespace AiAgentsWeb.Api.Demo.Agent;
 
@@ -15,19 +15,17 @@ public sealed record DemoPrompt(
         return new DemoPrompt(request.Language!, request.Messages!, request.FreeSlots!, maxOutputTokens);
     }
 
-    // What the provider adds around the texts: a few tokens per message, and the answer schema once.
-    private const int TokensPerMessageFraming = 8;
+    // The answer schema, which the provider adds once.
     private const int AnswerFormatTokens = 400;
 
     /// <summary>
     /// The most input tokens this turn can be billed: a token is at least one byte of the instructions, the
     /// conversation and the context.
     /// </summary>
-    public int InputTokenUpperBound => AnswerFormatTokens + Messages
+    public int InputTokenUpperBound => AnswerFormatTokens + TokenBound.Of(Messages
         .Select(message => message.Text!)
         .Prepend(DemoClinicInstructions.Text)
-        .Append(DemoClinicInstructions.Context(this))
-        .Sum(text => Encoding.UTF8.GetByteCount(text) + TokensPerMessageFraming);
+        .Append(DemoClinicInstructions.Context(this)));
 
     public string LastVisitorText => Messages[^1].Text!;
 }

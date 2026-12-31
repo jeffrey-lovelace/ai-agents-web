@@ -1,0 +1,163 @@
+/* Colors from docs/brand/README.md. */
+:root {
+  --pine-900: #0b2f2a;
+  --pine-700: #14524a;
+  --pine-500: #2b7a6e;
+  --pine-100: #dcebe6;
+  --ink: #10211d;
+  --slate: #4d605b;
+  --control: #73857f;
+  --line: #cbd7d3;
+  --chalk: #f3f7f5;
+  --danger: #b3261e;
+  --danger-soft: #fbeceb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--chalk);
+  color: var(--ink);
+  font:
+    1.0625rem/1.5 'Segoe UI',
+    system-ui,
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 42rem;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
+p {
+  margin: 0;
+}
+
+.label,
+.hint,
+.status {
+  color: var(--slate);
+  font-size: 0.9375rem;
+}
+
+.notice {
+  margin-top: 0.75rem;
+  padding: 0.75rem;
+  border-radius: 12px;
+  background: var(--pine-100);
+}
+
+a {
+  color: var(--pine-700);
+}
+
+#messages {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.message {
+  max-width: 85%;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.message p {
+  white-space: pre-wrap;
+}
+
+.message.visitor {
+  align-self: flex-end;
+  border-color: var(--pine-700);
+  background: var(--pine-700);
+  color: #ffffff;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+label {
+  font-weight: 600;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--control);
+  border-radius: 12px;
+  background: #ffffff;
+  color: inherit;
+  font: inherit;
+  resize: vertical;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+button {
+  min-height: 2.75rem;
+  padding: 0.5rem 1.25rem;
+  border: 2px solid var(--pine-700);
+  border-radius: 999px;
+  background: var(--pine-700);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--pine-900);
+  background: var(--pine-900);
+}
+
+button.secondary {
+  background: #ffffff;
+  color: var(--pine-700);
+}
+
+button.secondary:hover {
+  background: var(--pine-100);
+}
+
+:focus-visible {
+  outline: 3px solid var(--pine-500);
+  outline-offset: 2px;
+}
+
+.error {
+  padding: 0.625rem 0.75rem;
+  border-radius: 12px;
+  background: var(--danger-soft);
+  color: var(--danger);
+}

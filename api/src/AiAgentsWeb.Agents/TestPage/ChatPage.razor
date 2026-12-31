@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="@Texts.HtmlLanguage">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>@Texts.Title</title>
+    <link rel="stylesheet" href="/test-page.css">
+    <script src="/test-page.js" type="module"></script>
+</head>
+<body>
+    <main>
+        <header>
+            <p class="label">@Texts.TestLabel</p>
+            <h1>@Texts.Title</h1>
+            <div class="notice">
+                <p>@Texts.Notice</p>
+                @if (Agent.PrivacyUrl is null)
+                {
+                    <p>@Texts.PrivacyMissing</p>
+                }
+                else
+                {
+                    <p><a href="@Agent.PrivacyUrl" target="_blank" rel="noopener">@Texts.PrivacyLink</a></p>
+                }
+            </div>
+        </header>
+        <div id="messages" role="log" aria-label="@Texts.MessagesLabel"
+             data-visitor-name="@Texts.VisitorName" data-agent-name="@Texts.AgentName"></div>
+        <form id="chat" data-endpoint="@($"{TestPageEndpoints.PathOf(Agent.Id)}/messages")"
+              data-waiting="@Texts.Waiting" data-unavailable="@($"{Texts.Unavailable} {Texts.Handoff}")">
+            <p id="status" class="status" role="status"></p>
+            <p id="failure" class="error" role="alert" hidden></p>
+            <label for="message">@Texts.InputLabel</label>
+            <textarea id="message" rows="2" maxlength="@ChatMessage.MaxVisitorTextLength" required aria-describedby="hint"></textarea>
+            <p id="hint" class="hint">@Texts.InputHint</p>
+            <div class="actions">
+                <button type="submit">@Texts.SendButton</button>
+                <button id="restart" class="secondary" type="button">@Texts.NewConversationButton</button>
+            </div>
+        </form>
+    </main>
+</body>
+</html>
+
+@code {
+    [Parameter, EditorRequired]
+    public required AgentContext Agent { get; set; }
+
+    private AgentTexts Texts => Agent.Texts;
+}
