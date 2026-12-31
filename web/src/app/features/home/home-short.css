@@ -88,3 +88,13 @@
     font-size: var(--text-base);
   }
 }
+
+/* The narrowest phones: the opening text can be taller than the screen, so it scrolls instead of hiding under the header. */
+@media (scripting: enabled) and (min-height: 36rem) and (max-width: 22.4375rem) {
+  .story.tall .hero .pin {
+    position: relative;
+    height: auto;
+    min-height: 100svh;
+    padding-top: 7.75rem;
+  }
+}
