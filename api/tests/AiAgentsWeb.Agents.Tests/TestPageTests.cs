@@ -1,0 +1,119 @@
+using System.Net;
+using AiAgentsWeb.Agents.TestPage;
+
+namespace AiAgentsWeb.Agents.Tests;
+
+public sealed class TestPageTests : IDisposable
+{
+    private readonly AgentsApp _app = new();
+    private readonly TestAgent _agent = new("Taller <b>Uno</b>", "La revisión cuesta 15 USD.");
+
+    public TestPageTests() => _app.With(_agent);
+
+    private static CancellationToken CancellationToken => TestContext.Current.CancellationToken;
+
+    private Uri Page => new(TestPageEndpoints.PathOf(_agent.Id), UriKind.Relative);
+
+    public void Dispose() => _app.Dispose();
+
+    [Fact]
+    public async Task Without_the_password_only_the_password_form_is_shown()
+    {
+        using var client = _app.CreateClient();
+
+        var page = await client.GetStringAsync(Page, CancellationToken);
+
+        Assert.Contains("type=\"password\"", page, StringComparison.Ordinal);
+        Assert.DoesNotContain("Taller", page, StringComparison.Ordinal);
+        Assert.DoesNotContain("Lina", page, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task With_the_password_the_page_says_it_is_automatic_and_names_the_provider()
+    {
+        using var client = await _app.OpenAsync(_agent);
+
+        var page = WebUtility.HtmlDecode(await client.GetStringAsync(Page, CancellationToken));
+
+        Assert.Contains("Soy un asistente automático", page, StringComparison.Ordinal);
+        Assert.Contains("OpenAI", page, StringComparison.Ordinal);
+        Assert.Contains("No escribas datos personales", page, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task Text_of_the_configuration_is_encoded()
+    {
+        using var client = await _app.OpenAsync(_agent);
+
+        var page = await client.GetStringAsync(Page, CancellationToken);
+
+        Assert.Contains("Taller &lt;b&gt;Uno", page, StringComparison.Ordinal);
+        Assert.DoesNotContain("<b>", page, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task Repeated_attempts_are_slowed_even_with_the_right_password()
+    {
+        using var client = _app.CreateClient();
+        for (var attempt = 1; attempt <= PasswordAttempts.Limit; attempt++)
+        {
+            using var wrong = await AgentsApp.EnterAsync(client, _agent, "wrong");
+            Assert.Equal(HttpStatusCode.Forbidden, wrong.StatusCode);
+        }
+
+        using var response = await AgentsApp.EnterAsync(client, _agent, _agent.Password);
+
+        Assert.Equal(HttpStatusCode.TooManyRequests, response.StatusCode);
+        Assert.DoesNotContain("Taller", await response.Content.ReadAsStringAsync(CancellationToken), StringComparison.Ordinal);
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData("/messages")]
+    [InlineData("/nothing")]
+    public async Task Every_response_is_private_and_runs_only_our_own_files(string path)
+    {
+        using var client = _app.CreateClient();
+
+        using var response = await client.GetAsync(new Uri(Page + path, UriKind.Relative), CancellationToken);
+
+        Assert.Equal("noindex, nofollow", Assert.Single(response.Headers.GetValues("X-Robots-Tag")));
+        var policy = Assert.Single(response.Headers.GetValues("Content-Security-Policy"));
+        Assert.Contains("default-src 'none'", policy, StringComparison.Ordinal);
+        Assert.DoesNotContain("unsafe", policy, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task Script_shows_messages_only_as_text()
+    {
+        using var client = _app.CreateClient();
+
+        var script = await client.GetStringAsync(new Uri("/test-page.js", UriKind.Relative), CancellationToken);
+
+        Assert.Contains("textContent", script, StringComparison.Ordinal);
+        Assert.DoesNotContain("innerHTML", script, StringComparison.Ordinal);
+        Assert.DoesNotContain("insertAdjacentHTML", script, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task Session_ends_after_eight_hours()
+    {
+        using var client = await _app.OpenAsync(_agent);
+
+        _app.Clock.Now += TimeSpan.FromHours(8);
+        using var response = await AgentsApp.SendAsync(client, _agent, AgentsApp.Next(null, "Hola"));
+
+        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+        Assert.Empty(_app.OpenAi.Calls);
+    }
+
+    [Fact]
+    public async Task Unknown_agent_is_not_found()
+    {
+        using var client = _app.CreateClient();
+
+        using var response = await AgentsApp.EnterAsync(client, new TestAgent("Otro", "x"), "any");
+
+        Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+    }
+}
