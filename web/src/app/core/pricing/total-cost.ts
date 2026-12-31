@@ -1,6 +1,5 @@
 import { EXCHANGE_RATES } from './exchange-rates';
 import { MarketFigure, PriceRange } from './market-figure';
-import { MONTHLY_SUPPORT } from './package-catalog';
 
 /** The terms, in months, at which the price guide compares what a customer pays in all. */
 export const COMPARED_MONTHS = [3, 12, 24] as const;
@@ -10,12 +9,6 @@ export const COMPARED_MONTHS = [3, 12, 24] as const;
  * for each month it is due. Meta's charges are left out for everybody. AI usage that is paid apart is left out
  * too; where a fee includes it, it cannot be taken out.
  */
-
-/** What a package costs in all after some months, with our monthly support. */
-export function ownTotal(price: number, months: number): number {
-  const paid = Math.max(0, months - MONTHLY_SUPPORT.includedMonths);
-  return price + paid * MONTHLY_SUPPORT.priceMonthly;
-}
 
 function billedMonths(offer: MarketFigure, months: number): number {
   if (offer.monthlyOptional) {

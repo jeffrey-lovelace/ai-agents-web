@@ -9,30 +9,24 @@ import { Button } from '../../shared/ui/button/button';
   imports: [Button],
   template: `
     @for (version of versions; track version.language; let first = $first) {
-      <section [lang]="version.language" [class.first]="first">
+      <section [lang]="version.language" [class.on-pine]="first" [class.on-yellow]="$index === 1">
         <div class="container">
           @if (first) {
-            <h1>{{ version.heading }}</h1>
+            <h1 class="display">{{ version.heading }}</h1>
           } @else {
-            <h2>{{ version.heading }}</h2>
+            <h2 class="display">{{ version.heading }}</h2>
           }
           <p>{{ version.intro }}</p>
-          <a appButton [href]="version.home">{{ version.homeLabel }}</a>
+          <a appButton [variant]="first ? 'accent' : 'primary'" [href]="version.home">{{
+            version.homeLabel
+          }}</a>
         </div>
       </section>
     }
   `,
   styles: `
     section {
-      padding-block: var(--space-12);
-    }
-
-    section.first {
-      background: var(--surface-muted);
-    }
-
-    section + section {
-      border-top: 1px solid var(--color-line);
+      padding-block: var(--space-section);
     }
 
     .container {
@@ -43,11 +37,15 @@ import { Button } from '../../shared/ui/button/button';
 
     h1,
     h2 {
-      max-width: 20ch;
+      max-width: 16ch;
+      overflow-wrap: anywhere;
+    }
+
+    h1 {
+      font-size: var(--text-title);
     }
 
     p {
-      color: var(--text-muted);
       font-size: var(--text-lg);
     }
   `,

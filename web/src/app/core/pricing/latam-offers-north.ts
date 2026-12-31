@@ -5,7 +5,7 @@ export const NORTH_OFFERS: readonly LatamOffer[] = [
   {
     id: 'asistChat',
     country: 'CO',
-    setup: { min: 149 },
+    setup: { min: 149, orMore: true },
     monthly: { min: 59 },
     ai: 'unstated',
     source: page('AsistChat', 'https://asistchat.com/precios'),
@@ -13,7 +13,7 @@ export const NORTH_OFFERS: readonly LatamOffer[] = [
   {
     id: 'asistChatBooking',
     country: 'CO',
-    setup: { min: 249 },
+    setup: { min: 249, orMore: true },
     monthly: { min: 89 },
     ai: 'unstated',
     booking: true,
@@ -35,8 +35,8 @@ export const NORTH_OFFERS: readonly LatamOffer[] = [
     id: 'orionManaged',
     country: 'CO',
     currency: 'COP',
-    setup: { min: 390000, orMore: true },
-    monthly: { min: 349000, orMore: true },
+    setup: { min: 490000, orMore: true },
+    monthly: { min: 249000, orMore: true },
     ai: 'included',
     source: page('Orion AI', 'https://orionai.com.co/servicios/automatizacion/agente-ia-whatsapp/'),
   },

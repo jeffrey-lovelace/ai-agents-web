@@ -86,6 +86,7 @@
   }
   <button
     appButton
+    variant="accent"
     type="submit"
     [disabled]="!ready()"
     [attr.aria-describedby]="ready() ? null : 'guide-loading'"
@@ -96,19 +97,27 @@
 
 @if (assessment(); as assessment) {
   <section class="result" aria-labelledby="result-heading">
-    <h2 id="result-heading" tabindex="-1">{{ content.results[assessment.result].heading }}</h2>
-    <p>{{ content.results[assessment.result].text }}</p>
-    <ul>
-      @for (reason of assessment.reasons; track reason) {
-        <li>{{ content.reasons[reason] }}</li>
-      }
-    </ul>
+    @if (packageName(); as name) {
+      <h2 id="result-heading" tabindex="-1">{{ content.results[assessment.result].heading }}</h2>
+      <p>
+        <strong>{{ content.doneBy }} {{ name }}.</strong>
+      </p>
+      <p>{{ content.results[assessment.result].text }}</p>
+      <ul>
+        @for (reason of assessment.reasons; track reason) {
+          <li>{{ content.reasons[reason] }}</li>
+        }
+      </ul>
+    } @else {
+      <h2 id="result-heading" tabindex="-1">{{ content.noPackage.heading }}</h2>
+      <p>{{ content.noPackage.text }}</p>
+    }
     <p>
       <strong i18n>{{ content.hoursPerYear.label }}: {{ assessment.hoursPerYear }} horas.</strong>
       {{ content.hoursPerYear.note }}
     </p>
     <div class="next-steps">
-      @if (assessment.result === 'notYet') {
+      @if (assessment.result === 'notYet' || !packageName()) {
         <button appButton type="button" (click)="startAgain()">
           {{ content.nextSteps.anotherTask }}
         </button>

@@ -13,7 +13,7 @@
   font-family: 'Archivo Fallback';
   font-weight: 600 900;
   src: local('Arial Bold'), local('Liberation Sans Bold');
-  size-adjust: 95.9%;
+  size-adjust: 95.3%;
 }
 
 @font-face {
@@ -21,6 +21,14 @@
   font-weight: 600 900;
   src: local('Arial Bold'), local('Liberation Sans Bold');
   size-adjust: 110.7%;
+}
+
+/* The very large titles are wider and heavier than the other titles, so their factor is larger. */
+@font-face {
+  font-family: 'Archivo Stage Fallback';
+  font-weight: 600 900;
+  src: local('Arial Bold'), local('Liberation Sans Bold');
+  size-adjust: 115.8%;
 }
 
 *,
@@ -31,6 +39,8 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  /* The header stays on screen: nothing focused or linked to may end up behind it. */
+  scroll-padding-top: 5rem;
 }
 
 body {
@@ -112,4 +122,10 @@ textarea {
   *::after {
     transition-duration: 0.01ms !important;
   }
+}
+
+/* The home tells its story on pine. */
+body:has(app-home-page) {
+  overflow-x: clip;
+  background: var(--color-pine-900);
 }

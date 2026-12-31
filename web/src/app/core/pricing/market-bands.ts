@@ -24,20 +24,13 @@ export interface MarketBand {
 export const PROVIDERS_FOR_A_RANGE = 3;
 
 /** The day the figures below were read and checked against their sources. */
-export const GUIDE_REVIEWED_ON = '2026-12-22';
+export const GUIDE_REVIEWED_ON = '2026-12-30';
 export const GUIDE_PUBLISHED_ON = '2026-12-22';
 
 const FIVERR_WHATSAPP_GIG: MarketSource = {
   publisher: 'Fiverr',
   url: 'https://fiverr.com/sashanclrp/build-your-whatsapp-ai-customer-support-agent',
-  date: '2026-12-22',
-  dateKind: 'consulted',
-};
-
-const FIVERR_BOOKING_GIG: MarketSource = {
-  publisher: 'Fiverr',
-  url: 'https://fiverr.com/hyperbuild/build-an-ai-appointment-booking-system-for-your-business',
-  date: '2026-12-22',
+  date: '2026-12-30',
   dateKind: 'consulted',
 };
 
@@ -45,7 +38,7 @@ const HEEYA: MarketSource = {
   publisher: 'Heeya',
   url: 'https://heeya.fr/en/blog/how-much-does-an-ai-chatbot-cost-2026',
   date: '2026-05-08',
-  updated: '2026-12-05',
+  updated: '2026-12-23',
   dateKind: 'published',
 };
 
@@ -67,12 +60,6 @@ export const MARKET_BANDS: readonly MarketBand[] = [
         setup: { min: 195 },
         monthly: { min: 50, orMore: true },
         source: FIVERR_WHATSAPP_GIG,
-      },
-      {
-        id: 'fiverrBooking',
-        provider: 'hyperbuild',
-        setup: { min: 90 },
-        source: FIVERR_BOOKING_GIG,
       },
     ],
   },

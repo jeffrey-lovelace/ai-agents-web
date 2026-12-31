@@ -11,13 +11,19 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { FORM_LOADING_TEXT } from '../../content/form-loading';
+import { PACKAGE_TEXTS } from '../../content/packages-content';
 import { SITE_CONTENT } from '../../content/site-content';
 import { PageLinkPipe } from '../../core/i18n/page-link';
 import { ContactDraftStore } from '../../core/contact-draft/contact-draft-store';
 import { TypedValuesRestorer } from '../../core/forms/restore-typed-values';
 import { FunnelCounter } from '../../core/funnel/funnel-counter';
 import { Button } from '../../shared/ui/button/button';
-import { DigitalState, FirstTaskAssessment, StepStability } from './first-task-assessment';
+import {
+  DigitalState,
+  FirstTaskAssessment,
+  packageForTask,
+  StepStability,
+} from './first-task-assessment';
 import { hoursPerWeekValidator, parseHoursPerWeek } from './hours-per-week';
 
 @Component({
@@ -68,6 +74,12 @@ export class FirstTaskGuide {
     });
   }
 
+  /** The name of the package that does the chosen task, or null where none does. */
+  protected packageName(): string | null {
+    const id = packageForTask(this.form.controls.task.value);
+    return id && PACKAGE_TEXTS[id].name;
+  }
+
   protected isInvalid(field: keyof typeof this.form.controls): boolean {
     const control = this.form.controls[field];
     return control.invalid && control.touched;
@@ -111,7 +123,9 @@ export class FirstTaskGuide {
       `${message.hoursPerWeek}: ${this.hoursFormat.format(hoursPerWeek)}`,
       `${message.steps}: ${labelOf(questions.steps.options, steps)}`,
       `${message.information}: ${labelOf(questions.information.options, information)}`,
-      `${message.result}: ${results[assessment.result].heading}`,
+      `${message.result}: ${
+        this.packageName() ? results[assessment.result].heading : this.content.noPackage.heading
+      }`,
     ].join('\n');
   }
 

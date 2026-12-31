@@ -1,4 +1,5 @@
 import { Language, PageKey } from '../core/i18n/site-addresses';
+import { PackageId } from '../core/pricing/package-catalog';
 import { IconName } from '../shared/ui/icon/icon-name';
 import { PriceGuideContent } from './price-guide-content.model';
 
@@ -15,11 +16,15 @@ export interface PageContent {
   readonly intro: string;
 }
 
+/** What the page of the services says of a package, beside its name, price and exclusions. */
 export interface ServiceContent {
   readonly icon: IconName;
-  readonly name: string;
-  readonly summary: string;
-  readonly examples: readonly string[];
+  /** A normal day with the agent. */
+  readonly day: string;
+  /** Kinds of business it suits, as examples and never as customers. */
+  readonly suits: string;
+  /** What the owner ends up seeing. */
+  readonly result: string;
 }
 
 export interface ProcessStep {
@@ -43,6 +48,29 @@ export interface PackageText {
   readonly provides: readonly string[];
   /** Whether the package has the WhatsApp cost, paid to Meta, among its monthly costs. */
   readonly usesWhatsApp: boolean;
+  /** Its first included line is the previous package: the others are what it adds. */
+  readonly buildsOnPrevious?: boolean;
+  /** Included lines that add nothing to the previous package: they are not marked as additions. */
+  readonly restated?: readonly string[];
+}
+
+/** The three payments, in the order they come, and what they add up to in a year. */
+export interface PayContent {
+  readonly heading: string;
+  readonly once: {
+    readonly title: string;
+    readonly what: string;
+    readonly items: readonly string[];
+  };
+  readonly monthly: { readonly title: string; readonly what: string };
+  readonly usage: { readonly title: string; readonly what: string };
+  readonly short: readonly { readonly when: string; readonly what: string }[];
+  readonly firstYear: {
+    readonly label: string;
+    readonly sum: (price: string, months: number, monthly: string) => string;
+    readonly usage: string;
+    readonly usageWithWhatsApp: string;
+  };
 }
 
 export interface PackagesContent {
@@ -51,7 +79,6 @@ export interface PackagesContent {
     readonly price: string;
     readonly includes: string;
     readonly delivery: string;
-    readonly rounds: string;
     readonly payments: string;
     readonly monthly: string;
     readonly excludes: string;
@@ -60,6 +87,11 @@ export interface PackagesContent {
   readonly oneTime: string;
   readonly detailsSummary: string;
   readonly deliveryText: (days: number) => string;
+  /** What the one-time price buys, said under every price. */
+  readonly paysFor: string;
+  /** The monthly price, written beside every one-time price. */
+  readonly monthlyExtra: (monthly: string) => string;
+  readonly pay: PayContent;
   readonly roundsShort: string;
   readonly nonRefundable: string;
   readonly paymentTermsLink: string;
@@ -118,6 +150,13 @@ export interface MonthlyCostsContent {
   readonly heading: string;
   readonly intro: string;
   readonly labels: { readonly payee: string; readonly changesWith: string };
+  /** The one-line summary of each cost: who charges, and the words that open its full text. */
+  readonly summary: {
+    readonly work: string;
+    readonly messages: string;
+    readonly ai: string;
+    readonly more: string;
+  };
   readonly work: WorkCost;
   readonly messages: MessagingCost;
   readonly ai: MonthlyCost;
@@ -175,6 +214,10 @@ export interface FirstTaskContent {
       string
     >
   >;
+  /** For a task that none of the packages does. */
+  readonly noPackage: { readonly heading: string; readonly text: string };
+  /** Before the name of the package that does the task. */
+  readonly doneBy: string;
   readonly hoursPerYear: { readonly label: string; readonly note: string };
   readonly nextSteps: {
     readonly pricing: string;
@@ -241,15 +284,7 @@ export interface SiteContent {
   readonly footer: { readonly tagline: string; readonly privacy: string };
   readonly pages: Readonly<Record<PageKey, PageContent>>;
   readonly languagePicker: { readonly label: string; readonly note: string };
-  readonly fitDiagram: {
-    readonly incomingLabel: string;
-    readonly incoming: readonly string[];
-    readonly agentLabel: string;
-    readonly outcomeLabel: string;
-    readonly outcomes: readonly string[];
-  };
-  readonly servicesHeading: string;
-  readonly services: readonly ServiceContent[];
+  readonly services: Readonly<Record<PackageId, ServiceContent>>;
   readonly process: {
     readonly heading: string;
     readonly intro: string;

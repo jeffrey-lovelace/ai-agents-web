@@ -9,101 +9,178 @@ import { SectionHeading } from '../../shared/ui/section-heading/section-heading'
     <app-section-heading [heading]="costs().heading" [intro]="costs().intro" />
     <div class="costs">
       <article>
-        <h3>{{ costs().work.name }}</h3>
-        <dl>
-          <dt>{{ costs().labels.payee }}</dt>
-          <dd>{{ costs().work.payee }}</dd>
-          <dt>{{ costs().labels.changesWith }}</dt>
-          <dd>{{ costs().work.changesWith }}</dd>
-        </dl>
-        <dl>
-          <dt>{{ costs().work.support.priceLabel }}</dt>
-          <dd>{{ costs().work.support.price }}</dd>
-          <dt>{{ costs().work.support.coversLabel }}</dt>
-          <dd>
+        <div class="line">
+          <h3>{{ costs().work.name }}</h3>
+          <p class="who">{{ costs().summary.work }}</p>
+          <div>
+            <p class="amount">
+              <span class="visually-hidden">{{ costs().work.support.priceLabel }}: </span
+              >{{ costs().work.support.price }}
+            </p>
+            <p class="without">
+              <strong>{{ costs().work.support.withoutLabel }}:</strong>
+              {{ costs().work.support.without }}
+            </p>
+          </div>
+        </div>
+        <details>
+          <summary>
+            {{ costs().summary.more }}<span class="visually-hidden">: {{ costs().work.name }}</span>
+          </summary>
+          <div class="full">
+            <dl>
+              <dt>{{ costs().labels.payee }}</dt>
+              <dd>{{ costs().work.payee }}</dd>
+              <dt>{{ costs().labels.changesWith }}</dt>
+              <dd>{{ costs().work.changesWith }}</dd>
+            </dl>
+            <dl>
+              <dt>{{ costs().work.support.coversLabel }}</dt>
+              <dd>
+                <ul>
+                  @for (item of costs().work.support.covers; track item) {
+                    <li>{{ item }}</li>
+                  }
+                </ul>
+              </dd>
+            </dl>
+            <p>{{ costs().work.setup }}</p>
+          </div>
+        </details>
+      </article>
+      <article>
+        <div class="line">
+          <h3>{{ costs().messages.name }}</h3>
+          <p class="who">{{ costs().summary.messages }}</p>
+          <p class="amount amount--text">{{ costs().messages.changesWith }}</p>
+        </div>
+        <details>
+          <summary>
+            {{ costs().summary.more
+            }}<span class="visually-hidden">: {{ costs().messages.name }}</span>
+          </summary>
+          <div class="full">
+            <dl>
+              <dt>{{ costs().labels.payee }}</dt>
+              <dd>{{ costs().messages.payee }}</dd>
+              <dt>{{ costs().labels.changesWith }}</dt>
+              <dd>{{ costs().messages.changesWith }}</dd>
+            </dl>
             <ul>
-              @for (item of costs().work.support.covers; track item) {
-                <li>{{ item }}</li>
+              @for (detail of costs().messages.details; track detail) {
+                <li>{{ detail }}</li>
               }
             </ul>
-          </dd>
-          <dt>{{ costs().work.support.withoutLabel }}</dt>
-          <dd>{{ costs().work.support.without }}</dd>
-        </dl>
-        <p>{{ costs().work.setup }}</p>
+            <p class="checked">{{ costs().messages.checkedOn }}</p>
+            <p>
+              <a class="standalone-link" [href]="costs().messages.source.url">{{
+                costs().messages.source.label
+              }}</a>
+            </p>
+          </div>
+        </details>
       </article>
       <article>
-        <h3>{{ costs().messages.name }}</h3>
-        <dl>
-          <dt>{{ costs().labels.payee }}</dt>
-          <dd>{{ costs().messages.payee }}</dd>
-          <dt>{{ costs().labels.changesWith }}</dt>
-          <dd>{{ costs().messages.changesWith }}</dd>
-        </dl>
-        <ul>
-          @for (detail of costs().messages.details; track detail) {
-            <li>{{ detail }}</li>
-          }
-        </ul>
-        <p class="checked">{{ costs().messages.checkedOn }}</p>
-        <p>
-          <a [href]="costs().messages.source.url">{{ costs().messages.source.label }}</a>
-        </p>
-      </article>
-      <article>
-        <h3>{{ costs().ai.name }}</h3>
-        <dl>
-          <dt>{{ costs().labels.payee }}</dt>
-          <dd>{{ costs().ai.payee }}</dd>
-          <dt>{{ costs().labels.changesWith }}</dt>
-          <dd>{{ costs().ai.changesWith }}</dd>
-        </dl>
+        <div class="line">
+          <h3>{{ costs().ai.name }}</h3>
+          <p class="who">{{ costs().summary.ai }}</p>
+          <p class="amount amount--text">{{ costs().ai.changesWith }}</p>
+        </div>
+        <details>
+          <summary>
+            {{ costs().summary.more }}<span class="visually-hidden">: {{ costs().ai.name }}</span>
+          </summary>
+          <div class="full">
+            <dl>
+              <dt>{{ costs().labels.payee }}</dt>
+              <dd>{{ costs().ai.payee }}</dd>
+              <dt>{{ costs().labels.changesWith }}</dt>
+              <dd>{{ costs().ai.changesWith }}</dd>
+            </dl>
+          </div>
+        </details>
       </article>
     </div>
-    <aside>
-      <h3>{{ costs().withoutWhatsApp.question }}</h3>
+    <details class="note">
+      <summary>{{ costs().withoutWhatsApp.question }}</summary>
       <p>{{ costs().withoutWhatsApp.answer }}</p>
-    </aside>
+    </details>
   `,
   styles: `
+    /* Three lines answer what, who and how much; the full terms of each open under its line. */
     .costs {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-      gap: var(--space-6);
+      border-top: 3px solid var(--color-ink);
     }
 
     article {
-      display: grid;
-      align-content: start;
-      gap: var(--space-3);
-      padding: var(--space-6);
-      border: 1px solid var(--color-line);
-      border-top: 3px solid var(--color-pine-700);
-      border-radius: var(--radius);
+      padding-block: var(--space-4) var(--space-2);
+      border-bottom: 1px solid var(--color-line);
       overflow-wrap: anywhere;
     }
 
-    /* A note about the three costs above, not a fourth cost: it runs the full width. */
-    aside {
+    .line {
       display: grid;
-      gap: var(--space-2);
-      margin-top: var(--space-6);
-      padding: var(--space-4) var(--space-6);
-      border-left: 3px solid var(--color-pine-500);
-      background: var(--surface-muted);
-    }
-
-    aside p {
-      color: var(--text-muted);
+      gap: var(--space-1) var(--space-8);
+      align-items: baseline;
     }
 
     h3 {
-      font-size: var(--text-xl);
+      font-size: var(--text-lg);
+    }
+
+    .who {
+      font-weight: 620;
+    }
+
+    .amount {
+      font-size: var(--text-section);
+      font-stretch: var(--width-stage);
+      font-weight: 750;
+      line-height: 1;
+    }
+
+    .amount--text {
+      color: var(--text-muted);
+      font-size: var(--text-base);
+      font-stretch: var(--width-text);
+      font-weight: 400;
+      line-height: 1.6;
+    }
+
+    /* What stops without support is decided with the price, so it is never folded. */
+    .without {
+      font-size: var(--text-sm);
+    }
+
+    summary {
+      min-height: 2.75rem;
+      padding-block: var(--space-2);
+      color: var(--color-pine-700);
+      cursor: pointer;
+      font-weight: 620;
+    }
+
+    .full {
+      display: grid;
+      gap: var(--space-3);
+      padding-bottom: var(--space-4);
+    }
+
+    /* A note about the three costs above, not a fourth cost. */
+    .note {
+      margin-top: var(--space-6);
+      padding: var(--space-2) var(--space-6);
+      border-radius: var(--radius-piece);
+      background: var(--color-pine-100);
+    }
+
+    .note p {
+      padding-bottom: var(--space-3);
     }
 
     dl {
       display: grid;
-      gap: var(--space-2);
+      gap: var(--space-1);
     }
 
     dt {
@@ -111,7 +188,7 @@ import { SectionHeading } from '../../shared/ui/section-heading/section-heading'
     }
 
     dd {
-      margin: 0 0 var(--space-2);
+      margin: 0 0 var(--space-3);
       color: var(--text-muted);
     }
 
@@ -130,6 +207,13 @@ import { SectionHeading } from '../../shared/ui/section-heading/section-heading'
 
     .checked {
       color: var(--text-muted);
+      font-size: var(--text-sm);
+    }
+
+    @media (min-width: 60rem) {
+      .line {
+        grid-template-columns: 2fr 1fr 2fr;
+      }
     }
   `,
 })

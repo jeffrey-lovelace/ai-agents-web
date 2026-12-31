@@ -1,12 +1,9 @@
-import { Component, computed, inject } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { NavigationEnd, Router } from '@angular/router';
-import { filter, map } from 'rxjs';
+import { Component, computed, inject, input } from '@angular/core';
 import { LANGUAGE_NAMES } from '../../content/multilingual-content';
 import { SITE_CONTENT } from '../../content/site-content';
 import { CHOSEN_LANGUAGE_KEY, LANGUAGE } from '../i18n/language';
 import { addressOf, Language, LANGUAGES } from '../i18n/site-addresses';
-import { pageOf } from '../routing/current-page';
+import { currentPage } from '../routing/current-page';
 
 /**
  * Links to the same page in the other languages. Each language is another site, so these are plain links
@@ -34,7 +31,7 @@ import { pageOf } from '../routing/current-page';
         }
       </ul>
     </nav>
-    @if (page()) {
+    @if (note() && page()) {
       <p>{{ content.note }}</p>
     }
   `,
@@ -69,29 +66,26 @@ import { pageOf } from '../routing/current-page';
       color: var(--text-muted);
     }
 
-    /* On a phone the sentence wraps below the links: one short line under them, so the page stays up. */
-    @media (max-width: 40rem) {
+    /* Inside the menu of a narrow screen it starts at the left, with the note under the links. */
+    @media (max-width: 71.9375rem) {
+      :host {
+        justify-content: flex-start;
+        border-top: 1px solid var(--color-line);
+      }
+
       p {
         flex-basis: 100%;
-        margin-top: var(--space-1);
-        text-align: end;
-        line-height: 1.25;
       }
     }
   `,
 })
 export class LanguagePicker {
-  private readonly router = inject(Router);
   private readonly language = inject(LANGUAGE);
   protected readonly content = SITE_CONTENT.languagePicker;
+  /** False in the header bar, where the footer says it instead. */
+  readonly note = input(true);
 
-  private readonly page = toSignal(
-    this.router.events.pipe(
-      filter((event) => event instanceof NavigationEnd),
-      map(() => pageOf(this.router.routerState.snapshot.root)),
-    ),
-    { initialValue: pageOf(this.router.routerState.snapshot.root) },
-  );
+  private readonly page = currentPage();
 
   protected readonly links = computed(() =>
     LANGUAGES.map((language) => ({

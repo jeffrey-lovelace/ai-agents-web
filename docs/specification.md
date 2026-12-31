@@ -4,8 +4,9 @@ Agreed scope of the project.
 
 ## Goal
 
-Website of a business that builds custom AI agents and automation for small and medium companies. It presents
-the service, shows demos, publishes prices and has a form for questions and support. There are no calls:
+Website of a business that sells three fixed packages of AI agents to small companies: answering customers,
+booking appointments and putting invoices in a spreadsheet. It presents
+the packages, shows demos, publishes prices and has a form for questions and support. There are no calls:
 everything is in writing. Modernization of .NET systems may join later as a second offer.
 
 The niche of the first package is not chosen yet (clinics, shops or real estate), so the texts are editable

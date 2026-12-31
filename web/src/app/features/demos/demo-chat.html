@@ -1,12 +1,15 @@
 <div class="demo">
-  <section class="chat" aria-labelledby="chat-heading">
-    <h2 id="chat-heading">{{ content.heading }}</h2>
+  <header class="bar">
+    <h2 id="chat-heading" class="display">{{ content.heading }}</h2>
     <p>{{ content.intro }}</p>
-    <p class="notice">{{ content.notice }}</p>
+  </header>
+  <section class="chat piece" aria-labelledby="chat-heading">
+    <p #notice class="notice" role="note" tabindex="-1">{{ content.notice }}</p>
 
     <div
       #log
       class="log"
+      [class.log--empty]="!conversation().messages.length"
       role="log"
       tabindex="0"
       [attr.aria-label]="content.conversationLabel"
@@ -57,7 +60,7 @@
       }
     </div>
 
-    @if (!conversation().started) {
+    @if (!conversation().started && !carried()) {
       <div class="suggestions" role="group" [attr.aria-label]="content.suggestionsLabel">
         <p>{{ content.suggestionsLabel }}</p>
         @for (suggestion of content.suggestions; track suggestion) {
@@ -110,7 +113,7 @@
     </form>
   </section>
 
-  <section class="calendar" aria-labelledby="calendar-heading">
+  <section class="calendar piece" aria-labelledby="calendar-heading">
     <h2 id="calendar-heading">{{ content.calendar.heading }}</h2>
     <p class="visually-hidden" role="status">{{ bookedStatus() }}</p>
     <p class="hint">{{ content.calendar.note }}</p>
@@ -135,7 +138,7 @@
       }
     </ul>
   </section>
-  <div class="next-step">
+  <div class="next-step piece">
     <p>{{ content.nextStep.text }}</p>
     <a appButton variant="secondary" [routerLink]="'pricing' | pageLink">{{
       content.nextStep.link

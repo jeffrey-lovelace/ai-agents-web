@@ -261,7 +261,7 @@ describe('DemoChat', () => {
       'Reservado: Martes 10:30',
     );
     const order = Array.from(element.querySelector('.demo')?.children ?? []).map(
-      (child) => child.className,
+      (child) => child.classList[0],
     );
     expect(order.indexOf('calendar')).toBeLessThan(order.indexOf('next-step'));
   });

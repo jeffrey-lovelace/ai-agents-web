@@ -18,29 +18,44 @@ import { PackageView } from './package-view';
         } @else {
           <ul>
             @for (value of item.values; track value) {
-              <li>{{ value }}</li>
+              <li [class.restated]="item.restated?.includes(value)">{{ value }}</li>
             }
           </ul>
+        }
+        @if (item.share) {
+          <span class="dimension" aria-hidden="true" [style.--share]="item.share"></span>
         }
         @if (item.link; as link) {
           <a [routerLink]="'pricing' | pageLink" [fragment]="link.fragment">{{ link.text }}</a>
         }
       </dd>
     </ng-template>
-    <h2 [id]="headingId()">{{ view().name }}</h2>
-    <p class="summary">{{ view().summary }}</p>
+    <div class="head">
+      <h2 [id]="headingId()">{{ view().name }}</h2>
+      <p class="summary">{{ view().summary }}</p>
+    </div>
     <p class="price-line">
       <span class="visually-hidden">{{ priceLabel() }}: </span>
-      <span class="price">{{ view().price }}</span>
+      <span class="price display">{{ view().price }}</span>
       <span class="note">{{ view().priceNote }}</span>
+      <span class="monthly">{{ view().monthlyNote }}</span>
+      <span class="pays-for">{{ view().paysFor }}</span>
+      @if (view().firstYear; as year) {
+        <span class="year">
+          <strong>{{ year.label }} {{ year.total }}</strong> = {{ year.sum }}, {{ year.usage }}.
+        </span>
+      }
     </p>
     <dl>
       @for (item of view().facts; track item.label) {
-        <div class="fact" [class.fact--line]="item.values.length === 1">
+        <div class="fact" [class.fact--adds]="view().buildsOnPrevious">
           <ng-container *ngTemplateOutlet="fact; context: { $implicit: item }" />
         </div>
       }
     </dl>
+    <a appButton [routerLink]="'contact' | pageLink" (click)="requested.emit()">{{
+      requestLabel()
+    }}</a>
     <details>
       <summary>{{ detailsSummary() }}</summary>
       <dl>
@@ -51,30 +66,31 @@ import { PackageView } from './package-view';
         }
       </dl>
     </details>
-    <a
-      appButton
-      variant="secondary"
-      [routerLink]="'contact' | pageLink"
-      (click)="requested.emit()"
-      >{{ requestLabel() }}</a
-    >
   `,
   styles: `
+    /* The packages are columns of one quote sheet, so their rows are read across. */
     :host {
       display: grid;
       grid-template-rows: subgrid;
-      /* Ten rows: name, summary, price, five facts, details and the button. */
-      grid-row: span 10;
-      gap: var(--space-2);
+      /* Seven rows: name, price, three facts, button and details. */
+      grid-row: span 7;
+      gap: var(--space-4);
       padding: var(--space-6);
-      border: 1px solid var(--color-line);
-      border-top: 3px solid var(--color-pine-700);
-      border-radius: var(--radius);
+      border-radius: var(--radius-piece);
+      background: var(--surface);
+      color: var(--text);
+      --focus: var(--color-pine-500);
       overflow-wrap: anywhere;
     }
 
     h2 {
       font-size: var(--text-xl);
+    }
+
+    .head {
+      display: grid;
+      align-content: start;
+      gap: var(--space-2);
     }
 
     .summary,
@@ -86,17 +102,34 @@ import { PackageView } from './package-view';
       display: flex;
       flex-wrap: wrap;
       align-items: baseline;
-      gap: var(--space-2);
-      padding-block: var(--space-3);
-      border-block: 1px solid var(--color-line);
+      gap: 0 var(--space-3);
+      padding-top: var(--space-4);
+      border-top: 3px solid var(--color-ink);
+    }
+
+    .monthly,
+    .pays-for,
+    .year {
+      flex-basis: 100%;
+    }
+
+    .monthly {
+      color: var(--color-ink);
+      font-weight: 680;
+    }
+
+    .pays-for,
+    .year {
+      margin-top: var(--space-2);
+      color: var(--text-muted);
+      font-size: var(--text-sm);
     }
 
     .price {
-      color: var(--color-pine-700);
-      font-size: var(--text-2xl);
-      font-stretch: var(--width-display);
-      font-weight: 680;
-      line-height: 1.1;
+      color: var(--color-ink);
+      font-size: clamp(2.25rem, 11vw, 3.25rem);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
 
     .visually-hidden {
@@ -108,7 +141,7 @@ import { PackageView } from './package-view';
       white-space: nowrap;
     }
 
-    /* The main facts are rows of the card, so the grid of the page lines them up. */
+    /* Every fact is a row of the card, so the grid of the page lines them up. */
     :host > dl {
       display: contents;
     }
@@ -119,30 +152,20 @@ import { PackageView } from './package-view';
       gap: var(--space-1);
     }
 
-    /* One-line facts keep their label beside the value, to keep the card short. */
-    .fact--line {
-      display: block;
+    /* Payments are not refundable: said beside every price, without its label on screen. */
+    .fact:first-child dt {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
     }
 
-    .fact--line dt {
-      display: inline;
-    }
-
-    .fact--line dt::after {
-      content: ': ';
-    }
-
-    .fact--line dd {
-      display: inline;
-    }
-
-    .fact--line dd a {
-      display: inline-block;
-      margin: 0 0 0 var(--space-1);
-    }
-
-    :host > dl > .fact:first-child dd {
+    .fact:first-child dd {
       color: var(--color-ink);
+      font-size: var(--text-sm);
+      font-weight: 620;
     }
 
     dt {
@@ -154,36 +177,63 @@ import { PackageView } from './package-view';
     }
 
     dd a {
-      display: block;
-      margin-top: var(--space-1);
+      display: inline-block;
+      padding-block: var(--space-1);
+    }
+
+    .dimension {
+      margin-top: var(--space-2);
     }
 
     ul {
       display: grid;
-      gap: var(--space-1);
+      gap: var(--space-2);
       padding-left: var(--space-5);
       list-style: disc;
     }
 
+    /* A package that builds on the one before marks what it adds. */
+    .fact--adds ul li + li:not(.restated) {
+      list-style-type: '+ ';
+    }
+
+    .button {
+      justify-self: stretch;
+    }
+
     details {
       align-self: start;
+      border-top: 1px solid var(--color-line);
     }
 
     summary {
+      min-height: 2.75rem;
+      padding-top: var(--space-3);
       cursor: pointer;
       color: var(--color-pine-700);
       font-weight: 680;
     }
 
+    /* On a phone the three are read one under another: tighter, so less scrolling compares them. */
+    @media (max-width: 40rem) {
+      :host {
+        gap: var(--space-2);
+        padding-block: var(--space-4);
+      }
+
+      ul {
+        gap: 0;
+      }
+
+      summary {
+        font-size: var(--text-sm);
+      }
+    }
+
     details dl {
       display: grid;
       gap: var(--space-3);
-      margin-top: var(--space-3);
-    }
-
-    .button {
-      align-self: end;
-      justify-self: start;
+      margin-top: var(--space-2);
     }
   `,
 })

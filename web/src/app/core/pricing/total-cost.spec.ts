@@ -1,7 +1,7 @@
 import { LATAM_OFFERS } from './latam-offers';
 import { MarketFigure } from './market-figure';
-import { MONTHLY_SUPPORT } from './package-catalog';
-import { compareTotals, isStartingTotal, offerTotal, ownTotal } from './total-cost';
+import { MONTHLY_SUPPORT, totalAfter } from './package-catalog';
+import { compareTotals, isStartingTotal, offerTotal } from './total-cost';
 
 const offer: MarketFigure = {
   id: 'a',
@@ -16,8 +16,8 @@ describe('Total cost', () => {
   it('adds our support from the month after the included ones', () => {
     const { priceMonthly, includedMonths } = MONTHLY_SUPPORT;
 
-    expect(ownTotal(500, includedMonths)).toBe(500);
-    expect(ownTotal(500, includedMonths + 2)).toBe(500 + 2 * priceMonthly);
+    expect(totalAfter(500, includedMonths)).toBe(500);
+    expect(totalAfter(500, includedMonths + 2)).toBe(500 + 2 * priceMonthly);
   });
 
   it('adds the lowest one-time price and the lowest fee of every month', () => {

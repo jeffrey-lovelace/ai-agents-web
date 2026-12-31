@@ -9,5 +9,5 @@ export interface LatamOffer extends MarketFigure {
 
 /** The provider's own page, read on the day of the last review. */
 export function page(publisher: string, url: string): MarketSource {
-  return { publisher, url, date: '2026-12-22', dateKind: 'consulted' };
+  return { publisher, url, date: '2026-12-30', dateKind: 'consulted' };
 }

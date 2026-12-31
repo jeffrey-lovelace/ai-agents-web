@@ -8,7 +8,7 @@ import { LANGUAGE } from '../../core/i18n/language';
 import { PageLinkPipe } from '../../core/i18n/page-link';
 import { addressOf } from '../../core/i18n/site-addresses';
 import { GUIDE_PUBLISHED_ON, GUIDE_REVIEWED_ON } from '../../core/pricing/market-bands';
-import { MONTHLY_SUPPORT, PackageId, publishedPackages } from '../../core/pricing/package-catalog';
+import { MONTHLY_SUPPORT, PackageId } from '../../core/pricing/package-catalog';
 import { PACKAGE_TERMS, PRODUCTION_BUILD } from '../../core/pricing/package-tokens';
 import { SiteOrigin } from '../../core/seo/site-origin';
 import { StructuredData } from '../../core/seo/structured-data';
@@ -16,21 +16,13 @@ import { Button } from '../../shared/ui/button/button';
 import { CallToAction } from '../../shared/ui/call-to-action/call-to-action';
 import { GuideInvitation } from '../../shared/ui/guide-invitation/guide-invitation';
 import { PageHeader } from '../../shared/ui/page-header/page-header';
-import { formatPrice } from '../../shared/ui/price-card/package-view';
+import { formatPrice, PackageView, publishedViews } from '../../shared/ui/price-card/package-view';
 import { SectionHeading } from '../../shared/ui/section-heading/section-heading';
 import { MonthlyCosts } from '../pricing/monthly-costs';
 import { MarketComparison } from './market-comparison';
 import { formatDay } from './price-guide-format';
 import { buildPriceGuideSchema } from './price-guide-schema';
 import { ComparedPackage, TotalComparison } from './total-comparison';
-
-interface OurPackage {
-  readonly id: PackageId;
-  readonly name: string;
-  readonly summary: string;
-  readonly price: string;
-  readonly delivery: string;
-}
 
 @Component({
   selector: 'app-price-guide-page',
@@ -47,7 +39,7 @@ interface OurPackage {
     TotalComparison,
   ],
   template: `
-    <app-page-header [heading]="page.heading" [intro]="page.intro" />
+    <app-page-header [heading]="page.heading" [intro]="page.intro" [compact]="true" />
     <div class="section container">
       <p class="updated">{{ updated }}</p>
       @if (compared.length) {
@@ -59,24 +51,37 @@ interface OurPackage {
         </div>
       }
     </div>
-    <div class="section container">
-      <app-section-heading [heading]="content.ours.heading" [intro]="content.ours.intro" />
-      <div class="packages">
-        @for (item of packages; track item.id) {
-          <article class="card">
-            <h3>{{ item.name }}</h3>
-            <p class="price-line">
-              <span class="price">{{ item.price }}</span>
-              <span class="note">{{ packagesContent.oneTime }}</span>
-            </p>
-            <p class="summary">{{ item.summary }}</p>
-            <p class="note">{{ item.delivery }}</p>
-          </article>
-        }
+    <div class="on-yellow section">
+      <div class="container">
+        <app-section-heading [heading]="content.ours.heading" [intro]="content.ours.intro" />
+        <div class="packages">
+          @for (view of packages; track view.id) {
+            <article class="piece">
+              <h3>{{ view.name }}</h3>
+              <p class="muted">{{ view.summary }}</p>
+              <p class="price-line">
+                <strong class="price display">{{ view.price }}</strong> {{ view.priceNote }}
+              </p>
+              <p class="monthly">{{ view.monthlyNote }}</p>
+              @if (view.firstYear; as year) {
+                <p class="muted">
+                  <strong>{{ year.label }} {{ year.total }}</strong> = {{ year.sum }},
+                  {{ year.usage }}.
+                </p>
+              }
+              <p class="muted">{{ view.delivery.values[0] }}</p>
+            </article>
+          }
+        </div>
+        <aside>
+          <p>{{ stopNote }}</p>
+          <p>
+            <a class="standalone-link" [routerLink]="'pricing' | pageLink">{{
+              content.ours.pricingLabel
+            }}</a>
+          </p>
+        </aside>
       </div>
-      <aside>
-        <p>{{ supportNote }}</p>
-      </aside>
     </div>
     <div class="section container">
       <app-monthly-costs [costs]="monthlyCosts" />
@@ -123,7 +128,7 @@ interface OurPackage {
     .questions {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-      gap: var(--space-6);
+      gap: var(--space-4);
       overflow-wrap: anywhere;
     }
 
@@ -131,21 +136,29 @@ interface OurPackage {
       font-size: var(--text-xl);
     }
 
+    .piece {
+      display: grid;
+      align-content: start;
+      gap: var(--space-2);
+    }
+
     .price-line {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-1) var(--space-3);
-      align-items: baseline;
+      padding-top: var(--space-4);
+      border-top: 3px solid var(--color-ink);
+      color: var(--color-ink);
     }
 
     .price {
-      font-size: var(--text-2xl);
-      font-stretch: var(--width-display);
+      font-size: clamp(2.25rem, 11vw, 3.25rem);
+      white-space: nowrap;
+    }
+
+    .monthly {
+      color: var(--color-ink);
       font-weight: 680;
     }
 
-    .summary,
-    .note,
+    .muted,
     .questions p {
       color: var(--text-muted);
     }
@@ -160,13 +173,6 @@ interface OurPackage {
       display: grid;
       gap: var(--space-2);
       margin-top: var(--space-6);
-      padding: var(--space-4) var(--space-6);
-      border-left: 3px solid var(--color-pine-500);
-      background: var(--surface-muted);
-    }
-
-    aside p {
-      color: var(--text-muted);
     }
 
     .next {
@@ -183,15 +189,23 @@ export class PriceGuidePage {
   private readonly production = inject(PRODUCTION_BUILD);
   protected readonly page = SITE_CONTENT.pages.priceGuide;
   protected readonly content = SITE_CONTENT.priceGuide;
-  protected readonly packagesContent = SITE_CONTENT.pricing.packages;
   protected readonly monthlyCosts = SITE_CONTENT.pricing.monthlyCosts;
 
   /** Null while a chat package has no price: nothing can then quote them or place them in the market. */
   private readonly chatPrices: GuidePrices | null = this.buildChatPrices();
   protected readonly updated = this.content.updatedLabel(formatDay(GUIDE_REVIEWED_ON, this.locale));
-  protected readonly supportNote = this.content.ours.supportNote(this.supportPrice());
+  protected readonly stopNote = this.content.ours.stopNote(
+    this.supportPrice(),
+    MONTHLY_SUPPORT.stopNoticeDays,
+  );
   protected readonly questions = this.buildQuestions();
-  protected readonly packages: readonly OurPackage[] = this.buildPackages();
+  protected readonly packages: readonly PackageView[] = publishedViews(
+    this.terms,
+    this.production,
+    PACKAGE_TEXTS,
+    SITE_CONTENT.pricing.packages,
+    this.locale,
+  );
   protected readonly compared = this.buildCompared();
   protected readonly method = this.content.totals.method(MONTHLY_SUPPORT.includedMonths + 1);
 
@@ -251,15 +265,5 @@ export class PriceGuidePage {
   private buildQuestions(): readonly FrequentQuestion[] {
     const { price, others } = this.content.faq;
     return this.chatPrices ? [price(this.chatPrices), ...others] : others;
-  }
-
-  private buildPackages(): readonly OurPackage[] {
-    return publishedPackages(this.terms, this.production).map((terms) => ({
-      id: terms.id,
-      name: PACKAGE_TEXTS[terms.id].name,
-      summary: PACKAGE_TEXTS[terms.id].summary,
-      price: terms.price === null ? this.packagesContent.unavailable : this.priceText(terms.price),
-      delivery: this.packagesContent.deliveryText(terms.deliveryBusinessDays),
-    }));
   }
 }

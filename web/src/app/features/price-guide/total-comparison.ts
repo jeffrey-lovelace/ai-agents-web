@@ -7,8 +7,8 @@ import {
   compareTotals,
   isStartingTotal,
   offerTotal,
-  ownTotal,
 } from '../../core/pricing/total-cost';
+import { totalAfter } from '../../core/pricing/package-catalog';
 import { formatPrice } from '../../shared/ui/price-card/package-view';
 import { offerNotes } from './offer-notes';
 
@@ -148,7 +148,7 @@ export class TotalComparison {
 
   protected readonly summary = computed(() =>
     this.terms.map((months) => {
-      const ours = ownTotal(this.item().price, months);
+      const ours = totalAfter(this.item().price, months);
       const counts = compareTotals(this.offers(), ours, months);
       return this.content.summary(months, this.price(ours), counts);
     }),
@@ -161,7 +161,7 @@ export class TotalComparison {
       url: null,
       notes: [],
       totals: this.terms.map((months) => ({
-        amount: ownTotal(this.item().price, months),
+        amount: totalAfter(this.item().price, months),
         from: false,
       })),
     };

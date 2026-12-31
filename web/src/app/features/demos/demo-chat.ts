@@ -1,3 +1,4 @@
+import { DemoQuestionStore } from '../../core/demo-question/demo-question-store';
 import {
   afterNextRender,
   Component,
@@ -12,7 +13,7 @@ import {
 import { RouterLink } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { DEMO_CHAT_CONTENT } from '../../content/demo-chat-content';
-import { DemoDay, demoCalendar } from './demo-week';
+import { DemoDay, demoCalendar } from '../../core/demo/demo-week';
 import { FORM_LOADING_TEXT } from '../../content/form-loading';
 import { PageLinkPipe } from '../../core/i18n/page-link';
 import { Alert } from '../../shared/ui/alert/alert';
@@ -39,14 +40,19 @@ export class DemoChat {
   private readonly log = viewChild<ElementRef<HTMLElement>>('log');
   private readonly outcome = viewChild<ElementRef<HTMLElement>>('outcome');
   private readonly restartButton = viewChild<ElementRef<HTMLElement>>('restartButton');
+  private readonly notice = viewChild<ElementRef<HTMLElement>>('notice');
   private readonly field = viewChild<ElementRef<HTMLTextAreaElement>>('field');
   private pending?: Subscription;
+  private landing?: ReturnType<typeof setTimeout>;
 
   protected readonly content = DEMO_CHAT_CONTENT;
   protected readonly loadingText = FORM_LOADING_TEXT;
   protected readonly maxLength = MAX_VISITOR_TEXT_LENGTH;
   protected readonly conversation = signal(DemoConversation.start());
-  protected readonly draft = signal('');
+  /** A question chosen on the home page waits in the field: only the visitor sends it. */
+  protected readonly draft = signal(inject(DemoQuestionStore).take());
+  /** The visitor already chose a question, so the suggestions would only push the field away. */
+  protected readonly carried = signal(this.draft() !== '');
   protected readonly calendar = computed(() => demoCalendar(this.conversation().bookedSlots));
 
   /** False in the prerendered page: the chat needs JavaScript. */
@@ -71,8 +77,27 @@ export class DemoChat {
   });
 
   constructor() {
-    afterNextRender(() => this.ready.set(true));
-    inject(DestroyRef).onDestroy(() => this.pending?.unsubscribe());
+    afterNextRender(() => {
+      this.ready.set(true);
+      if (this.carried()) {
+        // In the next task: the router scrolls a new page to the top after it renders.
+        this.landing = setTimeout(() => this.landOnNotice());
+      }
+    });
+    inject(DestroyRef).onDestroy(() => {
+      this.pending?.unsubscribe();
+      clearTimeout(this.landing);
+    });
+  }
+
+  /**
+   * A visitor who arrives with a question lands on what they must read before sending it, with the field
+   * below. The keyboard starts there too, so a screen reader does not skip it.
+   */
+  private landOnNotice(): void {
+    const notice = this.notice()?.nativeElement;
+    notice?.scrollIntoView?.({ block: 'start' });
+    notice?.focus({ preventScroll: true });
   }
 
   protected send(text: string): void {
@@ -94,6 +119,7 @@ export class DemoChat {
     this.pending?.unsubscribe();
     this.conversation.set(DemoConversation.start());
     this.draft.set('');
+    this.carried.set(false);
     this.keepFocus();
   }
 

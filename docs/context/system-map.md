@@ -16,18 +16,20 @@ The browser calls the API on another origin: the site CSP (`connect-src`) and th
 
 ## Web (`web/`)
 
-| Path                 | Holds                                                                                                                                      |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| `src/app/content/`   | Every text of the site in Spanish, marked with `$localize`; `multilingual-content.ts` holds the texts shown in three languages at once     |
-| `src/locale/`        | `messages.xlf` (extracted) and its translations `messages.en.xlf`, `messages.pt.xlf`                                                       |
-| `src/app/core/`      | Header, footer, language picker, addresses, page metadata, runtime configuration, contact draft, restoring what was typed before hydration |
-| `src/app/shared/ui/` | Button, icon, alert, page header, section heading, package card (`price-card`), call to action, guide invitation                           |
-| `src/app/features/`  | One folder per page: home, services, demos, pricing, contact, first-task, price-guide, not-found                                           |
-| `src/styles/`        | Tokens, base and global component styles                                                                                                   |
-| `public/`            | Logos, icon sprite, `language.js`, `robots.txt`, `app-config.json`, `staticwebapp.config.json` (headers and 404)                           |
-| `scripts/`           | Icon sprite, CSP and language checks, sitemap and post-build step, deployment configuration, and their tests                               |
+| Path                 | Holds                                                                                                                                  |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/app/content/`   | Every text of the site in Spanish, marked with `$localize`; `multilingual-content.ts` holds the texts shown in three languages at once |
+| `src/locale/`        | `messages.xlf` (extracted) and its translations `messages.en.xlf`, `messages.pt.xlf`                                                   |
+| `src/app/core/`      | Header, footer, language picker, addresses, metadata, config, drafts, typed values, demo week                                          |
+| `src/app/shared/ui/` | Button, icon, alert, page header, section heading, package card (`price-card`), call to action, guide invitation                       |
+| `src/app/features/`  | One folder per page: home, services, demos, pricing, contact, first-task, price-guide, not-found                                                   |
+| `src/styles/`        | Tokens, base and global component styles                                                                                               |
+| `public/`            | Logos, icon sprite, `language.js`, `robots.txt`, `app-config.json`, `staticwebapp.config.json` (headers and 404)                       |
+| `scripts/`           | Icon sprite, CSP and language checks, sitemap and post-build step, deployment configuration, and their tests                           |
 
-- Live demo chat on `/demos` (`features/demos/`): `DemoConversation` is the immutable state, in browser memory only; `DemoApi` posts it to `/api/demo/messages` each turn, without the exchanges the content filter blocked, and maps the API's error codes to a `DemoFailure`. Texts and the recorded example: `content/demo-chat-content.ts`.
+- Live demo chat on `/demos` (`features/demos/`): `DemoConversation` is one immutable conversation, kept in browser memory only; `DemoApi` posts it to `/api/demo/messages` each turn, without the exchanges the content filter blocked, and maps the API's error codes to a `DemoFailure`. The sample week is `core/demo/demo-week.ts`; texts and the recorded example conversation are in `content/demo-chat-content.ts`.
+- Home ([ADR 11](../adr/0011-three-and-lenis-on-the-home-page.md)): `[data-scene]` sections over a canvas drawn by
+  the lazy chunk in `features/home/scene/`; `HomeStage` leaves a static page where it cannot run.
 - Three languages, one build ([ADR 6](../adr/0006-three-languages.md)): Spanish at `/`, English at `/en`,
   Portuguese at `/pt`. Seven pages each, with the addresses of `site-addresses.ts`, plus `/no-encontrada`, the one
   404 page, in the three languages. `npm run build` runs `finish-build.mjs`: it removes the copied config files
@@ -61,7 +63,7 @@ The browser calls the API on another origin: the site CSP (`connect-src`) and th
   rules in `DemoClinicInstructions` (raise its `Version`). Development uses `ScriptedDemoChatClient`, no Azure.
 - Order: CORS, rate limit per IP (5 every 10 minutes), validation, `ISpamRule` checks, store.
 - `POST /api/funnel`: closed lists only ([ADR 9](../adr/0009-anonymous-funnel-counters.md)).
-- A message needs a `ContactReason`. Rows stored before it existed have `Phone` and preferred date and time instead.
+- A message needs a `ContactReason`. Older rows have `Phone`, date and time.
 - `language` is `es`, `en` or `pt`, exactly, and `ContactApi` takes it from the build. It is stored in `Language`,
   the language to answer in. It is required: a request without it gets a 400 that names `Language`. Rows stored
   before it existed have no `Language`.
@@ -72,7 +74,7 @@ The browser calls the API on another origin: the site CSP (`connect-src`) and th
   API does not start without `ContactStorage:TableServiceUri`.
 - An Azure Monitor alert emails the owner when a request is stored
   ([ADR 5](../adr/0005-contact-notice-with-azure-monitor.md)). Each `InsertEntity` of the account counts. The
-  email carries no request data, so the language is read in the table with the rest.
+  email carries no request data.
 
 ## Delivery
 

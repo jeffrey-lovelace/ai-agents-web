@@ -14,7 +14,11 @@ import {
   PriceRange,
   setupBounds,
 } from '../../core/pricing/market-bands';
-import { MONTHLY_SUPPORT, PACKAGE_CATALOG } from '../../core/pricing/package-catalog';
+import {
+  firstYearTotal,
+  MONTHLY_SUPPORT,
+  PACKAGE_CATALOG,
+} from '../../core/pricing/package-catalog';
 import { LATAM_OFFERS } from '../../core/pricing/latam-offers';
 import { EXCHANGE_RATE_SOURCE } from '../../core/pricing/exchange-rates';
 import { PACKAGE_TERMS, PRODUCTION_BUILD } from '../../core/pricing/package-tokens';
@@ -56,6 +60,19 @@ describe('PriceGuidePage', () => {
     expect(element.querySelector('aside')?.textContent).toContain(
       formatPrice(MONTHLY_SUPPORT.priceMonthly, 'es'),
     );
+  });
+
+  it('shows the one-time price, the monthly fee and the first year together', () => {
+    const { element } = render();
+    const { monthlyExtra, oneTime } = SITE_CONTENT.pricing.packages;
+    const cards = [...element.querySelectorAll('.packages article')];
+
+    PACKAGE_CATALOG.forEach((terms, index) => {
+      const text = cards[index].textContent;
+      expect(text).toContain(oneTime);
+      expect(text).toContain(monthlyExtra(formatPrice(MONTHLY_SUPPORT.priceMonthly, 'es')));
+      expect(text).toContain(formatPrice(firstYearTotal(terms.price ?? 0), 'es'));
+    });
   });
 
   it('does not show a package that has no price in production', () => {
@@ -207,7 +224,7 @@ describe('PriceGuidePage', () => {
       updatedLabel(formatDay(GUIDE_REVIEWED_ON, 'es')),
     );
     expect(element.querySelector('app-market-comparison')?.textContent).toContain(
-      SITE_CONTENT.priceGuide.market.dateText.updated(formatDay('2026-12-05', 'es')),
+      SITE_CONTENT.priceGuide.market.dateText.updated(formatDay('2026-12-23', 'es')),
     );
   });
 

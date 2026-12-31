@@ -85,7 +85,7 @@ describe('Market bands', () => {
     expect(providerCount(twice)).toBe(1);
     expect(providersStartingBelow(twice, 1)).toBe(1);
     expect(providersStartingBelow(twice, 0)).toBe(0);
-    expect(providerCount(bandOf('marketplaces'))).toBe(2);
+    expect(providerCount(bandOf('agencies'))).toBe(2);
   });
 
   it('checks a price against an exact amount and a range', () => {

@@ -106,7 +106,6 @@ export const SOUTH_OFFERS: readonly LatamOffer[] = [
     setup: { min: 300000, orMore: true },
     ai: 'unstated',
     booking: true,
-    monthlyOptional: true,
     source: page('HojaCero', 'https://www.hojacero.cl/blog/cuanto-cuesta-agente-ia-whatsapp-chile'),
   },
   {

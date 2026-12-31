@@ -12,17 +12,23 @@ export const MONTHLY_COSTS_CONTENT: MonthlyCostsContent = {
   heading: $localize`Qué pagas cada mes y a quién`,
   intro: $localize`Son tres costos separados. Nosotros cobramos nuestro trabajo. Meta y el proveedor de IA cobran directamente a tu cuenta, sin pasar por nosotros.`,
   labels: { payee: $localize`Quién cobra`, changesWith: $localize`Qué lo cambia` },
+  summary: {
+    work: $localize`Cobramos nosotros`,
+    messages: $localize`Cobra Meta`,
+    ai: $localize`Cobra tu proveedor de IA`,
+    more: $localize`Ver el detalle`,
+  },
   work: {
     name: $localize`Nuestro trabajo: el soporte mensual`,
     payee: $localize`Nosotros. El paquete se paga una sola vez. El soporte mensual es un plan aparte: el primer mes viene incluido en cada paquete y puedes cancelarlo cuando quieras. No incluimos ni revendemos los otros dos costos.`,
     changesWith: $localize`Nada: el precio de cada paquete es cerrado y el soporte mensual tiene un precio fijo.`,
     support: {
       priceLabel: $localize`Precio del soporte`,
-      price: $localize`${MONTHLY_SUPPORT.priceMonthly}:price: USD al mes`,
+      price: $localize`USD ${MONTHLY_SUPPORT.priceMonthly}:price: al mes`,
       coversLabel: $localize`Qué cubre`,
       covers: [
-        $localize`Alojamiento del agente`,
-        $localize`Monitoreo`,
+        $localize`Mantener el agente encendido en nuestros servidores`,
+        $localize`Vigilar que funcione`,
         $localize`Actualización de la información de tu negocio`,
         changeHours(MONTHLY_SUPPORT.includedChangeHours),
       ],

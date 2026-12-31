@@ -1,78 +1,93 @@
-<section class="hero grid-paper">
-  <div class="container hero-grid">
-    <div class="hero-copy">
-      <h1>{{ content.pages.home.heading }}</h1>
-      <p>{{ content.pages.home.intro }}</p>
-      <div class="actions">
+<app-home-stage #stage [story]="story" />
+
+<!-- Pinned from the first render, so nothing moves when the scene arrives. -->
+<div #story class="story" [class.tall]="!stage.failed()" [class.live]="stage.live()">
+  <section class="hero" data-scene>
+    <div class="pin">
+      @if (!stage.live()) {
+        <app-opening-still />
+      }
+      <app-examples-label />
+      <div class="copy">
+        <h1 class="display">
+          <span class="kicker">{{ home.hero.kicker }}</span>
+          {{ content.pages.home.heading }}
+        </h1>
+        <p class="lead">{{ content.pages.home.intro }}</p>
+        @if (lowestPrice; as price) {
+          <app-hero-offer [price]="price" />
+        }
+        <div class="actions">
+          <a appButton variant="accent" [routerLink]="'demos' | pageLink">{{
+            home.hero.demoLink
+          }}</a>
+          <a
+            appButton
+            variant="secondary"
+            [routerLink]="'home' | pageLink"
+            [fragment]="pricesSection"
+            (click)="showPrices()"
+            >{{ home.hero.pricesLink }}</a
+          >
+        </div>
+      </div>
+    </div>
+  </section>
+
+  @for (act of acts; track act.id) {
+    <section [id]="act.id" data-scene>
+      <div class="pin" [attr.data-fades]="$last ? '' : null">
+        <div class="copy">
+          <h2 class="display">
+            <span class="kicker">{{ act.name }}</span>
+            {{ act.heading }}
+          </h2>
+          <p class="lead">{{ act.text }}</p>
+          @if (act.view; as view) {
+            <div>
+              <p class="cost">
+                <strong>{{ view.price }}</strong>
+                <span>{{ view.priceNote }}</span>
+              </p>
+              <p class="note">
+                {{ view.monthlyNote }}. {{ content.pricing.packages.nonRefundable }}.
+              </p>
+              <p class="note pays-for">{{ view.paysFor }}</p>
+            </div>
+          }
+          <div class="foot">
+            <p class="note">{{ act.example }}</p>
+            @if (act.question; as question) {
+              <a
+                class="question chip"
+                [routerLink]="'demos' | pageLink"
+                (click)="choose(question, $event)"
+                >{{ question }}</a
+              >
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+  }
+
+  <section class="prices" [id]="pricesSection" data-scene data-yellow>
+    @if (views.length) {
+      <app-home-prices [views]="views" />
+    }
+    <app-home-steps />
+  </section>
+
+  <section class="end" id="contact" data-scene>
+    <div class="pin">
+      <div class="copy">
+        <h2 class="display">{{ content.callToAction.heading }}</h2>
+        <p class="lead">{{ home.hero.answerNote }}</p>
         <a appButton variant="accent" [routerLink]="'contact' | pageLink">{{
           content.callToAction.label
         }}</a>
-        <a appButton variant="secondary" [routerLink]="'pricing' | pageLink">{{
-          home.hero.pricesLink
-        }}</a>
-      </div>
-      <div class="facts">
-        @if (lowestPrice(); as price) {
-          <p>{{ home.hero.pricesLine(price) }}</p>
-        }
-        <p>{{ home.hero.answerNote }}</p>
+        <app-guide-invitation />
       </div>
     </div>
-    <app-sample-chat />
-  </div>
-</section>
-
-<section class="diagram">
-  <app-fit-diagram class="container" />
-</section>
-
-<section class="section container">
-  <app-section-heading [heading]="content.servicesHeading" />
-  <ul class="services">
-    @for (service of content.services; track service.name) {
-      <li class="card">
-        <span class="icon-tile"><app-icon [name]="service.icon" /></span>
-        <h3>{{ service.name }}</h3>
-        <p>{{ service.summary }}</p>
-      </li>
-    }
-  </ul>
-  <app-guide-invitation class="invitation" />
-</section>
-
-@if (views.length) {
-  <section class="section container">
-    <app-section-heading [heading]="home.packages.heading" [intro]="home.packages.intro" />
-    <ul class="packages">
-      @for (view of views; track view.id) {
-        <li class="card">
-          <h3>{{ view.name }}</h3>
-          <p>{{ view.summary }}</p>
-          <p class="price">
-            {{ view.price }} <span>{{ view.priceNote }}</span>
-          </p>
-          <a [routerLink]="'pricing' | pageLink" [fragment]="'package-' + view.id"
-            >{{ home.packages.detailsLink
-            }}<span class="visually-hidden">: {{ view.name }}</span></a
-          >
-        </li>
-      }
-    </ul>
   </section>
-}
-
-<section class="section section--muted">
-  <div class="container">
-    <app-section-heading [heading]="content.process.heading" [intro]="content.process.intro" />
-    <ol class="steps">
-      @for (step of content.process.steps; track step.name) {
-        <li>
-          <h3>{{ step.name }}</h3>
-          <p>{{ step.detail }}</p>
-        </li>
-      }
-    </ol>
-  </div>
-</section>
-
-<app-call-to-action />
+</div>

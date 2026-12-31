@@ -7,6 +7,16 @@ What surprised us here and how to avoid it. Newest first. Rules in `.claude/rule
 `import.meta.main` is undefined before Node 24.2, so `check:languages` exits 0 and checks nothing. Run
 `node -v` first: CI uses Node 24. `check:csp` does not depend on it.
 
+## 2026-12: The router's anchor scrolling ignores `scroll-padding-top`
+
+`ViewportScroller` scrolls with `window.scrollTo`, so a header that stays covers the section of a link. Set
+`setOffset` too (`app.config.ts`); the CSS property only serves focus and native anchors.
+
+## 2026-12: A `.class` selector for the host does nothing in a component stylesheet
+
+Angular scopes `.day a` to elements of the template, and the host is not one: write `:host.day a`.
+No test or build warns; only a screenshot showed dark links on pine.
+
 ## 2026-12: The Azure SDK repeats a conditional write that may already be committed
 
 After a 503 or a lost answer its retry gets 412, which looks like another writer, and a read-and-add loop adds

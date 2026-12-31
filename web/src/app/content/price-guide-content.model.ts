@@ -15,7 +15,9 @@ export interface PriceGuideContent {
   readonly ours: {
     readonly heading: string;
     readonly intro: string;
-    readonly supportNote: (support: string) => string;
+    /** What happens without the monthly payment. */
+    readonly stopNote: (support: string, noticeDays: number) => string;
+    readonly pricingLabel: string;
   };
   readonly market: {
     readonly heading: string;

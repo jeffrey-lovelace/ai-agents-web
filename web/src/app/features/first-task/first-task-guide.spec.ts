@@ -128,16 +128,39 @@ describe('FirstTaskGuide', () => {
     await submit();
 
     expect(document.activeElement?.id).toBe('result-heading');
-    expect(find('.result').textContent).toContain('Buena primera candidata');
+    expect(find('.result').textContent).toContain('Buena tarea para empezar');
     expect(find('.result').textContent).toContain('312 horas');
     expect(find('.result').textContent).toContain('no de un ahorro');
   });
 
   it.each([
-    ['0,5', 'Todavía no conviene automatizarla', '26 horas'],
-    ['0.5', 'Todavía no conviene automatizarla', '26 horas'],
-    ['1,5', 'Buena primera candidata', '78 horas'],
-    ['1.5', 'Buena primera candidata', '78 horas'],
+    ['enquiries', 'Agente de consultas'],
+    ['appointments', 'Agente de citas'],
+    ['invoices', 'Lectura de documentos'],
+  ])('says which package does the task of %s', async (task, name) => {
+    fill('#task', task);
+    fill('#hours', '6');
+    await choose(0, 0);
+    await submit();
+
+    expect(find('.result').textContent).toContain(name);
+  });
+
+  it.each(['spreadsheets', 'other'])('says that no package does the task of %s', async (task) => {
+    fill('#task', task);
+    fill('#hours', '6');
+    await choose(0, 0);
+    await submit();
+
+    expect(find('.result').textContent).toContain('Hoy no tenemos un paquete para esto');
+    expect(element.querySelector('.result a[href="/precios"]')).toBeNull();
+  });
+
+  it.each([
+    ['0,5', 'Todavía no conviene', '26 horas'],
+    ['0.5', 'Todavía no conviene', '26 horas'],
+    ['1,5', 'Buena tarea para empezar', '78 horas'],
+    ['1.5', 'Buena tarea para empezar', '78 horas'],
   ])('reads %s hours with a comma or a point', async (hours, heading, perYear) => {
     fill('#task', 'appointments');
     fill('#hours', hours);
@@ -225,12 +248,25 @@ describe('FirstTaskGuide', () => {
 
     expect(store.read()?.message).toBe(
       [
-        'Quiero automatizar: Agendar citas',
+        'Mi tarea: Agendar citas',
         'Horas a la semana: 6',
         'Pasos: Cambian cada vez',
         'Información digital: No, está en papel',
-        'Resultado de la guía: Todavía no conviene automatizarla',
+        'Resultado de la guía: Todavía no conviene',
       ].join('\n'),
+    );
+  });
+
+  it('writes in the message that there is no package, when none does the task', async () => {
+    fill('#task', 'spreadsheets');
+    fill('#hours', '6');
+    await choose(0, 0);
+    await submit();
+
+    find<HTMLAnchorElement>('.result a[href="/contacto"]').click();
+
+    expect(TestBed.inject(ContactDraftStore).read()?.message).toContain(
+      'Resultado de la guía: Hoy no tenemos un paquete para esto',
     );
   });
 

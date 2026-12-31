@@ -26,7 +26,7 @@ const PUBLISHED: readonly (readonly [string, number, number | null, boolean, boo
   ['asistChat', 149, 59, false, false],
   ['asistChatBooking', 249, 89, true, false],
   ['mentora', 1414, 84, false, false],
-  ['orionManaged', 113, 101, false, false],
+  ['orionManaged', 142, 72, false, false],
   ['orionOneTime', 431, 0, false, false],
   ['simphony', 1500, 299, false, false],
   ['tecnoWeb', 572, 104, false, true],
