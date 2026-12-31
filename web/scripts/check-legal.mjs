@@ -18,6 +18,14 @@ export async function prodRetentionMonths(parameters = PROD_PARAMETERS) {
 }
 
 // Placeholders are proposals, not promises, so their periods do not count.
+// A placeholder starts with a word. The nested lists of the scripts in the page start with a value.
+const PLACEHOLDER = /\[\[\p{L}/u;
+
+/** What the page says, without the scripts that follow it. */
+function mainContent(html) {
+  return html.slice(html.indexOf('<main'), html.lastIndexOf('</main>'));
+}
+
 function periodProblems(file, visibleHtml, retentionMonths) {
   const text = visibleHtml.replace(/\[\[[\s\S]*?\]\]/g, '').replace(/<[^>]*>/g, ' ');
   const periods = [...text.matchAll(PERIOD)];
@@ -53,12 +61,11 @@ export async function findUnfinishedLegalText(
   }
   for (const file of files) {
     const html = await readFile(join(siteFolder, file), 'utf8');
-    const visible = html.replace(/<script\b[\s\S]*?<\/script>/g, '');
-    if (visible.includes('[[')) {
+    if (PLACEHOLDER.test(html)) {
       problems.push(`${file}: has a placeholder "[[...]]"`);
     }
     if (PRIVACY_PAGE.test(file)) {
-      problems.push(...periodProblems(file, visible, retentionMonths));
+      problems.push(...periodProblems(file, mainContent(html), retentionMonths));
     }
   }
   return problems;

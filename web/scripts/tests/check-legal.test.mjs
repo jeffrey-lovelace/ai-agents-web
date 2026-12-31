@@ -38,7 +38,7 @@ test('fails without a built site', async () => {
 async function privacySite(html) {
   const site = await siteWith('<p>Final</p>');
   await mkdir(join(site, 'privacidad'));
-  await writeFile(join(site, 'privacidad', 'index.html'), html);
+  await writeFile(join(site, 'privacidad', 'index.html'), `<main>${html}</main>`);
   return site;
 }
 
