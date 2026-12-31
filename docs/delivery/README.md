@@ -10,20 +10,23 @@ How to deliver each package in the hours its price assumes. Prices and delivery 
 | Appointment      | Also [onboarding-form-appointment.md](onboarding-form-appointment.md) | Also [delivery-appointment.md](delivery-appointment.md) |
 | Document reading | [onboarding-form-documents.md](onboarding-form-documents.md)          | [delivery-documents.md](delivery-documents.md)          |
 
+Every package is tried in [test mode](test-mode.md) before the second half.
+
 Follow the steps in order. The time boxes below are the enquiry agent's, the 10 hours of
 `docs/business/pricing-study.md` section 3 (18 the first time).
 
 This repository is public. Never write customer data, filled forms, phone numbers, keys or conversations in
 it. Keep each customer's folder outside the repository, named by order number only.
 
-| Step                                   | Time box    | Template or checklist                                            | Done when                                                              |
-| -------------------------------------- | ----------- | ---------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| 1. Onboarding form                     | 0 (waiting) | [onboarding-form.md](onboarding-form.md)                         | The customer sent every required answer. Delivery days count from here |
-| 2. Accounts and Meta verification      | 3 h         | Section "Accounts" of the form                                   | WhatsApp number and AI provider accounts exist in the customer's name  |
-| 3. Information intake and instructions | 2 h         | [agent-instructions-template.md](agent-instructions-template.md) | Every placeholder is filled from the customer's own information        |
-| 4. Configuration                       | 2 h         | Same template, section "Configuration"                           | The agent answers on the customer's channel                            |
-| 5. Test set and fixes                  | 2 h         | [test-set.md](test-set.md)                                       | Pass rule met, results written outside the repository                  |
-| 6. Handover                            | 1 h         | [handover-checklist.md](handover-checklist.md)                   | Every box checked, customer told how to reach us                       |
+| Step                                   | Time box    | Template or checklist                                            | Done when                                                                |
+| -------------------------------------- | ----------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| 1. Onboarding form                     | 0 (waiting) | [onboarding-form.md](onboarding-form.md)                         | The customer sent every required answer. Delivery days count from here   |
+| 2. Accounts and Meta verification      | 3 h         | Section "Accounts" of the form                                   | WhatsApp number and AI provider accounts exist in the customer's name    |
+| 3. Information intake and instructions | 2 h         | [agent-instructions-template.md](agent-instructions-template.md) | Every placeholder is filled from the customer's own information          |
+| 4. Configuration in test mode          | 2 h         | [test-mode.md](test-mode.md), template section "Configuration"   | The agent answers on the test channel only                               |
+| 5. Test set and fixes                  | 2 h         | [test-set.md](test-set.md)                                       | Pass rule met, results written outside the repository                    |
+| 6. Customer test and second half       | 0 (waiting) | [test-mode.md](test-mode.md)                                     | Accepted, or 7 days with no defect, and the second half received         |
+| 7. Activation and handover             | 1 h         | [handover-checklist.md](handover-checklist.md)                   | Real channel connected, every box checked, customer told how to reach us |
 
 ## Rules for every order
 

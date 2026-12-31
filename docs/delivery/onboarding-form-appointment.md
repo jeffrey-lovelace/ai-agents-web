@@ -14,8 +14,9 @@ questions it adds. A filled form stays outside the repository.
 
 ## B. Calendar
 
-6. One calendar, Google or Outlook. Invite us to it, our business account, {{BUSINESS_ACCOUNT}},
-   with permission to see and create events. Use one that holds only these appointments, without private notes.
+6. A new, empty Google or Outlook calendar for the test. Invite our business account, {{BUSINESS_ACCOUNT}},
+   with permission to see and create events. After the second half, invite it to your real calendar: one that
+   holds only these appointments, without private notes.
 
 ## C. Bookings
 

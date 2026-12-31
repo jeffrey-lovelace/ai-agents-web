@@ -11,7 +11,15 @@ Work starts when we accept the form as complete. Delivery takes 10 business days
 - Day 3: we send one reminder.
 - Day 30: the order is closed. What you paid is not refunded.
 - Payments are not refundable.
-- Payment: half to start and half on delivery. The agent is activated when we receive the second half.
+
+## Payment, in this order
+
+1. First half when you confirm the order, before you get this form.
+2. You try the agent in test mode, on a test number or a private page, without your customers.
+3. Second half when you accept the test, or after 7 days with no defect reported.
+4. Then we activate the agent, and your included month starts.
+
+If the second half is not paid, the agent is not activated and the first half is not returned.
 
 ## 1. Your business
 

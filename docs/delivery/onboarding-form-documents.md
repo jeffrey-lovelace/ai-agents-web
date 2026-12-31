@@ -6,7 +6,14 @@ Delivery takes 7 business days from the day we accept the form as complete.
 If you do not answer: we send one reminder on day 3, and close the order on day 30. Payments are not
 refundable, and what you paid is not returned.
 
-Payment: half to start and half on delivery. The agent is activated when we receive the second half.
+## Payment, in this order
+
+1. First half when you confirm the order, before you get this form.
+2. You try the agent in test mode, on a test folder and sheet, without your customers.
+3. Second half when you accept the test, or after 7 days with no defect reported.
+4. Then we activate the agent, and your included month starts.
+
+If the second half is not paid, the agent is not activated and the first half is not returned.
 
 ## 1. The document
 
@@ -27,8 +34,9 @@ Payment: half to start and half on delivery. The agent is activated when we rece
 
 ## 3. Where they arrive and where the data goes
 
-6. A Google Drive or OneDrive folder for the documents. Invite our business account, {{BUSINESS_ACCOUNT}}.
-7. The target sheet, Google Sheets or Excel online, shared with the same account, with its columns in order.
+6. A new Google Drive or OneDrive folder for the test. Invite our business account, {{BUSINESS_ACCOUNT}}.
+7. A copy of your sheet, Google Sheets or Excel online, without real data, with its columns in order, shared
+   with the same account. After the second half you share the real folder and sheet.
 8. Who in your business checks the rows before using them.
 
 ## 4. AI provider account
