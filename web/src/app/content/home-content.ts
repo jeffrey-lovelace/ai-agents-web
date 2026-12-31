@@ -27,7 +27,7 @@ export const HOME_CONTENT = {
     },
     documents: {
       heading: $localize`Llega una factura.`,
-      text: $localize`Copia hasta ${DOCUMENT_FIELDS_LIMIT}:fields: datos que elijas, como proveedor, fecha y total, a tu Google Sheets o Excel en línea.`,
+      text: $localize`La guardas, en PDF o foto, en una carpeta de tu Google Drive o OneDrive. Hasta ${DOCUMENT_FIELDS_LIMIT}:fields: datos que elijas, como proveedor y total, quedan en tu planilla.`,
       example: $localize`Factura de ejemplo.`,
     },
   } satisfies Record<PackageId, { heading: string; text: string; example: string }>,

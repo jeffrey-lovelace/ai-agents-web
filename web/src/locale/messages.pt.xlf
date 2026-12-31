@@ -444,12 +444,6 @@
         <target>Ela atende ao que é preciso.</target>
       </segment>
     </unit>
-    <unit id="2550400429643869224">
-      <segment state="translated">
-        <source>Copia hasta <ph id="0" equiv="fields" disp="DOCUMENT_FIELDS_LIMIT"/> datos que elijas, como proveedor, fecha y total, a tu Google Sheets o Excel en línea.</source>
-        <target>Copia até <ph id="0" equiv="fields" disp="DOCUMENT_FIELDS_LIMIT"/> dados que você escolher, como fornecedor, data e total, para o seu Google Sheets ou Excel on-line.</target>
-      </segment>
-    </unit>
     <unit id="2557454442563794981">
       <segment state="translated">
         <source>Escribe tu nombre, entre 2 y 100 caracteres.</source>
@@ -988,6 +982,12 @@
       <segment state="translated">
         <source>Con lo que nos cuentas, te recomendamos empezar por otra tarea:</source>
         <target>Pelo que você nos conta, recomendamos começar por outra tarefa:</target>
+      </segment>
+    </unit>
+    <unit id="4728138414550510921">
+      <segment state="translated">
+        <source>Acceso por invitación a una carpeta compartida de tu Google Drive o OneDrive, donde guardas cada documento (PDF o foto)</source>
+        <target>Acesso por convite a uma pasta compartilhada do seu Google Drive ou OneDrive, onde você salva cada documento (PDF ou foto)</target>
       </segment>
     </unit>
     <unit id="4770679911260156871">
@@ -1620,6 +1620,12 @@
         <target>Mensagens que você ainda tem nesta conversa: <ph id="0" equiv="count" disp="count"/></target>
       </segment>
     </unit>
+    <unit id="5143611992604955607">
+      <segment state="translated">
+        <source>La guardas, en PDF o foto, en una carpeta de tu Google Drive o OneDrive. Hasta <ph id="0" equiv="fields" disp="DOCUMENT_FIELDS_LIMIT"/> datos que elijas, como proveedor y total, quedan en tu planilla.</source>
+        <target>Você a salva, em PDF ou foto, em uma pasta do seu Google Drive ou OneDrive. Até <ph id="0" equiv="fields" disp="DOCUMENT_FIELDS_LIMIT"/> dados que você escolher, como fornecedor e total, ficam na sua planilha.</target>
+      </segment>
+    </unit>
     <unit id="7156746102901236405">
       <segment state="translated">
         <source>Un método de pago en Meta y en el proveedor de IA: Meta cobra algunos mensajes según sus tarifas vigentes</source>
@@ -1654,6 +1660,12 @@
       <segment state="translated">
         <source>la IA y los mensajes de WhatsApp, que pagas directo a esas empresas.</source>
         <target>a IA e as mensagens de WhatsApp, que você paga direto a essas empresas.</target>
+      </segment>
+    </unit>
+    <unit id="7323890706091048770">
+      <segment state="translated">
+        <source>Guardas la factura de un proveedor, en PDF o foto, en una carpeta compartida de tu Google Drive o OneDrive. Sus datos quedan en una fila de tu planilla para que los revises.</source>
+        <target>Você salva a fatura de um fornecedor, em PDF ou foto, em uma pasta compartilhada do seu Google Drive ou OneDrive. Os dados ficam em uma linha da sua planilha para você conferir.</target>
       </segment>
     </unit>
     <unit id="7332750694780531538">
@@ -2086,12 +2098,6 @@
       <segment state="translated">
         <source>Cómo decidimos</source>
         <target>Como decidimos</target>
-      </segment>
-    </unit>
-    <unit id="4827201802039109633">
-      <segment state="translated">
-        <source>Llega la factura de un proveedor y sus datos quedan en una fila de tu planilla para que los revises.</source>
-        <target>Chega a fatura de um fornecedor e os dados ficam em uma linha da sua planilha para você conferir.</target>
       </segment>
     </unit>
     <unit id="8871734164121549542">

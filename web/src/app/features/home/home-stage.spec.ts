@@ -2,6 +2,7 @@ import { ErrorHandler } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { HeaderState } from '../../core/layout/header-state';
 import { HomeStage } from './home-stage';
+import { GRAPHICS_SUPPORT } from './scene/graphics-support';
 import { SceneBundle, SceneView } from './scene/scene-contract';
 import { SCENE_LOADER } from './scene/scene-loader';
 
@@ -10,6 +11,7 @@ describe('HomeStage', () => {
   let scroll: { raf: () => void; destroy: () => void };
   let bundle: SceneBundle;
   const errors = { handleError: vi.fn() };
+  let drawable: boolean;
 
   beforeEach(() => {
     view = { resize: vi.fn(), draw: vi.fn(), lost: vi.fn(() => false), dispose: vi.fn() };
@@ -18,7 +20,7 @@ describe('HomeStage', () => {
       createView: vi.fn(async () => view),
       createSmoothScroll: vi.fn(() => scroll),
     };
-    vi.stubGlobal('WebGL2RenderingContext', vi.fn());
+    drawable = true;
     errors.handleError.mockClear();
     sessionStorage.clear();
   });
@@ -52,6 +54,7 @@ describe('HomeStage', () => {
       providers: [
         { provide: SCENE_LOADER, useValue: load },
         { provide: ErrorHandler, useValue: errors },
+        { provide: GRAPHICS_SUPPORT, useValue: () => drawable },
       ],
     });
     const fixture = TestBed.createComponent(HomeStage);
@@ -121,15 +124,15 @@ describe('HomeStage', () => {
     expect(errors.handleError).toHaveBeenCalled();
   });
 
-  it('does not download the scene in a browser without WebGL', async () => {
-    vi.stubGlobal('WebGL2RenderingContext', undefined);
-    Reflect.deleteProperty(window, 'WebGL2RenderingContext');
+  it('keeps the static page, without errors, where no graphics context can be had', async () => {
+    drawable = false;
     const load = vi.fn(async () => bundle);
 
     const { stage } = await render(load);
 
     expect(stage.failed()).toBe(true);
     expect(load).not.toHaveBeenCalled();
+    expect(errors.handleError).not.toHaveBeenCalled();
   });
 
   it('keeps the page static when the renderer cannot start', async () => {
