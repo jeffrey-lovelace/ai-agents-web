@@ -215,7 +215,7 @@ A lawyer adds or checks:
 ### Deletion of old contact requests
 
 `param contactRetentionMonths = 12` in `infra/prod.bicepparam` makes the prod API delete older requests at start and
-daily, from its first release. Deletion cannot be undone. The retention sentence of the privacy page states the
+daily, from its first release. Dev does the same. Deletion cannot be undone. The retention sentence of the privacy page states the
 same number, in months and digits: the prod check compares them.
 
 Your step, before the first release to prod: a failed or missing run alerts nobody, so create a monthly reminder in
