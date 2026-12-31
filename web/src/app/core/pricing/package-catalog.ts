@@ -25,8 +25,6 @@ export const ONBOARDING_FORM_DAYS = 30;
 /** A separate plan: it is not part of a package price. The first month is included in every package. */
 export const MONTHLY_SUPPORT = {
   priceMonthly: 99,
-  /** Months at the start that the package price already covers. */
-  includedMonths: 1,
   includedChangeHours: 1,
   stopNoticeDays: 15,
 } as const;
@@ -40,17 +38,12 @@ export const PACKAGE_CATALOG: readonly PackageTerms[] = [
 /** Fields that the document package copies from each document. */
 export const DOCUMENT_FIELDS_LIMIT = 15;
 
-/** Months of support paid in the first year: the package covers the first ones. */
-export const FIRST_YEAR_PAID_MONTHS = 12 - MONTHLY_SUPPORT.includedMonths;
+/** Months of support paid in the first year: the first one comes with the package. */
+export const FIRST_YEAR_PAID_MONTHS = 12 - 1;
 
-/** A package and its support after some months, without the usage that other companies charge. */
-export function totalAfter(price: number, months: number): number {
-  const paid = Math.max(0, months - MONTHLY_SUPPORT.includedMonths);
-  return price + paid * MONTHLY_SUPPORT.priceMonthly;
-}
-
+/** A package and its support for a year, without the usage that other companies charge. */
 export function firstYearTotal(price: number): number {
-  return totalAfter(price, 12);
+  return price + MONTHLY_SUPPORT.priceMonthly * FIRST_YEAR_PAID_MONTHS;
 }
 
 /** A package without a price is unfinished: it only shows in development, where the owner can review it. */

@@ -29,9 +29,9 @@ published, "+" means "from". Taxes and AI charges as each page states them. The 
 address, phone, domain or own statement. Read through a fetch tool that summarizes pages: check by eye before
 publishing.
 
-Totals are the lowest one-time price plus the lowest monthly fee for each month it is due, in USD, over 3, 12
-and 24 months (`web/src/app/core/pricing/total-cost.ts`). Meta is left out for everybody, and so is AI paid
-apart; a fee that includes AI cannot be split. Optional monthly fees are not added.
+Totals further down add the lowest one-time price and the lowest monthly fee for each month it is due, in USD,
+over 3, 12 and 24 months. Meta is left out for everybody, and so is AI paid apart; a fee that includes AI cannot
+be split. Optional monthly fees are not added.
 
 | Provider (country) and plan                                                                   | One time            | Monthly           | AI       | Books | Note                            |
 | --------------------------------------------------------------------------------------------- | ------------------- | ----------------- | -------- | ----- | ------------------------------- |
@@ -168,6 +168,18 @@ its price. Its own WhatsApp product is USD 200 a month with no setup.
 | Custom chatbot, market range                  | 1,000-5,000    | 30-100 API fees                         | [SuperDupr, 2026-04-06, updated 2026-11-20](https://superdupr.com/blog/ai-automation-pricing)           |
 | Document processing, market range             | 1,000-8,000    | 200-2,000                               | same                                                                                                    |
 | SuperDupr's own chatbot or scheduling package | 5,000-10,000   | 200-2,000; support 300-1,500            | same                                                                                                    |
+
+**What the price guide shows** (`web/src/app/core/pricing/market-ranges.ts`, read on 2026-12-30). The owner
+decided on ranges without company names, so this file is the only record of the sources.
+
+| Range                            | Published offers                      | One time           | Monthly          |
+| -------------------------------- | ------------------------------------- | ------------------ | ---------------- |
+| Freelancers                      | 1 (the Fiverr WhatsApp support gig)   | 195                | from 50          |
+| Small providers in Latin America | 38, from the 29 providers above       | 0 to 8,957 or more | 0 to 448 or more |
+| Agencies in the US and Europe    | 3 (Heeya, two SuperDupr chatbot rows) | 1,000 to 15,000    | 200 to 5,000     |
+
+The offers are the plans chosen by the rule above. Of the 38, 24 do not say who pays the AI, 5 charge it apart,
+9 include it, and 16 say they book appointments.
 
 **Reading.** Marketplaces (30-330, one or two revisions, days); LATAM entry plans (0-8,957 to install, 0-448 a
 month, 29 providers); US/EU agencies (1,000-15,000, 200-5,000 a month, two sources). Our 690 and 1,090 are above

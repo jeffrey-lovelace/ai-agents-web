@@ -1,28 +1,19 @@
 import { PriceGuideContent } from '../../content/price-guide-content.model';
-import { PriceRange } from '../../core/pricing/market-bands';
+import { PriceRange } from '../../core/pricing/market-ranges';
 import { formatPrice } from '../../shared/ui/price-card/package-view';
 
-/** An amount or a range as words, such as "USD 300", "de USD 300 a USD 700" or "desde USD 50". */
+/** An amount or a range as words, such as "USD 195", "de USD 0 a USD 448" or "desde USD 50". */
 export function formatRange(
-  range: PriceRange,
+  { min, max, orMore }: PriceRange,
   locale: string,
   words: PriceGuideContent['market']['range'],
-  currency?: string,
 ): string {
-  const format = (amount: number) =>
-    currency ? formatAmount(amount, locale, currency) : formatPrice(amount, locale);
-  const from = format(range.min);
-  if (range.max === undefined || range.max === range.min) {
-    return range.orMore ? words.orMore(from) : from;
+  const from = formatPrice(min, locale);
+  if (max === min) {
+    return orMore ? words.orMore(from) : from;
   }
-  const to = format(range.max);
-  return range.orMore ? words.betweenOrMore(from, to) : words.between(from, to);
-}
-
-/** An amount in the currency that its provider publishes, such as "COP 4.890.000". */
-export function formatAmount(amount: number, locale: string, currency: string): string {
-  const grouping = { useGrouping: 'always' as unknown as boolean };
-  return `${currency} ${new Intl.NumberFormat(locale, grouping).format(amount)}`;
+  const to = formatPrice(max, locale);
+  return orMore ? words.betweenOrMore(from, to) : words.between(from, to);
 }
 
 /** A day written out in the language of the page, such as "18 de diciembre de 2026". */

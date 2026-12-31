@@ -44,7 +44,7 @@ The browser calls the API on another origin: the site CSP (`connect-src`) and th
   `ContactDraftStore`, in memory only.
 - One build serves every environment. `configure-deployment.mjs` writes the API origin in
   `app-config.json` and in the CSP, and the site origin in pages, sitemap and `robots.txt`, at deploy time.
-- The price guide compares totals (`core/pricing/`, reread quarterly) and writes JSON-LD.
+- The price guide shows market ranges, never names (`core/pricing/market-ranges.ts`; sources: pricing study).
 - `core/funnel/` counts views and steps (`scripts/funnel-report.mjs`).
 - `/contacto` is the only support channel, always in writing. `ANSWER_TIME` in the content is the answer time the site
   promises. `written-only.spec.ts` fails if a page or a translation offers a call.

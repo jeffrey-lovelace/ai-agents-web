@@ -73,9 +73,9 @@ export const SITE_CONTENT: SiteContent = {
     },
     priceGuide: {
       title: $localize`Cuánto cuesta un agente de IA para WhatsApp`,
-      description: $localize`Precio de un agente de IA para WhatsApp en una pyme: nuestros paquetes, lo que cobran Meta y la IA cada mes, y los precios del mercado con su fuente y fecha.`,
+      description: $localize`Precio de un agente de IA para WhatsApp: nuestros paquetes con su cuota mensual, los rangos del mercado y qué preguntar antes de pagar.`,
       heading: $localize`¿Cuánto cuesta un agente de\u00a0IA para\u00a0WhatsApp?`,
-      intro: $localize`Los precios de nuestros paquetes, los costos de cada mes y lo que cobra el mercado, con fuentes y fechas, para que decidas sin pedir una cotización.`,
+      intro: $localize`Nuestros precios primero, después lo que cobra el mercado.`,
     },
   },
   services: {
