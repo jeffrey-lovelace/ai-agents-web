@@ -16,6 +16,8 @@ describe('ServicesPage', () => {
     for (const [index, text] of Object.values(PACKAGE_TEXTS).entries()) {
       expect(rows[index].querySelectorAll('.excluded li')).toHaveLength(text.excludes.length);
       expect(rows[index].textContent).toContain('USD 99 al mes');
+      const half = ['USD 345', 'USD 545', 'USD 275'][index];
+      expect(rows[index].textContent).toContain(`${half} al empezar y ${half} en la entrega`);
     }
   });
 });

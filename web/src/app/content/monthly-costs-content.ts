@@ -20,7 +20,7 @@ export const MONTHLY_COSTS_CONTENT: MonthlyCostsContent = {
   },
   work: {
     name: $localize`Nuestro trabajo: el soporte mensual`,
-    payee: $localize`Nosotros. El paquete se paga una sola vez. El soporte mensual es un plan aparte: el primer mes viene incluido en cada paquete y puedes cancelarlo cuando quieras. No incluimos ni revendemos los otros dos costos.`,
+    payee: $localize`Nosotros. El paquete se paga en dos mitades: al empezar y en la entrega. El soporte mensual es un plan aparte: el primer mes viene incluido en cada paquete y puedes cancelarlo cuando quieras. No incluimos ni revendemos los otros dos costos.`,
     changesWith: $localize`Nada: el precio de cada paquete es cerrado y el soporte mensual tiene un precio fijo.`,
     support: {
       priceLabel: $localize`Precio del soporte`,

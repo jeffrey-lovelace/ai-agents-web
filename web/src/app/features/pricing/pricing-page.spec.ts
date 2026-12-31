@@ -108,6 +108,17 @@ describe('PricingPage', () => {
     });
   });
 
+  it('says each half beside every price, and in the terms when the agent is activated', () => {
+    ['USD 345', 'USD 545', 'USD 275'].forEach((half, index) => {
+      expect(cards()[index].querySelector('.price-line .halves')?.textContent).toContain(
+        `${half} al empezar y ${half} en la entrega`,
+      );
+    });
+    const terms = element.querySelector('#payments-and-changes')?.textContent ?? '';
+    expect(terms).toContain('Ahí empieza el primer mes incluido.');
+    expect(terms).toContain('Lo pagado no se devuelve.');
+  });
+
   it('adds the WhatsApp cost to the first year only of the packages that use it', () => {
     const years = cards().map((card) => card.querySelector('.year')?.textContent ?? '');
 
@@ -140,13 +151,6 @@ describe('PricingPage', () => {
     }
     return fact;
   };
-
-  it('leads to the price guide, which compares the prices with the market', () => {
-    const link = element.querySelector<HTMLAnchorElement>(
-      'a[href="/cuanto-cuesta-agente-ia-whatsapp"]',
-    );
-    expect(link?.textContent).toContain(PACKAGES_CONTENT.marketGuideLink);
-  });
 
   it('shows one card for each package, named by its heading', () => {
     expect(cards()).toHaveLength(PACKAGE_CATALOG.length);
@@ -251,7 +255,7 @@ describe('PricingPage', () => {
   });
 
   it('promises no refund anywhere in the page', () => {
-    const text = (element.textContent ?? '').replaceAll('El pago no se devuelve', '');
+    const text = (element.textContent ?? '').replaceAll('Lo pagado no se devuelve', '');
     expect(text).not.toMatch(/reembols(?!ables?\b)|devolv|devuelv|devoluci/i);
     expect(element.textContent).toContain(PACKAGES_CONTENT.terms.payments[1]);
   });

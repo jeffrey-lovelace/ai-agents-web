@@ -1,19 +1,15 @@
-import { DOCUMENT } from '@angular/common';
-import { Component, DestroyRef, inject, LOCALE_ID } from '@angular/core';
+import { Component, inject, LOCALE_ID } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { PACKAGE_TEXTS } from '../../content/packages-content';
 import { SITE_CONTENT } from '../../content/site-content';
-import { GuidePrices } from '../../content/price-guide-content.model';
-import { FrequentQuestion } from '../../content/site-content.model';
-import { LANGUAGE } from '../../core/i18n/language';
 import { PageLinkPipe } from '../../core/i18n/page-link';
 import { EXCHANGE_RATES_ON, MARKET_RANGES, MARKET_READ_ON } from '../../core/pricing/market-ranges';
-import { MONTHLY_SUPPORT, PackageId } from '../../core/pricing/package-catalog';
+import { MONTHLY_SUPPORT, publishedPackages } from '../../core/pricing/package-catalog';
+import { priceGuideQuestions } from '../../core/pricing/price-guide-questions';
 import { PACKAGE_TERMS, PRODUCTION_BUILD } from '../../core/pricing/package-tokens';
 import { Button } from '../../shared/ui/button/button';
 import { PageHeader } from '../../shared/ui/page-header/page-header';
 import { formatPrice, PackageView, publishedViews } from '../../shared/ui/price-card/package-view';
-import { faqDataBlock } from './price-guide-faq-data';
 import { formatDay, formatRange } from './price-guide-format';
 
 @Component({
@@ -31,6 +27,9 @@ import { formatDay, formatRange } from './price-guide-format';
               <p>
                 <strong class="price display">{{ view.price }}</strong> {{ content.ours.priceNote }}
               </p>
+              @if (view.halves) {
+                <p>{{ view.halves }}.</p>
+              }
               <p class="monthly">{{ view.monthlyNote }}</p>
               @if (view.firstYear; as year) {
                 <p class="muted">{{ year.label }} {{ year.total }}, {{ year.usage }}.</p>
@@ -190,7 +189,10 @@ export class PriceGuidePage {
     this.priceText(MONTHLY_SUPPORT.priceMonthly),
     MONTHLY_SUPPORT.stopNoticeDays,
   );
-  protected readonly questions = this.buildQuestions();
+  protected readonly questions = priceGuideQuestions(
+    publishedPackages(this.terms, this.production),
+    this.locale,
+  );
   protected readonly packages: readonly PackageView[] = publishedViews(
     this.terms,
     this.production,
@@ -209,42 +211,11 @@ export class PriceGuidePage {
     }),
   );
 
-  constructor() {
-    const document = inject(DOCUMENT);
-    const block = faqDataBlock(document, inject(LANGUAGE), this.questions);
-    document.head.appendChild(block);
-    inject(DestroyRef).onDestroy(() => block.remove());
-  }
-
   private day(isoDate: string): string {
     return formatDay(isoDate, this.locale);
   }
 
-  private priceOf(id: PackageId): number | null {
-    return this.terms.find((terms) => terms.id === id)?.price ?? null;
-  }
-
   private priceText(price: number): string {
     return formatPrice(price, this.locale);
-  }
-
-  /** A chat package without a price cannot be quoted, so the price question is left out. */
-  private chatPrices(): GuidePrices | null {
-    const enquiry = this.priceOf('enquiry');
-    const appointment = this.priceOf('appointment');
-    if (enquiry === null || appointment === null) {
-      return null;
-    }
-    return {
-      enquiry: this.priceText(enquiry),
-      appointment: this.priceText(appointment),
-      support: this.priceText(MONTHLY_SUPPORT.priceMonthly),
-    };
-  }
-
-  private buildQuestions(): readonly FrequentQuestion[] {
-    const { price, others } = this.content.faq;
-    const prices = this.chatPrices();
-    return prices ? [price(prices), ...others] : others;
   }
 }

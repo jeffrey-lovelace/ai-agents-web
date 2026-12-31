@@ -9,7 +9,7 @@ import { PageLinkPipe } from '../i18n/page-link';
   template: `
     <footer class="container">
       <div>
-        <img src="/brand/logo-reversed.svg" width="235" height="36" [alt]="content.brandName" />
+        <img src="/brand/logo-reversed.svg" width="208" height="36" [alt]="content.brandName" />
         <p>{{ content.footer.tagline }}</p>
         <p>{{ content.footer.privacy }} {{ content.languagePicker.note }}</p>
       </div>
@@ -21,10 +21,10 @@ import { PageLinkPipe } from '../i18n/page-link';
             </li>
           }
           <li>
-            <a [routerLink]="'priceGuide' | pageLink">{{ content.pages.priceGuide.title }}</a>
+            <a [routerLink]="'priceGuide' | pageLink">{{ content.pages.priceGuide.name }}</a>
           </li>
           <li>
-            <a [routerLink]="'contact' | pageLink">{{ content.pages.contact.title }}</a>
+            <a [routerLink]="'contact' | pageLink">{{ content.pages.contact.name }}</a>
           </li>
         </ul>
       </nav>

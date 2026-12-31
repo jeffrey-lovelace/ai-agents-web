@@ -1,4 +1,3 @@
-import { DOCUMENT } from '@angular/common';
 import { LOCALE_ID } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
@@ -8,11 +7,14 @@ import { SITE_CONTENT } from '../../content/site-content';
 import { MARKET_RANGES, MARKET_READ_ON } from '../../core/pricing/market-ranges';
 import {
   firstYearTotal,
+  paymentHalf,
   MONTHLY_SUPPORT,
   PACKAGE_CATALOG,
 } from '../../core/pricing/package-catalog';
+import { priceGuideQuestions } from '../../core/pricing/price-guide-questions';
 import { PACKAGE_TERMS, PRODUCTION_BUILD } from '../../core/pricing/package-tokens';
 import { formatPrice } from '../../shared/ui/price-card/package-view';
+import { PricingPage } from '../pricing/pricing-page';
 import { formatDay, formatRange } from './price-guide-format';
 import { PriceGuidePage } from './price-guide-page';
 
@@ -32,9 +34,6 @@ describe('PriceGuidePage', () => {
     fixture.detectChanges();
     return { fixture, element: fixture.nativeElement as HTMLElement };
   }
-
-  const faqData = () =>
-    TestBed.inject(DOCUMENT).head.querySelector('script[type="application/ld+json"]');
 
   const withoutPrice = (id: string) =>
     PACKAGE_CATALOG.map((terms) => (terms.id === id ? { ...terms, price: null } : terms));
@@ -65,10 +64,15 @@ describe('PriceGuidePage', () => {
     });
   });
 
-  it('does not say that a package is paid in one payment', () => {
+  it('says the two halves next to each price', () => {
     const { element } = render();
+    const { halves } = SITE_CONTENT.pricing.packages;
+    const cards = [...element.querySelectorAll('.packages li')];
 
-    expect(element.textContent).not.toContain(SITE_CONTENT.pricing.packages.oneTime);
+    PACKAGE_CATALOG.forEach((terms, index) => {
+      const half = formatPrice(paymentHalf(terms.price ?? 0), 'es');
+      expect(cards[index].textContent).toContain(halves(half));
+    });
   });
 
   it('does not show a package that has no price in production', () => {
@@ -111,35 +115,32 @@ describe('PriceGuidePage', () => {
     expect(element.querySelector('table')).toBeNull();
   });
 
-  it('writes as FAQ data exactly the questions and answers that it shows', () => {
+  it('shows exactly the questions that the structured data repeats', () => {
     const { element } = render();
-    const data = JSON.parse(faqData()?.textContent ?? '{}');
-    const shown = [...element.querySelectorAll('.questions h3')].map((node) => [
-      node.textContent,
-      node.nextElementSibling?.textContent,
-    ]);
+    const shown = [...element.querySelectorAll('.questions h3')].map((node) => ({
+      question: node.textContent,
+      answer: node.nextElementSibling?.textContent,
+    }));
 
-    expect(data['@type']).toBe('FAQPage');
-    expect(
-      (data.mainEntity as { name: string; acceptedAnswer: { text: string } }[]).map((item) => [
-        item.name,
-        item.acceptedAnswer.text,
-      ]),
-    ).toEqual(shown);
+    expect(shown).toEqual(priceGuideQuestions(PACKAGE_CATALOG, 'es'));
     expect(shown).toHaveLength(content.faq.others.length + 1);
+  });
+
+  it('is linked from the pricing page', () => {
+    TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
+    const fixture = TestBed.createComponent(PricingPage);
+    fixture.detectChanges();
+
+    const link = (fixture.nativeElement as HTMLElement).querySelector(
+      'a[href="/cuanto-cuesta-agente-ia-whatsapp"]',
+    );
+
+    expect(link?.textContent).toContain(SITE_CONTENT.pricing.packages.marketGuideLink);
   });
 
   it('does not quote a chat package that has no price', () => {
     const { element } = render(withoutPrice('enquiry'));
 
     expect(element.querySelectorAll('.questions h3')).toHaveLength(content.faq.others.length);
-  });
-
-  it('removes the FAQ data when the visitor leaves the page', () => {
-    const { fixture } = render();
-
-    fixture.destroy();
-
-    expect(faqData()).toBeNull();
   });
 });

@@ -53,6 +53,7 @@ export const PACKAGE_TEXTS: Readonly<Record<PackageId, PackageText>> = {
       $localize`Cobrar a tus clientes por el chat`,
       $localize`Campañas de recordatorios`,
       $localize`Varios calendarios o sucursales`,
+      $localize`Mover o cancelar citas: el agente dice a quién contactar`,
     ],
     buildsOnPrevious: true,
     restated: [APPOINTMENT_TOTAL],
@@ -99,7 +100,8 @@ export const PACKAGES_CONTENT: PackagesContent = {
     excludes: $localize`Qué no incluye`,
     provides: $localize`Qué aportas tú`,
   },
-  oneTime: $localize`una sola vez`,
+  oneTime: $localize`en dos mitades`,
+  halves: (half) => $localize`${half}:half: al empezar y ${half}:half: en la entrega`,
   detailsSummary: $localize`Qué no incluye, qué aportas tú y qué pagas cada mes`,
   deliveryText: (days) => $localize`${days}:days: días hábiles desde el formulario completo`,
   paysFor: $localize`Incluye: configurarlo, conectarlo, probarlo contigo y el primer mes funcionando.`,
@@ -108,7 +110,10 @@ export const PACKAGES_CONTENT: PackagesContent = {
     heading: $localize`Qué pagas exactamente`,
     // Before the prices, in three short lines: the whole explanation comes after them.
     short: [
-      { when: $localize`Una vez:`, what: $localize`el paquete, a nosotros.` },
+      {
+        when: $localize`El paquete:`,
+        what: $localize`a nosotros, la mitad al empezar y la mitad en la entrega.`,
+      },
       {
         when: $localize`Cada mes, desde el segundo:`,
         what: $localize`USD ${SUPPORT_PRICE}:price:. Sin ese pago el agente se apaga.`,
@@ -116,8 +121,8 @@ export const PACKAGES_CONTENT: PackagesContent = {
       { when: $localize`Según el uso:`, what: $localize`la IA y WhatsApp, a esas empresas.` },
     ],
     once: {
-      title: $localize`Una vez`,
-      what: $localize`El paquete, a nosotros. Por ese dinero:`,
+      title: $localize`El paquete`,
+      what: $localize`A nosotros, en dos mitades: al empezar y en la entrega, cuando ya lo probaste. El agente se activa cuando recibimos la segunda mitad. Por ese dinero:`,
       items: [
         $localize`Lo configuramos con la información de tu negocio`,
         $localize`Creamos contigo las cuentas, a tu nombre`,
@@ -163,14 +168,17 @@ export const PACKAGES_CONTENT: PackagesContent = {
       $localize`El formulario es donde nos das la información de tu negocio.`,
       $localize`El plazo de entrega cuenta desde que lo recibimos completo.`,
       $localize`${CHANGE_ROUNDS}:rounds: rondas de cambios sobre lo que incluye tu paquete.`,
-      $localize`Después tienes ${DEFECT_REPORT_DAYS}:days: días para avisarnos de defectos.`,
+      $localize`Antes de activarlo lo pruebas. Tienes ${DEFECT_REPORT_DAYS}:days: días para avisarnos de defectos.`,
       $localize`Si no avisas, la entrega se da por aceptada.`,
     ],
     paymentsLabel: $localize`Pagos`,
     payments: [
+      $localize`Pagas la primera mitad al confirmar tu pedido.`,
+      $localize`Pagas la segunda mitad en la entrega: cuando aceptas la prueba o pasan ${DEFECT_REPORT_DAYS}:days: días sin que nos avises de defectos.`,
+      $localize`El agente se activa cuando recibimos la segunda mitad. Ahí empieza el primer mes incluido.`,
       $localize`El trabajo empieza cuando aceptamos tu formulario completo.`,
       $localize`Los pagos no son reembolsables.`,
-      $localize`Si no recibimos el formulario en ${ONBOARDING_FORM_DAYS}:days: días, cerramos el pedido. El pago no se devuelve.`,
+      $localize`Si no recibimos el formulario en ${ONBOARDING_FORM_DAYS}:days: días, cerramos el pedido. Lo pagado no se devuelve.`,
     ],
   },
   outsideScope: {

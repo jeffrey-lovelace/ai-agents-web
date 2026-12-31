@@ -84,7 +84,7 @@ export const PRICE_GUIDE_CONTENT: PriceGuideContent = {
     heading: $localize`Preguntas frecuentes`,
     price: ({ enquiry, appointment, support }) => ({
       question: $localize`¿Cuánto cuesta un agente de IA para WhatsApp?`,
-      answer: $localize`Con nosotros, el agente de consultas cuesta ${enquiry}:enquiry: y el de citas ${appointment}:appointment:, más ${support}:support: al mes desde el segundo. El uso de IA y WhatsApp se paga aparte.`,
+      answer: $localize`Con nosotros, el agente de consultas cuesta ${enquiry}:enquiry: y el de citas ${appointment}:appointment:, más ${support}:support: al mes desde el segundo. El paquete se paga en dos mitades, y el uso de IA y WhatsApp, aparte.`,
     }),
     others: [
       {

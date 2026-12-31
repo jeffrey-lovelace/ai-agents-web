@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
+  findRepeatedMetadata,
   findSpanishLeaks,
   findTrailingSlashHomeLinks,
   findTranslationProblems,
@@ -95,4 +96,16 @@ test('finds links to a home with a trailing slash, but not the base address', ()
     '<base href="/en/"><a class="logo" href="/en/">Home</a><a href="/pt/">PT</a><a href="/en">Home</a><a href="/en/pricing">Pricing</a>';
   assert.deepEqual(findTrailingSlashHomeLinks(html), ['/en/', '/pt/']);
   assert.deepEqual(findTrailingSlashHomeLinks('<base href="/pt/"><a href="/pt">Início</a>'), []);
+});
+
+test('finds two pages with the same title or description', () => {
+  const page = (file, title, description) => ({
+    file,
+    html: `<title>${title}</title><meta name="description" content="${description}">`,
+  });
+
+  assert.deepEqual(findRepeatedMetadata([page('a', 'One', 'x'), page('b', 'Two', 'y')]), []);
+  assert.deepEqual(findRepeatedMetadata([page('a', 'One', 'x'), page('b', 'One', 'y')]), [
+    'a, b: same title "One"',
+  ]);
 });

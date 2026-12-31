@@ -26,7 +26,7 @@ export const CONTACT_CONTENT: ContactContent = {
     items: [
       {
         question: $localize`¿Cuánto cuesta un agente?`,
-        answer: $localize`Paquetes desde USD ${LOWEST}:price:, una sola vez, más USD ${MONTHLY_SUPPORT.priceMonthly}:monthly: al mes desde el segundo. El consumo de IA y WhatsApp se paga aparte, a esas empresas. El detalle está en la página de precios.`,
+        answer: $localize`Paquetes desde USD ${LOWEST}:price:, en dos mitades (al empezar y en la entrega), más USD ${MONTHLY_SUPPORT.priceMonthly}:monthly: al mes desde el segundo. El consumo de IA y WhatsApp se paga aparte, a esas empresas. El detalle está en la página de precios.`,
       },
       {
         question: $localize`¿Funciona con las herramientas que ya uso?`,
