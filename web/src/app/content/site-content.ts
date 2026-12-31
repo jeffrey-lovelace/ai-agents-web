@@ -14,7 +14,7 @@ import { SUPPORT_REPORT_CONTENT } from './support-report-content';
  */
 export const SITE_CONTENT: SiteContent = {
   // The brand name is not translated.
-  brandName: 'Agentes a medida',
+  brandName: 'MyAgentHere',
   navigation: [
     { label: $localize`Qué hacemos`, page: 'services' },
     { label: $localize`Demos`, page: 'demos' },

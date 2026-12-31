@@ -180,7 +180,8 @@ and `main: checks and history`.
 
 ## 5. Business decisions
 
-- Name: "Agentes a medida" is provisional. `docs/brand/README.md` explains how to change it.
+- Name: the site says MyAgentHere. The trademark risk is medium: search and register it before filing or printing
+  anything. `docs/brand/README.md` explains the wordmark.
 - Prices: the three plans show "Precio según alcance" until you set them.
 - Texts: the services, the work process and the plans are a draft. Check that they describe what you will offer.
 - Translations: before the first prod release, a fluent reader checks `web/src/locale/messages.en.xlf` and

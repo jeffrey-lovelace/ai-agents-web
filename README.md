@@ -1,4 +1,4 @@
-<img src="web/public/brand/logo.svg" width="300" alt="Agentes a medida">
+<img src="web/public/brand/logo.svg" width="300" alt="MyAgentHere">
 
 Website of a business that builds custom AI agents and automation for small and medium companies.
 
