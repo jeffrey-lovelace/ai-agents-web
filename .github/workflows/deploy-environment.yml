@@ -105,7 +105,17 @@ jobs:
       - name: Smoke test
         env:
           API_ORIGIN: ${{ steps.infrastructure.outputs.apiOrigin }}
+          ENVIRONMENT: ${{ inputs.environment }}
           WEB_ORIGIN: ${{ steps.infrastructure.outputs.webOrigin }}
         run: |
           curl --fail --silent --show-error --retry 10 --retry-delay 10 --retry-all-errors "$API_ORIGIN/health"
-          curl --fail --silent --show-error --retry 5 --retry-delay 5 --retry-all-errors --output /dev/null "$WEB_ORIGIN/"
+          headers=$(curl --fail --silent --show-error --retry 5 --retry-delay 5 --retry-all-errors --head "$WEB_ORIGIN/")
+          robots=$(grep -i '^x-robots-tag:' <<< "$headers" || true)
+          if [ "$ENVIRONMENT" = prod ] && [ -n "$robots" ]; then
+            echo "::error::prod answers with '$robots', so search engines would drop the site."
+            exit 1
+          fi
+          if [ "$ENVIRONMENT" != prod ] && ! grep -qi noindex <<< "$robots"; then
+            echo "::error::$ENVIRONMENT answers without 'X-Robots-Tag: noindex', so search engines could index it."
+            exit 1
+          fi

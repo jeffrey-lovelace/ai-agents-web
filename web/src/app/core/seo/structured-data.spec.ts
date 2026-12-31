@@ -46,42 +46,48 @@ describe('Structured data', () => {
     expect(nodes[0]['url']).toBe(`${ORIGIN_PLACEHOLDER}/`);
   });
 
-  it('offers each package at the price of the catalog, with the support as a monthly add-on', () => {
+  it('prices each package as the catalog does, together with the monthly support', () => {
     configure();
 
-    const services = graphOf('pricing').filter((node) => node['@type'] === 'Service');
+    const offers = graphOf('pricing').map((service) => service['offers']);
 
-    expect(services.map((service) => service['offers'])).toEqual(
+    expect(offers).toEqual(
       PACKAGE_CATALOG.map(({ price }) =>
         expect.objectContaining({
-          price,
-          priceCurrency: 'USD',
-          addOn: expect.objectContaining({
-            priceSpecification: expect.objectContaining({
-              price: MONTHLY_SUPPORT.priceMonthly,
-              unitCode: 'MON',
-            }),
+          priceSpecification: expect.objectContaining({
+            '@type': 'CompoundPriceSpecification',
+            priceComponent: [
+              expect.objectContaining({ price, priceCurrency: 'USD' }),
+              expect.objectContaining({
+                price: MONTHLY_SUPPORT.priceMonthly,
+                unitCode: 'MON',
+                billingStart: 1,
+              }),
+            ],
           }),
         }),
       ),
     );
+    // A price on the offer itself would read as the whole cost.
+    for (const offer of offers) {
+      expect(offer).not.toHaveProperty('price');
+    }
   });
 
   it('leaves out a package without a price', () => {
     configure([{ id: 'enquiry', price: null, deliveryBusinessDays: 10 }]);
 
-    expect(typesOf(graphOf('pricing'))).toEqual(['BreadcrumbList']);
+    TestBed.inject(StructuredData).update('pricing');
+
+    expect(blocks()).toEqual([]);
   });
 
-  it('leads from the home of the language to an inner page', () => {
+  it('writes no data for a page that shows nothing to describe', () => {
     configure();
 
-    const [trail] = graphOf('services');
+    TestBed.inject(StructuredData).update('services');
 
-    expect(trail['itemListElement']).toEqual([
-      expect.objectContaining({ position: 1, item: `${ORIGIN_PLACEHOLDER}/pt` }),
-      expect.objectContaining({ position: 2, item: `${ORIGIN_PLACEHOLDER}/pt/servicos` }),
-    ]);
+    expect(blocks()).toEqual([]);
   });
 
   it('states no reviews, ratings, phone, address or location', () => {

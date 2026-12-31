@@ -43,21 +43,18 @@ export const SITE_CONTENT: SiteContent = {
   },
   pages: {
     home: {
-      name: $localize`Inicio`,
       title: $localize`Agentes de IA para WhatsApp, citas y facturas`,
-      description: $localize`Para negocios pequeños: un agente de IA que responde tu WhatsApp, agenda citas o pasa facturas a una planilla. Desde USD ${LOWEST_PRICE}:price:, con soporte mensual aparte.`,
+      description: $localize`Para negocios pequeños: un agente de IA que responde tu WhatsApp, agenda citas o pasa facturas a una planilla. Desde USD ${LOWEST_PRICE}:price:, más USD ${SUPPORT_PRICE}:monthly: al mes desde el segundo.`,
       heading: $localize`Un agente que responde tu WhatsApp, agenda citas o pasa facturas a una planilla`,
       intro: $localize`Un agente es un programa con IA que hace una tarea por ti. Eliges una de las tres, lo configuramos con la información de tu negocio y queda funcionando.`,
     },
     services: {
-      name: $localize`Qué hacemos`,
       title: $localize`Qué hace cada agente: WhatsApp, citas y facturas`,
       description: $localize`Un agente responde consultas por WhatsApp o en tu web, otro agenda citas en Google Calendar u Outlook y otro pasa facturas a una planilla. Qué no hace cada uno.`,
       heading: $localize`Tres tareas que un agente hace por ti`,
       intro: $localize`Un agente es un programa con IA que hace una tarea con la información de tu negocio. Eliges una.`,
     },
     demos: {
-      name: $localize`Demos`,
       title: $localize`Demo en vivo: agente de IA que agenda citas`,
       description: $localize`Prueba en vivo, sin registrarte, un agente de IA que responde consultas y agenda citas para una clínica dental de ejemplo.`,
       heading: $localize`Pruébalo antes de decidir`,
@@ -66,7 +63,7 @@ export const SITE_CONTENT: SiteContent = {
     pricing: {
       name: $localize`Precios`,
       title: $localize`Precios de agentes de IA: WhatsApp, citas y facturas`,
-      description: $localize`Cuánto cuesta un agente de IA: desde USD ${LOWEST_PRICE}:price: una vez y USD ${SUPPORT_PRICE}:monthly: al mes desde el segundo, más el uso de IA y WhatsApp. Qué incluye y cuánto tarda.`,
+      description: $localize`Cuánto cuesta un agente de IA: paquetes desde USD ${LOWEST_PRICE}:price: y soporte de USD ${SUPPORT_PRICE}:monthly: al mes desde el segundo, más el uso de IA y WhatsApp. Qué incluye y cuánto tarda.`,
       heading: $localize`Precios claros, antes de que nos escribas`,
       intro: $localize`Tres paquetes, cada uno para una tarea, con su precio y su plazo.`,
     },
@@ -78,8 +75,7 @@ export const SITE_CONTENT: SiteContent = {
       intro: $localize`Cuéntanos de tu negocio y te decimos si alguno de los tres te sirve. Respondemos por correo en ${ANSWER_TIME}:answerTime: como máximo.`,
     },
     firstTask: {
-      name: $localize`Qué paquete me sirve`,
-      title: $localize`Qué tarea de tu negocio automatizar con IA`,
+      title: $localize`Qué tarea de tu negocio puede hacer un agente de IA`,
       description: $localize`Cuatro preguntas para saber si un agente de IA puede hacer tu tarea repetitiva: responder consultas, agendar citas o pasar facturas a una planilla.`,
       heading: $localize`¿Cuál me sirve?`,
       intro: $localize`Piensa en una tarea que se repite y responde cuatro preguntas. Ves el resultado al momento y no guardamos tus respuestas.`,

@@ -312,12 +312,6 @@
         <target>See the package and its price</target>
       </segment>
     </unit>
-    <unit id="1926157928707021468">
-      <segment state="translated">
-        <source>Inicio</source>
-        <target>Home</target>
-      </segment>
-    </unit>
     <unit id="1948047667204566534">
       <segment state="translated">
         <source>El agente está escribiendo…</source>
@@ -906,6 +900,12 @@
         <target>For example, hair salons, shops or workshops.</target>
       </segment>
     </unit>
+    <unit id="445406537193944216">
+      <segment state="translated">
+        <source>Para negocios pequeños: un agente de IA que responde tu WhatsApp, agenda citas o pasa facturas a una planilla. Desde USD <ph id="0" equiv="price" disp="LOWEST_PRICE"/>, más USD <ph id="1" equiv="monthly" disp="SUPPORT_PRICE"/> al mes desde el segundo.</source>
+        <target>For small businesses: an AI agent that answers your WhatsApp, books appointments or puts invoices in a spreadsheet. From USD <ph id="0" equiv="price" disp="LOWEST_PRICE"/>, plus USD <ph id="1" equiv="monthly" disp="SUPPORT_PRICE"/> a month from the second.</target>
+      </segment>
+    </unit>
     <unit id="7972236335042747578">
       <segment state="translated">
         <source>una sola vez</source>
@@ -936,12 +936,6 @@
         <target>Connecting to your sales software</target>
       </segment>
     </unit>
-    <unit id="457615201694483244">
-      <segment state="translated">
-        <source>Qué paquete me sirve</source>
-        <target>Which package fits me</target>
-      </segment>
-    </unit>
     <unit id="4595641134826189058">
       <segment state="translated">
         <source>Llega una factura.</source>
@@ -952,12 +946,6 @@
       <segment state="translated">
         <source>Mejora sugerida</source>
         <target>Suggested improvement</target>
-      </segment>
-    </unit>
-    <unit id="4678569286233715740">
-      <segment state="translated">
-        <source>Para negocios pequeños: un agente de IA que responde tu WhatsApp, agenda citas o pasa facturas a una planilla. Desde USD <ph id="0" equiv="price" disp="LOWEST_PRICE"/>, con soporte mensual aparte.</source>
-        <target>For small businesses: an AI agent that answers your WhatsApp, books appointments or puts invoices in a spreadsheet. From USD <ph id="0" equiv="price" disp="LOWEST_PRICE"/>, monthly support separate.</target>
       </segment>
     </unit>
     <unit id="4690874197325770137">
@@ -1126,12 +1114,6 @@
       <segment state="translated">
         <source>Algún dato no es válido. Revisa los campos y vuelve a enviar.</source>
         <target>Some details are not valid. Check the fields and send again.</target>
-      </segment>
-    </unit>
-    <unit id="3803002697641479989">
-      <segment state="translated">
-        <source>Qué tarea de tu negocio automatizar con IA</source>
-        <target>Which task in your business to automate with AI</target>
       </segment>
     </unit>
     <unit id="3828829706611034513">
@@ -1362,6 +1344,12 @@
         <target>We count visits and steps anonymously, without cookies.</target>
       </segment>
     </unit>
+    <unit id="613268614917535356">
+      <segment state="translated">
+        <source>Qué tarea de tu negocio puede hacer un agente de IA</source>
+        <target>Which task in your business an AI agent can do</target>
+      </segment>
+    </unit>
     <unit id="6134194070311227932">
       <segment state="translated">
         <source>Te respondemos</source>
@@ -1506,10 +1494,10 @@
         <target>Appointment agent</target>
       </segment>
     </unit>
-    <unit id="6454017559504445296">
+    <unit id="6036027102570945268">
       <segment state="translated">
-        <source>Cuánto cuesta un agente de IA: desde USD <ph id="0" equiv="price" disp="LOWEST_PRICE"/> una vez y USD <ph id="1" equiv="monthly" disp="SUPPORT_PRICE"/> al mes desde el segundo, más el uso de IA y WhatsApp. Qué incluye y cuánto tarda.</source>
-        <target>What an AI agent costs: from USD <ph id="0" equiv="price" disp="LOWEST_PRICE"/> once and USD <ph id="1" equiv="monthly" disp="SUPPORT_PRICE"/> a month from the second, plus AI and WhatsApp usage. What it includes and how long it takes.</target>
+        <source>Cuánto cuesta un agente de IA: paquetes desde USD <ph id="0" equiv="price" disp="LOWEST_PRICE"/> y soporte de USD <ph id="1" equiv="monthly" disp="SUPPORT_PRICE"/> al mes desde el segundo, más el uso de IA y WhatsApp. Qué incluye y cuánto tarda.</source>
+        <target>What an AI agent costs: packages from USD <ph id="0" equiv="price" disp="LOWEST_PRICE"/> and support at USD <ph id="1" equiv="monthly" disp="SUPPORT_PRICE"/> a month from the second, plus AI and WhatsApp usage. What it includes and how long it takes.</target>
       </segment>
     </unit>
     <unit id="6490740510870762414">

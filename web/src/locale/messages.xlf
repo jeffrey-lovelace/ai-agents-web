@@ -261,11 +261,6 @@
         <source>Ver el paquete y su precio</source>
       </segment>
     </unit>
-    <unit id="1926157928707021468">
-      <segment>
-        <source>Inicio</source>
-      </segment>
-    </unit>
     <unit id="1948047667204566534">
       <segment>
         <source>El agente está escribiendo…</source>
@@ -756,6 +751,11 @@
         <source>Por ejemplo, peluquerías, tiendas o talleres.</source>
       </segment>
     </unit>
+    <unit id="445406537193944216">
+      <segment>
+        <source>Para negocios pequeños: un agente de IA que responde tu WhatsApp, agenda citas o pasa facturas a una planilla. Desde USD <ph id="0" equiv="price" disp="LOWEST_PRICE"/>, más USD <ph id="1" equiv="monthly" disp="SUPPORT_PRICE"/> al mes desde el segundo.</source>
+      </segment>
+    </unit>
     <unit id="7972236335042747578">
       <segment>
         <source>una sola vez</source>
@@ -781,11 +781,6 @@
         <source>Conectarse con tu programa de ventas</source>
       </segment>
     </unit>
-    <unit id="457615201694483244">
-      <segment>
-        <source>Qué paquete me sirve</source>
-      </segment>
-    </unit>
     <unit id="4595641134826189058">
       <segment>
         <source>Llega una factura.</source>
@@ -794,11 +789,6 @@
     <unit id="4616598394408783336">
       <segment>
         <source>Mejora sugerida</source>
-      </segment>
-    </unit>
-    <unit id="4678569286233715740">
-      <segment>
-        <source>Para negocios pequeños: un agente de IA que responde tu WhatsApp, agenda citas o pasa facturas a una planilla. Desde USD <ph id="0" equiv="price" disp="LOWEST_PRICE"/>, con soporte mensual aparte.</source>
       </segment>
     </unit>
     <unit id="4690874197325770137">
@@ -939,11 +929,6 @@
     <unit id="5105885659597636654">
       <segment>
         <source>Algún dato no es válido. Revisa los campos y vuelve a enviar.</source>
-      </segment>
-    </unit>
-    <unit id="3803002697641479989">
-      <segment>
-        <source>Qué tarea de tu negocio automatizar con IA</source>
       </segment>
     </unit>
     <unit id="3828829706611034513">
@@ -1136,6 +1121,11 @@
         <source>Contamos las visitas y los pasos de forma anónima, sin cookies.</source>
       </segment>
     </unit>
+    <unit id="613268614917535356">
+      <segment>
+        <source>Qué tarea de tu negocio puede hacer un agente de IA</source>
+      </segment>
+    </unit>
     <unit id="6134194070311227932">
       <segment>
         <source>Te respondemos</source>
@@ -1256,9 +1246,9 @@
         <source>Agente de citas</source>
       </segment>
     </unit>
-    <unit id="6454017559504445296">
+    <unit id="6036027102570945268">
       <segment>
-        <source>Cuánto cuesta un agente de IA: desde USD <ph id="0" equiv="price" disp="LOWEST_PRICE"/> una vez y USD <ph id="1" equiv="monthly" disp="SUPPORT_PRICE"/> al mes desde el segundo, más el uso de IA y WhatsApp. Qué incluye y cuánto tarda.</source>
+        <source>Cuánto cuesta un agente de IA: paquetes desde USD <ph id="0" equiv="price" disp="LOWEST_PRICE"/> y soporte de USD <ph id="1" equiv="monthly" disp="SUPPORT_PRICE"/> al mes desde el segundo, más el uso de IA y WhatsApp. Qué incluye y cuánto tarda.</source>
       </segment>
     </unit>
     <unit id="6490740510870762414">

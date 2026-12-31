@@ -27,12 +27,16 @@ export class StructuredData {
     if (!page) {
       return;
     }
+    const nodes = this.graphOf(page);
+    if (nodes.length === 0) {
+      return;
+    }
     const script = this.document.createElement('script');
     script.setAttribute('type', 'application/ld+json');
     // Escaped so that no text can close the element.
     script.textContent = JSON.stringify({
       '@context': 'https://schema.org',
-      '@graph': this.graphOf(page),
+      '@graph': nodes,
     }).replaceAll('<', '\\u003c');
     this.document.head.appendChild(script);
   }
@@ -41,8 +45,7 @@ export class StructuredData {
     if (page === 'home') {
       return [this.organization(), this.website()];
     }
-    const services = page === 'pricing' ? this.services() : [];
-    return [this.breadcrumbs(page), ...services];
+    return page === 'pricing' ? this.services() : [];
   }
 
   private organization() {
@@ -64,22 +67,12 @@ export class StructuredData {
     };
   }
 
-  private breadcrumbs(page: PageKey) {
-    const trail: readonly PageKey[] = ['home', page];
-    return {
-      '@type': 'BreadcrumbList',
-      itemListElement: trail.map((step, index) => ({
-        '@type': 'ListItem',
-        position: index + 1,
-        name: SITE_CONTENT.pages[step].name,
-        item: this.urlOf(step),
-      })),
-    };
-  }
-
-  /** One service per package on sale, with its one-time price and the monthly support added to it. */
+  /**
+   * One service per package on sale. The package price and the monthly support are components of one
+   * price, because both are needed: without the support the agent stops.
+   */
   private services(): object[] {
-    const { pay } = SITE_CONTENT.pricing.packages;
+    const { labels, pay } = SITE_CONTENT.pricing.packages;
     return this.terms.flatMap(({ id, price }) => {
       if (price === null) {
         return [];
@@ -95,17 +88,26 @@ export class StructuredData {
           offers: {
             '@type': 'Offer',
             url,
-            price,
-            priceCurrency: PRICE_CURRENCY,
-            addOn: {
-              '@type': 'Offer',
-              name: pay.monthly.title,
-              priceSpecification: {
-                '@type': 'UnitPriceSpecification',
-                price: MONTHLY_SUPPORT.priceMonthly,
-                priceCurrency: PRICE_CURRENCY,
-                unitCode: MONTH_UNIT,
-              },
+            priceSpecification: {
+              '@type': 'CompoundPriceSpecification',
+              priceCurrency: PRICE_CURRENCY,
+              priceComponent: [
+                {
+                  '@type': 'UnitPriceSpecification',
+                  name: labels.price,
+                  price,
+                  priceCurrency: PRICE_CURRENCY,
+                },
+                {
+                  '@type': 'UnitPriceSpecification',
+                  name: pay.monthly.title,
+                  price: MONTHLY_SUPPORT.priceMonthly,
+                  priceCurrency: PRICE_CURRENCY,
+                  unitCode: MONTH_UNIT,
+                  // The first month comes with the package.
+                  billingStart: 1,
+                },
+              ],
             },
           },
         },

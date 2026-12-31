@@ -7,10 +7,8 @@ export interface NavigationLink {
   readonly page: PageKey;
 }
 
-/** Title and description are for search engines; name, heading and intro are shown on the site. */
+/** Title and description are for search engines; heading and intro are shown on the page. */
 export interface PageContent {
-  /** The short name, for links and breadcrumbs. */
-  readonly name: string;
   readonly title: string;
   readonly description: string;
   readonly heading: string;
@@ -26,6 +24,11 @@ export interface ServiceContent {
   readonly suits: string;
   /** What the owner ends up seeing. */
   readonly result: string;
+}
+
+/** A page that the header or the footer links to by a short name of its own. */
+export interface NamedPageContent extends PageContent {
+  readonly name: string;
 }
 
 export interface ProcessStep {
@@ -281,7 +284,9 @@ export interface SiteContent {
     readonly text: string;
   };
   readonly footer: { readonly tagline: string; readonly privacy: string };
-  readonly pages: Readonly<Record<PageKey, PageContent>>;
+  readonly pages: Readonly<
+    Record<PageKey, PageContent> & Record<'pricing' | 'contact', NamedPageContent>
+  >;
   readonly languagePicker: { readonly label: string; readonly note: string };
   readonly services: Readonly<Record<PackageId, ServiceContent>>;
   readonly process: {
