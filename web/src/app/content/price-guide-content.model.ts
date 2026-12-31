@@ -29,6 +29,8 @@ export interface PriceGuideContent {
     readonly monthly: string;
     /** How many published offers a segment comes from. One offer is not a range, and the text says so. */
     readonly offers: (count: number) => string;
+    /** Added when some figures are not offers. */
+    readonly estimates: (count: number) => string;
     readonly range: {
       readonly between: (from: string, to: string) => string;
       readonly orMore: (from: string) => string;

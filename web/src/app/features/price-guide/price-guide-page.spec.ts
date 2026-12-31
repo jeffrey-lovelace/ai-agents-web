@@ -87,6 +87,9 @@ describe('PriceGuidePage', () => {
       expect(text).toContain(formatRange(range.installation, 'es', content.market.range));
       expect(text).toContain(formatRange(range.monthly, 'es', content.market.range));
       expect(text).toContain(content.market.offers(range.offers));
+      if (range.estimates) {
+        expect(text).toContain(content.market.estimates(range.estimates));
+      }
     });
   });
 

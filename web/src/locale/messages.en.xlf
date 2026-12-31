@@ -1710,6 +1710,12 @@
         <target>What is not included</target>
       </segment>
     </unit>
+    <unit id="663717335527773568">
+      <segment state="translated">
+        <source>De ellas, <ph id="0" equiv="count" disp="count"/> son estimaciones del mercado que publica una empresa, no su precio.</source>
+        <target>Of these, <ph id="0" equiv="count" disp="count"/> are market estimates that a company publishes, not its price.</target>
+      </segment>
+    </unit>
     <unit id="6679089942712349417">
       <segment state="translated">
         <source>Usa 120 caracteres como máximo.</source>

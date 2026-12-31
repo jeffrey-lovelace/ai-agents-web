@@ -23,6 +23,8 @@ export const PRICE_GUIDE_CONTENT: PriceGuideContent = {
       count === 1
         ? $localize`Una sola oferta publicada: no es un rango del mercado.`
         : $localize`Sale de ${count}:count: ofertas publicadas.`,
+    estimates: (count) =>
+      $localize`De ellas, ${count}:count: son estimaciones del mercado que publica una empresa, no su precio.`,
     range: {
       between: (from, to) => $localize`entre ${from}:from: y ${to}:to:`,
       orMore: (from) => $localize`desde ${from}:from:`,

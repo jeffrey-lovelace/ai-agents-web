@@ -19,6 +19,8 @@ export interface MarketRange {
   readonly monthly: PriceRange;
   /** Published offers that the two ranges come from. */
   readonly offers: number;
+  /** How many of them are a company's estimate of the market, not a price it offers. */
+  readonly estimates?: number;
 }
 
 /** The day the offers were read. */
@@ -44,5 +46,6 @@ export const MARKET_RANGES: readonly MarketRange[] = [
     installation: { min: 1000, max: 15000 },
     monthly: { min: 200, max: 5000 },
     offers: 3,
+    estimates: 2,
   },
 ];

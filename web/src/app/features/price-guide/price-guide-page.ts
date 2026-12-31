@@ -50,7 +50,7 @@ import { formatDay, formatRange } from './price-guide-format';
               <h3>{{ segment.name }}</h3>
               <p>{{ content.market.installation }}: {{ segment.installation }}</p>
               <p>{{ content.market.monthly }}: {{ segment.monthly }}</p>
-              <p class="muted">{{ segment.offers }}</p>
+              <p class="muted">{{ segment.offers }} {{ segment.estimates }}</p>
             </li>
           }
         </ul>
@@ -198,13 +198,16 @@ export class PriceGuidePage {
     SITE_CONTENT.pricing.packages,
     this.locale,
   );
-  protected readonly segments = MARKET_RANGES.map(({ id, installation, monthly, offers }) => ({
-    id,
-    name: this.content.market.segments[id],
-    installation: formatRange(installation, this.locale, this.content.market.range),
-    monthly: formatRange(monthly, this.locale, this.content.market.range),
-    offers: this.content.market.offers(offers),
-  }));
+  protected readonly segments = MARKET_RANGES.map(
+    ({ id, installation, monthly, offers, estimates }) => ({
+      id,
+      name: this.content.market.segments[id],
+      installation: formatRange(installation, this.locale, this.content.market.range),
+      monthly: formatRange(monthly, this.locale, this.content.market.range),
+      offers: this.content.market.offers(offers),
+      estimates: estimates ? this.content.market.estimates(estimates) : null,
+    }),
+  );
 
   constructor() {
     const document = inject(DOCUMENT);
