@@ -16,8 +16,9 @@ public sealed partial class ContactRetentionWorker(
     {
         try
         {
-            var cutoff = timeProvider.GetUtcNow().AddMonths(-months);
-            var count = await store.DeleteReceivedBeforeAsync(cutoff, cancellationToken);
+            var now = timeProvider.GetUtcNow();
+            var count = await store.DeleteReceivedBeforeAsync(now.AddMonths(-months), cancellationToken);
+            await store.RecordRunAsync(new RetentionRun(now, count, months), cancellationToken);
             LogDeleted(count, months);
         }
         // Any failure waits for the next day: an exception that leaves a background service stops the API.

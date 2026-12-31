@@ -9,6 +9,8 @@ public sealed class InMemoryContactSubmissionStore : IContactSubmissionStore, IE
 
     public IReadOnlyCollection<ContactSubmission> Submissions => _submissions;
 
+    public RetentionRun? LastRun { get; private set; }
+
     public Task SaveAsync(ContactSubmission submission, CancellationToken cancellationToken)
     {
         _submissions.Enqueue(submission);
@@ -32,5 +34,11 @@ public sealed class InMemoryContactSubmissionStore : IContactSubmissionStore, IE
         }
 
         return Task.FromResult(count);
+    }
+
+    public Task RecordRunAsync(RetentionRun run, CancellationToken cancellationToken)
+    {
+        LastRun = run;
+        return Task.CompletedTask;
     }
 }

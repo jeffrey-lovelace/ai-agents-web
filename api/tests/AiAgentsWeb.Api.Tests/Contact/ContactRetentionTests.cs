@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Net;
 using System.Text;
 using AiAgentsWeb.Api.Contact;
@@ -11,6 +12,7 @@ using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
 
 namespace AiAgentsWeb.Api.Tests.Contact;
 
@@ -55,15 +57,60 @@ public sealed class ContactRetentionTests
         Assert.DoesNotContain("secret", log, StringComparison.Ordinal);
     }
 
+    [Theory]
+    // A shorter month ends the period on its last day.
+    [InlineData("2027-03-31T12:00:00Z", 1, "2027-02-28T12:00:00Z")]
+    [InlineData("2028-03-31T12:00:00Z", 1, "2028-02-29T12:00:00Z")]
+    [InlineData("2027-05-31T12:00:00Z", 1, "2027-04-30T12:00:00Z")]
+    [InlineData("2028-02-29T12:00:00Z", 12, "2027-02-28T12:00:00Z")]
+    // Received on 29 February: still kept on 28 February a year later, deleted the next day.
+    [InlineData("2029-02-28T23:59:00Z", 12, "2028-02-28T23:59:00Z")]
+    [InlineData("2029-03-01T00:00:00Z", 12, "2028-03-01T00:00:00Z")]
+    public async Task A_request_exactly_at_the_limit_is_kept_and_an_older_one_deleted(string now, int months, string limit)
+    {
+        var at = DateTimeOffset.Parse(limit, CultureInfo.InvariantCulture);
+        var store = new InMemoryContactSubmissionStore();
+        await store.SaveAsync(Received(at.AddMilliseconds(-1)), CancellationToken);
+        await store.SaveAsync(Received(at), CancellationToken);
+        var clock = new FixedClock(DateTimeOffset.Parse(now, CultureInfo.InvariantCulture));
+        using var worker = new ContactRetentionWorker(store, clock, months, NullLogger<ContactRetentionWorker>.Instance);
+
+        await worker.DeleteExpiredAsync(CancellationToken);
+
+        Assert.Equal(at, Assert.Single(store.Submissions).ReceivedAt);
+        Assert.Equal(new RetentionRun(clock.GetUtcNow(), 1, months), store.LastRun);
+    }
+
+    // The query takes row keys below the cutoff time, and a key that starts with that time sorts after it.
+    [Fact]
+    public void Table_row_received_exactly_at_the_limit_is_not_matched()
+    {
+        var row = TableContactSubmissionStore.ToEntity(
+            Received(new DateTimeOffset(2028, 2, 29, 12, 0, 0, TimeSpan.Zero)));
+
+        Assert.True(string.CompareOrdinal(row.RowKey, "20280229120000000") > 0);
+    }
+
+    [Fact]
+    public async Task Table_store_records_the_run_without_inserting()
+    {
+        using var handler = new TableServiceWithOldRows();
+        using var http = new HttpClient(handler);
+
+        await TableStore(http).RecordRunAsync(
+            new RetentionRun(TimeProvider.System.GetUtcNow(), 0, 12), CancellationToken);
+
+        Assert.Equal(["PUT"], handler.Methods);
+        Assert.Contains("PartitionKey='retention',RowKey='last-run'", handler.Path, StringComparison.Ordinal);
+    }
+
     // The real client, to see what reaches the Table service: no POST, which would email the owner (ADR 9).
     [Fact]
     public async Task Table_store_deletes_by_keys_and_accepts_a_row_already_deleted()
     {
         using var handler = new TableServiceWithOldRows();
         using var http = new HttpClient(handler);
-        var options = new TableClientOptions { Transport = new HttpClientTransport(http) };
-        var store = new TableContactSubmissionStore(new TableClient(
-            new Uri("https://account.table.core.windows.net"), "ContactSubmissions", new FixedCredential(), options));
+        var store = TableStore(http);
 
         var count = await store.DeleteReceivedBeforeAsync(
             new DateTimeOffset(2026, 12, 31, 22, 0, 0, TimeSpan.FromHours(-4)), CancellationToken);
@@ -99,6 +146,12 @@ public sealed class ContactRetentionTests
         Assert.Throws<InvalidOperationException>(() => factory.Services);
     }
 
+    private static TableContactSubmissionStore TableStore(HttpClient http) => new(new TableClient(
+        new Uri("https://account.table.core.windows.net"),
+        "ContactSubmissions",
+        new FixedCredential(),
+        new TableClientOptions { Transport = new HttpClientTransport(http) }));
+
     private static WebApplicationFactory<Program> WithPeriod(string months) =>
         new WebApplicationFactory<Program>().WithWebHostBuilder(builder => builder
             .UseEnvironment("Development")
@@ -110,6 +163,14 @@ public sealed class ContactRetentionTests
     {
         public Task<int> DeleteReceivedBeforeAsync(DateTimeOffset cutoff, CancellationToken cancellationToken) =>
             throw new InvalidOperationException("secret");
+
+        public Task RecordRunAsync(RetentionRun run, CancellationToken cancellationToken) =>
+            throw new NotSupportedException("A failed deletion must not be recorded.");
+    }
+
+    private sealed class FixedClock(DateTimeOffset now) : TimeProvider
+    {
+        public override DateTimeOffset GetUtcNow() => now;
     }
 
     private sealed class TableServiceWithOldRows : HttpMessageHandler
@@ -118,9 +179,12 @@ public sealed class ContactRetentionTests
 
         public string Query { get; private set; } = string.Empty;
 
+        public string Path { get; private set; } = string.Empty;
+
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
             Methods.Add(request.Method.Method);
+            Path = Uri.UnescapeDataString(request.RequestUri!.AbsolutePath);
             if (request.Method == HttpMethod.Get)
             {
                 Query = Uri.UnescapeDataString(request.RequestUri!.Query).Replace('+', ' ');
@@ -131,6 +195,11 @@ public sealed class ContactRetentionTests
                         Encoding.UTF8,
                         "application/json"),
                 });
+            }
+
+            if (request.Method == HttpMethod.Put)
+            {
+                return Task.FromResult(new HttpResponseMessage(HttpStatusCode.NoContent));
             }
 
             // The second one was deleted by another instance in the meantime.

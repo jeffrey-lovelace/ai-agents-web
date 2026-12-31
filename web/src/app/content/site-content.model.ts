@@ -35,6 +35,8 @@ export interface NamedPageContent extends PageContent {
 export interface LegalSection {
   readonly heading: string;
   readonly paragraphs?: readonly string[];
+  /** How long contact requests are kept. The prod check compares it with what the API deletes. */
+  readonly retention?: string;
   readonly lists?: readonly { readonly label?: string; readonly items: readonly string[] }[];
 }
 

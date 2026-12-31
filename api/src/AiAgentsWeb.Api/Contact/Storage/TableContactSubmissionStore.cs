@@ -32,6 +32,21 @@ public sealed class TableContactSubmissionStore(TableClient tableClient)
         return count;
     }
 
+    // An upsert, because an insert would email the owner (ADR 9). Its partition sorts after every month, so the
+    // deletion never matches it.
+    public Task RecordRunAsync(RetentionRun run, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(run);
+
+        var row = new TableEntity("retention", "last-run")
+        {
+            [nameof(RetentionRun.RanAt)] = run.RanAt,
+            [nameof(RetentionRun.Deleted)] = run.Deleted,
+            [nameof(RetentionRun.Months)] = run.Months,
+        };
+        return tableClient.UpsertEntityAsync(row, TableUpdateMode.Replace, cancellationToken);
+    }
+
     public static TableEntity ToEntity(ContactSubmission submission)
     {
         ArgumentNullException.ThrowIfNull(submission);

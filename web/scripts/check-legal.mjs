@@ -1,6 +1,6 @@
 // Fails while the legal pages are unfinished: a page still marked as a draft, or a "[[...]]" placeholder left in
-// any page. It also fails when the privacy page and the API would not delete contact requests after the same
-// period. The prod deployment runs it, so an unfinished or untrue text cannot be published.
+// any page. It also fails when the retention sentence of the privacy page and the API do not delete contact
+// requests after the same period. The prod deployment runs it, so an unfinished or untrue text cannot be published.
 // Usage: node check-legal.mjs [site folder]
 import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -8,9 +8,6 @@ import { DRAFT_PAGES } from '../src/app/core/i18n/site-addresses.ts';
 
 const PROD_PARAMETERS = new URL('../../infra/prod.bicepparam', import.meta.url);
 const PRIVACY_PAGE = /(privacidad|privacy|privacidade)\/index\.html$/;
-const PERIOD = /(\d+)\s*(meses|mes|months?|años?|anos?|years?|días?|dias?|days?)(?![\p{L}])/giu;
-const MONTHS = /^(meses|mes|months?)$/i;
-
 /** The months that the prod API keeps a contact request, or 0 when it deletes nothing. */
 export async function prodRetentionMonths(parameters = PROD_PARAMETERS) {
   const text = await readFile(parameters, 'utf8');
@@ -21,28 +18,30 @@ export async function prodRetentionMonths(parameters = PROD_PARAMETERS) {
 // A placeholder starts with a word. The nested lists of the scripts in the page start with a value.
 const PLACEHOLDER = /\[\[\p{L}/u;
 
-/** What the page says, without the scripts that follow it. */
-function mainContent(html) {
-  return html.slice(html.indexOf('<main'), html.lastIndexOf('</main>'));
-}
+// The page marks the one sentence that states how long requests are kept. Periods elsewhere are other promises.
+const RETENTION = /<p\b[^>]*\bdata-retention\b[^>]*>([\s\S]*?)<\/p>/;
+const TIME_UNIT =
+  /(?<!\p{L})(meses|mes|mês|months?|años?|anos?|years?|semanas?|weeks?|días?|dias?|days?)(?!\p{L})/giu;
 
-function periodProblems(file, visibleHtml, retentionMonths) {
-  const text = visibleHtml.replace(/\[\[[\s\S]*?\]\]/g, '').replace(/<[^>]*>/g, ' ');
-  const periods = [...text.matchAll(PERIOD)];
-  const promised = (match) => MONTHS.test(match[2]) && Number(match[1]) === retentionMonths;
-  const problems = periods
-    .filter((match) => !promised(match))
-    .map(
-      ([period]) =>
-        `${file}: says "${period}", but prod keeps contact requests ` +
-        `${retentionMonths ? `${retentionMonths} months` : 'with no limit'} (contactRetentionMonths)`,
-    );
-  if (retentionMonths && !periods.some(promised)) {
-    problems.push(
-      `${file}: does not say that requests are deleted after ${retentionMonths} months`,
-    );
+function retentionProblems(file, html, retentionMonths) {
+  const sentence = RETENTION.exec(html)?.[1];
+  if (sentence === undefined) {
+    return [`${file}: no paragraph is marked data-retention`];
   }
-  return problems;
+  const text = sentence.replace(/\[\[[\s\S]*?\]\]/g, '').replaceAll('&nbsp;', ' ');
+  const units = text.match(TIME_UNIT) ?? [];
+  if (retentionMonths === 0) {
+    return units.length === 0
+      ? []
+      : [`${file}: states a retention period, but prod deletes nothing (contactRetentionMonths)`];
+  }
+  // In digits: a number in words cannot be compared, so it does not pass.
+  const promised = new RegExp(`(?<!\\d)${retentionMonths}\\s*(meses|mes|months?)(?!\\p{L})`, 'iu');
+  return units.length === 1 && promised.test(text)
+    ? []
+    : [
+        `${file}: must say that requests are deleted after ${retentionMonths} months, and no other period`,
+      ];
 }
 
 export async function findUnfinishedLegalText(
@@ -65,7 +64,7 @@ export async function findUnfinishedLegalText(
       problems.push(`${file}: has a placeholder "[[...]]"`);
     }
     if (PRIVACY_PAGE.test(file)) {
-      problems.push(...periodProblems(file, mainContent(html), retentionMonths));
+      problems.push(...retentionProblems(file, html, retentionMonths));
     }
   }
   return problems;

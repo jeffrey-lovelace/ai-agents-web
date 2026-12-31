@@ -19,6 +19,9 @@ import { PageHeader } from '../page-header/page-header';
           @for (paragraph of section.paragraphs; track paragraph) {
             <p>{{ paragraph }}</p>
           }
+          @if (section.retention) {
+            <p data-retention>{{ section.retention }}</p>
+          }
           @for (list of section.lists; track list.items) {
             @if (list.label) {
               <h3>{{ list.label }}</h3>

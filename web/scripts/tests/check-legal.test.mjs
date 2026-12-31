@@ -35,32 +35,46 @@ test('fails without a built site', async () => {
   assert.match((await findUnfinishedLegalText(site, []))[0], /Build the site/);
 });
 
-async function privacySite(html) {
+async function privacySite(sentence, rest = '') {
   const site = await siteWith('<p>Final</p>');
   await mkdir(join(site, 'privacidad'));
-  await writeFile(join(site, 'privacidad', 'index.html'), `<main>${html}</main>`);
+  await writeFile(
+    join(site, 'privacidad', 'index.html'),
+    `<main><p _ngcontent-a data-retention="">${sentence}</p>${rest}</main>`,
+  );
   return site;
 }
 
-test('passes a period that the API applies, and a period only proposed', async () => {
-  const stated = await privacySite('<p>Borramos tu mensaje 12 meses después.</p>');
-  const proposed = await privacySite('<p>Final</p>');
+const problemsOf = async (sentence, months, rest) =>
+  findUnfinishedLegalText(await privacySite(sentence, rest), [], months);
 
-  assert.deepEqual(await findUnfinishedLegalText(stated, [], 12), []);
-  assert.deepEqual(await findUnfinishedLegalText(proposed, [], 0), []);
+test('passes the period that the API applies, whatever other periods the page states', async () => {
+  const other = '<p>Respondemos en 30 días.</p>';
+
+  for (const sentence of ['Tras 12 meses.', 'After 12&nbsp;months.', 'Após 12\u00a0meses.']) {
+    assert.deepEqual(await problemsOf(sentence, 12, other), [], sentence);
+  }
+  assert.deepEqual(await problemsOf('Guardamos tu mensaje.', 0, other), []);
 });
 
-test('fails when the page promises a period that nothing or something else executes', async () => {
-  const site = await privacySite('<p>Borramos tu mensaje 12 meses después.</p>');
-
-  assert.match((await findUnfinishedLegalText(site, [], 0))[0], /with no limit/);
-  assert.match((await findUnfinishedLegalText(site, [], 6))[0], /keeps contact requests 6 months/);
+test('fails when the sentence promises a period that nothing or something else executes', async () => {
+  for (const sentence of ['12 meses', 'doce meses', 'un año', '12&nbsp;meses', 'two weeks']) {
+    assert.match((await problemsOf(sentence, 0))[0], /deletes nothing/, sentence);
+  }
+  for (const sentence of ['6 meses', '112 meses', 'doce meses', '12 días', '12 meses y 30 días']) {
+    assert.match((await problemsOf(sentence, 12))[0], /after 12 months/, sentence);
+  }
 });
 
-test('fails when requests are deleted and the page does not say when', async () => {
-  const site = await privacySite('<p>Final</p>');
+test('fails when requests are deleted and the sentence does not say when', async () => {
+  assert.match((await problemsOf('Final', 12))[0], /after 12 months/);
+});
 
-  assert.match((await findUnfinishedLegalText(site, [], 12))[0], /does not say/);
+test('fails when the privacy page marks no retention sentence', async () => {
+  const site = await privacySite('Final');
+  await writeFile(join(site, 'privacidad', 'index.html'), '<main><p>12 meses</p></main>');
+
+  assert.match((await findUnfinishedLegalText(site, [], 12))[0], /data-retention/);
 });
 
 test('reads the period of the prod API from its parameters, unset by default', async () => {
