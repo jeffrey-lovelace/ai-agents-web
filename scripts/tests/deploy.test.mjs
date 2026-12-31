@@ -31,3 +31,12 @@ test('requires reviewed translations in prod only', () => {
   assert.match(step, /if: inputs\.environment == 'prod'\r?\n/);
   assert.match(step, /check-languages\.mjs --release web\/src\/locale artifacts\/web/);
 });
+
+test('deploys and checks the agents only when they are on, after the website', () => {
+  const steps = read('deploy-environment.yml').split(/^      - /m);
+  const names = steps.map((step) => step.match(/^name: (.+?)\r?$/m)?.[1]);
+  for (const name of ['Deploy agents', 'Smoke test agents']) {
+    assert.match(steps[names.indexOf(name)], /if: steps\.infrastructure\.outputs\.agentsName != ''\r?\n/);
+    assert.ok(names.indexOf(name) > names.indexOf('Smoke test'));
+  }
+});

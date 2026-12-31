@@ -133,5 +133,6 @@ resource tableAccess 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
 }
 
 output name string = app.name
+output planId string = plan.id
 output principalId string = app.identity.principalId
 output origin string = 'https://${app.properties.defaultHostName}'

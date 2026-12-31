@@ -41,6 +41,10 @@ jobs:
         with:
           name: api
           path: artifacts/api
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: agents
+          path: artifacts/agents
 
       # CI accepts machine translations. Visitors in prod read only what a fluent reader reviewed (ADR 6).
       - name: Check reviewed translations
@@ -117,5 +121,29 @@ jobs:
           fi
           if [ "$ENVIRONMENT" != prod ] && ! grep -qi noindex <<< "$robots"; then
             echo "::error::$ENVIRONMENT answers without 'X-Robots-Tag: noindex', so search engines could index it."
+            exit 1
+          fi
+
+      # Last, so a problem with the agents never stops the website. Skipped until agentsStage is on.
+      - name: Deploy agents
+        if: steps.infrastructure.outputs.agentsName != ''
+        uses: azure/webapps-deploy@02a81bead70021f5284939794bcec79c271ab383 # v3.0.8
+        with:
+          app-name: ${{ steps.infrastructure.outputs.agentsName }}
+          package: artifacts/agents
+
+      - name: Smoke test agents
+        if: steps.infrastructure.outputs.agentsName != ''
+        env:
+          AGENTS_ORIGIN: ${{ steps.infrastructure.outputs.agentsOrigin }}
+        run: |
+          headers=$(curl --fail --silent --show-error --retry 10 --retry-delay 10 --retry-all-errors --dump-header - --output /dev/null "$AGENTS_ORIGIN/health")
+          if ! grep -qi '^x-robots-tag:.*noindex' <<< "$headers"; then
+            echo "::error::The agents answer without 'X-Robots-Tag: noindex'."
+            exit 1
+          fi
+          # The app sends it only when it believes the proxy that says the visitor uses HTTPS.
+          if ! grep -qi '^strict-transport-security:' <<< "$headers"; then
+            echo "::error::The agents do not trust the App Service proxy, so all visitors share one limit. Check Agents__TrustedProxies."
             exit 1
           fi
