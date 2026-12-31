@@ -4,6 +4,7 @@ import {
   PackageTerms,
   publishedPackages,
   firstYearTotal,
+  paymentHalf,
 } from './package-catalog';
 
 describe('Package catalog', () => {
@@ -44,5 +45,11 @@ describe('Package catalog', () => {
 describe('firstYearTotal', () => {
   it('adds eleven months of support, since the first one comes with the package', () => {
     expect([690, 1090, 550].map(firstYearTotal)).toEqual([1779, 2179, 1639]);
+  });
+});
+
+describe('paymentHalf', () => {
+  it('splits every catalog price in two whole halves', () => {
+    expect(PACKAGE_CATALOG.map(({ price }) => paymentHalf(price ?? 0))).toEqual([345, 545, 275]);
   });
 });

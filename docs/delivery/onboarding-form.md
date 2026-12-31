@@ -9,8 +9,9 @@ Work starts when we accept the form as complete. Delivery takes 10 business days
 
 - Work starts when we accept the complete form.
 - Day 3: we send one reminder.
-- Day 30: the order is closed. The payment is not refunded.
+- Day 30: the order is closed. What you paid is not refunded.
 - Payments are not refundable.
+- Payment: half to start and half on delivery. The agent is activated when we receive the second half.
 
 ## 1. Your business
 

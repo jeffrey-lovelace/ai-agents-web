@@ -4,7 +4,9 @@ Send it in the customer's language (Spanish first). A filled form and the sample
 Delivery takes 7 business days from the day we accept the form as complete.
 
 If you do not answer: we send one reminder on day 3, and close the order on day 30. Payments are not
-refundable.
+refundable, and what you paid is not returned.
+
+Payment: half to start and half on delivery. The agent is activated when we receive the second half.
 
 ## 1. The document
 
@@ -25,8 +27,8 @@ refundable.
 
 ## 3. Where they arrive and where the data goes
 
-6. A Google Drive or OneDrive folder for the documents. Invite us at the address we give you.
-7. The target sheet, Google Sheets or Excel online, invited the same way, with its columns in order.
+6. A Google Drive or OneDrive folder for the documents. Invite our business account, {{BUSINESS_ACCOUNT}}.
+7. The target sheet, Google Sheets or Excel online, shared with the same account, with its columns in order.
 8. Who in your business checks the rows before using them.
 
 ## 4. AI provider account

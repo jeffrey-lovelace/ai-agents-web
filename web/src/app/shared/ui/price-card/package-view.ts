@@ -1,6 +1,7 @@
 import {
   FIRST_YEAR_PAID_MONTHS,
   firstYearTotal,
+  paymentHalf,
   MONTHLY_SUPPORT,
   PackageId,
   PackageTerms,
@@ -27,6 +28,8 @@ export interface PackageView {
   readonly summary: string;
   readonly price: string;
   readonly priceNote: string;
+  /** The two payments, or undefined while there is no price. */
+  readonly halves?: string;
   /** Never shown without the price: what is paid each month after the first. */
   readonly monthlyNote: string;
   readonly paysFor: string;
@@ -91,6 +94,10 @@ export function buildPackageView(
   longestDeliveryDays = terms.deliveryBusinessDays,
 ): PackageView {
   const { labels } = content;
+  const halves =
+    terms.price === null
+      ? undefined
+      : content.halves(formatPrice(paymentHalf(terms.price), locale));
   const delivery: PackageFact = {
     label: labels.delivery,
     values: [content.deliveryText(terms.deliveryBusinessDays)],
@@ -102,6 +109,7 @@ export function buildPackageView(
     summary: text.summary,
     price: terms.price === null ? content.unavailable : formatPrice(terms.price, locale),
     priceNote: content.oneTime,
+    halves,
     monthlyNote: content.monthlyExtra(formatPrice(MONTHLY_SUPPORT.priceMonthly, locale)),
     paysFor: content.paysFor,
     firstYear: terms.price === null ? undefined : firstYearOf(terms.price, text, content, locale),

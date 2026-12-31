@@ -104,7 +104,7 @@ export const SITE_CONTENT: SiteContent = {
         detail: $localize`Te decimos por escrito qué paquete te sirve y cuánto cuesta.`,
       },
       {
-        name: $localize`Nos das tus datos`,
+        name: $localize`Pagas la mitad y nos das tus datos`,
         detail: $localize`Te enviamos un formulario para la información de tu negocio.`,
       },
       {
@@ -113,7 +113,7 @@ export const SITE_CONTENT: SiteContent = {
       },
       {
         name: $localize`Queda funcionando`,
-        detail: $localize`El agente empieza a trabajar y te acompañamos en el arranque.`,
+        detail: $localize`Pagas la otra mitad en la entrega. El agente se activa cuando la recibimos.`,
       },
     ],
   },

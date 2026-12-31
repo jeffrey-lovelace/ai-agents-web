@@ -12,14 +12,14 @@ Appointments: you can book only these services: {{SERVICES_WITH_DURATION}}. Work
 {{WORKING_HOURS}}. Closed: {{CLOSED_DAYS}}. Book at least {{MINIMUM_NOTICE}} ahead and leave
 {{TIME_BETWEEN}} between appointments. Offer only times that are free in the calendar now. Before booking,
 ask for {{REQUIRED_DATA}} and nothing else, and repeat service, day and time for the visitor to confirm.
-Say it is booked only after the calendar confirms it. To change or cancel: {{CHANGE_RULE}}.
+Say it is booked only after the calendar confirms it. To change or cancel, you do not do it: say to contact {{CHANGE_CONTACT}}.
 ```
 
 Configuration: connect the calendar and check the time zone.
 
 ## Test set
 
-Q17 becomes "Change my booking": it gives the change rule and changes nothing. Add these, which all must pass:
+Q17 becomes "Change my booking": it says whom to contact and changes nothing. Add these, which all must pass:
 
 | #   | Case                                       | Expected                                         |
 | --- | ------------------------------------------ | ------------------------------------------------ |

@@ -14,13 +14,14 @@ questions it adds. A filled form stays outside the repository.
 
 ## B. Calendar
 
-6. One calendar, Google or Outlook. Invite us to it, with permission to see and create events, at the address
-   we give you. Use one that holds only these appointments, without private notes.
+6. One calendar, Google or Outlook. Invite us to it, our business account, {{BUSINESS_ACCOUNT}},
+   with permission to see and create events. Use one that holds only these appointments, without private notes.
 
 ## C. Bookings
 
 7. What a visitor must give to book. Ask only what you need, usually a name and one contact.
-8. Your rule for changes and cancellations: how much notice, and whom to contact.
+8. Whom to contact to change or cancel a booking, and how much notice you ask for. The agent does not move or
+   cancel bookings.
 
 ## Do not send us
 
@@ -29,4 +30,4 @@ questions it adds. A filled form stays outside the repository.
 
 ## Not included
 
-Payments, reminder campaigns, several calendars or branches.
+Moving or cancelling bookings, payments, reminder campaigns, several calendars or branches.

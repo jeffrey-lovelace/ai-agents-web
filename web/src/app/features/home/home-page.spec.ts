@@ -60,6 +60,20 @@ describe('HomePage', () => {
     });
   });
 
+  it('shows each half beside its price, and when the agent is activated', () => {
+    const page = render(ALL);
+    const rows = page.querySelectorAll('ul.packages > li');
+
+    ['USD 345', 'USD 545', 'USD 275'].forEach((half, index) => {
+      expect(rows[index].querySelector('.halves')?.textContent).toContain(
+        `${half} al empezar y ${half} en la entrega`,
+      );
+    });
+    expect(page.querySelector('#prices .terms')?.textContent).toContain(
+      'el agente se activa con la segunda',
+    );
+  });
+
   it('states no price where no package is published', () => {
     const page = render([{ id: 'enquiry', price: null, deliveryBusinessDays: 10 }]);
 

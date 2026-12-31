@@ -371,6 +371,11 @@
         <source>Cumple lo que hace falta.</source>
       </segment>
     </unit>
+    <unit id="25545042754314144">
+      <segment>
+        <source>El agente se activa cuando recibimos la segunda mitad.</source>
+      </segment>
+    </unit>
     <unit id="2557454442563794981">
       <segment>
         <source>Escribe tu nombre, entre 2 y 100 caracteres.</source>
@@ -444,11 +449,6 @@
     <unit id="2915654803801073608">
       <segment>
         <source>Conversación grabada de ejemplo, no en vivo</source>
-      </segment>
-    </unit>
-    <unit id="2935867616770020074">
-      <segment>
-        <source>el paquete: lo configuramos, lo conectamos, lo probamos contigo y funciona el primer mes. Los pagos no son reembolsables.</source>
       </segment>
     </unit>
     <unit id="2985315137893918810">
@@ -526,14 +526,9 @@
         <source>Por ejemplo, clínicas dentales, peluquerías o talleres.</source>
       </segment>
     </unit>
-    <unit id="3330063864478216978">
+    <unit id="5123237798236079252">
       <segment>
-        <source>El paquete, a nosotros. Por ese dinero:</source>
-      </segment>
-    </unit>
-    <unit id="2936879906449818432">
-      <segment>
-        <source>Paquetes desde USD <ph id="0" equiv="price" disp="LOWEST"/>, una sola vez, más USD <ph id="1" equiv="monthly" disp="MONTHLY_SUPPORT.priceMonthly"/> al mes desde el segundo. El consumo de IA y WhatsApp se paga aparte, a esas empresas. El detalle está en la página de precios.</source>
+        <source>Paquetes desde USD <ph id="0" equiv="price" disp="LOWEST"/>, en dos mitades (al empezar y en la entrega), más USD <ph id="1" equiv="monthly" disp="MONTHLY_SUPPORT.priceMonthly"/> al mes desde el segundo. El consumo de IA y WhatsApp se paga aparte, a esas empresas. El detalle está en la página de precios.</source>
       </segment>
     </unit>
     <unit id="2010610716511610407">
@@ -551,6 +546,11 @@
         <source>¿Cuántas horas a la semana les toma, entre todos?</source>
       </segment>
     </unit>
+    <unit id="3390990848533989230">
+      <segment>
+        <source>Pagas la mitad al empezar y la mitad en la entrega.</source>
+      </segment>
+    </unit>
     <unit id="3404808800624128842">
       <segment>
         <source>Hasta 500 documentos al mes</source>
@@ -559,6 +559,11 @@
     <unit id="7025663625125350969">
       <segment>
         <source>Buena para empezar: al menos una hora a la semana, casi siempre los mismos pasos y toda la información digital.</source>
+      </segment>
+    </unit>
+    <unit id="3423287811444439046">
+      <segment>
+        <source>en dos mitades</source>
       </segment>
     </unit>
     <unit id="3425687686977017880">
@@ -584,6 +589,11 @@
     <unit id="3488243300249783376">
       <segment>
         <source>Pedir este paquete</source>
+      </segment>
+    </unit>
+    <unit id="3493746371834767265">
+      <segment>
+        <source>Mover o cancelar citas: el agente dice a quién contactar</source>
       </segment>
     </unit>
     <unit id="1098465391925823921">
@@ -644,11 +654,6 @@
     <unit id="3790642628289835608">
       <segment>
         <source>Lo pruebas</source>
-      </segment>
-    </unit>
-    <unit id="4420852816451052231">
-      <segment>
-        <source>El agente empieza a trabajar y te acompañamos en el arranque.</source>
       </segment>
     </unit>
     <unit id="3937062669465434797">
@@ -756,9 +761,9 @@
         <source>Por ejemplo, peluquerías, tiendas o talleres.</source>
       </segment>
     </unit>
-    <unit id="7972236335042747578">
+    <unit id="4460033066776856413">
       <segment>
-        <source>una sola vez</source>
+        <source>Pagas la otra mitad en la entrega. El agente se activa cuando la recibimos.</source>
       </segment>
     </unit>
     <unit id="4536263140353672645">
@@ -854,6 +859,11 @@
     <unit id="4849910703281162651">
       <segment>
         <source>Te respondemos por correo en <ph id="0" equiv="answerTime" disp="ANSWER_TIME"/> como máximo.</source>
+      </segment>
+    </unit>
+    <unit id="4857372018703967490">
+      <segment>
+        <source>El paquete, a nosotros: la mitad al empezar y la mitad en la entrega. El agente se activa cuando recibimos la segunda mitad. Por ese dinero:</source>
       </segment>
     </unit>
     <unit id="4886216780624837740">
@@ -991,11 +1001,6 @@
         <source>Responde consultas, propone horarios libres, reserva y confirma la cita.</source>
       </segment>
     </unit>
-    <unit id="5361773260823066224">
-      <segment>
-        <source>el paquete, a nosotros.</source>
-      </segment>
-    </unit>
     <unit id="5409645383120898608">
       <segment>
         <source>Agenda de ejemplo.</source>
@@ -1031,9 +1036,19 @@
         <source>Uso de IA</source>
       </segment>
     </unit>
+    <unit id="5535001670709493294">
+      <segment>
+        <source>Pagas la mitad y nos das tus datos</source>
+      </segment>
+    </unit>
     <unit id="561868330749459643">
       <segment>
         <source>Escríbenos por el formulario. Te respondemos por escrito con el paquete que te sirve o con un «no hacemos esto». Solo vendemos estos tres paquetes.</source>
+      </segment>
+    </unit>
+    <unit id="5622113654644396761">
+      <segment>
+        <source>el paquete: pagas la mitad al empezar y la mitad en la entrega, y el agente se activa con la segunda. Incluye el primer mes. Los pagos no son reembolsables.</source>
       </segment>
     </unit>
     <unit id="4031595162629261520">
@@ -1084,6 +1099,11 @@
     <unit id="711444279687761550">
       <segment>
         <source>Se puede hacer, pero antes conviene resolver esto:</source>
+      </segment>
+    </unit>
+    <unit id="7119418282435923696">
+      <segment>
+        <source>el paquete, a nosotros: la mitad al empezar y la mitad en la entrega.</source>
       </segment>
     </unit>
     <unit id="7122676404001778673">
@@ -1596,19 +1616,14 @@
         <source>¿Cuál me sirve?</source>
       </segment>
     </unit>
-    <unit id="8156726529902226379">
-      <segment>
-        <source>Nos das tus datos</source>
-      </segment>
-    </unit>
     <unit id="8199180498988258108">
       <segment>
         <source>Información de tu negocio de hasta 20 páginas</source>
       </segment>
     </unit>
-    <unit id="6526060311825748532">
+    <unit id="3972294344382203520">
       <segment>
-        <source>Si no recibimos el formulario en <ph id="0" equiv="days" disp="ONBOARDING_FORM_DAYS"/> días, cerramos el pedido. El pago no se devuelve.</source>
+        <source>Si no recibimos el formulario en <ph id="0" equiv="days" disp="ONBOARDING_FORM_DAYS"/> días, cerramos el pedido. Lo pagado no se devuelve.</source>
       </segment>
     </unit>
     <unit id="8238290768499092076">
@@ -1641,9 +1656,9 @@
         <source>A las 10 de la noche alguien pregunta cuánto cuesta un servicio y si atiendes el sábado. El agente responde al momento con tus datos.</source>
       </segment>
     </unit>
-    <unit id="3839473763180668942">
+    <unit id="3337752007895422332">
       <segment>
-        <source>Paquetes desde <ph id="0" equiv="price" disp="price"/>, una sola vez, más <ph id="1" equiv="monthly" disp="monthly"/> al mes para que siga funcionando. El primer mes está incluido.</source>
+        <source>Paquetes desde <ph id="0" equiv="price" disp="price"/>, en dos mitades, más <ph id="1" equiv="monthly" disp="monthly"/> al mes para que siga funcionando. El primer mes está incluido.</source>
       </segment>
     </unit>
     <unit id="8416814062025781671">
@@ -1776,9 +1791,9 @@
         <source>Después tienes <ph id="0" equiv="days" disp="DEFECT_REPORT_DAYS"/> días para avisarnos de defectos.</source>
       </segment>
     </unit>
-    <unit id="8954792707480990555">
+    <unit id="6804911502747103303">
       <segment>
-        <source>Nosotros. El paquete se paga una sola vez. El soporte mensual es un plan aparte: el primer mes viene incluido en cada paquete y puedes cancelarlo cuando quieras. No incluimos ni revendemos los otros dos costos.</source>
+        <source>Nosotros. El paquete se paga en dos mitades: al empezar y en la entrega. El soporte mensual es un plan aparte: el primer mes viene incluido en cada paquete y puedes cancelarlo cuando quieras. No incluimos ni revendemos los otros dos costos.</source>
       </segment>
     </unit>
     <unit id="8980597983558299873">
@@ -1859,6 +1874,11 @@
     <unit id="938363747573025599">
       <segment>
         <source>Llegaste a los <ph id="0" equiv="max" disp="max"/> mensajes de esta conversación. Puedes empezar otra.</source>
+      </segment>
+    </unit>
+    <unit id="972526052721905419">
+      <segment>
+        <source><ph id="0" equiv="half" disp="half"/> al empezar y <ph id="1" equiv="half" disp="half"/> en la entrega</source>
       </segment>
     </unit>
     <unit id="995240187455727268">

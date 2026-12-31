@@ -9,7 +9,7 @@ export const HOME_CONTENT = {
     demoLink: $localize`Probar el agente`,
     pricesLink: $localize`Ver precios`,
     lowestPrice: (price: string, monthly: string) =>
-      $localize`Paquetes desde ${price}:price:, una sola vez, más ${monthly}:monthly: al mes para que siga funcionando. El primer mes está incluido.`,
+      $localize`Paquetes desde ${price}:price:, en dos mitades, más ${monthly}:monthly: al mes para que siga funcionando. El primer mes está incluido.`,
     examples: $localize`Ejemplos`,
     answerNote: $localize`Te respondemos por correo en ${ANSWER_TIME}:answerTime: como máximo.`,
   },
@@ -59,7 +59,7 @@ export const HOME_CONTENT = {
     terms: [
       {
         when: $localize`Una vez:`,
-        what: $localize`el paquete: lo configuramos, lo conectamos, lo probamos contigo y funciona el primer mes. Los pagos no son reembolsables.`,
+        what: $localize`el paquete: pagas la mitad al empezar y la mitad en la entrega, y el agente se activa con la segunda. Incluye el primer mes. Los pagos no son reembolsables.`,
       },
       {
         when: $localize`Cada mes, desde el segundo:`,

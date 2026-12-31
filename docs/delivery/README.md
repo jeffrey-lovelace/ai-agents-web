@@ -31,8 +31,9 @@ it. Keep each customer's folder outside the repository, named by order number on
   package if one fits; never quote a custom price.
 - Two rounds of changes within the scope, then 7 days to report defects. With no report, the delivery is accepted.
 - The customer pays the AI provider, and Meta for WhatsApp, directly. Accounts are in their name. We never hold their card.
+- A package is paid half to start and half on delivery. Activate the agent only with the second half.
 - The customer has 30 days to send the form. One reminder at day 3. At day 30 with no answer the order is
-  closed and the payment is not refunded (`ONBOARDING_FORM_DAYS`).
+  closed and what was paid is not refunded (`ONBOARDING_FORM_DAYS`).
 - Stop and tell the owner when a step passes twice its time box: the price assumes those hours. The first
   delivery (planned 18 h, not 10) is exempt, but its hours are logged.
 
