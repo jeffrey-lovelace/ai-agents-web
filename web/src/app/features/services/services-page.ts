@@ -57,6 +57,9 @@ import { publishedViews } from '../../shared/ui/price-card/package-view';
                   <p>
                     <strong class="display">{{ view.price }}</strong> {{ view.priceNote }}
                   </p>
+                  @if (view.halves) {
+                    <p>{{ view.halves }}.</p>
+                  }
                   <p>{{ view.monthlyNote }}. {{ nonRefundable }}.</p>
                   <p>{{ view.paysFor }}</p>
                   <a
