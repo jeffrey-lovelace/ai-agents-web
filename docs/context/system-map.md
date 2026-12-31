@@ -31,7 +31,7 @@ The browser calls the API on another origin: the site CSP (`connect-src`) and th
 - Home ([ADR 11](../adr/0011-three-and-lenis-on-the-home-page.md)): `[data-scene]` sections over a canvas drawn by
   the lazy chunk in `features/home/scene/`; `HomeStage` leaves a static page where it cannot run.
 - Three languages, one build ([ADR 6](../adr/0006-three-languages.md)): Spanish at `/`, English at `/en`,
-  Portuguese at `/pt`. Six pages each, with the addresses of `site-addresses.ts`, plus `/no-encontrada`, the one
+  Portuguese at `/pt`. Six pages each (`site-addresses.ts`), plus `/no-encontrada`, the one
   404 page, in the three languages. `npm run build` runs `finish-build.mjs`: it removes the copied config files
   under `/en` and `/pt`, writes `sitemap.xml` and preloads the main font in every page.
 - `/language.js` sends a first visit to `/` to `/en` or `/pt` by the picker choice in `localStorage`, else the
@@ -42,13 +42,14 @@ The browser calls the API on another origin: the site CSP (`connect-src`) and th
   is `/en`, not `/en/`.
 - `/que-automatizar` judges a task with fixed rules in the browser, and leaves a message for the contact form in
   `ContactDraftStore`, in memory only.
-- One build serves every environment. `configure-deployment.mjs` writes the API origin in
-  `app-config.json` and in the CSP, and the site origin in pages, sitemap and `robots.txt`, at deploy time.
+- One build for every environment. `configure-deployment.mjs` writes the API origin in
+  `app-config.json` and the CSP, and the site origin in pages, sitemap and `robots.txt`.
+  Only `prod` drops `noindex`. JSON-LD: `core/seo/`.
 - `core/funnel/` counts views and steps. Report: `scripts/funnel-report.mjs`.
 - `/contacto` is the only support channel, always in writing. `ANSWER_TIME` in the content is the answer time the site
   promises. `written-only.spec.ts` fails if a page or a translation offers a call.
 - Prices live in one file, `web/src/app/core/pricing/package-catalog.ts`: USD price, delivery days, change rounds,
-  support price. It has no text or framework code, so the checkout (#16) and the API can read it. The texts of
+  support price. No text or framework code: the checkout (#16) and the API can read it. The texts of
   each package are in `content/packages-content.ts`. A package with `price: null` shows only in development:
   `publishedPackages` drops it when the token `PRODUCTION_BUILD` (`!isDevMode()`) is true. "Pedir este paquete" leaves a message in `ContactDraftStore`.
 
@@ -86,8 +87,8 @@ The browser calls the API on another origin: the site CSP (`connect-src`) and th
   merge commit: it runs CI, then prod after approval ([ADR 7](../adr/0007-develop-and-releases.md)).
 - Deployments are skipped until the variable `AZURE_DEPLOY_ENABLED` is `true`.
 - Previews cannot send the form, because the API does not allow their origin.
-- `docs/delivery/` holds the base to deliver the enquiry agent: onboarding form, instructions template, 30-question test set, handover checklist, with time boxes. Hours of each delivery go to the log in `docs/business/pricing-study.md`. No customer data goes there.
+- `docs/delivery/` holds what delivering each package needs: forms, instructions, tests, handover, time boxes, open decisions. Hours of each delivery go to the log in `docs/business/pricing-study.md`. No customer data goes there.
 
 ## Not built yet
 
-Payments, custom domain and monitoring.
+Payments, custom domain, monitoring.

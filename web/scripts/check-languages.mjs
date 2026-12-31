@@ -1,6 +1,7 @@
 // Fails when a text is not translated: a missing, empty or unreviewed target in a translation file, which
 // the build accepts, or a Spanish text in a prerendered page of another language. It also fails on a link to
-// a home with a trailing slash, which Static Web Apps redirects. See docs/adr/0006.
+// a home with a trailing slash, which Static Web Apps redirects, and on two pages of a language with the same
+// title or description, which search results could not tell apart. See docs/adr/0006.
 // Usage: node check-languages.mjs [--release] [locale folder] [site folder]
 // --release, run before a production deployment, also requires every translation to be reviewed.
 import { readdir, readFile } from 'node:fs/promises';
@@ -116,6 +117,22 @@ export function findTrailingSlashHomeLinks(html) {
   return [...html.matchAll(/<a\b[^>]*\shref="(\/(?:en|pt)\/)"/gi)].map(([, href]) => href);
 }
 
+/** Titles and descriptions that more than one page of the same site has. */
+export function findRepeatedMetadata(pages) {
+  const patterns = {
+    title: /<title>([^<]*)<\/title>/,
+    description: /<meta name="description" content="([^"]*)"/,
+  };
+  return Object.entries(patterns).flatMap(([name, pattern]) => {
+    const files = Map.groupBy(pages, ({ html }) => pattern.exec(html)?.[1] ?? '');
+    return [...files]
+      .filter(([, same]) => same.length > 1)
+      .map(
+        ([value, same]) => `${same.map(({ file }) => file).join(', ')}: same ${name} "${value}"`,
+      );
+  });
+}
+
 async function readPages(folder) {
   const files = (await readdir(folder, { recursive: true })).filter((file) =>
     file.endsWith('index.html'),
@@ -136,6 +153,7 @@ export async function checkLanguages(localeFolder, siteFolder, { release = false
     );
 
     const pages = await readPages(join(siteFolder, language));
+    problems.push(...findRepeatedMetadata(pages).map((p) => `${language}: ${p}`));
     if (pages.length === 0) {
       problems.push(`${language}: no prerendered pages in ${siteFolder}. Build the site first.`);
     }
@@ -150,6 +168,10 @@ export async function checkLanguages(localeFolder, siteFolder, { release = false
       }
     }
   }
+  const spanish = (await readPages(siteFolder)).filter(
+    ({ file }) => !TRANSLATED_LANGUAGES.includes(file.split('/')[0]),
+  );
+  problems.push(...findRepeatedMetadata(spanish).map((p) => `es: ${p}`));
   return problems;
 }
 

@@ -1,5 +1,6 @@
 // Points an already built site at one environment, so the same build goes to dev and prod.
-// Usage: node configure-deployment.mjs <site folder> <API origin> <site origin>
+// Usage: node configure-deployment.mjs <site folder> <API origin> <site origin> <environment>
+// The build asks search engines not to index it. Only the prod environment takes that header away.
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { ORIGIN_PLACEHOLDER } from '../src/app/core/i18n/site-addresses.ts';
@@ -23,7 +24,13 @@ async function replaceIn(path, placeholder, value, { required = true } = {}) {
   await writeFile(path, replaced);
 }
 
-export async function configureDeployment(siteFolder, apiUrl, siteUrl) {
+async function allowIndexing(path) {
+  const config = JSON.parse(await readFile(path, 'utf8'));
+  delete config.globalHeaders['X-Robots-Tag'];
+  await writeFile(path, `${JSON.stringify(config, null, 2)}\n`);
+}
+
+export async function configureDeployment(siteFolder, apiUrl, siteUrl, environment) {
   const apiOrigin = httpsOrigin(apiUrl, 'API');
   const siteOrigin = httpsOrigin(siteUrl, 'site');
 
@@ -31,7 +38,11 @@ export async function configureDeployment(siteFolder, apiUrl, siteUrl) {
     join(siteFolder, 'app-config.json'),
     `${JSON.stringify({ apiBaseUrl: apiOrigin }, null, 2)}\n`,
   );
-  await replaceIn(join(siteFolder, 'staticwebapp.config.json'), API_PLACEHOLDER, apiOrigin);
+  const hostConfig = join(siteFolder, 'staticwebapp.config.json');
+  await replaceIn(hostConfig, API_PLACEHOLDER, apiOrigin);
+  if (environment === 'prod') {
+    await allowIndexing(hostConfig);
+  }
 
   // Canonical links, hreflang and the sitemap need absolute addresses, which only the deployment knows.
   // Some pages have none, such as the not-found one.
@@ -47,9 +58,11 @@ export async function configureDeployment(siteFolder, apiUrl, siteUrl) {
 }
 
 if (import.meta.main) {
-  const [siteFolder, apiUrl, siteUrl] = process.argv.slice(2);
-  if (!siteFolder || !apiUrl || !siteUrl) {
-    throw new Error('Usage: configure-deployment.mjs <site folder> <API origin> <site origin>');
+  const [siteFolder, apiUrl, siteUrl, environment] = process.argv.slice(2);
+  if (!siteFolder || !apiUrl || !siteUrl || !environment) {
+    throw new Error(
+      'Usage: configure-deployment.mjs <site folder> <API origin> <site origin> <environment>',
+    );
   }
-  await configureDeployment(siteFolder, apiUrl, siteUrl);
+  await configureDeployment(siteFolder, apiUrl, siteUrl, environment);
 }

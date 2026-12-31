@@ -49,6 +49,23 @@ describe('Site pages', () => {
     );
   });
 
+  it('gives every page a title and a description of its own', () => {
+    for (const field of ['title', 'description'] as const) {
+      const values = PAGE_KEYS.map((page) => pages[page][field]);
+      expect(new Set(values).size).toBe(values.length);
+    }
+  });
+
+  it('keeps only the not-found page out of search results', async () => {
+    const robots = () => TestBed.inject(Meta).getTag('name="robots"')?.content;
+    const harness = await RouterTestingHarness.create('/unknown-address');
+    expect(robots()).toBe('noindex');
+
+    await harness.navigateByUrl('/servicios');
+
+    expect(robots()).toBeUndefined();
+  });
+
   it.each(PAGE_KEYS)('links the %s page to itself and to its translations', async (page) => {
     await RouterTestingHarness.create(addressOf(page, 'es'));
 

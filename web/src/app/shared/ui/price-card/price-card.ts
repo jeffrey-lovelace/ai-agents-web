@@ -38,6 +38,9 @@ import { PackageView } from './package-view';
       <span class="visually-hidden">{{ priceLabel() }}: </span>
       <span class="price display">{{ view().price }}</span>
       <span class="note">{{ view().priceNote }}</span>
+      @if (view().halves) {
+        <span class="halves">{{ view().halves }}</span>
+      }
       <span class="monthly">{{ view().monthlyNote }}</span>
       <span class="pays-for">{{ view().paysFor }}</span>
       @if (view().firstYear; as year) {
@@ -107,6 +110,7 @@ import { PackageView } from './package-view';
       border-top: 3px solid var(--color-ink);
     }
 
+    .halves,
     .monthly,
     .pays-for,
     .year {

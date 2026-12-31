@@ -4,7 +4,7 @@ The business fits agents to each company, so the identity comes from measuring: 
 on a technical drawing, with an agent fitted exactly between its two ends. The symbol is that line inside a pine
 tile, so it reads at 16px and works as an avatar and favicon.
 
-The name "Agentes a medida" is provisional. The symbol does not depend on it.
+The name is MyAgentHere: one word, never translated, spaced or hyphenated, in every language.
 
 ## Logo
 
@@ -12,22 +12,37 @@ The name "Agentes a medida" is provisional. The symbol does not depend on it.
 | ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------- |
 | <img src="../../web/public/brand/logo.svg" width="220" alt="Logo"> `logo.svg`                                | Default, on light backgrounds                  |
 | `logo-reversed.svg`                                                                                          | On pine green or dark backgrounds (light tile) |
+| `logo-mono.svg`                                                                                              | One-color printing                             |
 | <img src="../../web/public/brand/logo-mark.svg" width="48" alt="Symbol"> `logo-mark.svg`                     | Symbol alone, when the name is already visible |
 | `logo-mark-reversed.svg`                                                                                     | Symbol alone, on dark backgrounds              |
-| <img src="../../web/public/brand/logo-mark-mono.svg" width="48" alt="One-color symbol"> `logo-mark-mono.svg` | One-color printing                             |
+| <img src="../../web/public/brand/logo-mark-mono.svg" width="48" alt="One-color symbol"> `logo-mark-mono.svg` | One-color printing, symbol alone               |
 | <img src="../../web/public/favicon.svg" width="32" alt="Favicon"> `favicon.svg`                              | Browser tab and profile pictures               |
 
 The files are in `web/public/brand/`, except `favicon.svg`, which is in `web/public/`.
 
-- Chosen from three options in `docs/brand/logo-options/` (`preview.png` shows them side by side). The tile
-  with the dimension line won because it stays legible at 16px and needs no extra background. Do not bring
-  back the other two without a reason.
+### Wordmark
+
+The three words are told apart by weight and color, without spaces, so the name still reads in one color.
+
+| Part    | Archivo, width 112% | On white and yellow | On pine  | One color |
+| ------- | ------------------- | ------------------- | -------- | --------- |
+| `My`    | weight 430          | ink                 | white    | ink       |
+| `Agent` | weight 780          | pine 700            | tape 400 | ink       |
+| `Here`  | weight 430          | ink                 | white    | ink       |
+
+- The letters are outlines (30 units on a 48 unit symbol, tracking -0.005em), so the files need no font.
+  Change them in the logo files and in the social card template together.
 - Clear space around the logo: a quarter of its height.
-- Minimum height: 24px for the logo and 16px for the symbol.
-- Do not stretch it, rotate it, change its colors, add effects or place it on a busy photo.
-- The letters are outlines of Archivo (weight 680, width 112%), so the files need no font. To change the name,
-  set it in Archivo with those values, convert it to outlines in both logo files, and update `brandName` in
-  `web/src/app/content/site-content.ts` and the title in `web/src/index.html`.
+- Minimum height: 24px for the logo (139px wide) and 16px for the symbol. Where the logo does not fit, as in
+  the header under 360px, use the symbol alone.
+- In running text, write MyAgentHere with the three capitals and no other styling.
+
+Do not:
+
+- split the name, translate it or write it in all capitals or all lowercase;
+- give the three words one weight, or tell them apart by color alone;
+- put yellow letters on a light background;
+- redraw the symbol, stretch or rotate the logo, add effects or place it on a busy photo.
 
 ## Color
 
@@ -187,7 +202,7 @@ Plain Spanish, with "tú", as one business owner talks to another. Write it in S
 in the same change: plain English with an informal "you", and Brazilian Portuguese with "você". The brand name
 is not translated. Say what the agent does before how it works.
 A shop owner who never used AI must follow it. Do not sell with "automatización", "procesos",
-"integraciones", "canal", "traspaso", "alcance" or "a medida" (the brand name aside), and offer nothing that no
+"integraciones", "canal", "traspaso", "alcance" or "a medida", and offer nothing that no
 package covers.
 Buttons name the action: "Enviar mensaje". Errors say what happened and what to do. No invented figures,
 customers or guarantees.

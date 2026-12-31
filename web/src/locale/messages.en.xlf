@@ -90,6 +90,12 @@
         <target>No, it is on paper</target>
       </segment>
     </unit>
+    <unit id="1246333073036536358">
+      <segment state="translated">
+        <source>A nosotros, en dos mitades: al empezar y en la entrega, cuando ya lo probaste. El agente se activa cuando recibimos la segunda mitad. Por ese dinero:</source>
+        <target>To us, in two halves: to start and on delivery, once you have tested it. The agent is activated when we receive the second half. For that money:</target>
+      </segment>
+    </unit>
     <unit id="3298982440062214187">
       <segment state="translated">
         <source>USD <ph id="0" equiv="price" disp="MONTHLY_SUPPORT.priceMonthly"/> para que siga encendido. Sin ese pago el agente se apaga; te avisamos <ph id="1" equiv="days" disp="MONTHLY_SUPPORT.stopNoticeDays"/> días antes.</source>
@@ -390,6 +396,12 @@
         <target>An agent is an AI program that does a task for you. You pick one of the three, we set it up with your business information and it stays running.</target>
       </segment>
     </unit>
+    <unit id="2308009804974720811">
+      <segment state="translated">
+        <source>la mitad al empezar y la mitad en la entrega, cuando ya lo probaste. Con la segunda se activa el agente y empieza el mes incluido. Los pagos no son reembolsables.</source>
+        <target>half to start and half on delivery, once you have tested it. With the second half the agent is activated and the included month starts. Payments are non-refundable.</target>
+      </segment>
+    </unit>
     <unit id="2330141591340916467">
       <segment state="translated">
         <source>Hoy les toma al año</source>
@@ -498,16 +510,22 @@
         <target>Answers frequent questions with your business information.</target>
       </segment>
     </unit>
-    <unit id="2792266441209038088">
+    <unit id="2783381623033621968">
       <segment state="translated">
-        <source>Tres agentes de IA para negocios pequeños: responder consultas, agendar citas o pasar facturas a una planilla. Qué hace cada uno, qué no hace y cuánto cuesta.</source>
-        <target>Three AI agents for small businesses: answering questions, booking appointments or putting invoices in a spreadsheet. What each one does, what it does not do and what it costs.</target>
+        <source>Cuando lo aceptas pagas la otra mitad. El agente se activa y empieza el mes incluido.</source>
+        <target>When you accept it, you pay the other half. The agent is activated and the included month starts.</target>
       </segment>
     </unit>
     <unit id="2842130197275916050">
       <segment state="translated">
         <source>Nuestro trabajo: el soporte mensual</source>
         <target>Our work: the monthly support</target>
+      </segment>
+    </unit>
+    <unit id="2843823068091075031">
+      <segment state="translated">
+        <source>Antes de activarlo lo pruebas. Tienes <ph id="0" equiv="days" disp="DEFECT_REPORT_DAYS"/> días para avisarnos de defectos.</source>
+        <target>You test it before it is activated. You have <ph id="0" equiv="days" disp="DEFECT_REPORT_DAYS"/> days to tell us about defects.</target>
       </segment>
     </unit>
     <unit id="286352646275183797">
@@ -522,6 +540,12 @@
         <target>Resume motion</target>
       </segment>
     </unit>
+    <unit id="2881774564935139075">
+      <segment state="translated">
+        <source>Demo en vivo: agente de IA que agenda citas</source>
+        <target>Live demo: AI agent that books appointments</target>
+      </segment>
+    </unit>
     <unit id="2907866240987983421">
       <segment state="translated">
         <source>Empresa <pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;field__optional&quot;&gt;" dispEnd="&lt;/span&gt;">(opcional)</pc></source>
@@ -532,12 +556,6 @@
       <segment state="translated">
         <source>Conversación grabada de ejemplo, no en vivo</source>
         <target>Recorded example conversation, not live</target>
-      </segment>
-    </unit>
-    <unit id="2935867616770020074">
-      <segment state="translated">
-        <source>el paquete: lo configuramos, lo conectamos, lo probamos contigo y funciona el primer mes. Los pagos no son reembolsables.</source>
-        <target>the package: we set it up, connect it, test it with you and it runs the first month. Payments are non-refundable.</target>
       </segment>
     </unit>
     <unit id="2985315137893918810">
@@ -600,6 +618,12 @@
         <target>Send message</target>
       </segment>
     </unit>
+    <unit id="3152696749085003545">
+      <segment state="translated">
+        <source>Pagas la primera mitad al confirmar tu pedido.</source>
+        <target>You pay the first half when you confirm your order.</target>
+      </segment>
+    </unit>
     <unit id="3185196589271200782">
       <segment state="translated">
         <source>Necesita preparación: todos los demás casos.</source>
@@ -630,16 +654,10 @@
         <target>For example, dental clinics, hair salons or workshops.</target>
       </segment>
     </unit>
-    <unit id="3330063864478216978">
+    <unit id="5123237798236079252">
       <segment state="translated">
-        <source>El paquete, a nosotros. Por ese dinero:</source>
-        <target>The package, paid to us. For that money:</target>
-      </segment>
-    </unit>
-    <unit id="2936879906449818432">
-      <segment state="translated">
-        <source>Paquetes desde USD <ph id="0" equiv="price" disp="LOWEST"/>, una sola vez, más USD <ph id="1" equiv="monthly" disp="MONTHLY_SUPPORT.priceMonthly"/> al mes desde el segundo. El consumo de IA y WhatsApp se paga aparte, a esas empresas. El detalle está en la página de precios.</source>
-        <target>Packages from USD <ph id="0" equiv="price" disp="LOWEST"/> once, plus USD <ph id="1" equiv="monthly" disp="MONTHLY_SUPPORT.priceMonthly"/> a month from the second. AI and WhatsApp usage is paid separately, to those companies. The details are on the pricing page.</target>
+        <source>Paquetes desde USD <ph id="0" equiv="price" disp="LOWEST"/>, en dos mitades (al empezar y en la entrega), más USD <ph id="1" equiv="monthly" disp="MONTHLY_SUPPORT.priceMonthly"/> al mes desde el segundo. El consumo de IA y WhatsApp se paga aparte, a esas empresas. El detalle está en la página de precios.</source>
+        <target>Packages from USD <ph id="0" equiv="price" disp="LOWEST"/>, in two halves (at the start and on delivery), plus USD <ph id="1" equiv="monthly" disp="MONTHLY_SUPPORT.priceMonthly"/> a month from the second month. AI and WhatsApp usage is paid separately, to those companies. The pricing page has the detail.</target>
       </segment>
     </unit>
     <unit id="2010610716511610407">
@@ -672,6 +690,12 @@
         <target>Good to start with: at least one hour a week, almost always the same steps and all the information digital.</target>
       </segment>
     </unit>
+    <unit id="3423287811444439046">
+      <segment state="translated">
+        <source>en dos mitades</source>
+        <target>in two halves</target>
+      </segment>
+    </unit>
     <unit id="3425687686977017880">
       <segment state="translated">
         <source>Prueba el agente de citas</source>
@@ -702,6 +726,12 @@
         <target>Order this package</target>
       </segment>
     </unit>
+    <unit id="3493746371834767265">
+      <segment state="translated">
+        <source>Mover o cancelar citas: el agente dice a quién contactar</source>
+        <target>Moving or cancelling appointments: the agent says whom to contact</target>
+      </segment>
+    </unit>
     <unit id="1098465391925823921">
       <segment state="translated">
         <source>Habla con la recepción de «Sonrisa Clara», una clínica dental inventada. Pregunta por precios u horarios y pide una cita: la agenda de ejemplo cambia cuando el agente la confirma.</source>
@@ -724,6 +754,12 @@
       <segment state="translated">
         <source>Elige una tarea</source>
         <target>Choose a task</target>
+      </segment>
+    </unit>
+    <unit id="3553099255683243553">
+      <segment state="translated">
+        <source>Te lo damos en modo de prueba, sin tus clientes. Tienes <ph id="0" equiv="rounds" disp="CHANGE_ROUNDS"/> rondas de cambios.</source>
+        <target>We give it to you in test mode, without your customers. You have <ph id="0" equiv="rounds" disp="CHANGE_ROUNDS"/> rounds of changes.</target>
       </segment>
     </unit>
     <unit id="3566905977368174950">
@@ -774,12 +810,6 @@
         <target>You try it</target>
       </segment>
     </unit>
-    <unit id="4420852816451052231">
-      <segment state="translated">
-        <source>El agente empieza a trabajar y te acompañamos en el arranque.</source>
-        <target>The agent starts working and we stay with you while it gets going.</target>
-      </segment>
-    </unit>
     <unit id="3937062669465434797">
       <segment state="translated">
         <source>Empezar otra conversación</source>
@@ -828,10 +858,10 @@
         <target>Skip to content</target>
       </segment>
     </unit>
-    <unit id="6726461956050237319">
+    <unit id="4165293629169795644">
       <segment state="translated">
-        <source>Cuéntanos de tu negocio y te decimos si alguno de los tres agentes te sirve. También para pedir ayuda con tu agente o tu factura.</source>
-        <target>Tell us about your business and we will tell you whether any of the three agents is right for you. Also to ask for help with your agent or your invoice.</target>
+        <source>El paquete:</source>
+        <target>The package:</target>
       </segment>
     </unit>
     <unit id="4180463510171286580">
@@ -882,6 +912,12 @@
         <target>See the details</target>
       </segment>
     </unit>
+    <unit id="4385751986692549341">
+      <segment state="translated">
+        <source>El paquete</source>
+        <target>The package</target>
+      </segment>
+    </unit>
     <unit id="4401057011206112121">
       <segment state="translated">
         <source>Correo electrónico</source>
@@ -906,10 +942,10 @@
         <target>For example, hair salons, shops or workshops.</target>
       </segment>
     </unit>
-    <unit id="7972236335042747578">
+    <unit id="445406537193944216">
       <segment state="translated">
-        <source>una sola vez</source>
-        <target>once</target>
+        <source>Para negocios pequeños: un agente de IA que responde tu WhatsApp, agenda citas o pasa facturas a una planilla. Desde USD <ph id="0" equiv="price" disp="LOWEST_PRICE"/>, más USD <ph id="1" equiv="monthly" disp="SUPPORT_PRICE"/> al mes desde el segundo.</source>
+        <target>For small businesses: an AI agent that answers your WhatsApp, books appointments or puts invoices in a spreadsheet. From USD <ph id="0" equiv="price" disp="LOWEST_PRICE"/>, plus USD <ph id="1" equiv="monthly" disp="SUPPORT_PRICE"/> a month from the second.</target>
       </segment>
     </unit>
     <unit id="4536263140353672645">
@@ -934,12 +970,6 @@
       <segment state="translated">
         <source>Conectarse con tu programa de ventas</source>
         <target>Connecting to your sales software</target>
-      </segment>
-    </unit>
-    <unit id="457615201694483244">
-      <segment state="translated">
-        <source>Qué paquete me sirve</source>
-        <target>Which package fits me</target>
       </segment>
     </unit>
     <unit id="4595641134826189058">
@@ -1050,12 +1080,6 @@
         <target>This is the «Appointment agent»: it answers on WhatsApp or in your website chat, with your business information and calendar.</target>
       </segment>
     </unit>
-    <unit id="494312365407348269">
-      <segment state="translated">
-        <source>Una vez</source>
-        <target>Once</target>
-      </segment>
-    </unit>
     <unit id="4952576858080403784">
       <segment state="translated">
         <source>Buena tarea para empezar</source>
@@ -1122,10 +1146,10 @@
         <target>Some details are not valid. Check the fields and send again.</target>
       </segment>
     </unit>
-    <unit id="3828829706611034513">
+    <unit id="1804613940305033042">
       <segment state="translated">
-        <source>Logo de Agentes a medida y el título «Agentes de IA para negocios pequeños», en blanco sobre un fondo verde oscuro con una línea de medida y un círculo amarillo.</source>
-        <target>Agentes a medida logo and the title “AI agents for small businesses”, in white on a dark green background with a measuring line and a yellow circle.</target>
+        <source>Logo de MyAgentHere y el título «Agentes de IA para negocios pequeños», en blanco sobre un fondo verde oscuro con una línea de medida y un círculo amarillo.</source>
+        <target>MyAgentHere logo and the title “AI agents for small businesses”, in white on a dark green background with a measuring line and a yellow circle.</target>
       </segment>
     </unit>
     <unit id="3844402442989015168">
@@ -1188,12 +1212,6 @@
         <target>Answers enquiries, proposes free times, books and confirms the appointment.</target>
       </segment>
     </unit>
-    <unit id="5361773260823066224">
-      <segment state="translated">
-        <source>el paquete, a nosotros.</source>
-        <target>the package, paid to us.</target>
-      </segment>
-    </unit>
     <unit id="5409645383120898608">
       <segment state="translated">
         <source>Agenda de ejemplo.</source>
@@ -1236,6 +1254,18 @@
         <target>AI usage</target>
       </segment>
     </unit>
+    <unit id="5535001670709493294">
+      <segment state="translated">
+        <source>Pagas la mitad y nos das tus datos</source>
+        <target>You pay half and give us your details</target>
+      </segment>
+    </unit>
+    <unit id="5565830969778728775">
+      <segment state="translated">
+        <source>Un agente responde consultas por WhatsApp o en tu web, otro agenda citas en Google Calendar u Outlook y otro pasa facturas a una planilla. Qué no hace cada uno.</source>
+        <target>One agent answers enquiries on WhatsApp or your website, one books appointments in Google Calendar or Outlook, and one puts invoices in a spreadsheet. With limits.</target>
+      </segment>
+    </unit>
     <unit id="561868330749459643">
       <segment state="translated">
         <source>Escríbenos por el formulario. Te respondemos por escrito con el paquete que te sirve o con un «no hacemos esto». Solo vendemos estos tres paquetes.</source>
@@ -1258,6 +1288,12 @@
       <segment state="translated">
         <source>Motivo</source>
         <target>Reason</target>
+      </segment>
+    </unit>
+    <unit id="5725878810646249512">
+      <segment state="translated">
+        <source>Pagas la segunda mitad en la entrega: cuando aceptas la prueba o pasan <ph id="0" equiv="days" disp="DEFECT_REPORT_DAYS"/> días sin que nos avises de defectos.</source>
+        <target>You pay the second half on delivery: when you accept the test, or when <ph id="0" equiv="days" disp="DEFECT_REPORT_DAYS"/> days pass without you telling us about defects.</target>
       </segment>
     </unit>
     <unit id="5730028695888053443">
@@ -1344,6 +1380,12 @@
         <target>We count visits and steps anonymously, without cookies.</target>
       </segment>
     </unit>
+    <unit id="613268614917535356">
+      <segment state="translated">
+        <source>Qué tarea de tu negocio puede hacer un agente de IA</source>
+        <target>Which task in your business an AI agent can do</target>
+      </segment>
+    </unit>
     <unit id="6134194070311227932">
       <segment state="translated">
         <source>Te respondemos</source>
@@ -1410,6 +1452,12 @@
         <target>We tell you in writing which package fits you and what it costs.</target>
       </segment>
     </unit>
+    <unit id="6260377721660599472">
+      <segment state="translated">
+        <source>Agentes de IA para WhatsApp, citas y facturas</source>
+        <target>AI agents for WhatsApp, appointments and invoices</target>
+      </segment>
+    </unit>
     <unit id="6287322947047814341">
       <segment state="translated">
         <source>Nuestro trabajo incluye crear la cuenta de WhatsApp (Meta) y la cuenta de tu proveedor de IA a tu nombre, para que ellos te cobren directamente.</source>
@@ -1432,6 +1480,12 @@
       <segment state="translated">
         <source>El informe solo tiene números y temas resumidos. Nunca guarda ni muestra el texto de las conversaciones de tus clientes ni sus datos.</source>
         <target>The report only has numbers and summarised topics. It never stores or shows the text of your customers&apos; conversations or their personal data.</target>
+      </segment>
+    </unit>
+    <unit id="6346273253649656769">
+      <segment state="translated">
+        <source>a nosotros, la mitad al empezar y la mitad en la entrega.</source>
+        <target>to us, half to start and half on delivery.</target>
       </segment>
     </unit>
     <unit id="6363778477555271036">
@@ -1480,6 +1534,12 @@
       <segment state="translated">
         <source>Agente de citas</source>
         <target>Appointment agent</target>
+      </segment>
+    </unit>
+    <unit id="6036027102570945268">
+      <segment state="translated">
+        <source>Cuánto cuesta un agente de IA: paquetes desde USD <ph id="0" equiv="price" disp="LOWEST_PRICE"/> y soporte de USD <ph id="1" equiv="monthly" disp="SUPPORT_PRICE"/> al mes desde el segundo, más el uso de IA y WhatsApp. Qué incluye y cuánto tarda.</source>
+        <target>What an AI agent costs: packages from USD <ph id="0" equiv="price" disp="LOWEST_PRICE"/> and support at USD <ph id="1" equiv="monthly" disp="SUPPORT_PRICE"/> a month from the second, plus AI and WhatsApp usage. What it includes and how long it takes.</target>
       </segment>
     </unit>
     <unit id="6490740510870762414">
@@ -1542,18 +1602,6 @@
         <target>Payments</target>
       </segment>
     </unit>
-    <unit id="6715008389123559708">
-      <segment state="translated">
-        <source>Un programa con IA que responde tu WhatsApp, agenda tus citas o pasa tus facturas a una planilla. Eliges la tarea y lo configuramos con la información de tu negocio.</source>
-        <target>An AI program that answers your WhatsApp, books your appointments or puts your invoices in a spreadsheet. You pick the task and we set it up with your business information.</target>
-      </segment>
-    </unit>
-    <unit id="673354646493948319">
-      <segment state="translated">
-        <source>Una vez:</source>
-        <target>Once:</target>
-      </segment>
-    </unit>
     <unit id="6746778936547241848">
       <segment state="translated">
         <source>3 de diciembre</source>
@@ -1590,12 +1638,6 @@
         <target>Billing</target>
       </segment>
     </unit>
-    <unit id="6898368936790414240">
-      <segment state="translated">
-        <source>Lo usas con casos reales y tienes <ph id="0" equiv="rounds" disp="CHANGE_ROUNDS"/> rondas de cambios.</source>
-        <target>You use it on real cases and you have <ph id="0" equiv="rounds" disp="CHANGE_ROUNDS"/> rounds of changes.</target>
-      </segment>
-    </unit>
     <unit id="6915077982987220786">
       <segment state="translated">
         <source>Actualización de la información de tu negocio</source>
@@ -1606,6 +1648,12 @@
       <segment state="translated">
         <source>La planilla de destino</source>
         <target>The target spreadsheet</target>
+      </segment>
+    </unit>
+    <unit id="6998465889242905440">
+      <segment state="translated">
+        <source>Precios de agentes de IA: WhatsApp, citas y facturas</source>
+        <target>AI agent prices: WhatsApp, appointments, invoices</target>
       </segment>
     </unit>
     <unit id="7080809721455378993">
@@ -1624,6 +1672,12 @@
       <segment state="translated">
         <source>La guardas, en PDF o foto, en una carpeta de tu Google Drive o OneDrive. Hasta <ph id="0" equiv="fields" disp="DOCUMENT_FIELDS_LIMIT"/> datos que elijas, como proveedor y total, quedan en tu planilla.</source>
         <target>You save it, as a PDF or photo, in a folder of your Google Drive or OneDrive. Up to <ph id="0" equiv="fields" disp="DOCUMENT_FIELDS_LIMIT"/> details you choose, such as supplier and total, land in your spreadsheet.</target>
+      </segment>
+    </unit>
+    <unit id="7144874635307000525">
+      <segment state="translated">
+        <source>Cuatro preguntas para saber si un agente de IA puede hacer tu tarea repetitiva: responder consultas, agendar citas o pasar facturas a una planilla.</source>
+        <target>Four questions to find out whether an AI agent can do your repetitive task: answering enquiries, booking appointments or putting invoices in a spreadsheet.</target>
       </segment>
     </unit>
     <unit id="7156746102901236405">
@@ -1650,12 +1704,6 @@
         <target>Work starts when we accept your complete form.</target>
       </segment>
     </unit>
-    <unit id="5045621880573359551">
-      <segment state="translated">
-        <source>Cuatro preguntas para saber si alguno de los tres agentes hace tu tarea y si conviene empezar por ella.</source>
-        <target>Four questions to find whether any of the three agents does your task and whether to start with it.</target>
-      </segment>
-    </unit>
     <unit id="7319707050996116497">
       <segment state="translated">
         <source>la IA y los mensajes de WhatsApp, que pagas directo a esas empresas.</source>
@@ -1665,13 +1713,19 @@
     <unit id="7323890706091048770">
       <segment state="translated">
         <source>Guardas la factura de un proveedor, en PDF o foto, en una carpeta compartida de tu Google Drive o OneDrive. Sus datos quedan en una fila de tu planilla para que los revises.</source>
-        <target>You save a supplier's invoice, as a PDF or photo, in a shared folder of your Google Drive or OneDrive. Its details end up in a row of your spreadsheet for you to check.</target>
+        <target>You save a supplier&apos;s invoice, as a PDF or photo, in a shared folder of your Google Drive or OneDrive. Its details end up in a row of your spreadsheet for you to check.</target>
       </segment>
     </unit>
     <unit id="7332750694780531538">
       <segment state="translated">
         <source>Qué pagas cada mes y a quién</source>
         <target>What you pay each month, and to whom</target>
+      </segment>
+    </unit>
+    <unit id="7355251400564527934">
+      <segment state="translated">
+        <source>Cuéntanos de tu negocio y te decimos por correo si te sirve un agente de WhatsApp, de citas o de facturas. También para pedir ayuda con tu agente o tu factura.</source>
+        <target>Tell us about your business and we say by email whether a WhatsApp, appointment or invoice agent suits you. Also for help with your agent or your bill.</target>
       </segment>
     </unit>
     <unit id="7360191471587363741">
@@ -1686,10 +1740,10 @@
         <target>Support price</target>
       </segment>
     </unit>
-    <unit id="736256419788526392">
+    <unit id="3115199995062531705">
       <segment state="translated">
-        <source>Prueba en vivo un agente de IA que responde consultas y agenda citas para una clínica dental de ejemplo.</source>
-        <target>Try live an AI agent that answers enquiries and books appointments for a sample dental clinic.</target>
+        <source>Prueba en vivo, sin registrarte, un agente de IA que responde consultas y agenda citas para una clínica dental de ejemplo.</source>
+        <target>Try an AI agent live, without signing up: it answers enquiries and books appointments for a sample dental clinic.</target>
       </segment>
     </unit>
     <unit id="7371917993516980851">
@@ -1854,16 +1908,22 @@
         <target>Try it before you decide</target>
       </segment>
     </unit>
-    <unit id="786377707443402156">
+    <unit id="7810893211649787807">
       <segment state="translated">
-        <source>Precio de cada agente de IA en dólares: qué pagas una vez, qué pagas cada mes y qué pagas a otras empresas. Qué incluye, qué no y cuánto tarda.</source>
-        <target>The price of each AI agent in dollars: what you pay once, what you pay every month and what you pay other companies. What it includes, what it does not and how long it takes.</target>
+        <source>El agente se activa cuando recibimos la segunda mitad. Ahí empieza el primer mes incluido.</source>
+        <target>The agent is activated when we receive the second half. That is when the included first month starts.</target>
       </segment>
     </unit>
     <unit id="7864762326462991523">
       <segment state="translated">
         <source>Con este mismo formulario: elige el motivo «Ayuda con mi agente» y cuéntanos qué pasó y cuándo. Respondemos por correo en <ph id="0" equiv="answerTime" disp="ANSWER_TIME"/> como máximo.</source>
         <target>With this same form: choose the reason “Help with my agent” and tell us what happened and when. We reply by email within <ph id="0" equiv="answerTime" disp="ANSWER_TIME"/>.</target>
+      </segment>
+    </unit>
+    <unit id="792354980147941041">
+      <segment state="translated">
+        <source>Contacto: pregunta por tu agente de IA</source>
+        <target>Contact: ask about your AI agent</target>
       </segment>
     </unit>
     <unit id="7939133136553455752">
@@ -1914,22 +1974,16 @@
         <target>Which one fits me?</target>
       </segment>
     </unit>
-    <unit id="8156726529902226379">
-      <segment state="translated">
-        <source>Nos das tus datos</source>
-        <target>You give us your details</target>
-      </segment>
-    </unit>
     <unit id="8199180498988258108">
       <segment state="translated">
         <source>Información de tu negocio de hasta 20 páginas</source>
         <target>Business information of up to 20 pages</target>
       </segment>
     </unit>
-    <unit id="6526060311825748532">
+    <unit id="3972294344382203520">
       <segment state="translated">
-        <source>Si no recibimos el formulario en <ph id="0" equiv="days" disp="ONBOARDING_FORM_DAYS"/> días, cerramos el pedido. El pago no se devuelve.</source>
-        <target>If we do not receive the form within <ph id="0" equiv="days" disp="ONBOARDING_FORM_DAYS"/> days, we close the order. The payment is not refunded.</target>
+        <source>Si no recibimos el formulario en <ph id="0" equiv="days" disp="ONBOARDING_FORM_DAYS"/> días, cerramos el pedido. Lo pagado no se devuelve.</source>
+        <target>If we do not receive the form within <ph id="0" equiv="days" disp="ONBOARDING_FORM_DAYS"/> days, we close the order. What was paid is not refunded.</target>
       </segment>
     </unit>
     <unit id="8238290768499092076">
@@ -1950,6 +2004,12 @@
         <target>USD <ph id="0" equiv="price" disp="MONTHLY_SUPPORT.priceMonthly"/> a month</target>
       </segment>
     </unit>
+    <unit id="8309747935223127705">
+      <segment state="translated">
+        <source>Qué hace cada agente: WhatsApp, citas y facturas</source>
+        <target>What each agent does: WhatsApp, appointments, invoices</target>
+      </segment>
+    </unit>
     <unit id="8320240262929053143">
       <segment state="translated">
         <source>WhatsApp o el chat de tu web: eliges uno</source>
@@ -1968,10 +2028,10 @@
         <target>At 10 p.m. someone asks what a service costs and whether you open on Saturday. The agent answers right away with your information.</target>
       </segment>
     </unit>
-    <unit id="3839473763180668942">
+    <unit id="3337752007895422332">
       <segment state="translated">
-        <source>Paquetes desde <ph id="0" equiv="price" disp="price"/>, una sola vez, más <ph id="1" equiv="monthly" disp="monthly"/> al mes para que siga funcionando. El primer mes está incluido.</source>
-        <target>Packages from <ph id="0" equiv="price" disp="price"/> once, plus <ph id="1" equiv="monthly" disp="monthly"/> a month to keep it running. The first month is included.</target>
+        <source>Paquetes desde <ph id="0" equiv="price" disp="price"/>, en dos mitades, más <ph id="1" equiv="monthly" disp="monthly"/> al mes para que siga funcionando. El primer mes está incluido.</source>
+        <target>Packages from <ph id="0" equiv="price" disp="price"/>, in two halves, plus <ph id="1" equiv="monthly" disp="monthly"/> a month to keep it running. The first month is included.</target>
       </segment>
     </unit>
     <unit id="8416814062025781671">
@@ -2124,16 +2184,10 @@
         <target>Question before buying</target>
       </segment>
     </unit>
-    <unit id="8950209720440419968">
+    <unit id="6804911502747103303">
       <segment state="translated">
-        <source>Después tienes <ph id="0" equiv="days" disp="DEFECT_REPORT_DAYS"/> días para avisarnos de defectos.</source>
-        <target>After that you have <ph id="0" equiv="days" disp="DEFECT_REPORT_DAYS"/> days to report defects.</target>
-      </segment>
-    </unit>
-    <unit id="8954792707480990555">
-      <segment state="translated">
-        <source>Nosotros. El paquete se paga una sola vez. El soporte mensual es un plan aparte: el primer mes viene incluido en cada paquete y puedes cancelarlo cuando quieras. No incluimos ni revendemos los otros dos costos.</source>
-        <target>Us. The package is paid once. The monthly support is a separate plan: the first month is included in every package and you can cancel it any time. We do not include or resell the other two costs.</target>
+        <source>Nosotros. El paquete se paga en dos mitades: al empezar y en la entrega. El soporte mensual es un plan aparte: el primer mes viene incluido en cada paquete y puedes cancelarlo cuando quieras. No incluimos ni revendemos los otros dos costos.</source>
+        <target>Us. The package is paid in two halves: at the start and on delivery. Monthly support is a separate plan: the first month comes with every package and you can cancel it whenever you want. We do not include or resell the other two costs.</target>
       </segment>
     </unit>
     <unit id="8980597983558299873">
@@ -2230,6 +2284,12 @@
       <segment state="translated">
         <source>Llegaste a los <ph id="0" equiv="max" disp="max"/> mensajes de esta conversación. Puedes empezar otra.</source>
         <target>You reached the <ph id="0" equiv="max" disp="max"/> messages of this conversation. You can start another one.</target>
+      </segment>
+    </unit>
+    <unit id="972526052721905419">
+      <segment state="translated">
+        <source><ph id="0" equiv="half" disp="half"/> al empezar y <ph id="1" equiv="half" disp="half"/> en la entrega</source>
+        <target><ph id="0" equiv="half" disp="half"/> at the start and <ph id="1" equiv="half" disp="half"/> on delivery</target>
       </segment>
     </unit>
     <unit id="995240187455727268">
