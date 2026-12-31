@@ -56,10 +56,11 @@ working copy of what a customer sent stays in the folder outside the repository 
 **Chat.** One script tag on the customer's site adds a button and a frame served by the agent app, so the
 customer's page cannot read or restyle the conversation. The frame has a strict Content Security Policy and renders
 every message as plain text. As in ADR 8, the browser sends the conversation each turn and the server keeps no
-transcript. The server signs each agent turn, bound to its agent, conversation and position, and rejects unsigned
-or altered ones, so a visitor cannot invent what the agent said.
+transcript. The server issues the conversation identifier and an expiry, and signs each agent turn over the agent,
+that identifier, the expiry and the whole history up to the turn. It rejects anything unsigned, altered or expired,
+so a visitor can neither invent an answer nor change the question before a real one.
 
-**Test mode.** A page served by the API for one agent, behind a password generated per agent and stored hashed,
+**Test mode.** A page served by the agent app for one agent, behind a password generated per agent and stored hashed,
 with `noindex`. In the test state the public frame does not answer.
 
 **States.** `test`, `active`, `paused`, `stopped`, plus the date support ends. They are configuration, changed with
@@ -72,8 +73,8 @@ already speaks its chat completions format, and API data is
 **Keys.** No customer key is received by message, and none before the key page exists, which is before the first
 customer. The customer types it in a single-use page that expires after one hour. The key stays pending until the
 customer confirms in writing, from the contact on the form, its last four characters; we then activate it, so a
-stolen link cannot plant another key. Until that page, the app's identity only reads secrets; the page adds the
-right to set them, never to delete. Keys are never logged or shown again.
+stolen link cannot plant another key. Until that page, the app's identity only reads secrets. The page needs a custom
+role that reads and writes secrets without delete, and a pending key never overwrites the active one. Keys are never logged or shown again.
 
 **Provider limit.** Besides our reservation, the customer sets a project spend limit and an alert at the provider.
 OpenAI documents a [hard limit](https://developers.openai.com/api/docs/guides/spend-limits) per organization,
@@ -81,6 +82,11 @@ project or key, which can be exceeded slightly because enforcement is not instan
 
 **Records.** Counts per conversation and day, tokens, cost and errors, and the text of unanswered questions with
 emails and phone numbers masked, deleted after 30 days. No transcripts. Logs carry no text, as today.
+
+## Conditions
+
+- The merge bot treats the agent project as sensitive, so a change to the isolation code always needs the owner.
+- Before the first customer, the privacy text names OpenAI, and one B1 plan is measured running both apps.
 
 ## Consequences
 
