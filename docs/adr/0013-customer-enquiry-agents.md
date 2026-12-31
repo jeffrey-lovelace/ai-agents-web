@@ -1,0 +1,81 @@
+# 13. Customer enquiry agents on one shared service
+
+Status: proposed, 2026-12-31. The owner accepts it. Number 12 is taken by the owner panel proposal.
+
+## Context
+
+The enquiry agent is sold (`docs/context/business.md`) but cannot be delivered: nothing answers with a customer's
+information. The delivery documents (`docs/delivery/`) set what it must do. The live demo
+([ADR 8](0008-live-demo-agent-on-foundry.md)) already has a chat endpoint, limits and a daily spend ledger, for one
+invented business, with our own model. A customer pays their own AI provider, so each agent needs its own key.
+This decision covers web chat only.
+
+## Options
+
+| | A. One shared service | B. One deployment per customer |
+| --- | --- | --- |
+| Separation of customers | By code: every read is scoped to one agent | By Azure resources: app, identity, storage, vault |
+| A bug or compromise | Can reach every customer | Reaches one |
+| Adding a customer | A configuration file and a secret | A deployment, a pipeline target and monitoring |
+| Updates and fixes | One release | One per customer |
+| Compute per month, list price | 0 more: the production plan already exists | One B1 plan each, about 17.4 USD (0.0238 an hour, chilecentral) |
+
+B1 price from the [Azure Retail Prices API](https://prices.azure.com/api/retail/prices), read 2026-12-31. Several B
+apps could share one plan, which removes the compute cost but keeps the work per customer and the 10 hours the
+price assumes.
+
+## Decision
+
+**A.** A new `Agents` module in the existing API serves every customer. Configuration makes an agent; no code does.
+
+**Data, never in this repository.** A storage account used only by agents holds, per agent, a private
+configuration file (name, language, never-promise list, handoff contact, hours, allowed domains, state, limits),
+the information text, spend and records. A Key Vault used only by agents holds one provider key per agent. Our
+working copy of what a customer sent stays in the folder outside the repository named by order number
+(`docs/delivery/README.md`). The account must not be the contact one: the alert of
+[ADR 5](0005-contact-notice-with-azure-monitor.md) counts every insert there.
+
+**Isolation between customers**, the main condition of A:
+
+- A request names one agent by a random public identifier. The service loads one `AgentContext` from it, and
+  configuration, information, key, ledger and records are reached only through that context.
+- Table rows are partitioned by agent identifier, and the identifier is a type, not a free string.
+- The provider client gets the key with each call. No shared default header, no cache of prompts or answers across
+  agents.
+- Limits and spend are per agent. An invalid configuration or a failing key disables that agent only.
+- Tests run two agents side by side and fail if either sees the other's information, key, spend or records.
+- The browser allows the chat frame only on that agent's domains (`frame-ancestors`). This stops copying the chat to
+  another site, not scripted calls: rate and spend limits are the guard against those.
+
+**Chat.** One script tag on the customer's site adds a button and a frame served by the API, so the customer's page
+cannot read or restyle the conversation and the API's CORS list does not grow. As in ADR 8, the browser sends the
+conversation each turn and the server keeps no transcript.
+
+**Test mode.** A page served by the API for one agent, behind a password generated per agent and stored hashed,
+with `noindex`. In the test state the public frame does not answer.
+
+**States.** `test`, `active`, `paused`, `stopped`, plus the date support ends. They are configuration, changed with
+a script, and take effect within a minute.
+
+**Provider.** An interface with one implementation at first. The one proposed is the OpenAI API: the demo client
+already speaks its chat completions format, a project can have a
+[hard spend limit](https://developers.openai.com/api/docs/guides/spend-limits), and API data is
+[not used for training by default](https://developers.openai.com/api/docs/guides/your-data). The owner decides.
+
+**Keys.** The customer types the key in a single-use page that expires, and the service writes it to the vault. The
+API's identity gets only the rights to read secrets of that vault and to set them; keys are never logged, shown
+again or sent by message.
+
+**Records.** Counts per conversation and day, tokens, cost and errors, and the text of unanswered questions with
+emails and phone numbers masked, deleted after 30 days. No transcripts. Logs carry no text, as today.
+
+## Consequences
+
+- A customer costs under 1 USD a month to host (estimate from list prices, not measured), and 17.4 USD shared among
+  all of them is already paid for the website.
+- One outage, or one mistake in scoping, affects every customer and the website's own API. The isolation tests are
+  part of every change to the module.
+- The identity of a public API can reach customer keys. Move the module to its own app on the same plan, with its
+  own identity, at five customers or with the first customer who handles sensitive data.
+- One instance keeps limits in memory, as ADR 8 does. A second instance needs a shared store first.
+- Data is stored in chilecentral and processed by the AI provider outside Bolivia; the chat notice says so.
